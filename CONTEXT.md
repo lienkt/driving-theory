@@ -2,7 +2,7 @@
 
 What this app is and how it is built. This is the source of truth for scope, architecture and data model. Coding rules and what needs approval: [SPEC_BOUNDARIES.md](SPEC_BOUNDARIES.md). Decisions with their reasons: [docs/adr/](docs/adr/).
 
-Last updated: 2026-11-25 (Phase 1: database schema implemented).
+Last updated: 2026-11-25 (Phase 2: content importer).
 
 ## 1. Problem statement
 
@@ -110,7 +110,7 @@ Installed and pinned on 2026-11-25. Lockfiles: `backend/uv.lock`, `frontend/pnpm
 
 ### Parts
 
-- **Content (`content/`).** These files are where content is written and edited. `make import-content` validates them with Pydantic, then upserts them into Postgres (inserts or updates rows by slug or key) in one transaction. Re-running changes nothing, and ids stay stable.
+- **Content (`content/`).** These files are where content is written and edited. `make import-content` validates them with Pydantic, then upserts them into Postgres (inserts or updates rows by slug or key) in one transaction. Re-running changes nothing, and ids stay stable. Content that disappeared from the files is refused, never deleted (ADR-002). `make validate-content` checks the files without a database.
 - **Database (PostgreSQL).** The single source of truth for the site. It changes only through Alembic migrations.
 - **Backend (FastAPI).** A read-only JSON API under `/api/v1`. It owns the business rules: English fallback, and which law URL and note to show for each language. Its OpenAPI schema generates the frontend's types and client (openapi-typescript + openapi-fetch).
 - **Frontend (React Router, framework mode).**
@@ -196,8 +196,8 @@ backend/
     repositories/    queries; only layer that uses SQLAlchemy sessions
     services/        business rules (fallback, law links)
     api/             routers under /api/v1          (protected: public contract)
-    importer/        content parsing, validation, upsert (Phase 2)
-  scripts/           thin CLIs: export_openapi.py, import_content.py (Phase 2)
+    importer/        content reading and validation (no database); the upsert is repositories/content_import.py
+  scripts/           thin CLIs: export_openapi.py, import_content.py
   alembic/versions/  migrations (never edit existing ones)
   tests/
 frontend/

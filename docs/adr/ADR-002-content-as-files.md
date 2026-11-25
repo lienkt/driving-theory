@@ -13,21 +13,33 @@ Lessons and questions are written by us from the official law text, in three lan
 
 ```
 content/
-  law-references.yaml        # key, act, article ("TODO: verify"), url_fr, url_nl, verified
-  signs/                     # road-sign SVGs + signs.yaml (source, author, license, license URL)
-  speed/
-    _chapter.yaml            # slug, order, title + meta_description in en/fr/nl
-    built-up-areas.en.md     # frontmatter: slug, order, region, law_refs, title, meta_description
+  law-references.yaml        # list of: key, act, article ("TODO: verify"), url_fr, url_nl, verified
+  signs/                     # road signs: not imported yet (CONTEXT.md open question 4)
+  speed/                     # folder name = chapter slug
+    _chapter.yaml            # position, title {en, fr, nl}, description {…} (optional),
+                             # lessons: list of {slug, regions, law_refs}, in sidebar order
+    built-up-areas.en.md     # front matter: title, meta_description; body: Markdown
     built-up-areas.fr.md
     built-up-areas.nl.md
-    questions.yaml           # questions with en/fr/nl text, options, lesson_slug, law_ref, is_serious_fault
+    questions.yaml           # list of: key, lesson, law_ref, regions, is_serious_fault,
+                             # prompt {…}, explanation {…}, options [{key, correct, text {…}}]
 ```
 
-The exact field names follow the data model, which is fixed in Phase 1.
+Field names follow the data model (CONTEXT.md §3). Updated 2026-11-25 when the importer was built (Phase 2):
+- **Positions are not written by hand.** Lessons, questions and options get their position from the order of their list. Chapters have an explicit `position`, because each chapter is a separate file.
+- **Shared lesson data lives once**, in `_chapter.yaml` (`regions`, `law_refs`). The `.md` files only hold what differs per language.
+- **"Not translated yet" means the file or text is absent**, such as a missing `built-up-areas.fr.md` or a missing `fr` key. English is required everywhere. For a question, the prompt, explanation and every option must have the same languages.
+- **Unknown fields and unexpected files are errors**, so typos never disappear silently.
+- `make validate-content` checks everything without a database.
 
 **The database is the single source of truth for the site (D1).** `make import-content` runs `backend/scripts/import_content.py`, and the logic lives in `backend/app/importer/`. It works in two steps:
 1. **Validate everything first.** Errors are reported with file and field, for example `content/speed/questions.yaml: question 3: law_ref "x" does not exist`, and nothing is written if any file is invalid.
-2. **Upsert in one transaction**, keyed by slugs and stable keys. Running it twice changes nothing, and ids stay stable for future progress and exam tables. What happens to rows whose files were removed gets decided in Phase 2.
+2. **Upsert in one transaction**, keyed by slugs and stable keys. Running it twice changes nothing (not a single UPDATE), and ids stay stable for future progress and exam tables.
+
+**Removed content (decided 2026-11-25, Phase 2):**
+- Chapters, lessons, questions, options and law references are never deleted by the importer. If `content/` no longer has one that is in the database, the import fails, lists them, and writes nothing. Renaming a slug or key counts as a removal, and this protects published URLs and future ids.
+- Translations and lesson ↔ law links follow the files: removing `built-up-areas.fr.md` deletes that translation, and the site falls back to English.
+- Retiring content on purpose will need a separate, explicit step, to be designed when it's first needed.
 
 **Rules the importer enforces:**
 - every lesson and question has English text;
@@ -51,4 +63,4 @@ Law article numbers stay `"TODO: verify"` and `verified: false` until the owner 
 
 - Content contributors need Git, and content errors surface as validation messages in CI.
 - The importer and its validation are the guard on content quality, so they need thorough tests.
-- Removing or renaming a lesson slug breaks a published URL. The importer should warn about this.
+- Removing or renaming a lesson slug breaks a published URL. The importer refuses it (see "Removed content").

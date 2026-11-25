@@ -16,7 +16,7 @@ BACKEND_READY  := $(wildcard backend/pyproject.toml)
 FRONTEND_PKG   := $(wildcard frontend/package.json)
 FRONTEND_READY := $(wildcard frontend/node_modules/.bin)
 
-.PHONY: dev lint format test gen-api migrate import-content build build-frontend services-up \
+.PHONY: dev lint format test gen-api migrate import-content validate-content build build-frontend services-up \
         lint-backend lint-frontend format-backend format-frontend test-backend test-frontend
 
 # --- Everyday ---------------------------------------------------------------------
@@ -36,8 +36,11 @@ gen-api: ## Export the OpenAPI schema (no server needed) and regenerate frontend
 migrate: ## Apply Alembic migrations to DATABASE_URL
 	cd backend && uv run alembic upgrade head
 
-import-content: ## Upsert content/ into the database (Phase 2)
-	@echo "make: import-content is not implemented yet (Phase 2); nothing imported"
+import-content: ## Validate content/, then upsert it into DATABASE_URL (ADR-002)
+	cd backend && uv run python -m scripts.import_content
+
+validate-content: ## Validate content/ only; writes nothing, needs no database
+	cd backend && uv run python -m scripts.import_content --check
 
 # --- Build (pre-render every page from the API) -----------------------------------
 build: services-up migrate import-content build-frontend
