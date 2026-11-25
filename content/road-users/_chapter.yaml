@@ -3,6 +3,6 @@
 position: 2
 title:
   en: Road users
-  fr: Les usagers de la route  # TODO: verify translation
-  nl: De weggebruikers  # TODO: verify translation
+  fr: Les usagers de la route
+  nl: De weggebruikers
 lessons: []

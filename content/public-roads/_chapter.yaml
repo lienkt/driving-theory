@@ -3,6 +3,6 @@
 position: 1
 title:
   en: Public roads
-  fr: La voie publique  # TODO: verify translation
-  nl: De openbare weg  # TODO: verify translation
+  fr: La voie publique
+  nl: De openbare weg
 lessons: []
