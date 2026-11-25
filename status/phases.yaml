@@ -1,0 +1,125 @@
+# Hand-written part of the status page (make status): what each phase delivered and the
+# decisions taken. Everything measurable (git, tests, build, content) is read by
+# backend/scripts/build_status.py itself. Text may use `backticks` for code.
+#
+# status: done | partial (code done, content waiting) | blocked | planned
+# kind:   phase (counts towards "phases complete") | extra
+
+headline: Everything but lessons and quizzes is built
+blocker: the official law text
+
+phases:
+  - id: "0"
+    name: Foundation
+    kind: phase
+    status: done
+    delivered: Scaffold, docker-compose, Makefile, CI, ADR-001 to 003, safety harness
+    commits: [8406e17]
+  - id: "1"
+    name: Data model
+    kind: phase
+    status: done
+    delivered: 10 tables, 2 enums, migration `3485a01b453b`, one test per constraint
+    commits: [e0f867b]
+  - id: "2"
+    name: Content import
+    kind: phase
+    status: partial
+    delivered: >-
+      Importer with validation and safe upsert; 7 chapter titles in en, fr, nl. Speed lessons
+      and questions wait for the law text.
+    commits: [bc5e62a, 47488a5, 72ec39f]
+  - id: "3"
+    name: API
+    kind: phase
+    status: done
+    delivered: 5 content endpoints with English fallback and law links; generated client
+    commits: [63b224a]
+  - id: "4"
+    name: Layout
+    kind: phase
+    status: done
+    delivered: >-
+      Header, collapsible sidebar, mobile drawer, language switcher, `/` redirect, home and
+      chapter pages
+    commits: [a4f7c51]
+  - id: "5"
+    name: Lesson page
+    kind: phase
+    status: blocked
+    delivered: >-
+      Lesson page: Markdown, law links, region badge. Canonical and hreflang already done in
+      Phase 7. Follows the design canvas.
+    commits: []
+  - id: "6"
+    name: Chapter quiz
+    kind: phase
+    status: blocked
+    delivered: Chapter quiz, one question at a time, feedback, score. Follows the design canvas.
+    commits: []
+  - id: "7"
+    name: SEO check
+    kind: phase
+    status: done
+    delivered: >-
+      Canonical and hreflang, `sitemap.xml`, `robots.txt`, `make check-build` in `make build`
+      and CI
+    commits: [f81c9b9]
+  - id: B
+    name: Design
+    kind: extra
+    status: done
+    delivered: >-
+      Design B: road-sign look for the layout, home and chapter pages; self-hosted Overpass
+      and Inter with their OFL licences
+    commits: [009ca1b, 41d9984, d2937ca]
+  - id: S
+    name: Status page
+    kind: extra
+    status: done
+    delivered: This page, rebuilt by `make status`, after each commit and after each test run
+    commits: []
+
+decisions:
+  - when: Planning
+    what: The build reads every page from the API; the database is the single source of truth (D1)
+    where: ADR-003
+  - when: Planning
+    what: >-
+      Untranslated pages show English, point their canonical URL at English and stay out of the
+      sitemap (D4)
+    where: CONTEXT §2
+  - when: Planning
+    what: Regions are a list; `[]` means everywhere, never all three (D5)
+    where: CONTEXT §3
+  - when: Phase 1
+    what: >-
+      Column names `position` and `body_md`; lesson slugs unique per chapter; one law reference
+      per question
+    where: CONTEXT §3
+  - when: Phase 2
+    what: Content removed from the files is refused, never deleted, so ids and URLs stay stable
+    where: ADR-002
+  - when: Phase 2
+    what: Positions come from list order; a missing file means "not translated yet"
+    where: ADR-002
+  - when: Phase 3
+    what: >-
+      `lang` is required; a quiz falls back to English as a whole; law links follow the page
+      language
+    where: CONTEXT §2
+  - when: Phase 4
+    what: >-
+      Native `<details>` and `<dialog>` instead of shadcn; trailing slashes ignored in links
+    where: CONTEXT §2, ADR-003
+  - when: Phase 7
+    what: "`SITE_URL` is set at build time; `make check-build` runs in `make build` and CI"
+    where: ADR-003
+  - when: Design
+    what: >-
+      Look taken from Belgian road signs (design B); the home `<h1>` is its own heading; no
+      sidebar on the home page
+    where: CONTEXT §2
+  - when: Design
+    what: Fonts are self-hosted, never loaded from Google Fonts
+    where: CONTEXT §2

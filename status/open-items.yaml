@@ -1,0 +1,214 @@
+# Hand-written part of the status page (make status): what is still open.
+# kind: blocked | yours (the owner's call) | setup (a step for the owner) | later
+# Text may use `backticks` for code. Mark the recommended option with recommended: true.
+
+- kind: blocked
+  area: Content
+  title: Official law text for the Speed chapter
+  body:
+    - >-
+      Articles 10 and 11 of the Royal Decree of 1 December 1975, in French and Dutch. The Justel
+      site returned empty pages to the fetch tool, and content is never written from memory or
+      other sites.
+    - Blocks the Speed lessons (end of Phase 2), the lesson page (Phase 5) and the quiz (Phase 6).
+  options:
+    - title: Paste the text from Justel
+      text: It opens in your browser; copy both languages into the chat.
+      recommended: true
+    - title: Name another official source
+      text: For example the Moniteur belge PDF of the original decree.
+
+- kind: yours
+  area: API
+  title: Confirm camelCase JSON (open question 3)
+  body:
+    - >-
+      The API already answers in camelCase (`contentLang`, `bodyMd`). Changing it later means one
+      class and a regenerated client.
+  options:
+    - title: Keep camelCase
+      text: Matches the TypeScript side; nothing to change.
+      recommended: true
+    - title: Switch to snake_case
+      text: Edit `ApiModel`, run `make gen-api`, update the frontend.
+
+- kind: yours
+  area: SEO
+  title: hreflang on untranslated pages (open question 5)
+  body:
+    - >-
+      Built as proposed: hreflang lists only languages with a real translation, plus `x-default`
+      pointing to English.
+  options:
+    - title: Keep as built
+      text: "Consistent with D4: untranslated pages point their canonical URL at English."
+      recommended: true
+    - title: List all three languages
+      text: Search engines would see English text marked as French or Dutch.
+
+- kind: yours
+  area: SEO
+  title: "`/` is marked noindex"
+  body:
+    - >-
+      CONTEXT.md didn't cover it. `/` only redirects and isn't in the sitemap, so it tells search
+      engines to index the language pages instead.
+  options:
+    - title: Keep noindex
+      text: The language pages carry the content.
+      recommended: true
+    - title: Make `/` indexable
+      text: Remove one meta tag and its check.
+
+- kind: yours
+  area: Dependencies
+  title: shadcn isn't used
+  body:
+    - >-
+      `shadcn init` would add clsx, tailwind-merge, class-variance-authority, lucide-react and
+      Radix UI, which aren't approved.
+  options:
+    - title: Stay with native elements
+      text: "`<details>` and `<dialog>` work before hydration."
+      recommended: true
+    - title: Approve the five packages
+      text: Then shadcn components can be added through its CLI.
+
+- kind: yours
+  area: Content
+  title: Review the French and Dutch UI text
+  body:
+    - >-
+      Menu labels, the home page (heading, intro, three steps), the chapter page, the footer, the
+      fallback notice and the quiz link are my own translations, in
+      `frontend/app/i18n/locales/`. Design B added about 20 new strings.
+
+- kind: yours
+  area: Content
+  title: Keep the "independent site" line in the footer?
+  body:
+    - >-
+      Added with design B in en, fr and nl: "Independent site, not affiliated with the Belgian
+      authorities."
+  options:
+    - title: Keep it
+      text: Visitors see straight away that this isn't a government site.
+      recommended: true
+    - title: Remove it
+      text: One key in each locale file and one line in the footer.
+
+- kind: yours
+  area: Content
+  title: How road signs are stored (open question 4)
+  body:
+    - >-
+      How lessons and questions reference a sign, and whether sign metadata gets its own table.
+      Needed before the first lesson with a sign.
+
+- kind: yours
+  area: Git
+  title: Branch name before the first push
+  body:
+    - >-
+      Everything since Phase 1 is on `phase-1-data-model`, which branches from
+      `phase-0-foundation`.
+  options:
+    - title: Rename to `v1-build` and open one pull request
+      text: The name then matches what's on it.
+      recommended: true
+    - title: Keep the name
+      text: Nothing to do.
+
+- kind: yours
+  area: Setup
+  title: Environment example file is missing
+  body:
+    - >-
+      The harness rule that blocks reading secret files also blocks writing the example file.
+      Create it yourself, rename it, or narrow the rule.
+
+- kind: setup
+  area: CI
+  title: First push, so CI runs
+  body:
+    - Nothing has run on GitHub Actions yet, including the database job and `make check-build`.
+
+- kind: setup
+  area: Docker
+  title: Run the full `make build` once
+  body:
+    - Stop the dev API on port 8000 first; the compose backend needs that port.
+
+- kind: setup
+  area: Harness
+  title: Enable the git hooks
+  body:
+    - >-
+      Run `git config core.hooksPath .githooks` once in this clone. It turns on the pre-push
+      checks and the post-commit rebuild of this page.
+
+- kind: setup
+  area: Harness
+  title: Trust the project in Codex
+  body:
+    - Codex loads `.codex/rules/` only for trusted projects. The rules file is untested.
+
+- kind: setup
+  area: Node
+  title: Install Node 26 LTS locally
+  body:
+    - This machine has Node 25.3.0, so pnpm warns on every install.
+
+- kind: later
+  area: UX
+  title: Remember the chosen language on `/` (open question 6)
+  body:
+    - Today `/` uses the browser language, then English.
+
+- kind: later
+  area: Hosting
+  title: Site domain (open question 10)
+  body:
+    - >-
+      `SITE_URL` stays `http://localhost:5173` until hosting is chosen; canonical URLs and the
+      sitemap use it.
+
+- kind: later
+  area: Privacy
+  title: Analytics (open question 8)
+  body:
+    - None for now. Revisit with a cookie-free tool.
+
+- kind: later
+  area: Docs
+  title: Shorten README.md (open question 11)
+  body:
+    - It overlaps with CONTEXT.md §1.
+
+- kind: later
+  area: Dependencies
+  title: pnpm release-age exceptions
+  body:
+    - Six very new packages are allowed in `pnpm-workspace.yaml`. Keep them, or pin older releases.
+
+- kind: later
+  area: Docker
+  title: npm bootstraps pnpm in the frontend image
+  body:
+    - Node 25 and later no longer ship Corepack. The project itself uses only pnpm.
+
+- kind: later
+  area: Harness
+  title: Where the FastAPI skill lives
+  body:
+    - >-
+      Installed under `backend/.claude/skills/`. Whether Claude Code loads it from there is
+      unverified.
+
+- kind: later
+  area: Status page
+  title: Publish this page from CI (option 2)
+  body:
+    - >-
+      After the first push, a GitHub Actions job could build this page and publish it to GitHub
+      Pages, so it can be read from anywhere.

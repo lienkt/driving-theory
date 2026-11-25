@@ -20,5 +20,10 @@ frontend/build/
 frontend/.react-router/
 frontend/.vitest/
 
+# Status page (make status): generated
+status/index.html
+status/.data/
+status/.index-*.html
+
 # OS / editors
 .DS_Store

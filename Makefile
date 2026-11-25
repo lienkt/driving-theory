@@ -18,8 +18,15 @@ BACKEND_READY  := $(wildcard backend/pyproject.toml)
 FRONTEND_PKG   := $(wildcard frontend/package.json)
 FRONTEND_READY := $(wildcard frontend/node_modules/.bin)
 
+# Test results for the status page (make status); status/.data/ is git-ignored.
+# STATUS_BUILD is called directly, not through $(MAKE): make runs $(MAKE) lines even
+# under -n/-q, and the pre-push hook probes targets with make -q.
+STATUS_DATA  := $(CURDIR)/status/.data
+STATUS_BUILD := (cd $(CURDIR)/backend && uv run --quiet python -m scripts.build_status) \
+                || echo "make: status page not rebuilt (see above)"
+
 .PHONY: dev lint format test gen-api migrate import-content validate-content build build-frontend check-build services-up \
-        lint-backend lint-frontend format-backend format-frontend test-backend test-frontend
+        lint-backend lint-frontend format-backend format-frontend test-backend test-frontend status
 
 # --- Everyday ---------------------------------------------------------------------
 dev: ## Start postgres, backend (reload) and the frontend dev server
@@ -54,7 +61,17 @@ build-frontend: ## Pre-render the static site; needs the API at API_URL
 	cd frontend && API_URL=$(API_URL) pnpm build
 
 check-build: ## Check every pre-rendered page, sitemap.xml and robots.txt against the API (T7.3)
-	cd frontend && API_URL=$(API_URL) pnpm check-build
+	@mkdir -p $(STATUS_DATA)
+	cd frontend && API_URL=$(API_URL) pnpm check-build --reporter=default --reporter=json \
+		--outputFile.json=$(STATUS_DATA)/check-build.json; rc=$$?; $(STATUS_BUILD); exit $$rc
+
+# --- Status page (status/index.html) ----------------------------------------------
+status: ## Rebuild status/index.html from git, the last test results and status/*.yaml (never fails the caller)
+ifeq ($(BACKEND_READY),)
+	@echo "make: skipped status page (backend not scaffolded yet)"
+else
+	@$(STATUS_BUILD)
+endif
 
 # --- Backend (uv) -----------------------------------------------------------------
 lint-backend:
@@ -75,7 +92,7 @@ test-backend:
 ifeq ($(BACKEND_READY),)
 	@echo "make: skipped backend tests (backend not scaffolded yet)"
 else
-	cd backend && uv run pytest
+	cd backend && uv run pytest --junitxml=$(STATUS_DATA)/pytest.xml; rc=$$?; $(STATUS_BUILD); exit $$rc
 endif
 
 # --- Frontend (pnpm) --------------------------------------------------------------
@@ -103,5 +120,7 @@ ifeq ($(FRONTEND_PKG),)
 else ifeq ($(FRONTEND_READY),)
 	@echo "make: skipped frontend tests (dependencies not installed; run: cd frontend && pnpm install)"
 else
-	cd frontend && pnpm test
+	@mkdir -p $(STATUS_DATA)
+	cd frontend && pnpm test --reporter=default --reporter=json --outputFile.json=$(STATUS_DATA)/vitest.json; \
+		rc=$$?; $(STATUS_BUILD); exit $$rc
 endif

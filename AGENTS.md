@@ -13,6 +13,7 @@ Run from the repo root. Needs Node 26 LTS, pnpm 12, uv (Python 3.14), Docker.
 - Whole repo: `make lint` · `make format` · `make test`
 - Generate API client: `make gen-api` (after every API change) · Import content: `make import-content`
 - Migrate database: `make migrate` · Build static site: `make build` (starts db + API, pre-renders from it)
+- Status page: `make status` → open `status/index.html` (reloads itself every 30 s). Test targets, `check-build` and the post-commit hook rebuild it; update `status/phases.yaml` and `status/open-items.yaml` by hand when a phase or an open item changes.
 
 ## Conventions
 - Python snake_case, TypeScript camelCase; mypy strict and TypeScript strict.
