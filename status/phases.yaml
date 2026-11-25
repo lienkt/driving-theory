@@ -113,7 +113,7 @@ phases:
       `/{lang}/signs`, one page per category (`/fr/signs/c`) and per sign (`/fr/signs/c/c43`):
       278 pages in each language, from three new endpoints. Signs show their code, law links,
       related signs and panel rules until names, explanations and pictures are written.
-    commits: []
+    commits: [f141cc9]
 
 decisions:
   - when: Planning

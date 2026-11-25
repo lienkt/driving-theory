@@ -34,14 +34,6 @@
 
 - kind: yours
   area: Content
-  title: The footer still cites the 1975 decree
-  body:
-    - >-
-      `footer.source` says the lessons are written from the Royal Decree of 1 December 1975. Since
-      D8 and Phase 8b they cite the decree of 3 June 2024. New wording in en, fr and nl?
-
-- kind: yours
-  area: Content
   title: Sign names, explanations and pictures
   body:
     - >-
