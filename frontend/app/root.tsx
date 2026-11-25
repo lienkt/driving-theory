@@ -16,6 +16,16 @@ import { DEFAULT_LANGUAGE, isLanguage, type Language } from "~/i18n/languages";
 import type { Route } from "./+types/root";
 import "./app.css";
 
+/** Both self-hosted fonts are on every page, so fetch them before the CSS asks. */
+export const links: Route.LinksFunction = () =>
+  ["/fonts/overpass-latin-wght.woff2", "/fonts/inter-latin-wght.woff2"].map((href) => ({
+    rel: "preload",
+    href,
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
+  }));
+
 function useLanguage(): Language {
   const { lang } = useParams();
   return isLanguage(lang) ? lang : DEFAULT_LANGUAGE;

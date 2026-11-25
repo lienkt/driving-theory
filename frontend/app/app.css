@@ -1,10 +1,26 @@
 @import "tailwindcss";
 
+/* Self-hosted variable fonts, Latin subset (public/fonts/FONTS.md for source and licence). */
+@font-face {
+  font-family: "Overpass";
+  src: url("/fonts/overpass-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /*
  * Design B: Belgian road signs. Sign blue (information and mandatory signs) is the brand
  * colour, sign red marks a wrong answer, asphalt grey carries the lane-marking stripe.
- * Overpass (an open-source take on highway-sign lettering) for headings, Inter for text;
- * until their files are in public/fonts/, the system fonts below are used.
+ * Overpass (an open-source take on highway-sign lettering) for headings, Inter for text,
+ * both self-hosted; the system fonts are the fallback while they load.
  */
 @theme {
   --font-sans:
