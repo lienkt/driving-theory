@@ -1,0 +1,8 @@
+# Chapter "speed". The folder name is the slug and appears in URLs: never rename it
+# once published. Lessons are listed in sidebar order; each has <slug>.<lang>.md files.
+position: 3
+title:
+  en: Speed
+  fr: La vitesse  # TODO: verify translation
+  nl: De snelheid  # TODO: verify translation
+lessons: []

@@ -1,0 +1,8 @@
+# Chapter "positioning-and-parking". The folder name is the slug and appears in URLs: never rename it
+# once published. Lessons are listed in sidebar order; each has <slug>.<lang>.md files.
+position: 6
+title:
+  en: Positioning and parking
+  fr: Position sur la chaussée et stationnement  # TODO: verify translation
+  nl: Plaats op de rijbaan en parkeren  # TODO: verify translation
+lessons: []

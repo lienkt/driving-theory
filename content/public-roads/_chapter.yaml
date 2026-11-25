@@ -1,0 +1,8 @@
+# Chapter "public-roads". The folder name is the slug and appears in URLs: never rename it
+# once published. Lessons are listed in sidebar order; each has <slug>.<lang>.md files.
+position: 1
+title:
+  en: Public roads
+  fr: La voie publique  # TODO: verify translation
+  nl: De openbare weg  # TODO: verify translation
+lessons: []

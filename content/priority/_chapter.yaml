@@ -1,0 +1,8 @@
+# Chapter "priority". The folder name is the slug and appears in URLs: never rename it
+# once published. Lessons are listed in sidebar order; each has <slug>.<lang>.md files.
+position: 5
+title:
+  en: Priority – right of way
+  fr: La priorité  # TODO: verify translation
+  nl: De voorrang  # TODO: verify translation
+lessons: []

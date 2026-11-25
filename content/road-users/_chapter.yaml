@@ -1,0 +1,8 @@
+# Chapter "road-users". The folder name is the slug and appears in URLs: never rename it
+# once published. Lessons are listed in sidebar order; each has <slug>.<lang>.md files.
+position: 2
+title:
+  en: Road users
+  fr: Les usagers de la route  # TODO: verify translation
+  nl: De weggebruikers  # TODO: verify translation
+lessons: []
