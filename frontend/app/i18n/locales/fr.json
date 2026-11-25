@@ -2,11 +2,37 @@
   "app": {
     "name": "Théorie du permis Belgique"
   },
+  "nav": {
+    "skipToContent": "Aller au contenu",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "chapters": "Chapitres",
+    "overview": "Aperçu",
+    "questions": "Questions",
+    "language": "Langue"
+  },
+  "languageNames": {
+    "en": "English",
+    "fr": "Français",
+    "nl": "Nederlands"
+  },
   "home": {
     "metaTitle": "Théorie du permis Belgique – Examen théorique catégorie B",
     "metaDescription": "Leçons et questions d'entraînement gratuites pour l'examen théorique belge du permis B, avec des liens vers le texte officiel de la loi.",
-    "placeholder": "Le cours est en construction. Les leçons et les quiz apparaîtront bientôt ici.",
-    "apiStatus": "État de l'API lors de la création de cette page : {{status}}"
+    "intro": "Leçons et questions d'entraînement gratuites pour l'examen théorique belge du permis B. Choisissez un chapitre pour commencer.",
+    "chapterLessons_one": "{{count}} leçon",
+    "chapterLessons_other": "{{count}} leçons"
+  },
+  "chapter": {
+    "lessons": "Leçons",
+    "noLessons": "Pas encore de leçons.",
+    "quizLink": "S'entraîner avec les questions du chapitre ({{count}})"
+  },
+  "fallback": {
+    "notice": "Cette page n'est pas encore traduite ; elle est affichée en anglais."
+  },
+  "redirect": {
+    "choose": "Choisissez votre langue"
   },
   "common": {
     "loading": "Chargement…"

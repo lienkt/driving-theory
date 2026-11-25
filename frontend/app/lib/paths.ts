@@ -1,0 +1,61 @@
+// Relative import: react-router.config.ts loads this file, and the "~" alias only
+// exists inside Vite.
+import { LANGUAGES, type Language } from "../i18n/languages";
+import type { PageEntry } from "./api-types";
+
+/**
+ * The URL scheme (ADR-001). It is permanent once published, so every link and the
+ * pre-render list are built here and nowhere else.
+ */
+export const QUIZ_SEGMENT = "quiz";
+
+export const homePath = (lang: Language) => `/${lang}`;
+export const chapterPath = (lang: Language, chapter: string) => `/${lang}/${chapter}`;
+export const lessonPath = (lang: Language, chapter: string, lesson: string) =>
+  `/${lang}/${chapter}/${lesson}`;
+export const quizPath = (lang: Language, chapter: string) => `/${lang}/${chapter}/${QUIZ_SEGMENT}`;
+
+/** The URL of one page from GET /api/v1/pages, in one language. */
+export function pagePath(lang: Language, page: PageEntry): string {
+  const chapter = page.chapterSlug ?? "";
+  if (page.kind !== "home" && !chapter) {
+    throw new Error(`page of kind "${page.kind}" has no chapterSlug`);
+  }
+  switch (page.kind) {
+    case "home":
+      return homePath(lang);
+    case "chapter":
+      return chapterPath(lang, chapter);
+    case "quiz":
+      return quizPath(lang, chapter);
+    case "lesson":
+      if (!page.lessonSlug) throw new Error(`lesson page in "${chapter}" has no lessonSlug`);
+      return lessonPath(lang, chapter, page.lessonSlug);
+  }
+}
+
+/**
+ * Every pre-rendered path: "/" plus each page in each language. Untranslated pages
+ * are rendered too; they show English with a notice (D4).
+ */
+export function prerenderPaths(pages: readonly PageEntry[]): string[] {
+  return ["/", ...LANGUAGES.flatMap((lang) => pages.map((page) => pagePath(lang, page)))];
+}
+
+/**
+ * "/fr/speed/" and "/fr/speed" are the same page: pre-rendering and many static hosts
+ * add the trailing slash. Compare and build links without it.
+ */
+export function normalizePath(pathname: string): string {
+  const trimmed = pathname.replace(/\/+$/, "");
+  return trimmed === "" ? "/" : trimmed;
+}
+
+/** The same page in another language: only the /{lang}/ prefix changes. */
+export function switchLanguagePath(pathname: string, target: Language): string {
+  const [, first, ...rest] = normalizePath(pathname).split("/");
+  if (first === undefined || !(LANGUAGES as readonly string[]).includes(first)) {
+    return homePath(target);
+  }
+  return ["", target, ...rest].join("/");
+}

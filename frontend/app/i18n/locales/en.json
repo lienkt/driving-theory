@@ -2,11 +2,37 @@
   "app": {
     "name": "Driving Theory Belgium"
   },
+  "nav": {
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "chapters": "Chapters",
+    "overview": "Overview",
+    "questions": "Questions",
+    "language": "Language"
+  },
+  "languageNames": {
+    "en": "English",
+    "fr": "Français",
+    "nl": "Nederlands"
+  },
   "home": {
     "metaTitle": "Driving Theory Belgium – Category B theory exam",
     "metaDescription": "Free lessons and practice questions for the Belgian category B driving theory exam, linked to the official law text.",
-    "placeholder": "The course is being built. Lessons and quizzes will appear here soon.",
-    "apiStatus": "API status when this page was built: {{status}}"
+    "intro": "Free lessons and practice questions for the Belgian category B theory exam. Choose a chapter to start.",
+    "chapterLessons_one": "{{count}} lesson",
+    "chapterLessons_other": "{{count}} lessons"
+  },
+  "chapter": {
+    "lessons": "Lessons",
+    "noLessons": "No lessons yet.",
+    "quizLink": "Practise with the chapter questions ({{count}})"
+  },
+  "fallback": {
+    "notice": "This page isn't translated yet, so it is shown in English."
+  },
+  "redirect": {
+    "choose": "Choose your language"
   },
   "common": {
     "loading": "Loading…"

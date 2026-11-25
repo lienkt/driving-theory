@@ -2,11 +2,37 @@
   "app": {
     "name": "Rijbewijstheorie België"
   },
+  "nav": {
+    "skipToContent": "Naar de inhoud",
+    "openMenu": "Menu openen",
+    "closeMenu": "Menu sluiten",
+    "chapters": "Hoofdstukken",
+    "overview": "Overzicht",
+    "questions": "Vragen",
+    "language": "Taal"
+  },
+  "languageNames": {
+    "en": "English",
+    "fr": "Français",
+    "nl": "Nederlands"
+  },
   "home": {
     "metaTitle": "Rijbewijstheorie België – Theorie-examen categorie B",
     "metaDescription": "Gratis lessen en oefenvragen voor het Belgische theorie-examen rijbewijs B, met links naar de officiële wettekst.",
-    "placeholder": "De cursus wordt nog gebouwd. Lessen en quizzen verschijnen hier binnenkort.",
-    "apiStatus": "API-status bij het bouwen van deze pagina: {{status}}"
+    "intro": "Gratis lessen en oefenvragen voor het Belgische theorie-examen rijbewijs B. Kies een hoofdstuk om te beginnen.",
+    "chapterLessons_one": "{{count}} les",
+    "chapterLessons_other": "{{count}} lessen"
+  },
+  "chapter": {
+    "lessons": "Lessen",
+    "noLessons": "Nog geen lessen.",
+    "quizLink": "Oefen met de vragen van dit hoofdstuk ({{count}})"
+  },
+  "fallback": {
+    "notice": "Deze pagina is nog niet vertaald en wordt in het Engels getoond."
+  },
+  "redirect": {
+    "choose": "Kies je taal"
   },
   "common": {
     "loading": "Laden…"

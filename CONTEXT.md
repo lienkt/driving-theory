@@ -2,7 +2,7 @@
 
 What this app is and how it is built. This is the source of truth for scope, architecture and data model. Coding rules and what needs approval: [SPEC_BOUNDARIES.md](SPEC_BOUNDARIES.md). Decisions with their reasons: [docs/adr/](docs/adr/).
 
-Last updated: 2026-11-25 (Phase 3: read-only API).
+Last updated: 2026-11-25 (Phase 4: layout).
 
 ## 1. Problem statement
 
@@ -105,7 +105,9 @@ Installed and pinned on 2026-11-25. Lockfiles: `backend/uv.lock`, `frontend/pnpm
 | | ESLint / @eslint/js / typescript-eslint / eslint-plugin-react-hooks / globals | 10.15.0 / 10.0.1 / 8.74.0 / 7.1.1 / 17.14.0 |
 | | Prettier | 3.10.1 |
 | | @types/react / @types/react-dom / @types/node | 19.3.1 / 19.3.0 / 26.6.7 |
-| Later phases | react-markdown 10.1.0 (Phase 5); shadcn CLI 4.23.0 and @testing-library/user-event 14.6.13 (Phase 4) | approved, not installed yet |
+| | @testing-library/user-event | 14.6.13 (installed in Phase 4) |
+| Later phases | react-markdown 10.1.0 (Phase 5) | approved, not installed yet |
+| Not used yet | shadcn CLI 4.23.0 | approved, but `shadcn init` would add packages that aren't approved (clsx, tailwind-merge, class-variance-authority, lucide-react, Radix UI). Phase 4 uses native `<details>` and `<dialog>` instead. |
 | Infra | docker-compose, Makefile, GitHub Actions (actions pinned to commit SHAs) | — |
 
 ### Parts
@@ -212,7 +214,7 @@ frontend/
   app/
     root.tsx, routes.ts, app.css
     routes/          thin route modules (loaders, meta)
-    components/      shared UI, components/ui/ for shadcn (Phase 4)
+    components/      shared UI (FallbackNotice)
     features/        navigation, lesson, quiz (pure state machine)
     i18n/            languages.ts, index.ts, locales/en.json, fr.json, nl.json
     lib/             api.ts (client on the generated types)

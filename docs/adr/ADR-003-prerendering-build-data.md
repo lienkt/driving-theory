@@ -13,12 +13,14 @@ Lesson and quiz pages must be real HTML so search engines index their content. P
 - React Router runs in framework mode with `ssr: false` and a `prerender` list.
 - At build time, each route's loader calls FastAPI through the client generated from its OpenAPI schema (`app/lib/api.ts` → `app/api/schema.d.ts`). The URL comes from `API_URL`.
 - For each page, React Router writes `<path>/index.html` plus `<path>.data`. The `.data` file is what client-side navigation (including language switching) fetches.
-- Paths that aren't pre-rendered get the SPA fallback page. While `/` isn't pre-rendered, that page is `build/client/index.html`. Once `/` is pre-rendered (Phase 4), React Router writes the fallback to a separate file (TODO: verify its name in React Router 8).
+- Paths that aren't pre-rendered get the SPA fallback page. Since `/` is pre-rendered (Phase 4), React Router 8 writes it to `build/client/__spa-fallback.html` (verified 2026-11-25). The static host must serve that file for unknown paths.
+- **With `ssr: false`, a route with a `loader` must have at least one pre-rendered page, and so must its parent routes**, or the build fails. So the lesson route (Phase 5) and the quiz route (Phase 6) can only be added once `content/` has at least one lesson and one question.
+- The pre-render requests each page as `/<path>/`, with a trailing slash. Links and the active state compare paths without it (`normalizePath` in `app/lib/paths.ts`), so the HTML and the hydrated page agree.
 - **Production is static files only:** `frontend/build/client/`, with no API and no database.
 
 **The pre-render list:**
 - Phase 0: the static list `/en`, `/fr`, `/nl`.
-- From Phase 3: `react-router.config.ts` asks `GET /api/v1/pages` for every lesson, quiz and chapter page in every language. The sitemap uses the same endpoint.
+- Since Phase 4: `react-router.config.ts` asks `GET /api/v1/pages` for every page in every language, plus `/`. The paths are built in `app/lib/paths.ts`, the only place the URL scheme lives. The sitemap (Phase 7) will use the same endpoint.
 
 **How it runs.** The choice is explicit in the Makefile and in CI:
 
