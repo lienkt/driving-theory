@@ -1,0 +1,61 @@
+# Signs with special rules (Art. 70): begin/end pairs.
+# ends: Justel calls each end sign "fin de" the same zone or road as the sign before it, without
+# naming its code. Pairing by meaning, TODO: verify.
+# Codes as printed in Justel (FR, consolidated to 31 August 2026), read on 2026-11-25.
+# Names, meanings and images come later; verified stays false (D9).
+
+- code: R1
+  defined_in: art-70
+- code: R3
+  defined_in: art-70
+  ends: [R1]
+- code: R5
+  defined_in: art-70
+- code: R7
+  defined_in: art-70
+  ends: [R5]
+- code: R9
+  defined_in: art-70
+- code: R11
+  defined_in: art-70
+  ends: [R9]
+- code: R12
+  defined_in: art-70
+- code: R13
+  defined_in: art-70
+  ends: [R12]
+- code: R14
+  defined_in: art-70
+- code: R15
+  defined_in: art-70
+  ends: [R14]
+- code: R17
+  defined_in: art-70
+- code: R19
+  defined_in: art-70
+  ends: [R17]
+- code: R21
+  defined_in: art-70
+- code: R23
+  defined_in: art-70
+  ends: [R21]
+- code: R25
+  defined_in: art-70
+- code: R27
+  defined_in: art-70
+  ends: [R25]
+- code: R29
+  defined_in: art-70
+- code: R31
+  defined_in: art-70
+  ends: [R29]
+- code: R33
+  defined_in: art-70
+- code: R35
+  defined_in: art-70
+  ends: [R33]
+- code: R37
+  defined_in: art-70
+- code: R39
+  defined_in: art-70
+  ends: [R37]

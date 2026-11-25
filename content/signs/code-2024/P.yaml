@@ -1,0 +1,18 @@
+# Symbols on supplementary panels (Annex 1). In Justel the annex is an image, so only the codes
+# that the articles name are listed (P.1, P.2, P.8, P.21, P.23, P.30). The full list of 38
+# symbols needs the Moniteur belge.
+# Codes as printed in Justel (FR, consolidated to 31 August 2026), read on 2026-11-25.
+# Names, meanings and images come later; verified stays false (D9).
+
+- code: P.1
+  defined_in: annex-1
+- code: P.2
+  defined_in: annex-1
+- code: P.8
+  defined_in: annex-1
+- code: P.21
+  defined_in: annex-1
+- code: P.23
+  defined_in: annex-1
+- code: P.30
+  defined_in: annex-1

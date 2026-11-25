@@ -1,0 +1,586 @@
+# Outline of the Royal Decree of 3 June 2024 (D9, ADR-004): chapters, sections, articles,
+# the three definition groups of Art. 2, and the two annexes, in document order.
+# - FR and NL headings: the outline of codedelaroute.be / wegcode.be (Vias), compared with
+#   Justel on 2026-11-25. Justel was read word for word up to Art. 64 (FR) and Art. 65 (NL);
+#   later headings matched only a summary, and the annexes are images in Justel.
+# - EN headings are our own translation.
+# - Keys are derived: ch-8, ch-8.s-3, art-66, art-2.g-i, annex-1. Paragraphs and points are
+#   added later, with the official wording of the provisions that lessons cite.
+# - verified stays false until the owner has checked each item against the Moniteur belge.
+
+- kind: chapter
+  number: 1
+  heading: {en: Introductory provisions, fr: Dispositions introductives, nl: Inleidende bepalingen}
+  children:
+    - kind: section
+      number: 1
+      heading: {en: Scope, fr: Champ d'application, nl: Toepassingsgebied}
+      children:
+        - kind: article
+          number: 1
+          heading: {en: Scope, fr: Champ d'application, nl: Toepassingsgebied}
+    - kind: section
+      number: 2
+      heading: {en: Definitions, fr: Définitions, nl: Definities}
+      children:
+        - kind: article
+          number: 2
+          heading: {en: Definitions, fr: Définitions, nl: Definities}
+          children:
+            - kind: group
+              number: I
+              heading: {en: Public road, fr: Voie publique, nl: Openbare weg}
+            - kind: group
+              number: II
+              heading:
+                en: Road users and vehicles
+                fr: Usagers de la voie publique et véhicules
+                nl: Gebruikers van de openbare weg en voertuigen
+            - kind: group
+              number: III
+              heading: {en: Other definitions, fr: Autres définitions, nl: Andere definities}
+
+- kind: chapter
+  number: 2
+  heading:
+    en: Authorised officers and signallers
+    fr: Agents qualifiés et signaleurs
+    nl: Bevoegde personen en signaalgevers
+  children:
+    - kind: article
+      number: 3
+      heading: {en: Authorised officers, fr: Agents qualifiés, nl: Bevoegde personen}
+    - kind: article
+      number: 4
+      heading:
+        en: Orders from authorised officers
+        fr: Injonctions des agents qualifiés
+        nl: Bevelen van bevoegde personen
+    - kind: article
+      number: 5
+      heading:
+        en: Directions from signallers
+        fr: Indications des signaleurs
+        nl: Aanwijzingen van signaalgevers
+    - kind: article
+      number: 6
+      heading:
+        en: Order of precedence of orders and directions, traffic signs and traffic rules
+        fr: Ordre hiérarchique des injonctions et indications, signalisation routière et règles de circulation
+        nl: Hiërarchische rangorde van de bevelen en aanwijzingen, verkeerstekens en verkeersregels
+
+- kind: chapter
+  number: 3
+  heading:
+    en: Rules for using the public road
+    fr: Règles d'usage de la voie publique
+    nl: Regels voor het gebruik van de openbare weg
+  children:
+    - kind: section
+      number: 1
+      heading: &conduct
+        en: General rules of conduct for road users
+        fr: Règles générales de comportement pour les usagers
+        nl: Algemene gedragsregels voor de weggebruikers
+      children:
+        - kind: article
+          number: 7
+          heading: *conduct
+    - kind: section
+      number: 2
+      heading: {en: Drivers, fr: Conducteurs, nl: Bestuurders}
+      children:
+        - kind: article
+          number: 8
+          heading: {en: Drivers, fr: Conducteurs, nl: Bestuurders}
+    - kind: section
+      number: 3
+      heading:
+        en: General rules on position on the public road
+        fr: Règles générales relatives à la place sur la voie publique
+        nl: Algemene regels betreffende de plaats op de openbare weg
+      children:
+        - kind: article
+          number: 9
+          heading:
+            en: Position on the public road
+            fr: Place sur la voie publique
+            nl: Plaats op de openbare weg
+        - kind: article
+          number: 10
+          heading: {en: Adapted speed, fr: Vitesse adaptée, nl: Aangepaste snelheid}
+        - kind: article
+          number: 11
+          heading: {en: Priority, fr: Priorité, nl: Voorrang}
+        - kind: article
+          number: 12
+          heading: {en: Zipper merging, fr: Tirette, nl: Ritsen}
+        - kind: article
+          number: 13
+          heading: {en: Emergency corridor, fr: Couloir de secours, nl: Reddingsstrook}
+        - kind: article
+          number: 14
+          heading: {en: Manoeuvres, fr: Manoeuvres, nl: Manoeuvres}
+        - kind: article
+          number: 15
+          heading:
+            en: Keeping junctions clear
+            fr: Dégagement des carrefours
+            nl: Vrijmaken van de kruispunten
+        - kind: article
+          number: 16
+          heading: {en: Meeting oncoming traffic, fr: Croisement, nl: Kruisen}
+        - kind: article
+          number: 17
+          heading: {en: Overtaking, fr: Dépassement, nl: Inhalen}
+        - kind: article
+          number: 18
+          heading: {en: No overtaking, fr: Interdiction de dépassement, nl: Inhaalverbod}
+        - kind: article
+          number: 19
+          heading: {en: Changing direction, fr: Changement de direction, nl: Richtingsverandering}
+    - kind: section
+      number: 4
+      heading:
+        en: Rules on stopping and parking
+        fr: Règles concernant l'arrêt et le stationnement
+        nl: Regels in verband met het stilstaan en het parkeren
+      children:
+        - kind: article
+          number: 20
+          heading:
+            en: General rules on stopping and parking
+            fr: Règles générales concernant l'arrêt et le stationnement
+            nl: Algemene regels betreffende het stilstaan en het parkeren
+        - kind: article
+          number: 21
+          heading:
+            en: No stopping and no parking
+            fr: Interdiction d'arrêt et de stationnement
+            nl: Stilstaan- en parkeerverbod
+        - kind: article
+          number: 22
+          heading: {en: No parking, fr: Interdiction de stationnement, nl: Parkeerverbod}
+    - kind: section
+      number: 5
+      heading:
+        en: Rules of conduct on particular parts of the public road
+        fr: Règles de comportement sur des parties de voies publiques particulières
+        nl: Gedragsregels op specifieke weggedeelten
+      children:
+        - kind: article
+          number: 23
+          heading:
+            en: Railways and level crossings
+            fr: Voies ferrées et passages à niveau
+            nl: Spoorwegen en overwegen
+        - kind: article
+          number: 24
+          heading: {en: Motorways, fr: Autoroutes, nl: Autosnelwegen}
+        - kind: article
+          number: 25
+          heading: {en: Roads for motor vehicles, fr: Routes pour automobiles, nl: Autowegen}
+        - kind: article
+          number: 26
+          heading: {en: Shared zones, fr: Zones de rencontre, nl: Erven}
+        - kind: article
+          number: 27
+          heading: {en: Roundabouts, fr: Ronds-points, nl: Rotondes}
+        - kind: article
+          number: 28
+          heading: {en: Reserved paths, fr: Chemins réservés, nl: Voorbehouden wegen}
+        - kind: article
+          number: 29
+          heading: {en: Pedestrian zones, fr: Zones piétonnes, nl: Voetgangerszones}
+        - kind: article
+          number: 30
+          heading: {en: Play streets, fr: Rues réservées au jeu, nl: Speelstraten}
+        - kind: article
+          number: 31
+          heading: {en: School streets, fr: Rues scolaires, nl: Schoolstraten}
+    - kind: section
+      number: 6
+      # Justel prints "weggebruikersen" (no space); the Vias outline has the space.
+      heading:
+        en: Rules of conduct for particular road users, and conduct towards them
+        fr: Règles de comportement de différents usagers et comportement à leur égard
+        nl: Gedragsregels van specifieke weggebruikers en het gedrag hiertegenover
+      children:
+        - kind: article
+          number: 32
+          heading: {en: Priority vehicles, fr: Véhicules prioritaires, nl: Prioritaire voertuigen}
+        - kind: article
+          number: 33
+          heading:
+            en: Pedestrians crossing
+            fr: Traversées des piétons
+            nl: Oversteken voor voetgangers
+        - kind: article
+          number: 34
+          heading:
+            en: Conduct towards pedestrians
+            fr: Comportement à l'égard des piétons
+            nl: Gedrag tegenover voetgangers
+        - kind: article
+          number: 35
+          heading:
+            en: Conduct of riders of cycles, mopeds or motorcycles
+            fr: Comportement des conducteurs de cycles, de cyclomoteurs ou de motocyclettes
+            nl: Gedrag van bestuurders van rijwielen, bromfietsen of motorfietsen
+        - kind: article
+          number: 36
+          heading:
+            en: Animal-drawn vehicles – animals
+            fr: Véhicules attelés - animaux
+            nl: Gespannen - dieren
+        - kind: article
+          number: 37
+          heading:
+            en: Conduct towards cyclists, riders of two-wheeled mopeds, and draught, pack or saddle animals
+            fr: Comportement à l'égard des cyclistes, des conducteurs de cyclomoteurs à deux roues et des animaux de trait, de charge ou de monture
+            nl: Gedrag tegenover de fietsers, bestuurders van tweewielige bromfietsen en trek, -last of rijdieren
+        - kind: article
+          number: 38
+          heading:
+            en: Conduct of road users in organised groups
+            fr: Comportement des usagers en groupes organisés
+            nl: Gedrag van weggebruikers in georganiseerde groepen
+        - kind: article
+          number: 39
+          heading:
+            en: Conduct towards organised groups of road users
+            fr: Comportement à l'égard des groupes organisés d'usagers
+            nl: Gedrag tegenover georganiseerde groepen weggebruikers
+        - kind: article
+          number: 40
+          heading: {en: Towing, fr: Trains de véhicules, nl: Slepen}
+
+- kind: chapter
+  number: 4
+  heading:
+    en: Seats and safety equipment
+    fr: Places assises et dispositifs de sécurité
+    nl: Zitplaatsen en veiligheidsuitrusting
+  children:
+    - kind: article
+      number: 41
+      heading: {en: Seats, fr: Places assises, nl: Zitplaatsen}
+    - kind: article
+      number: 42
+      heading:
+        en: Wearing seat belts and using child restraints
+        fr: Port de la ceinture de sécurité et usage des dispositifs de retenue pour enfants
+        nl: Gebruik van de veiligheidsgordel en kinderbeveiligingssystemen
+    - kind: article
+      number: 43
+      heading:
+        en: Wearing helmets and protective clothing
+        fr: Port du casque et des vêtements de protection
+        nl: Gebruik van de valhelm en beschermende kleding
+
+- kind: chapter
+  number: 5
+  heading:
+    en: Use of lights, horns and other devices
+    fr: Emploi des feux, des avertisseurs sonores et d'autres dispositifs
+    nl: Gebruik van de lichten, geluidstoestellen en andere systemen
+  children:
+    - kind: article
+      number: 44
+      heading:
+        en: "Use of lights: vehicles and road users travelling on the public road"
+        fr: "Emploi des feux : véhicules et usagers circulant sur la voie publique"
+        nl: "Gebruik van de lichten: voertuigen en weggebruikers die de openbare weg volgen"
+    - kind: article
+      number: 45
+      heading:
+        en: Use of lights when stopped or parked
+        fr: Emploi des feux à l'arrêt ou en stationnement
+        nl: Gebruik van de lichten bij het stilstaan of parkeren
+    - kind: article
+      number: 46
+      heading:
+        en: Use of flashing amber lights and searchlights
+        fr: Emploi des feux jaune-orange clignotants et des feux chercheurs
+        nl: Gebruik van de oranje-gele knipperlichten en zoeklichten
+    - kind: article
+      number: 47
+      heading:
+        en: Using all direction indicators at once
+        fr: Emploi simultané des indicateurs de direction
+        nl: Gelijktijdig gebruik van de richtingaanwijzers
+    - kind: article
+      number: 48
+      heading:
+        en: Use of horns
+        fr: Emploi des avertisseurs sonores
+        nl: Gebruik van geluidstoestellen
+    - kind: article
+      number: 49
+      heading:
+        en: Use of indirect vision systems
+        fr: Emploi des systèmes de vision indirecte
+        nl: Gebruik van de systemen voor indirect zicht
+    - kind: article
+      number: 50
+      heading:
+        en: Use of a tail lift or mobile handling equipment
+        fr: Emploi d'un plateau élévateur ou d'un engin mobile de manutention
+        nl: Gebruik van een beweegbaar laadplatform of een beweegbaar bedieningstoestel
+    - kind: article
+      number: 51
+      heading:
+        en: Use of aerodynamic devices
+        fr: Emploi des dispositifs aérodynamiques
+        nl: Gebruik van aerodynamische voorzieningen
+
+- kind: chapter
+  number: 6
+  heading: {en: Special circumstances, fr: Circonstances particulières, nl: Bijzondere omstandigheden}
+  children:
+    - kind: article
+      number: 52
+      heading:
+        en: Accident or broken-down vehicle
+        fr: Accident ou véhicule en panne
+        nl: Ongeval of defect voertuig
+    - kind: article
+      number: 53
+      # Justel prints "snelheids-wedstrijden" (a line break); the Vias outline has one word.
+      heading:
+        en: Sports events, speed contests and skill demonstrations
+        fr: Epreuves sportives, luttes de vitesse et démonstrations d'adresse
+        nl: Sportwedstrijden, snelheidswedstrijden en demonstraties van rijvaardigheden
+    - kind: article
+      number: 54
+      heading: {en: Trials, fr: Essais, nl: Experimenten}
+
+- kind: chapter
+  number: 7
+  heading: &misc
+    en: Miscellaneous and derogating provisions
+    fr: Dispositions diverses et dérogatoires
+    nl: Diverse en afwijkende bepalingen
+  children:
+    - kind: article
+      number: 55
+      heading: *misc
+
+- kind: chapter
+  number: 8
+  heading: {en: Traffic signs and signals, fr: Signalisation routière, nl: Verkeerstekens}
+  children:
+    - kind: section
+      number: 1
+      heading: &general {en: General provision, fr: Disposition générale, nl: Algemeen}
+      children:
+        - kind: article
+          number: 56
+          heading: *general
+    - kind: section
+      number: 2
+      heading:
+        en: Traffic lights
+        fr: Signaux lumineux de circulation
+        nl: Verkeerslichten
+      children:
+        - kind: article
+          number: 57
+          heading:
+            en: Round lights, arrow-shaped lights and cycle lights
+            fr: Signaux lumineux circulaires, feux en forme de flèche et feux pour cyclistes
+            nl: Cirkelvormige verkeerslichten, pijlvormige verkeerslichten en fietserslichten
+        - kind: article
+          number: 58
+          heading:
+            en: Junction clearing arrow
+            fr: Flèche d'évacuation d'un carrefour
+            nl: Ontruimingspijl op een kruispunt
+        - kind: article
+          number: 59
+          # FR as printed by Justel. The Vias outline orders it differently: "Signaux lumineux
+          # de circulation spéciaux placés au-dessus des bandes de circulation ou d'autres
+          # parties de la voie publique". To check in the Moniteur belge.
+          heading:
+            en: Special traffic lights above lanes or other parts of the public road
+            fr: Signaux lumineux de circulation placés au-dessus des bandes de circulation spéciaux ou d'autres parties de la voie publique
+            nl: Bijzondere verkeerslichten boven de rijstroken of andere delen van de openbare weg
+        - kind: article
+          number: 60
+          heading:
+            en: Special lights for vehicles using the bus lane
+            fr: Signaux lumineux spéciaux destinés à régler la circulation des véhicules qui empruntent la bande bus
+            nl: Bijzondere verkeerslichten voor het regelen van het verkeer van voertuigen die gebruik maken van een busbaan
+        - kind: article
+          number: 61
+          heading:
+            en: Pedestrian lights and combined pedestrian and cycle lights
+            fr: Signaux lumineux de circulation pour piétons et signaux combinés pour piétons et cyclistes
+            nl: Voetgangerslichten en de combinatie voetgangers-fietserslichten
+        - kind: article
+          number: 62
+          heading: {en: Flashing lights, fr: Signaux à feux clignotants, nl: Verkeersknipperlichten}
+    - kind: section
+      number: 3
+      # Justel prints "Signaux [1 ...]1": a word removed by an amending decree.
+      heading: {en: Traffic signs, fr: Signaux, nl: Verkeersborden}
+      children:
+        - kind: article
+          number: 63
+          heading: {en: General provisions, fr: Dispositions générales, nl: Algemene bepalingen}
+        - kind: article
+          number: 64
+          heading: {en: Danger signs, fr: Signaux de danger, nl: Gevaarsborden}
+        - kind: article
+          number: 65
+          heading: {en: Priority signs, fr: Signaux de priorité, nl: Voorrangsborden}
+        - kind: article
+          number: 66
+          heading: {en: Prohibition signs, fr: Signaux d'interdiction, nl: Verbodsborden}
+        - kind: article
+          number: 67
+          heading: {en: Mandatory signs, fr: Signaux d'obligation, nl: Gebodsborden}
+        - kind: article
+          number: 68
+          heading:
+            en: Stopping and parking signs
+            fr: Signaux relatifs à l'arrêt et au stationnement
+            nl: Verkeersborden betreffende het stilstaan en parkeren
+        - kind: article
+          number: 69
+          heading: {en: Information signs, fr: Signaux d'indication, nl: Aanwijzingsborden}
+        - kind: article
+          number: 70
+          heading:
+            en: Signs with special rules
+            fr: Signaux à réglementation particulière
+            nl: Verkeersborden met bijzondere voorschriften
+        - kind: article
+          number: 71
+          heading:
+            en: Zonal signs
+            fr: Signaux à validité zonale
+            nl: Verkeersborden met zonale geldigheid
+        - kind: article
+          number: 72
+          heading: {en: Supplementary panels, fr: Panneaux additionnels, nl: Onderborden}
+    - kind: section
+      number: 4
+      heading: {en: Road markings, fr: Marques routières, nl: Wegmarkeringen}
+      children:
+        - kind: article
+          number: 73
+          heading:
+            en: Longitudinal markings showing the edge of the carriageway
+            fr: Marques routières longitudinales indiquant le bord de la chaussée
+            nl: Overlangse wegmarkeringen die de rand van de rijbaan aanduiden
+        - kind: article
+          number: 74
+          heading:
+            en: Longitudinal markings separating lanes
+            fr: Marques routières longitudinales séparant les bandes de circulation
+            nl: Overlangse wegmarkeringen die de rijstroken van elkaar scheiden
+        - kind: article
+          number: 75
+          heading:
+            en: Longitudinal markings showing a cycle path
+            fr: Marques routières longitudinales indiquant une piste cyclable
+            nl: Overlangse wegmarkeringen die een fietspad aanduiden
+        - kind: article
+          number: 76
+          heading: {en: Transverse markings, fr: Marques routières transversales, nl: Dwarsmarkeringen}
+        - kind: article
+          number: 77
+          heading: {en: Other road markings, fr: Autres marques routières, nl: Andere wegmarkeringen}
+
+- kind: chapter
+  number: 9
+  heading: {en: Signs on vehicles, fr: Panneaux sur véhicules, nl: Borden op voertuigen}
+  children:
+    - kind: article
+      number: 78
+      heading:
+        en: Signs for specific transport
+        fr: Panneaux pour du transport spécifique
+        nl: Borden voor specifiek vervoer
+    - kind: article
+      number: 79
+      heading:
+        en: Escort sign for a group of cyclists
+        fr: Panneau d'escorte pour un groupe de cyclistes
+        nl: Bord voor het begeleiden van een groep fietsers
+    - kind: article
+      number: 80
+      heading: {en: Speed plate, fr: Plaque de vitesse, nl: Snelheidsplaat}
+
+- kind: chapter
+  number: 10
+  heading:
+    en: Cycles, their trailers, personal mobility devices and animal-drawn vehicles
+    fr: Cycles, leurs remorques, engins de déplacement et véhicules attelés
+    nl: Rijwielen, hun aanhangwagens, voortbewegingstoestellen en gespannen
+  children:
+    - kind: section
+      number: 1
+      heading: &cycles
+        en: Equipment and dimensions of cycles and their trailers
+        fr: Equipement et dimensions des cycles et de leurs remorques
+        nl: Uitrusting en afmetingen van rijwielen en hun aanhangwagens
+      children:
+        - kind: article
+          number: 81
+          heading: *cycles
+    - kind: section
+      number: 2
+      heading: &devices
+        en: Equipment and dimensions of personal mobility devices
+        fr: Equipement et dimensions des engins de déplacement
+        nl: Uitrusting en afmetingen van voortbewegingstoestellen
+      children:
+        - kind: article
+          number: 82
+          heading: *devices
+    - kind: section
+      number: 3
+      heading: &drawn
+        en: Equipment and dimensions of animal-drawn vehicles
+        fr: Equipement et dimensions des véhicules attelés
+        nl: Uitrusting en afmetingen van gespannen
+      children:
+        - kind: article
+          number: 83
+          heading: *drawn
+
+- kind: chapter
+  number: 11
+  heading:
+    en: Repeal, transitional provisions and entry into force
+    fr: Dispositions abrogatoires, transitoires et entrée en vigueur
+    nl: Opheffing, overgangsbepalingen en inwerkingtreding
+  children:
+    - kind: article
+      number: 84
+      heading: {en: Repeal, fr: Abrogation, nl: Opheffing}
+    - kind: article
+      number: 85
+      heading: {en: Transitional provisions, fr: Dispositions transitoires, nl: Overgangsbepalingen}
+    - kind: article
+      number: 86
+      heading: {en: Entry into force, fr: Entrée en vigueur, nl: Inwerkingtreding}
+    - kind: article
+      number: 87
+      heading: {en: Implementation, fr: Article d'exécution, nl: Uitvoeringsbepaling}
+
+# Annex titles from the Vias outline only: in Justel the annexes are images.
+- kind: annex
+  number: 1
+  heading:
+    en: Meaning of the symbols and inscriptions on supplementary panels
+    fr: Signification des symboles et inscriptions sur les panneaux additionnels
+    nl: Betekenis van symbolen en opschriften op onderborden
+- kind: annex
+  number: 2
+  heading:
+    en: Symbols on information signs
+    fr: Symboles sur les signaux d'indication
+    nl: Symbolen op de aanwijzingsborden

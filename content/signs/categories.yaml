@@ -1,0 +1,61 @@
+# Sign categories, in display order (ADR-004). FR and NL names are the headings of the
+# articles, sections and annexes that define them (content/law/code-2024/structure.yaml);
+# EN names are our own. "traffic-light" and "road-marking" have no official codes: their
+# signs get our own codes (is_official_code = false).
+- code: A
+  kind: danger
+  name: {en: Danger signs, fr: Signaux de danger, nl: Gevaarsborden}
+- code: B
+  kind: priority
+  name: {en: Priority signs, fr: Signaux de priorité, nl: Voorrangsborden}
+- code: C
+  kind: prohibition
+  name: {en: Prohibition signs, fr: Signaux d'interdiction, nl: Verbodsborden}
+- code: D
+  kind: mandatory
+  name: {en: Mandatory signs, fr: Signaux d'obligation, nl: Gebodsborden}
+- code: E
+  kind: stopping_parking
+  name:
+    en: Stopping and parking signs
+    fr: Signaux relatifs à l'arrêt et au stationnement
+    nl: Verkeersborden betreffende het stilstaan en parkeren
+- code: F
+  kind: information
+  name: {en: Information signs, fr: Signaux d'indication, nl: Aanwijzingsborden}
+- code: R
+  kind: special_rules
+  name:
+    en: Signs with special rules
+    fr: Signaux à réglementation particulière
+    nl: Verkeersborden met bijzondere voorschriften
+- code: Z
+  kind: zonal
+  name:
+    en: Zonal signs
+    fr: Signaux à validité zonale
+    nl: Verkeersborden met zonale geldigheid
+- code: M
+  kind: supplementary_panel
+  name: {en: Supplementary panels, fr: Panneaux additionnels, nl: Onderborden}
+- code: P
+  kind: panel_symbol
+  name:
+    en: Symbols on supplementary panels
+    fr: Signification des symboles et inscriptions sur les panneaux additionnels
+    nl: Betekenis van symbolen en opschriften op onderborden
+- code: S
+  kind: information_symbol
+  name:
+    en: Symbols on information signs
+    fr: Symboles sur les signaux d'indication
+    nl: Symbolen op de aanwijzingsborden
+- code: V
+  kind: vehicle_sign
+  name: {en: Signs on vehicles, fr: Panneaux sur véhicules, nl: Borden op voertuigen}
+- code: traffic-light
+  kind: traffic_light
+  name: {en: Traffic lights, fr: Signaux lumineux de circulation, nl: Verkeerslichten}
+- code: road-marking
+  kind: road_marking
+  name: {en: Road markings, fr: Marques routières, nl: Wegmarkeringen}

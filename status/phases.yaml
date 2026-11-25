@@ -89,6 +89,16 @@ phases:
       switches law references to provisions, 8c imports the outline and the signs.
     commits: []
 
+  - id: 8c
+    name: Law and sign import
+    kind: extra
+    status: done
+    delivered: >-
+      Importer for `content/law/` and `content/signs/` with 25 tests. The 2024 outline (118
+      provisions, headings in en/fr/nl) and 266 sign codes from Justel, with 37 relations and 5
+      panel rules, imported into the dev database (all still unverified, D9).
+    commits: [cf047a0]
+
 decisions:
   - when: Planning
     what: The build reads every page from the API; the database is the single source of truth (D1)

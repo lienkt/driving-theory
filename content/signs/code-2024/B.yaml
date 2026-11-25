@@ -1,0 +1,22 @@
+# Priority signs (Art. 65). B11 is an end sign but doesn't name the sign it ends: no relation yet.
+# Codes as printed in Justel (FR, consolidated to 31 August 2026), read on 2026-11-25.
+# Names, meanings and images come later; verified stays false (D9).
+
+- code: B1
+  defined_in: art-65
+- code: B5
+  defined_in: art-65
+- code: B9
+  defined_in: art-65
+- code: B11
+  defined_in: art-65
+- code: B15
+  defined_in: art-65
+- code: B17
+  defined_in: art-65
+- code: B19
+  defined_in: art-65
+- code: B21
+  defined_in: art-65
+- code: B22
+  defined_in: art-65

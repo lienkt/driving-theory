@@ -1,0 +1,112 @@
+# Supplementary panels (Art. 72). Justel writes "M33 - P.2" and "M55a - P8": written here as
+# M33-P.2 and M55a-P.8 (P.8 as in Art. 74). M33 and M41b never appear alone in the text, so
+# their composed codes only point to the symbol. Panels the text puts under one named sign:
+# M63 and M65 (C3), M67 (F98), M71 (F8), M73 (A51). The others go under "the sign above" in
+# general: their panel_for is left for the owner's review.
+# Codes as printed in Justel (FR, consolidated to 31 August 2026), read on 2026-11-25.
+# Names, meanings and images come later; verified stays false (D9).
+
+- code: M1
+  defined_in: art-72
+- code: M3
+  defined_in: art-72
+- code: M5
+  defined_in: art-72
+- code: M7
+  defined_in: art-72
+- code: M8
+  defined_in: art-72
+- code: M9
+  defined_in: art-72
+- code: M11
+  defined_in: art-72
+- code: M13
+  defined_in: art-72
+- code: M15
+  defined_in: art-72
+- code: M17
+  defined_in: art-72
+- code: M18
+  defined_in: art-72
+- code: M19
+  defined_in: art-72
+- code: M20
+  defined_in: art-72
+- code: M21
+  defined_in: art-72
+- code: M23
+  defined_in: art-72
+- code: M25
+  defined_in: art-72
+- code: M27
+  defined_in: art-72
+- code: M29
+  defined_in: art-72
+- code: M31
+  defined_in: art-72
+- code: M33-P.2
+  defined_in: art-72
+  composed_of: [P.2]
+- code: M33-P.21
+  defined_in: art-72
+  composed_of: [P.21]
+- code: M33-P.23
+  defined_in: art-72
+  composed_of: [P.23]
+- code: M33-P.30
+  defined_in: art-72
+  composed_of: [P.30]
+- code: M41a-P.1
+  defined_in: art-72
+  composed_of: [M41a, P.1]
+- code: M41a-P.2
+  defined_in: art-72
+  composed_of: [M41a, P.2]
+- code: M41b-P.2
+  defined_in: art-72
+  composed_of: [P.2]
+- code: M41a-P.30
+  defined_in: art-72
+  composed_of: [M41a, P.30]
+- code: M41a
+  defined_in: art-72
+- code: M49
+  defined_in: art-72
+- code: M51
+  defined_in: art-72
+- code: M53
+  defined_in: art-72
+- code: M55a-P.8
+  defined_in: art-72
+  composed_of: [P.8]
+- code: M55b-P.8
+  defined_in: art-72
+  composed_of: [P.8]
+- code: M57
+  defined_in: art-72
+- code: M59
+  defined_in: art-72
+- code: M61
+  defined_in: art-72
+- code: M63
+  defined_in: art-72
+  panel_for:
+    - {sign: C3, effect: label}
+- code: M65
+  defined_in: art-72
+  panel_for:
+    - {sign: C3, effect: label}
+- code: M67
+  defined_in: art-72
+  panel_for:
+    - {sign: F98, effect: label}
+- code: M69
+  defined_in: art-72
+- code: M71
+  defined_in: art-72
+  panel_for:
+    - {sign: F8, effect: label}
+- code: M73
+  defined_in: art-72
+  panel_for:
+    - {sign: A51, effect: label}

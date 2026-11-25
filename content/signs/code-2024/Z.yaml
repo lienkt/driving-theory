@@ -1,0 +1,25 @@
+# Zonal signs (Art. 71). Justel writes "Z1 - C43": written here without spaces.
+# Art. 71 says a zone-end sign ends the zone its begin sign started. The Vias outline also has
+# Z5 (repetition); Justel prints no code for the repetition sign, so it is left out.
+# Codes as printed in Justel (FR, consolidated to 31 August 2026), read on 2026-11-25.
+# Names, meanings and images come later; verified stays false (D9).
+
+- code: Z1
+  defined_in: art-71
+- code: Z3
+  defined_in: art-71
+- code: Z1-E9
+  defined_in: art-71
+  composed_of: [Z1, E9]
+- code: Z3-E9
+  defined_in: art-71
+  ends: [Z1-E9]
+  composed_of: [Z3, E9]
+- code: Z1-C43
+  value_kind: speed
+  defined_in: art-71
+  composed_of: [Z1, C43]
+- code: Z3-C43
+  defined_in: art-71
+  ends: [Z1-C43]
+  composed_of: [Z3, C43]

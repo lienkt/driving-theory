@@ -1,0 +1,50 @@
+# Mandatory signs (Art. 67). Justel writes D1 (a, b, c), D1 (d, e), D1 (f, g): written as D1a ... D1g.
+# Justel has no D14; the Vias outline (German text, before the 2026 amendment) does.
+# D8, D10, D12, D13 and D18 are end signs that don't name the sign they end: no relation yet.
+# Codes as printed in Justel (FR, consolidated to 31 August 2026), read on 2026-11-25.
+# Names, meanings and images come later; verified stays false (D9).
+
+- code: D1a
+  defined_in: art-67
+- code: D1b
+  defined_in: art-67
+- code: D1c
+  defined_in: art-67
+- code: D1d
+  defined_in: art-67
+- code: D1e
+  defined_in: art-67
+- code: D1f
+  defined_in: art-67
+- code: D1g
+  defined_in: art-67
+# Justel prints D3 without letters; the Vias outline (German text) has D3a, D3b, D3c.
+- code: D3
+  defined_in: art-67
+- code: D4
+  defined_in: art-67
+- code: D5
+  defined_in: art-67
+- code: D7
+  defined_in: art-67
+- code: D8
+  defined_in: art-67
+- code: D9
+  defined_in: art-67
+- code: D10
+  defined_in: art-67
+- code: D11
+  defined_in: art-67
+- code: D12
+  defined_in: art-67
+- code: D13
+  defined_in: art-67
+- code: D15
+  defined_in: art-67
+# TODO: verify. Not read in Justel (a short unread gap between D15 and D17).
+- code: D16
+  defined_in: art-67
+- code: D17
+  defined_in: art-67
+- code: D18
+  defined_in: art-67

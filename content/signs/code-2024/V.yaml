@@ -1,0 +1,14 @@
+# Signs on vehicles: V1 to V4 in Art. 78, V5 in Art. 79.
+# Codes as printed in Justel (FR, consolidated to 31 August 2026), read on 2026-11-25.
+# Names, meanings and images come later; verified stays false (D9).
+
+- code: V1
+  defined_in: art-78
+- code: V2
+  defined_in: art-78
+- code: V3
+  defined_in: art-78
+- code: V4
+  defined_in: art-78
+- code: V5
+  defined_in: art-79

@@ -1,0 +1,10 @@
+# Stopping and parking signs (Art. 68).
+# Codes as printed in Justel (FR, consolidated to 31 August 2026), read on 2026-11-25.
+# Names, meanings and images come later; verified stays false (D9).
+
+- code: E1
+  defined_in: art-68
+- code: E3
+  defined_in: art-68
+- code: E9
+  defined_in: art-68
