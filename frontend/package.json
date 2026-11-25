@@ -1,0 +1,11 @@
+{
+  "name": "driving-theory-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "react-router typegen && tsc",
+    "format": "prettier --write .",
+    "test": "vitest run"
+  }
+}

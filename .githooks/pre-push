@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# pre-push: git hook that protects main for every tool and every person.
+# Enable once per clone:  git config core.hooksPath .githooks
+# git passes "<remote name> <remote url>" as arguments, and one line per ref on stdin:
+#   <local ref> <local sha> <remote ref> <remote sha>
+# Any non-zero exit aborts the whole push.
+set -euo pipefail
+
+PROTECTED_REF="refs/heads/main"
+ALLOW_REMOTE_DELETE=0   # 1 = allow "git push --delete origin <branch>" (never for main)
+ZERO_RE='^0+$'          # all-zero sha = "ref does not exist" (40 or 64 zeros)
+
+remote_name=${1:-remote}
+block() { printf 'pre-push: Blocked: %s\n' "$1" >&2; exit 1; }
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -n "${local_ref:-}" ] || continue
+
+  # Rule 1: nothing may land on main, whatever the current branch is.
+  if [ "$remote_ref" = "$PROTECTED_REF" ]; then
+    block "pushing to main ($local_ref -> $remote_name/main) is not allowed. Push a feature branch and open a pull request."
+  fi
+
+  # Rule 2: deleting a remote branch is refused unless switched on above.
+  if [[ $local_sha =~ $ZERO_RE ]]; then
+    if [ "$ALLOW_REMOTE_DELETE" != "1" ]; then block "deleting remote branch $remote_ref is not allowed."; fi
+    continue
+  fi
+
+  # A new remote branch has nothing to overwrite.
+  if [[ $remote_sha =~ $ZERO_RE ]]; then continue; fi
+
+  # Rule 3: no force pushes. The remote tip must already be in our history.
+  if ! git cat-file -e "${remote_sha}^{commit}" 2>/dev/null; then
+    block "$remote_ref on $remote_name has commits you do not have. Fetch and merge or rebase first (force push is not allowed)."
+  fi
+  if ! git merge-base --is-ancestor "$remote_sha" "$local_sha"; then
+    block "non-fast-forward push to $remote_ref (this would overwrite remote history; force push is not allowed)."
+  fi
+done
+
+# Rule 4: lint and tests must pass. Missing Makefile targets are skipped with a note.
+run_target() {
+  local target=$1 rc=0
+  if [ ! -f Makefile ]; then echo "pre-push: no Makefile yet; skipped make $target" >&2; return 0; fi
+  make -q "$target" >/dev/null 2>&1 || rc=$?
+  if [ $rc -eq 2 ]; then echo "pre-push: Makefile has no '$target' target yet; skipped" >&2; return 0; fi
+  echo "pre-push: running make $target" >&2
+  if ! make "$target"; then block "make $target failed; fix it before pushing."; fi
+}
+run_target lint
+run_target test
+exit 0

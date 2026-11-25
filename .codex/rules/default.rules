@@ -1,0 +1,163 @@
+# .codex/rules/default.rules: Codex command rules for THIS repo only.
+# Codex loads <repo>/.codex/rules/ only when it trusts this project (see AGENTS.md, Safety harness).
+# How matching works: Codex compares the start of the command, word by word (an argv prefix),
+# and the strictest match wins: forbidden > prompt > allow. Codex also splits simple
+# `bash -c "a && b"` chains and checks each part.
+# There are no "allow" rules on purpose: in Codex, "allow" means "run OUTSIDE the sandbox
+# without asking". Lint, format and test commands already run inside the sandbox.
+# Limitation: a prefix rule cannot see options that come later (git push origin dev --force).
+# .githooks/pre-push is the backstop for pushes; .claude/hooks/guard-bash.sh covers Claude Code.
+
+# --- Package managers: only pnpm (frontend/) and uv (backend/) -------------------------
+prefix_rule(
+    pattern = [["npm", "npx", "yarn", "bun", "bunx", "pip", "pip3", "poetry", "pipenv", "conda"]],
+    decision = "forbidden",
+    justification = "Use pnpm in frontend/ or uv in backend/.",
+    match = ["npm install", "npx prettier .", "yarn", "pip install x"],
+    not_match = ["pnpm install", "uv sync"],
+)
+prefix_rule(
+    pattern = [["python", "python3"], "-m", "pip"],
+    decision = "forbidden",
+    justification = "Use uv, not pip.",
+    match = ["python -m pip install x", "python3 -m pip install x"],
+)
+prefix_rule(
+    pattern = ["uv", "run", ["pip", "pip3"]],
+    decision = "forbidden",
+    justification = "Use uv add, not pip.",
+    match = ["uv run pip install x"],
+)
+prefix_rule(
+    pattern = ["pnpm", ["add", "install", "i", "dlx"]],
+    decision = "prompt",
+    justification = "Dependencies need the owner's approval.",
+    match = ["pnpm add react", "pnpm install", "pnpm dlx shadcn@latest add button"],
+    not_match = ["pnpm test"],
+)
+prefix_rule(
+    pattern = ["uv", ["add", "sync"]],
+    decision = "prompt",
+    justification = "Dependencies need the owner's approval.",
+    match = ["uv add httpx", "uv sync"],
+)
+prefix_rule(pattern = ["uvx"], decision = "prompt", justification = "uvx downloads and runs tools.")
+
+# --- git ------------------------------------------------------------------------------
+prefix_rule(
+    pattern = ["git", "push", ["-f", "--force", "--force-with-lease"]],
+    decision = "forbidden",
+    justification = "Force push is not allowed.",
+    match = ["git push --force", "git push -f origin dev"],
+)
+prefix_rule(
+    pattern = ["git", "push", ["origin", "upstream"], ["-f", "--force", "--force-with-lease"]],
+    decision = "forbidden",
+    justification = "Force push is not allowed.",
+    match = ["git push origin --force dev"],
+)
+prefix_rule(
+    pattern = ["git", "push", ["origin", "upstream"], ["main", "HEAD:main", "refs/heads/main", "+main", ":main"]],
+    decision = "forbidden",
+    justification = "Never push to main; push a feature branch and open a pull request.",
+    match = ["git push origin main", "git push origin HEAD:main"],
+    not_match = ["git push origin maintenance", "git push origin feature-fix"],
+)
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+    justification = "Pushes need approval. .githooks/pre-push refuses main, force pushes and failing tests.",
+    match = ["git push origin feature-fix"],
+)
+prefix_rule(
+    pattern = ["git", ["commit", "push", "merge", "rebase"], "--no-verify"],
+    decision = "forbidden",
+    justification = "--no-verify skips the safety hooks.",
+)
+prefix_rule(pattern = ["git", "reset", "--hard"], decision = "forbidden", justification = "Discards work; ask the owner.")
+prefix_rule(
+    pattern = ["git", "clean", ["-f", "-fd", "-df", "-fdx", "-dfx", "-xdf", "-fx", "-xf", "--force"]],
+    decision = "forbidden",
+    justification = "Deletes untracked files; ask the owner.",
+    match = ["git clean -fd"],
+)
+prefix_rule(pattern = ["git", "branch", "-D"], decision = "forbidden", justification = "Force-deletes a branch; ask the owner.")
+prefix_rule(pattern = ["git", "commit"], decision = "prompt", justification = "Commits need approval.")
+prefix_rule(pattern = ["git", "checkout", "-b"], decision = "prompt", justification = "New branches need approval.")
+prefix_rule(pattern = ["git", "switch", "-c"], decision = "prompt", justification = "New branches need approval.")
+
+# --- Database ------------------------------------------------------------------------
+prefix_rule(
+    pattern = [["alembic"], "downgrade"],
+    decision = "forbidden",
+    justification = "Can drop data. Write a new migration or ask the owner.",
+    match = ["alembic downgrade -1"],
+)
+prefix_rule(
+    pattern = ["uv", "run", "alembic", "downgrade"],
+    decision = "forbidden",
+    justification = "Can drop data. Write a new migration or ask the owner.",
+    match = ["uv run alembic downgrade -1"],
+)
+prefix_rule(pattern = ["dropdb"], decision = "forbidden", justification = "Deletes the database.")
+prefix_rule(
+    pattern = ["docker", "compose", "down", ["-v", "--volumes"]],
+    decision = "forbidden",
+    justification = "Deletes the database volume.",
+    match = ["docker compose down -v"],
+)
+prefix_rule(pattern = ["docker-compose", "down", ["-v", "--volumes"]], decision = "forbidden", justification = "Deletes the database volume.")
+prefix_rule(pattern = ["docker", "volume", ["rm", "remove", "prune"]], decision = "forbidden", justification = "Deletes docker volumes.")
+prefix_rule(pattern = ["docker", "system", "prune"], decision = "forbidden", justification = "Deletes docker data.")
+prefix_rule(pattern = ["psql"], decision = "prompt", justification = "Raw SQL (DROP/TRUNCATE) needs approval; use Alembic migrations.")
+prefix_rule(
+    pattern = [["alembic"], ["revision", "upgrade"]],
+    decision = "prompt",
+    justification = "Migrations need approval (see .claude/skills/db-migration).",
+)
+prefix_rule(
+    pattern = ["uv", "run", "alembic", ["revision", "upgrade"]],
+    decision = "prompt",
+    justification = "Migrations need approval (see .claude/skills/db-migration).",
+    match = ["uv run alembic upgrade head"],
+)
+prefix_rule(pattern = ["make", ["migrate", "import-content"]], decision = "prompt", justification = "Changes the local database.")
+prefix_rule(pattern = ["docker", "compose", "up"], decision = "prompt", justification = "Starts services.")
+
+# --- Files ---------------------------------------------------------------------------
+prefix_rule(
+    pattern = ["rm", ["-r", "-R", "-rf", "-fr", "-Rf", "-fR", "--recursive"]],
+    decision = "forbidden",
+    justification = "Recursive delete is not allowed; delete specific files or ask the owner.",
+    match = ["rm -rf build", "rm -r build"],
+    not_match = ["rm build/tmp.txt"],
+)
+prefix_rule(
+    pattern = ["rm", "-f", ["-r", "-R", "--recursive"]],
+    decision = "forbidden",
+    justification = "Recursive delete is not allowed.",
+    match = ["rm -f -r build"],
+)
+
+# --- Network -------------------------------------------------------------------------
+prefix_rule(
+    pattern = [["curl", "wget"]],
+    decision = "forbidden",
+    justification = "Network downloads are not allowed; ask the owner.",
+    match = ["curl https://x", "wget https://x"],
+)
+
+# --- Secrets -------------------------------------------------------------------------
+prefix_rule(pattern = ["printenv"], decision = "forbidden", justification = "Can expose secrets.")
+# A prefix rule cannot tell bare `env` from `env VAR=x cmd`, so every env call asks.
+prefix_rule(pattern = ["env"], decision = "prompt", justification = "Bare env prints secrets.")
+prefix_rule(
+    pattern = [
+        ["cat", "less", "more", "head", "tail", "grep", "source"],
+        [".env", ".env.local", ".env.development", ".env.production", ".env.test", "backend/.env", "frontend/.env"],
+    ],
+    decision = "forbidden",
+    justification = "Secret files are off limits; .env.example is fine.",
+    match = ["cat .env", "head backend/.env"],
+    not_match = ["cat .env.example"],
+)
