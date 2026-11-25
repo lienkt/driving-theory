@@ -78,6 +78,15 @@ phases:
     kind: extra
     status: done
     delivered: This page, rebuilt by `make status`, after each commit and after each test run
+    commits: [3e5de5d]
+  - id: 8a
+    name: Law and sign model
+    kind: extra
+    status: done
+    delivered: >-
+      19 new tables for the law outline and the road-sign catalogue (ADR-004), migration
+      `10ad45fe0a4d` (approved and applied to the dev database), 78 constraint tests. Next: 8b
+      switches law references to provisions, 8c imports the outline and the signs.
     commits: []
 
 decisions:
@@ -123,3 +132,18 @@ decisions:
   - when: Design
     what: Fonts are self-hosted, never loaded from Google Fonts
     where: CONTEXT §2
+  - when: Law model
+    what: >-
+      Content follows the new federal code (Royal Decree of 3 June 2024, in force 1 June 2027);
+      the 1975 decree is a transition reference only (D8)
+    where: CONTEXT §2, ADR-004
+  - when: Law model
+    what: >-
+      Outline from trafficrules.be / wegcode.be / codedelaroute.be; wording from the Moniteur
+      belge, which also corrects the outline; nothing else copied from the Vias site (D9)
+    where: CONTEXT §2, ADR-004
+  - when: Law model
+    what: >-
+      Road signs are a catalogue with typed relations (ends, composed_of, equivalent_to,
+      similar_to) and panel rules; lights and markings get our own codes
+    where: ADR-004

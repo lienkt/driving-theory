@@ -30,6 +30,11 @@ class Question(TimestampMixin, Base):
     law_reference_id: Mapped[int] = mapped_column(
         ForeignKey("law_reference.id", ondelete="RESTRICT")
     )
+    # Its replacement (ADR-004): optional until Phase 8b drops law_reference_id.
+    # RESTRICT: a provision cited by a question can't be deleted.
+    provision_id: Mapped[int | None] = mapped_column(
+        ForeignKey("legal_provision.id", ondelete="RESTRICT"), index=True
+    )
     position: Mapped[int]
     regions: Mapped[list[Region]] = mapped_column(regions_type, server_default=text("'{}'"))
     is_serious_fault: Mapped[bool] = mapped_column(server_default=false())
@@ -80,6 +85,11 @@ class Option(TimestampMixin, Base):
     key: Mapped[str] = mapped_column(Text)
     position: Mapped[int]
     is_correct: Mapped[bool] = mapped_column(server_default=false())
+    # An answer that is an image ("Which sign means…?"), ADR-004.
+    # RESTRICT: an image used as an answer can't be deleted.
+    sign_asset_id: Mapped[int | None] = mapped_column(
+        ForeignKey("sign_asset.id", ondelete="RESTRICT"), index=True
+    )
 
     question: Mapped[Question] = relationship(back_populates="options")
     translations: Mapped[list[OptionTranslation]] = relationship(

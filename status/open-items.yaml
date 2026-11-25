@@ -4,19 +4,42 @@
 
 - kind: blocked
   area: Content
-  title: Official law text for the Speed chapter
+  title: Moniteur belge text of the 2024 code
   body:
     - >-
-      Articles 10 and 11 of the Royal Decree of 1 December 1975, in French and Dutch. The Justel
-      site returned empty pages to the fetch tool, and content is never written from memory or
-      other sites.
-    - Blocks the Speed lessons (end of Phase 2), the lesson page (Phase 5) and the quiz (Phase 6).
+      Since D8 the content follows the Royal Decree of 3 June 2024 (in force 1 June 2027), whose
+      Art. 10 is adapted speed and Art. 11 priority. Its wording must come from the Moniteur belge
+      (D9) in French and Dutch; the outline alone comes from the Vias sites.
+    - >-
+      Blocks verified law references, the Speed lessons and Phase 8c. Numeric speed limits may sit
+      in the regional codes (open question 12).
   options:
-    - title: Paste the text from Justel
-      text: It opens in your browser; copy both languages into the chat.
+    - title: Try the official ELI / Justel link
+      text: "`ejustice.just.fgov.be/eli/arrete/2024/06/03/2024005817/justel`, as found in the new content files."
       recommended: true
-    - title: Name another official source
-      text: For example the Moniteur belge PDF of the original decree.
+    - title: Paste the FR and NL text
+      text: Copy the needed articles from the Moniteur belge into the chat.
+
+- kind: yours
+  area: Content
+  title: Changes made outside Phase 8a (14:12 to 15:23)
+  body:
+    - >-
+      Seven English lessons, eight law references, a lesson route (`frontend/app/routes/lesson.tsx`)
+      and `scripts/scrape_traffic_code.py` appeared uncommitted, and the lessons were imported into
+      the dev database.
+    - >-
+      Points to check: seven references cite the 1975 decree through Vias links (D8 and D9 now say
+      2024 code and Moniteur belge); the scraper saves article text from the Vias site, which D9
+      allows for the outline only; `lesson.tsx` fails `make lint` (prefer-regexp-exec).
+
+- kind: yours
+  area: Content
+  title: Regional codes in v1 (open question 12)
+  body:
+    - >-
+      The 2024 federal code takes effect with the Brussels, Flemish and Walloon road codes. Include
+      them in v1? `legal_act.region` already supports it.
 
 - kind: yours
   area: API
@@ -96,14 +119,6 @@
       recommended: true
     - title: Remove it
       text: One key in each locale file and one line in the footer.
-
-- kind: yours
-  area: Content
-  title: How road signs are stored (open question 4)
-  body:
-    - >-
-      How lessons and questions reference a sign, and whether sign metadata gets its own table.
-      Needed before the first lesson with a sign.
 
 - kind: yours
   area: Git

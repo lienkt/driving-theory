@@ -2,7 +2,7 @@
 
 What this app is and how it is built. This is the source of truth for scope, architecture and data model. Coding rules and what needs approval: [SPEC_BOUNDARIES.md](SPEC_BOUNDARIES.md). Decisions with their reasons: [docs/adr/](docs/adr/).
 
-Last updated: 2026-11-25 (Phase 7: SEO, sitemap, build check).
+Last updated: 2026-11-25 (Phase 8a: law structure and sign catalogue tables; D8 and D9: new legal basis and law sources).
 
 ## 1. Problem statement
 
@@ -74,6 +74,8 @@ The future exam mode, accounts and admin must not be blocked by today's design.
 | D5 | `region` is a **list**. An empty list means "applies everywhere" (see §3). | 2026-11-25 |
 | D6 | `SITE_URL=http://localhost:5173` is the placeholder in `.env.example` until hosting is chosen. | 2026-11-25 |
 | D7 | Road signs are our own SVGs or Wikimedia Commons files, with license and source recorded, and are never copied from other driving sites. Traffic-situation images are out of scope for v1. No analytics for now. | 2026-11-25 |
+| D8 | **Legal basis.** Content follows the new federal code: the Royal Decree of 3 June 2024 on the Code of the public road. It is in force from 1 June 2027 and replaces the Royal Decree of 1 December 1975. The 1975 decree is kept only as a reference for the transition, for example for sign equivalences until 2045. See ADR-004. | 2026-11-25 |
+| D9 | **Law sources.** The outline (chapters, articles, headings, sign codes) is taken from trafficrules.be, wegcode.be and codedelaroute.be (Vias institute). The wording comes from the Moniteur belge, which also completes and corrects the outline. A provision is `verified` only after that check. Text, explanations, images and links are never copied from the Vias site. See ADR-004. | 2026-11-25 |
 
 ### Stack
 
@@ -241,11 +243,16 @@ Later features get their own modules beside these: exam mode (`exams`), accounts
 
 ## 3. Database schema
 
-Implemented in Phase 1: models in `backend/app/models/`, first migration `3485a01b453b` (`initial_content_schema`). Constraint names follow the naming convention in `app/db/base.py` (for example `uq_lesson_chapter_id_slug`). Tests: `backend/tests/db/`.
+Models live in `backend/app/models/`, with these migrations:
+- Phase 1: `3485a01b453b` (`initial_content_schema`);
+- Phase 8a: `10ad45fe0a4d` (`law_structure_and_sign_catalogue`, ADR-004).
+
+Constraint names follow the naming convention in `app/db/base.py` (for example `uq_lesson_chapter_id_slug`). Tests: `backend/tests/db/`.
 
 **Enums:**
 - `language`: `en`, `fr`, `nl`
 - `region`: `brussels`, `flanders`, `wallonia`
+- Phase 8a (values in `app/models/enums.py`): `provision_kind`, `sign_kind`, `sign_shape`, `sign_value_kind`, `sign_relation_kind`, `panel_effect`, `sign_provision_role`, `lesson_sign_role`, `asset_source`
 
 **Region convention (D5):**
 - `regions` is a `region[]` column, `NOT NULL DEFAULT '{}'`.
@@ -283,14 +290,38 @@ Every table has `created_at` and `updated_at`.
 
 **Future-proofing.** Stable slugs and keys keep ids across re-imports. That means future `exam_attempt`, `user` and progress tables can safely point at `question.id`.
 
+### Law structure and road-sign catalogue (Phase 8a, ADR-004)
+
+**These tables are purely additive.** Nothing writes to them yet: Phase 8b switches law references to `legal_provision`, and Phase 8c imports the law outline and the signs.
+
+| Table | Key columns | Constraints |
+|---|---|---|
+| `legal_act` | `id`, `key`, `region`, `signed_on`, `numac`, `published_on`, `in_force_from`/`until`, `replaced_by_id`, `verified` | `key` unique, kebab-case; `numac` 10 digits, unique; `region` NULL = federal; the period ends after it starts; an act can't replace itself; an act that replaces another can't be deleted |
+| `legal_act_translation` | `act_id`, `lang`, `title`, `official_url`, `structure_url` | PK (`act_id`, `lang`) |
+| `legal_provision` | `id`, `act_id`, `parent_id`, `kind`, `number`, `key`, `position`, `in_force_from`/`until`, `verified` | parent in the same act: (`act_id`, `parent_id`) → (`act_id`, `id`), cascade; unique (`act_id`, `key`) and (`act_id`, `position`), where `position` is document order; `key` is dotted kebab-case (`art-10.p-1.pt-3`); `number` not empty |
+| `legal_provision_text` | `provision_id`, `lang`, `heading`, `body`, `source_url`, `retrieved_on` | a heading or a body; no `body` in `en`; a `body` needs its `source_url` (D9) |
+| `provision_reference` | `id`, `from_provision_id`, `to_provision_id`, `to_act_id` | exactly one target; never to itself; unique per target |
+| `term`, `term_translation` | `key`, `provision_id`; `label`, `definition_md` | `key` unique, kebab-case; the defining provision can't be deleted |
+| `sign_category`, `sign_category_translation` | `code`, `kind`, `position`; `name`, `description` | `code` is a capital letter or a kebab-case key (`traffic-light`); `code`, `kind` and `position` unique |
+| `sign` | `id`, `act_id`, `category_id`, `code`, `slug`, `family`, `shape`, `value_kind`, `is_official_code`, `position`, `regions`, `valid_from`/`until`, `verified` | unique per act: `code`, `slug`, `position`; code pattern allows `C43`, `F34b.1`, `Z1-C43`, `M33-P.2`; a category that still has signs can't be deleted; `regions` follows D5 |
+| `sign_translation` | `sign_id`, `lang`, `name`, `meaning_md` | PK (`sign_id`, `lang`) |
+| `sign_asset` | `id`, `sign_id`, `variant`, `value`, `file_path`, `media_type`, `source`, `source_url`, `author`, `license`, `license_url`, `sha256` | unique (`sign_id`, `variant`) and `file_path`; SVG or PNG; an external source needs its URL; licence not empty; `sha256` is 64 hex characters |
+| `sign_relation` | `sign_id`, `related_sign_id`, `kind`, `valid_until` | PK (`sign_id`, `related_sign_id`, `kind`); never to itself; `valid_until` only for `equivalent_to`; index (`related_sign_id`, `kind`) for reverse lookups |
+| `panel_use` | `id`, `panel_sign_id`, `main_sign_id`, `main_category_id`, `effect` | exactly one of `main_sign_id`, `main_category_id`; a panel never under itself |
+| `sign_provision` | `sign_id`, `provision_id`, `role` | PK (all three) |
+| `lesson_provision` | `lesson_id`, `provision_id`, `position` | unique (`lesson_id`, `position`); a cited provision can't be deleted |
+| `lesson_sign`, `lesson_term` | `lesson_id`, `sign_id`, `role` (defaults to `teaches`), `position`; `lesson_id`, `term_id` | a sign or term in use can't be deleted |
+| `question_sign` | `question_id`, `sign_id`, `asset_id`, `position` | the image must be one of that sign's images: (`sign_id`, `asset_id`) → `sign_asset`; a sign in use can't be deleted |
+| `question.provision_id`, `option.sign_asset_id` | new optional columns | nothing they point to can be deleted; `question.provision_id` becomes required in Phase 8b |
+
+**Delete rules follow the ones above.** Translations, texts, assets and relations are deleted with their parent (`CASCADE`). Anything a lesson, question, option or term still uses is `RESTRICT`. The importer rules for these tables arrive with Phase 8c (ADR-004).
+
 ## 4. Open questions
 
 1. ~~TypeScript version~~ Resolved 2026-11-25: 6.0.3, because typescript-eslint 8.74.0 needs TypeScript below 6.1.
 2. **Question law references:** one required `question.law_reference_id` (current draft), or a `question_law_reference` join table so a question can cite several articles?
 3. **JSON field case:** camelCase on the wire through Pydantic aliases (`ApiModel` in `app/schemas/base.py`). Phase 3 shipped with it; not yet explicitly confirmed. Changing it means changing `ApiModel` and regenerating the client.
-4. **Road signs in the data model:**
-   - how lessons and questions reference a sign (Markdown in lessons? a `question.sign_key`?);
-   - whether sign metadata needs its own table, given that the database is the single source of truth.
+4. ~~Road signs in the data model~~ Resolved 2026-11-25: a sign catalogue with typed relations, linked to lessons, questions and law provisions (ADR-004).
 5. **hreflang on fallback pages:** implemented in Phase 7 as proposed. Only languages with a real translation are listed, which follows from D4. Not yet explicitly confirmed.
 6. **`/` redirect:** use a remembered language (`localStorage`) before the browser language?
 7. ~~Generated API client~~ Resolved 2026-11-25: committed in `frontend/app/api/`; CI job `api-client` fails if `make gen-api` changes it.
@@ -298,3 +329,4 @@ Every table has `created_at` and `updated_at`.
 9. ~~Exact versions~~ Resolved 2026-11-25: see Stack.
 10. **Site domain:** needed when hosting is chosen; `SITE_URL` stays a placeholder until then.
 11. **README.md** overlaps with §1. Shorten it to an intro plus a link to this file?
+12. **Regional codes in v1:** the 2024 federal code takes effect together with the Brussels, Flemish and Walloon road codes. Should v1 include them? Numeric speed limits may be there, which is unverified. The model already supports it: `legal_act.region`.

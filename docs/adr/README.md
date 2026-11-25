@@ -7,6 +7,7 @@ One short file per decision: why we chose something, and what it costs. An accep
 | [ADR-001](ADR-001-i18n-and-urls.md) | Languages and URL scheme | Accepted (2026-11-25) |
 | [ADR-002](ADR-002-content-as-files.md) | Content as files in the repository | Accepted (2026-11-25) |
 | [ADR-003](ADR-003-prerendering-build-data.md) | Pre-rendering, and where build-time data comes from | Accepted (2026-11-25) |
+| [ADR-004](ADR-004-law-structure-and-sign-catalogue.md) | The law as a structure, and a road-sign catalogue | Accepted (2026-11-25) |
 
 ## Template
 

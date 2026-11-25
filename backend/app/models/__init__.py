@@ -1,22 +1,85 @@
 """SQLAlchemy models (protected). Every model module is imported here so Alembic sees it."""
 
 from app.models.chapter import Chapter, ChapterTranslation
-from app.models.enums import Language, Region
+from app.models.enums import (
+    AssetSource,
+    Language,
+    LessonSignRole,
+    PanelEffect,
+    ProvisionKind,
+    Region,
+    SignKind,
+    SignProvisionRole,
+    SignRelationKind,
+    SignShape,
+    SignValueKind,
+)
 from app.models.law import LawReference, LessonLawReference
+from app.models.legal import (
+    LegalAct,
+    LegalActTranslation,
+    LegalProvision,
+    LegalProvisionText,
+    LessonProvision,
+    LessonTerm,
+    ProvisionReference,
+    Term,
+    TermTranslation,
+)
 from app.models.lesson import Lesson, LessonTranslation
 from app.models.quiz import Option, OptionTranslation, Question, QuestionTranslation
+from app.models.sign import (
+    LessonSign,
+    PanelUse,
+    QuestionSign,
+    Sign,
+    SignAsset,
+    SignCategory,
+    SignCategoryTranslation,
+    SignProvision,
+    SignRelation,
+    SignTranslation,
+)
 
 __all__ = [
+    "AssetSource",
     "Chapter",
     "ChapterTranslation",
     "Language",
     "LawReference",
+    "LegalAct",
+    "LegalActTranslation",
+    "LegalProvision",
+    "LegalProvisionText",
     "Lesson",
     "LessonLawReference",
+    "LessonProvision",
+    "LessonSign",
+    "LessonSignRole",
+    "LessonTerm",
     "LessonTranslation",
     "Option",
     "OptionTranslation",
+    "PanelEffect",
+    "PanelUse",
+    "ProvisionKind",
+    "ProvisionReference",
     "Question",
+    "QuestionSign",
     "QuestionTranslation",
     "Region",
+    "Sign",
+    "SignAsset",
+    "SignCategory",
+    "SignCategoryTranslation",
+    "SignKind",
+    "SignProvision",
+    "SignProvisionRole",
+    "SignRelation",
+    "SignRelationKind",
+    "SignShape",
+    "SignTranslation",
+    "SignValueKind",
+    "Term",
+    "TermTranslation",
 ]
