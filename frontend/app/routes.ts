@@ -4,6 +4,8 @@ import { index, route, type RouteConfig } from "@react-router/dev/routes";
 // URLs are built in app/lib/paths.ts. "quiz" is a reserved lesson slug.
 export default [
   index("routes/root-redirect.tsx"),
+  route("sitemap.xml", "routes/sitemap.ts"),
+  route("robots.txt", "routes/robots.ts"),
   route(":lang", "routes/lang-layout.tsx", [
     index("routes/lang-home.tsx"),
     route(":chapter", "routes/chapter.tsx"),

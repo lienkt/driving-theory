@@ -145,11 +145,5 @@ jobs:
               raise SystemExit('API did not become healthy')
           "
       - run: make build-frontend
-      - name: Check that the pre-rendered pages contain real content
-        run: |
-          for lang in en fr nl; do
-            page="frontend/build/client/$lang/index.html"
-            grep -q "<html lang=\"$lang\"" "$page"
-            grep -q "<title>" "$page"
-            grep -q "<h1" "$page"
-          done
+      - name: Check every pre-rendered page, sitemap.xml and robots.txt (T7.3)
+        run: make check-build

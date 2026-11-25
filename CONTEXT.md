@@ -2,7 +2,7 @@
 
 What this app is and how it is built. This is the source of truth for scope, architecture and data model. Coding rules and what needs approval: [SPEC_BOUNDARIES.md](SPEC_BOUNDARIES.md). Decisions with their reasons: [docs/adr/](docs/adr/).
 
-Last updated: 2026-11-25 (Phase 4: layout).
+Last updated: 2026-11-25 (Phase 7: SEO, sitemap, build check).
 
 ## 1. Problem statement
 
@@ -145,6 +145,10 @@ The URL scheme is permanent once published.
   - its canonical URL points to the English page;
   - it is left out of the sitemap.
 - **Static host:** `/` cannot redirect on the server. It redirects in the browser, with plain links to the three languages as a fallback when JavaScript is off.
+- **hreflang** lists only the languages a page is really translated into, plus `x-default` → `en`. Every language version of a page carries the same set. This is open question 5, implemented as proposed.
+- **`/`** has `robots: noindex, follow`: it only redirects, and it isn't in the sitemap.
+- **`sitemap.xml`** lists every page in each of its real translations, with `lastmod` (`updatedAt` from the API) and hreflang alternates. **`robots.txt`** allows everything and points to the sitemap.
+- **Where it lives:** `app/lib/seo.ts`, `app/lib/sitemap.ts` and `app/lib/site-url.ts`. `SITE_URL` is read at build time through `vite.config.ts`. `make check-build` verifies the output.
 
 ### Data flow
 
@@ -279,7 +283,7 @@ Every table has `created_at` and `updated_at`.
 4. **Road signs in the data model:**
    - how lessons and questions reference a sign (Markdown in lessons? a `question.sign_key`?);
    - whether sign metadata needs its own table, given that the database is the single source of truth.
-5. **hreflang on fallback pages:** proposed to list only languages that have a real translation, which follows from D4. Please confirm.
+5. **hreflang on fallback pages:** implemented in Phase 7 as proposed. Only languages with a real translation are listed, which follows from D4. Not yet explicitly confirmed.
 6. **`/` redirect:** use a remembered language (`localStorage`) before the browser language?
 7. ~~Generated API client~~ Resolved 2026-11-25: committed in `frontend/app/api/`; CI job `api-client` fails if `make gen-api` changes it.
 8. **Analytics:** none for now. Revisit later (a privacy-friendly tool without cookies?).

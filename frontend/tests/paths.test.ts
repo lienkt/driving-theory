@@ -39,10 +39,10 @@ describe("URL scheme", () => {
     );
   });
 
-  it("pre-renders / plus every page in every language", () => {
+  it("pre-renders /, the sitemap, robots.txt and every page in every language", () => {
     const paths = prerenderPaths(pages);
-    expect(paths[0]).toBe("/");
-    expect(paths).toHaveLength(1 + 3 * pages.length);
+    expect(paths.slice(0, 3)).toEqual(["/", "/sitemap.xml", "/robots.txt"]);
+    expect(paths).toHaveLength(3 + 3 * pages.length);
     expect(paths).toContain("/nl/speed/limits"); // English-only lesson: still rendered (D4)
     expect(new Set(paths).size).toBe(paths.length);
   });

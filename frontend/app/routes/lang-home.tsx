@@ -2,17 +2,23 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { getI18n } from "~/i18n";
+import { LANGUAGES } from "~/i18n/languages";
 import { requireLanguage } from "~/lib/loaders";
-import { chapterPath } from "~/lib/paths";
+import { chapterPath, homePath } from "~/lib/paths";
+import { seoLinks } from "~/lib/seo";
+import { SITE_URL } from "~/lib/site-url";
 
 import type { Route } from "./+types/lang-home";
 import { useLayoutData } from "./lang-layout";
 
 export function meta({ params }: Route.MetaArgs) {
-  const { t } = getI18n(requireLanguage(params.lang));
+  const lang = requireLanguage(params.lang);
+  const { t } = getI18n(lang);
   return [
     { title: t("home.metaTitle") },
     { name: "description", content: t("home.metaDescription") },
+    // The home page is UI text only, so it exists in every language.
+    ...seoLinks(SITE_URL, { lang, availableLangs: LANGUAGES, pathFor: homePath }),
   ];
 }
 

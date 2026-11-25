@@ -1,0 +1,137 @@
+/**
+ * T7.3: every pre-rendered page holds its real content and correct SEO tags.
+ * Run after `pnpm build`, with the same API and SITE_URL: `make check-build`.
+ */
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+import { describe, expect, it } from "vitest";
+
+import { LANGUAGES, type Language } from "~/i18n/languages";
+import en from "~/i18n/locales/en.json";
+import fr from "~/i18n/locales/fr.json";
+import nl from "~/i18n/locales/nl.json";
+import { createApiClient } from "~/lib/api";
+import type { ChapterSummary, PageEntry } from "~/lib/api-types";
+import { pagePath } from "~/lib/paths";
+import { alternateUrls, canonicalUrl, isFallback } from "~/lib/seo";
+import { DEFAULT_SITE_URL } from "~/lib/site-url";
+import { sitemapUrls } from "~/lib/sitemap";
+
+// `pnpm check-build` runs from frontend/.
+const BUILD = join(process.cwd(), "build/client");
+const API_URL = process.env.API_URL ?? "http://localhost:8000";
+const SITE = (process.env.SITE_URL ?? DEFAULT_SITE_URL).replace(/\/+$/, "");
+const UI = { en, fr, nl };
+
+const api = createApiClient(API_URL);
+const pagesResult = await api.GET("/api/v1/pages");
+if (pagesResult.data === undefined) throw new Error(`GET ${API_URL}/api/v1/pages failed`);
+const pages = pagesResult.data.pages;
+
+const sidebars = new Map<Language, ChapterSummary[]>();
+for (const lang of LANGUAGES) {
+  const result = await api.GET("/api/v1/chapters", { params: { query: { lang } } });
+  if (result.data === undefined) throw new Error(`GET /api/v1/chapters?lang=${lang} failed`);
+  sidebars.set(lang, result.data.chapters);
+}
+
+/** The <h1> each page must show, from the API (or the UI strings for home). */
+function expectedHeading(lang: Language, page: PageEntry): string | null {
+  const chapter = sidebars.get(lang)?.find((c) => c.slug === page.chapterSlug);
+  switch (page.kind) {
+    case "home":
+      return UI[lang].app.name;
+    case "chapter":
+      return chapter?.title ?? null;
+    case "lesson":
+      return chapter?.lessons.find((l) => l.slug === page.lessonSlug)?.title ?? null;
+    case "quiz":
+      return null; // Phase 6 decides the quiz heading; only "not empty" is checked.
+  }
+}
+
+function readPage(path: string): Document {
+  const file = join(BUILD, path, "index.html");
+  expect(existsSync(file), `${file} exists`).toBe(true);
+  return new DOMParser().parseFromString(readFileSync(file, "utf8"), "text/html");
+}
+
+const cases = pages.flatMap((page) =>
+  LANGUAGES.map((lang) => ({ path: pagePath(lang, page), lang, page })),
+);
+
+describe("pre-rendered pages", () => {
+  it("covers every page from /api/v1/pages", () => {
+    expect(cases.length).toBeGreaterThan(0);
+  });
+
+  it.each(cases)("$path", ({ path, lang, page }) => {
+    const doc = readPage(path);
+    const seo = {
+      lang,
+      availableLangs: page.availableLangs,
+      pathFor: (l: Language) => pagePath(l, page),
+    };
+
+    expect(doc.documentElement.lang).toBe(lang);
+    expect(doc.title.trim()).not.toBe("");
+    expect(
+      doc.querySelector('meta[name="description"]')?.getAttribute("content")?.trim(),
+    ).toBeTruthy();
+
+    const heading = doc.querySelector("h1")?.textContent.trim() ?? "";
+    const expected = expectedHeading(lang, page);
+    if (expected === null) expect(heading).not.toBe("");
+    else expect(heading).toBe(expected);
+
+    expect(doc.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe(
+      canonicalUrl(SITE, seo),
+    );
+    const alternates = [...doc.querySelectorAll('link[rel="alternate"][hreflang]')].map((link) => [
+      link.getAttribute("hreflang"),
+      link.getAttribute("href"),
+    ]);
+    expect(alternates).toEqual(alternateUrls(SITE, seo));
+
+    // An English-fallback page says so (D4).
+    expect(doc.querySelector('[role="note"]') !== null).toBe(isFallback(seo));
+  });
+
+  it("/ links to every language and is not indexed", () => {
+    const doc = readPage("/");
+    const links = [...doc.querySelectorAll("main a[href]")].map((a) => a.getAttribute("href"));
+    expect(links).toEqual(LANGUAGES.map((lang) => `/${lang}`));
+    expect(doc.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe(
+      "noindex, follow",
+    );
+  });
+
+  it("has the SPA fallback for paths that aren't pre-rendered (ADR-003)", () => {
+    expect(existsSync(join(BUILD, "__spa-fallback.html"))).toBe(true);
+  });
+});
+
+describe("sitemap.xml and robots.txt", () => {
+  it("lists exactly the real translations, each with lastmod and hreflang", () => {
+    const xml = readFileSync(join(BUILD, "sitemap.xml"), "utf8");
+    const doc = new DOMParser().parseFromString(xml, "application/xml");
+    const urls = [...doc.getElementsByTagName("url")];
+
+    const locs = urls.map((url) => url.getElementsByTagName("loc")[0]?.textContent);
+    expect(locs).toEqual(sitemapUrls(SITE, pages));
+    for (const url of urls) {
+      expect(url.getElementsByTagName("lastmod")[0]?.textContent).toBeTruthy();
+      const hreflangs = [...url.getElementsByTagName("xhtml:link")].map((l) =>
+        l.getAttribute("hreflang"),
+      );
+      expect(hreflangs).toContain("x-default");
+    }
+  });
+
+  it("robots.txt points to the sitemap", () => {
+    expect(readFileSync(join(BUILD, "robots.txt"), "utf8")).toContain(
+      `Sitemap: ${SITE}/sitemap.xml`,
+    );
+  });
+});

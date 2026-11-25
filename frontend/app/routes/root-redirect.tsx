@@ -7,7 +7,11 @@ import { pickLanguage } from "~/lib/browser-language";
 import { homePath } from "~/lib/paths";
 
 export function meta() {
-  return [{ title: getI18n(DEFAULT_LANGUAGE).t("app.name") }];
+  return [
+    { title: getI18n(DEFAULT_LANGUAGE).t("app.name") },
+    // Only a redirect: not in the sitemap, and search engines should index /{lang}.
+    { name: "robots", content: "noindex, follow" },
+  ];
 }
 
 function browserLanguages(): readonly string[] {

@@ -26,8 +26,16 @@ Lesson and quiz pages must be real HTML so search engines index their content. P
 
 | Where | Steps |
 |---|---|
-| `make build` (local) | `services-up` (docker compose `db` + `backend`, waits until healthy) → `migrate` → `import-content` → `build-frontend` (`API_URL=http://localhost:8000 pnpm build`) |
-| CI job `build` | Postgres service → `make migrate` → `make import-content` → start `uvicorn` and wait for `/api/v1/health` → `make build-frontend` → check that each pre-rendered page has its `<html lang>`, `<title>` and `<h1>` |
+| `make build` (local) | `services-up` (docker compose `db` + `backend`, waits until healthy) → `migrate` → `import-content` → `build-frontend` (`API_URL=http://localhost:8000 pnpm build`) → `check-build` |
+| CI job `build` | Postgres service → `make migrate` → `make import-content` → start `uvicorn` and wait for `/api/v1/health` → `make build-frontend` → `make check-build` |
+
+`make check-build` (T7.3, `frontend/build-tests/`) compares the build with the same API. For every page in every language, it checks:
+- `<html lang>`, the title and the description;
+- the `<h1>`, which must equal the API's title;
+- the canonical URL and the hreflang set;
+- the fallback notice.
+
+It also checks `/`, the SPA fallback, `sitemap.xml` (exactly the real translations) and `robots.txt`. `SITE_URL` must be the same for the build and the check; it defaults to the D6 placeholder.
 
 **What must be rebuilt:**
 

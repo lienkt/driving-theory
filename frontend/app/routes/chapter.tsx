@@ -5,7 +5,9 @@ import { FallbackNotice } from "~/components/FallbackNotice";
 import { getI18n } from "~/i18n";
 import { createApiClient } from "~/lib/api";
 import { pageTitle, requireLanguage, unwrap } from "~/lib/loaders";
-import { lessonPath, quizPath } from "~/lib/paths";
+import { chapterPath, lessonPath, quizPath } from "~/lib/paths";
+import { seoLinks } from "~/lib/seo";
+import { SITE_URL } from "~/lib/site-url";
 
 import type { Route } from "./+types/chapter";
 
@@ -28,6 +30,11 @@ export function meta({ loaderData }: Route.MetaArgs) {
       name: "description",
       content: chapter.description ?? getI18n(lang).t("home.metaDescription"),
     },
+    ...seoLinks(SITE_URL, {
+      lang,
+      availableLangs: chapter.availableLangs,
+      pathFor: (l) => chapterPath(l, chapter.slug),
+    }),
   ];
 }
 

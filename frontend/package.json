@@ -13,6 +13,7 @@
     "typecheck": "react-router typegen && tsc",
     "format": "prettier --write .",
     "test": "vitest run",
+    "check-build": "vitest run --config vitest.build.config.ts",
     "gen-api": "openapi-typescript app/api/openapi.json -o app/api/schema.d.ts"
   },
   "dependencies": {

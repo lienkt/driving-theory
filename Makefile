@@ -9,14 +9,16 @@ SHELL := /bin/bash
 
 API_URL      ?= http://localhost:8000
 DATABASE_URL ?= postgresql+psycopg://driving_theory:driving_theory@localhost:5432/driving_theory
-export DATABASE_URL
+# Absolute site URL for canonical, hreflang and the sitemap (D6: placeholder until hosting).
+SITE_URL     ?= http://localhost:5173
+export DATABASE_URL SITE_URL
 
 # Ready = scaffolded (backend) / dependencies installed (frontend)
 BACKEND_READY  := $(wildcard backend/pyproject.toml)
 FRONTEND_PKG   := $(wildcard frontend/package.json)
 FRONTEND_READY := $(wildcard frontend/node_modules/.bin)
 
-.PHONY: dev lint format test gen-api migrate import-content validate-content build build-frontend services-up \
+.PHONY: dev lint format test gen-api migrate import-content validate-content build build-frontend check-build services-up \
         lint-backend lint-frontend format-backend format-frontend test-backend test-frontend
 
 # --- Everyday ---------------------------------------------------------------------
@@ -43,13 +45,16 @@ validate-content: ## Validate content/ only; writes nothing, needs no database
 	cd backend && uv run python -m scripts.import_content --check
 
 # --- Build (pre-render every page from the API) -----------------------------------
-build: services-up migrate import-content build-frontend
+build: services-up migrate import-content build-frontend check-build
 
 services-up: ## Start db + backend and wait until both are healthy
 	docker compose up --build --detach --wait db backend
 
 build-frontend: ## Pre-render the static site; needs the API at API_URL
 	cd frontend && API_URL=$(API_URL) pnpm build
+
+check-build: ## Check every pre-rendered page, sitemap.xml and robots.txt against the API (T7.3)
+	cd frontend && API_URL=$(API_URL) pnpm check-build
 
 # --- Backend (uv) -----------------------------------------------------------------
 lint-backend:

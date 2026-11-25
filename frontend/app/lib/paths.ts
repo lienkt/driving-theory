@@ -34,12 +34,20 @@ export function pagePath(lang: Language, page: PageEntry): string {
   }
 }
 
+export const SITEMAP_PATH = "/sitemap.xml";
+export const ROBOTS_PATH = "/robots.txt";
+
 /**
- * Every pre-rendered path: "/" plus each page in each language. Untranslated pages
- * are rendered too; they show English with a notice (D4).
+ * Every pre-rendered path: "/", the sitemap and robots.txt, plus each page in each
+ * language. Untranslated pages are rendered too; they show English with a notice (D4).
  */
 export function prerenderPaths(pages: readonly PageEntry[]): string[] {
-  return ["/", ...LANGUAGES.flatMap((lang) => pages.map((page) => pagePath(lang, page)))];
+  return [
+    "/",
+    SITEMAP_PATH,
+    ROBOTS_PATH,
+    ...LANGUAGES.flatMap((lang) => pages.map((page) => pagePath(lang, page))),
+  ];
 }
 
 /**
