@@ -110,9 +110,69 @@ export interface paths {
         };
         /**
          * List Pages
-         * @description Every page, for the pre-render list and the sitemap.
+         * @description Every page, for the pre-render list and the sitemap: content, then road signs.
          */
         get: operations["listPages"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/signs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Sign Catalogue
+         * @description Sign catalogue: the categories that have signs, in order.
+         */
+        get: operations["getSignCatalogue"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/signs/{category}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Sign Category
+         * @description One category ("c", "traffic-light"): its signs and the panels allowed under all of them.
+         */
+        get: operations["getSignCategory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/signs/{category}/{sign}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Sign
+         * @description One sign: name, meaning, law links, related signs and panel rules.
+         */
+        get: operations["getSign"];
         put?: never;
         post?: never;
         delete?: never;
@@ -264,11 +324,15 @@ export interface components {
         PageEntry: {
             /** Availablelangs */
             availableLangs: components["schemas"]["Language"][];
+            /** Categoryslug */
+            categorySlug?: string | null;
             /** Chapterslug */
             chapterSlug?: string | null;
             kind: components["schemas"]["PageKind"];
             /** Lessonslug */
             lessonSlug?: string | null;
+            /** Signslug */
+            signSlug?: string | null;
             /**
              * Updatedat
              * Format: date-time
@@ -279,11 +343,27 @@ export interface components {
          * PageKind
          * @enum {string}
          */
-        PageKind: "home" | "chapter" | "lesson" | "quiz";
+        PageKind: "home" | "chapter" | "lesson" | "quiz" | "signs" | "sign_category" | "sign";
         /** PagesResponse */
         PagesResponse: {
             /** Pages */
             pages: components["schemas"]["PageEntry"][];
+        };
+        /**
+         * PanelEffect
+         * @description What a supplementary panel (category M) does to the sign above it.
+         * @enum {string}
+         */
+        PanelEffect: "distance" | "time_period" | "vehicle_category" | "exception" | "scope" | "priority_route" | "label" | "repetition";
+        /**
+         * PanelRule
+         * @description A supplementary panel allowed under one sign or under a whole category.
+         */
+        PanelRule: {
+            category?: components["schemas"]["SignCategoryRef"] | null;
+            effect: components["schemas"]["PanelEffect"];
+            panel: components["schemas"]["SignRef"];
+            sign?: components["schemas"]["SignRef"] | null;
         };
         /** QuizOption */
         QuizOption: {
@@ -331,6 +411,122 @@ export interface components {
          * @enum {string}
          */
         Region: "brussels" | "flanders" | "wallonia";
+        /** SignCatalogue */
+        SignCatalogue: {
+            /** Availablelangs */
+            availableLangs: components["schemas"]["Language"][];
+            /** Categories */
+            categories: components["schemas"]["SignCategorySummary"][];
+            contentLang: components["schemas"]["Language"];
+        };
+        /** SignCategoryDetail */
+        SignCategoryDetail: {
+            /** Availablelangs */
+            availableLangs: components["schemas"]["Language"][];
+            /** Code */
+            code: string;
+            contentLang: components["schemas"]["Language"];
+            /** Description */
+            description: string | null;
+            kind: components["schemas"]["SignKind"];
+            /** Name */
+            name: string;
+            /** Panels */
+            panels: components["schemas"]["PanelRule"][];
+            /** Signs */
+            signs: components["schemas"]["SignRef"][];
+            /** Slug */
+            slug: string;
+        };
+        /** SignCategoryRef */
+        SignCategoryRef: {
+            /** Code */
+            code: string;
+            /** Name */
+            name: string;
+            /** Slug */
+            slug: string;
+        };
+        /** SignCategorySummary */
+        SignCategorySummary: {
+            /** Code */
+            code: string;
+            contentLang: components["schemas"]["Language"];
+            kind: components["schemas"]["SignKind"];
+            /** Name */
+            name: string;
+            /** Position */
+            position: number;
+            /** Signcount */
+            signCount: number;
+            /** Slug */
+            slug: string;
+        };
+        /** SignDetail */
+        SignDetail: {
+            /** Availablelangs */
+            availableLangs: components["schemas"]["Language"][];
+            category: components["schemas"]["SignCategoryRef"];
+            /** Code */
+            code: string;
+            /** Composedof */
+            composedOf: components["schemas"]["SignRef"][];
+            contentLang: components["schemas"]["Language"];
+            /** Endedby */
+            endedBy: components["schemas"]["SignRef"][];
+            /** Ends */
+            ends: components["schemas"]["SignRef"][];
+            /** Isofficialcode */
+            isOfficialCode: boolean;
+            /** Lawreferences */
+            lawReferences: components["schemas"]["SignLawLink"][];
+            /** Meaningmd */
+            meaningMd: string | null;
+            /** Name */
+            name: string | null;
+            /** Panelfor */
+            panelFor: components["schemas"]["PanelRule"][];
+            /** Panels */
+            panels: components["schemas"]["PanelRule"][];
+            /** Partof */
+            partOf: components["schemas"]["SignRef"][];
+            /** Similarto */
+            similarTo: components["schemas"]["SignRef"][];
+            /** Slug */
+            slug: string;
+            /** Verified */
+            verified: boolean;
+        };
+        /**
+         * SignKind
+         * @description What a sign category is for. Logic uses the kind, never the category letter.
+         * @enum {string}
+         */
+        SignKind: "danger" | "priority" | "prohibition" | "mandatory" | "stopping_parking" | "information" | "special_rules" | "zonal" | "supplementary_panel" | "panel_symbol" | "information_symbol" | "vehicle_sign" | "traffic_light" | "road_marking";
+        /** SignLawLink */
+        SignLawLink: {
+            link: components["schemas"]["LawLink"];
+            role: components["schemas"]["SignProvisionRole"];
+        };
+        /**
+         * SignProvisionRole
+         * @enum {string}
+         */
+        SignProvisionRole: "defines" | "cited" | "transitional";
+        /**
+         * SignRef
+         * @description A link to a sign page. ``name`` is None until the sign's name is written.
+         */
+        SignRef: {
+            /** Categoryslug */
+            categorySlug: string;
+            /** Code */
+            code: string;
+            /** Name */
+            name: string | null;
+            /** Slug */
+            slug: string;
+        };
     };
     responses: never;
     parameters: never;
@@ -538,6 +734,125 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PagesResponse"];
+                };
+            };
+        };
+    };
+    getSignCatalogue: {
+        parameters: {
+            query: {
+                /** @description Page language. Untranslated content is served in English (contentLang). */
+                lang: components["schemas"]["Language"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignCatalogue"];
+                };
+            };
+            /** @description Missing or unknown lang */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    getSignCategory: {
+        parameters: {
+            query: {
+                /** @description Page language. Untranslated content is served in English (contentLang). */
+                lang: components["schemas"]["Language"];
+            };
+            header?: never;
+            path: {
+                category: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignCategoryDetail"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing or unknown lang */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    getSign: {
+        parameters: {
+            query: {
+                /** @description Page language. Untranslated content is served in English (contentLang). */
+                lang: components["schemas"]["Language"];
+            };
+            header?: never;
+            path: {
+                category: string;
+                sign: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignDetail"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing or unknown lang */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };

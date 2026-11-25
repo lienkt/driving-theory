@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { getI18n } from "~/i18n";
 import { LANGUAGES } from "~/i18n/languages";
 import { requireLanguage } from "~/lib/loaders";
-import { chapterPath, homePath } from "~/lib/paths";
+import { chapterPath, homePath, signsPath } from "~/lib/paths";
 import { seoLinks } from "~/lib/seo";
 import { SITE_URL } from "~/lib/site-url";
 
@@ -130,6 +130,21 @@ export default function LangHome() {
           ))}
         </ol>
       </section>
+
+      <Link
+        to={signsPath(lang)}
+        className="flex min-h-11 flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-2xl border border-line bg-white px-6 py-5 text-ink no-underline transition-colors hover:border-sign-blue"
+      >
+        <span className="flex min-w-0 flex-col gap-1">
+          <span className="font-display text-2xl font-extrabold tracking-tight">
+            {t("nav.signs")}
+          </span>
+          <span className="text-ink-soft">{t("home.signsText")}</span>
+        </span>
+        <span aria-hidden="true" className="font-display text-2xl font-extrabold text-sign-blue">
+          →
+        </span>
+      </Link>
     </div>
   );
 }

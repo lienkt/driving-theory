@@ -8,6 +8,9 @@ import {
   pagePath,
   prerenderPaths,
   quizPath,
+  signCategoryPath,
+  signPath,
+  signsPath,
   switchLanguagePath,
 } from "~/lib/paths";
 
@@ -19,6 +22,30 @@ describe("URL scheme", () => {
     expect(chapterPath("nl", "speed")).toBe("/nl/speed");
     expect(lessonPath("en", "speed", "limits")).toBe("/en/speed/limits");
     expect(quizPath("fr", "speed")).toBe("/fr/speed/quiz");
+    expect(signsPath("nl")).toBe("/nl/signs");
+    expect(signCategoryPath("fr", "c")).toBe("/fr/signs/c");
+    expect(signPath("en", "m", "m33-p-2")).toBe("/en/signs/m/m33-p-2");
+  });
+
+  it("turns sign /pages entries into paths", () => {
+    const at = "2026-11-25T10:00:00Z";
+    const langs = ["en" as const];
+    expect(
+      [
+        { kind: "signs" as const, availableLangs: langs, updatedAt: at },
+        { kind: "sign_category" as const, categorySlug: "c", availableLangs: langs, updatedAt: at },
+        {
+          kind: "sign" as const,
+          categorySlug: "c",
+          signSlug: "c43",
+          availableLangs: langs,
+          updatedAt: at,
+        },
+      ].map((page) => pagePath("fr", page)),
+    ).toEqual(["/fr/signs", "/fr/signs/c", "/fr/signs/c/c43"]);
+    expect(() =>
+      pagePath("en", { kind: "sign", categorySlug: "c", availableLangs: [], updatedAt: "" }),
+    ).toThrow("no signSlug");
   });
 
   it("turns /pages entries into paths", () => {

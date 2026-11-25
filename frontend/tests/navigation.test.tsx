@@ -99,6 +99,15 @@ describe("sidebar (T4.3)", () => {
     expect(screen.getByRole("button", { name: "Open menu" })).toBeInTheDocument();
   });
 
+  it("shows the sidebar on sign pages, with a link to the sign catalogue", async () => {
+    renderShell("/en/signs");
+    await screen.findByText("page content");
+    expect(within(sidebar()).getByRole("link", { name: "Road signs" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+  });
+
   it("shows the source of the lessons in the footer", async () => {
     renderShell("/fr/speed", "fr");
     expect(await screen.findByRole("contentinfo")).toHaveTextContent(fr.footer.source);

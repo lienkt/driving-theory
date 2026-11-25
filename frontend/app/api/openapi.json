@@ -384,6 +384,17 @@
             "title": "Availablelangs",
             "type": "array"
           },
+          "categorySlug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Categoryslug"
+          },
           "chapterSlug": {
             "anyOf": [
               {
@@ -409,6 +420,17 @@
             ],
             "title": "Lessonslug"
           },
+          "signSlug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Signslug"
+          },
           "updatedAt": {
             "format": "date-time",
             "title": "Updatedat",
@@ -428,7 +450,10 @@
           "home",
           "chapter",
           "lesson",
-          "quiz"
+          "quiz",
+          "signs",
+          "sign_category",
+          "sign"
         ],
         "title": "PageKind",
         "type": "string"
@@ -447,6 +472,58 @@
           "pages"
         ],
         "title": "PagesResponse",
+        "type": "object"
+      },
+      "PanelEffect": {
+        "description": "What a supplementary panel (category M) does to the sign above it.",
+        "enum": [
+          "distance",
+          "time_period",
+          "vehicle_category",
+          "exception",
+          "scope",
+          "priority_route",
+          "label",
+          "repetition"
+        ],
+        "title": "PanelEffect",
+        "type": "string"
+      },
+      "PanelRule": {
+        "description": "A supplementary panel allowed under one sign or under a whole category.",
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SignCategoryRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "effect": {
+            "$ref": "#/components/schemas/PanelEffect"
+          },
+          "panel": {
+            "$ref": "#/components/schemas/SignRef"
+          },
+          "sign": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SignRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "panel",
+          "effect"
+        ],
+        "title": "PanelRule",
         "type": "object"
       },
       "QuizOption": {
@@ -571,6 +648,379 @@
         ],
         "title": "Region",
         "type": "string"
+      },
+      "SignCatalogue": {
+        "properties": {
+          "availableLangs": {
+            "items": {
+              "$ref": "#/components/schemas/Language"
+            },
+            "title": "Availablelangs",
+            "type": "array"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/SignCategorySummary"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "contentLang": {
+            "$ref": "#/components/schemas/Language"
+          }
+        },
+        "required": [
+          "contentLang",
+          "availableLangs",
+          "categories"
+        ],
+        "title": "SignCatalogue",
+        "type": "object"
+      },
+      "SignCategoryDetail": {
+        "properties": {
+          "availableLangs": {
+            "items": {
+              "$ref": "#/components/schemas/Language"
+            },
+            "title": "Availablelangs",
+            "type": "array"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "contentLang": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/SignKind"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "panels": {
+            "items": {
+              "$ref": "#/components/schemas/PanelRule"
+            },
+            "title": "Panels",
+            "type": "array"
+          },
+          "signs": {
+            "items": {
+              "$ref": "#/components/schemas/SignRef"
+            },
+            "title": "Signs",
+            "type": "array"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "code",
+          "kind",
+          "name",
+          "description",
+          "contentLang",
+          "availableLangs",
+          "signs",
+          "panels"
+        ],
+        "title": "SignCategoryDetail",
+        "type": "object"
+      },
+      "SignCategoryRef": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "code",
+          "name"
+        ],
+        "title": "SignCategoryRef",
+        "type": "object"
+      },
+      "SignCategorySummary": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "contentLang": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/SignKind"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "signCount": {
+            "title": "Signcount",
+            "type": "integer"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "code",
+          "kind",
+          "position",
+          "name",
+          "contentLang",
+          "signCount"
+        ],
+        "title": "SignCategorySummary",
+        "type": "object"
+      },
+      "SignDetail": {
+        "properties": {
+          "availableLangs": {
+            "items": {
+              "$ref": "#/components/schemas/Language"
+            },
+            "title": "Availablelangs",
+            "type": "array"
+          },
+          "category": {
+            "$ref": "#/components/schemas/SignCategoryRef"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "composedOf": {
+            "items": {
+              "$ref": "#/components/schemas/SignRef"
+            },
+            "title": "Composedof",
+            "type": "array"
+          },
+          "contentLang": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "endedBy": {
+            "items": {
+              "$ref": "#/components/schemas/SignRef"
+            },
+            "title": "Endedby",
+            "type": "array"
+          },
+          "ends": {
+            "items": {
+              "$ref": "#/components/schemas/SignRef"
+            },
+            "title": "Ends",
+            "type": "array"
+          },
+          "isOfficialCode": {
+            "title": "Isofficialcode",
+            "type": "boolean"
+          },
+          "lawReferences": {
+            "items": {
+              "$ref": "#/components/schemas/SignLawLink"
+            },
+            "title": "Lawreferences",
+            "type": "array"
+          },
+          "meaningMd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meaningmd"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "panelFor": {
+            "items": {
+              "$ref": "#/components/schemas/PanelRule"
+            },
+            "title": "Panelfor",
+            "type": "array"
+          },
+          "panels": {
+            "items": {
+              "$ref": "#/components/schemas/PanelRule"
+            },
+            "title": "Panels",
+            "type": "array"
+          },
+          "partOf": {
+            "items": {
+              "$ref": "#/components/schemas/SignRef"
+            },
+            "title": "Partof",
+            "type": "array"
+          },
+          "similarTo": {
+            "items": {
+              "$ref": "#/components/schemas/SignRef"
+            },
+            "title": "Similarto",
+            "type": "array"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "verified": {
+            "title": "Verified",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "slug",
+          "name",
+          "meaningMd",
+          "isOfficialCode",
+          "verified",
+          "contentLang",
+          "availableLangs",
+          "category",
+          "lawReferences",
+          "ends",
+          "endedBy",
+          "composedOf",
+          "partOf",
+          "similarTo",
+          "panels",
+          "panelFor"
+        ],
+        "title": "SignDetail",
+        "type": "object"
+      },
+      "SignKind": {
+        "description": "What a sign category is for. Logic uses the kind, never the category letter.",
+        "enum": [
+          "danger",
+          "priority",
+          "prohibition",
+          "mandatory",
+          "stopping_parking",
+          "information",
+          "special_rules",
+          "zonal",
+          "supplementary_panel",
+          "panel_symbol",
+          "information_symbol",
+          "vehicle_sign",
+          "traffic_light",
+          "road_marking"
+        ],
+        "title": "SignKind",
+        "type": "string"
+      },
+      "SignLawLink": {
+        "properties": {
+          "link": {
+            "$ref": "#/components/schemas/LawLink"
+          },
+          "role": {
+            "$ref": "#/components/schemas/SignProvisionRole"
+          }
+        },
+        "required": [
+          "role",
+          "link"
+        ],
+        "title": "SignLawLink",
+        "type": "object"
+      },
+      "SignProvisionRole": {
+        "enum": [
+          "defines",
+          "cited",
+          "transitional"
+        ],
+        "title": "SignProvisionRole",
+        "type": "string"
+      },
+      "SignRef": {
+        "description": "A link to a sign page. ``name`` is None until the sign's name is written.",
+        "properties": {
+          "categorySlug": {
+            "title": "Categoryslug",
+            "type": "string"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "slug",
+          "categorySlug",
+          "name"
+        ],
+        "title": "SignRef",
+        "type": "object"
       }
     }
   },
@@ -846,7 +1296,7 @@
     },
     "/api/v1/pages": {
       "get": {
-        "description": "Every page, for the pre-render list and the sitemap.",
+        "description": "Every page, for the pre-render list and the sitemap: content, then road signs.",
         "operationId": "listPages",
         "responses": {
           "200": {
@@ -863,6 +1313,185 @@
         "summary": "List Pages",
         "tags": [
           "content"
+        ]
+      }
+    },
+    "/api/v1/signs": {
+      "get": {
+        "description": "Sign catalogue: the categories that have signs, in order.",
+        "operationId": "getSignCatalogue",
+        "parameters": [
+          {
+            "description": "Page language. Untranslated content is served in English (contentLang).",
+            "in": "query",
+            "name": "lang",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Language",
+              "description": "Page language. Untranslated content is served in English (contentLang)."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignCatalogue"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing or unknown lang"
+          }
+        },
+        "summary": "Get Sign Catalogue",
+        "tags": [
+          "signs"
+        ]
+      }
+    },
+    "/api/v1/signs/{category}": {
+      "get": {
+        "description": "One category (\"c\", \"traffic-light\"): its signs and the panels allowed under all of them.",
+        "operationId": "getSignCategory",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "category",
+            "required": true,
+            "schema": {
+              "title": "Category",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page language. Untranslated content is served in English (contentLang).",
+            "in": "query",
+            "name": "lang",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Language",
+              "description": "Page language. Untranslated content is served in English (contentLang)."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignCategoryDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing or unknown lang"
+          }
+        },
+        "summary": "Get Sign Category",
+        "tags": [
+          "signs"
+        ]
+      }
+    },
+    "/api/v1/signs/{category}/{sign}": {
+      "get": {
+        "description": "One sign: name, meaning, law links, related signs and panel rules.",
+        "operationId": "getSign",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "category",
+            "required": true,
+            "schema": {
+              "title": "Category",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "sign",
+            "required": true,
+            "schema": {
+              "title": "Sign",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page language. Untranslated content is served in English (contentLang).",
+            "in": "query",
+            "name": "lang",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Language",
+              "description": "Page language. Untranslated content is served in English (contentLang)."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing or unknown lang"
+          }
+        },
+        "summary": "Get Sign",
+        "tags": [
+          "signs"
         ]
       }
     }

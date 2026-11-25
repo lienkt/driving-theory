@@ -241,7 +241,7 @@ def test_pages_lists_every_page(api: TestClient) -> None:
         datetime.fromisoformat(page["updatedAt"])
 
 
-def test_openapi_lists_the_content_endpoints(api: TestClient) -> None:
+def test_openapi_lists_every_endpoint(api: TestClient) -> None:
     paths = get(api, "/openapi.json")["paths"]
     assert {
         path: next(iter(methods.values()))["operationId"]
@@ -253,4 +253,7 @@ def test_openapi_lists_the_content_endpoints(api: TestClient) -> None:
         "/api/v1/chapters/{chapter}/lessons/{lesson}": "getLesson",
         "/api/v1/chapters/{chapter}/quiz": "getQuiz",
         "/api/v1/pages": "listPages",
+        "/api/v1/signs": "getSignCatalogue",
+        "/api/v1/signs/{category}": "getSignCategory",
+        "/api/v1/signs/{category}/{sign}": "getSign",
     }

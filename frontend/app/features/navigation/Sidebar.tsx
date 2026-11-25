@@ -3,7 +3,7 @@ import { Link, useLocation, useParams } from "react-router";
 
 import type { Language } from "~/i18n/languages";
 import type { ChapterSummary } from "~/lib/api-types";
-import { chapterPath, lessonPath, normalizePath, quizPath } from "~/lib/paths";
+import { chapterPath, lessonPath, normalizePath, quizPath, signsPath } from "~/lib/paths";
 
 interface SidebarProps {
   lang: Language;
@@ -97,6 +97,11 @@ export function Sidebar({ lang, chapters, onNavigate }: SidebarProps) {
           </li>
         ))}
       </ol>
+      <div className="mt-2 border-t border-line pt-2">
+        <SidebarLink to={signsPath(lang)} current={current} onNavigate={onNavigate}>
+          {t("nav.signs")}
+        </SidebarLink>
+      </div>
     </nav>
   );
 }

@@ -1,11 +1,11 @@
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useParams } from "react-router";
+import { Link, useLocation } from "react-router";
 
 import { Logo } from "~/components/Logo";
 import type { Language } from "~/i18n/languages";
 import type { ChapterSummary } from "~/lib/api-types";
-import { homePath } from "~/lib/paths";
+import { homePath, normalizePath } from "~/lib/paths";
 
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { NavigationDrawer } from "./NavigationDrawer";
@@ -24,8 +24,7 @@ interface AppShellProps {
  */
 export function AppShell({ lang, chapters, children }: AppShellProps) {
   const { t } = useTranslation();
-  const { chapter } = useParams();
-  const isHome = chapter === undefined;
+  const isHome = normalizePath(useLocation().pathname) === homePath(lang);
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => {
     setMenuOpen(false);

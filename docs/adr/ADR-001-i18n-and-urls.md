@@ -15,6 +15,7 @@ The site is in English, French and Dutch. Most visitors land on one lesson from 
   - `/{lang}/{chapter}`: chapter overview
   - `/{lang}/{chapter}/{lesson}`: lesson
   - `/{lang}/{chapter}/quiz`: chapter quiz
+  - `/{lang}/signs`, `/{lang}/signs/{category}` and `/{lang}/signs/{category}/{sign}`: the road-sign catalogue, one category (`c`), one sign (`c43`). Added in Phase 8d (ADR-004), approved 2026-11-25. `signs` can't be a chapter slug.
 - `lang` is exactly `en`, `fr` or `nl`.
 - Chapter and lesson slugs are language-independent and stable. They are the same in every language.
 - `quiz` is reserved and can't be a lesson slug.

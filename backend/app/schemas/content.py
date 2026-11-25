@@ -122,6 +122,9 @@ class PageKind(StrEnum):
     CHAPTER = "chapter"
     LESSON = "lesson"
     QUIZ = "quiz"
+    SIGNS = "signs"  # the sign catalogue
+    SIGN_CATEGORY = "sign_category"
+    SIGN = "sign"
 
 
 class PageEntry(ApiModel):
@@ -130,6 +133,8 @@ class PageEntry(ApiModel):
     kind: PageKind
     chapter_slug: str | None = None
     lesson_slug: str | None = None
+    category_slug: str | None = None  # sign_category and sign pages
+    sign_slug: str | None = None  # sign pages
     available_langs: list[Language]
     updated_at: datetime
 

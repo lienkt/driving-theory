@@ -15,23 +15,44 @@ export const lessonPath = (lang: Language, chapter: string, lesson: string) =>
   `/${lang}/${chapter}/${lesson}`;
 export const quizPath = (lang: Language, chapter: string) => `/${lang}/${chapter}/${QUIZ_SEGMENT}`;
 
+// Road signs (Phase 8d). "signs" can't be a chapter slug: content/signs/ is the catalogue.
+export const SIGNS_SEGMENT = "signs";
+export const signsPath = (lang: Language) => `/${lang}/${SIGNS_SEGMENT}`;
+export const signCategoryPath = (lang: Language, category: string) =>
+  `/${lang}/${SIGNS_SEGMENT}/${category}`;
+export const signPath = (lang: Language, category: string, sign: string) =>
+  `/${lang}/${SIGNS_SEGMENT}/${category}/${sign}`;
+
 /** The URL of one page from GET /api/v1/pages, in one language. */
 export function pagePath(lang: Language, page: PageEntry): string {
-  const chapter = page.chapterSlug ?? "";
-  if (page.kind !== "home" && !chapter) {
-    throw new Error(`page of kind "${page.kind}" has no chapterSlug`);
-  }
   switch (page.kind) {
     case "home":
       return homePath(lang);
+    case "signs":
+      return signsPath(lang);
+    case "sign_category":
+      return signCategoryPath(lang, requireSlug(page, "categorySlug"));
+    case "sign":
+      return signPath(lang, requireSlug(page, "categorySlug"), requireSlug(page, "signSlug"));
+  }
+  const chapter = requireSlug(page, "chapterSlug");
+  switch (page.kind) {
     case "chapter":
       return chapterPath(lang, chapter);
     case "quiz":
       return quizPath(lang, chapter);
     case "lesson":
-      if (!page.lessonSlug) throw new Error(`lesson page in "${chapter}" has no lessonSlug`);
-      return lessonPath(lang, chapter, page.lessonSlug);
+      return lessonPath(lang, chapter, requireSlug(page, "lessonSlug"));
   }
+}
+
+function requireSlug(
+  page: PageEntry,
+  field: "chapterSlug" | "lessonSlug" | "categorySlug" | "signSlug",
+): string {
+  const slug = page[field];
+  if (!slug) throw new Error(`page of kind "${page.kind}" has no ${field}`);
+  return slug;
 }
 
 export const SITEMAP_PATH = "/sitemap.xml";

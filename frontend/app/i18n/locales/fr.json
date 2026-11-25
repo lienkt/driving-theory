@@ -9,7 +9,8 @@
     "chapters": "Chapitres",
     "overview": "Aperçu",
     "questions": "Questions",
-    "language": "Langue"
+    "language": "Langue",
+    "signs": "Signaux routiers"
   },
   "languageNames": {
     "en": "English",
@@ -36,7 +37,8 @@
     "step2Text": "Chaque leçon renvoie à l'article dont elle provient.",
     "step3Title": "Entraînez-vous avec les questions du chapitre",
     "step3Text": "Voyez tout de suite pourquoi une réponse est correcte.",
-    "chaptersHint": "Suivez-les dans l'ordre ou allez directement à celui qu'il vous faut."
+    "chaptersHint": "Suivez-les dans l'ordre ou allez directement à celui qu'il vous faut.",
+    "signsText": "Tous les signaux du nouveau Code de la voie publique, par catégorie, avec l'article qui les définit."
   },
   "chapter": {
     "number": "Chapitre {{number}}",
@@ -61,5 +63,45 @@
   "errors": {
     "notFound": "Page introuvable",
     "unexpected": "Une erreur s'est produite"
+  },
+  "signs": {
+    "metaDescription": "Tous les signaux routiers du Code de la voie publique belge, par catégorie, avec l'article qui les définit.",
+    "intro": "Les signaux tels que les énumère l'arrêté royal du 3 juin 2024 (le nouveau Code de la voie publique, en vigueur le 1er juin 2027). Les noms, les explications et les images sont encore en cours d'ajout.",
+    "signCount_one": "{{count}} signal",
+    "signCount_other": "{{count}} signaux",
+    "category": "Catégorie {{code}}",
+    "categoryMetaDescription": "{{name}} : tous les signaux de cette catégorie du Code de la voie publique belge, avec l'article qui les définit.",
+    "signsHeading": "Signaux",
+    "categoryPanels": "Panneaux additionnels autorisés sous tous les signaux de cette catégorie",
+    "signTitle": "Signal {{code}}",
+    "signMetaDescription": "{{code}} ({{category}}) dans le Code de la voie publique belge : l'article qui le définit et les signaux liés.",
+    "noName": "Le nom et l'explication de ce signal ne sont pas encore rédigés. En attendant, consultez le texte officiel ci-dessous.",
+    "ownCode": "Code propre à ce site : la loi ne donne pas de code à ce signal.",
+    "unnamed": "Nom pas encore rédigé",
+    "law": "Dans la loi",
+    "role": {
+      "defines": "Défini à",
+      "cited": "Également cité à",
+      "transitional": "Disposition transitoire"
+    },
+    "related": "Signaux liés",
+    "ends": "Met fin à",
+    "endedBy": "Prend fin avec",
+    "composedOf": "Composé de",
+    "partOf": "Fait partie de",
+    "similarTo": "À ne pas confondre avec",
+    "panels": "Panneaux additionnels autorisés sous ce signal",
+    "panelFor": "Peut être placé sous",
+    "wholeCategory": "tous les signaux de la catégorie {{code}}",
+    "effect": {
+      "distance": "distance",
+      "time_period": "période",
+      "vehicle_category": "catégorie de véhicules",
+      "exception": "exception",
+      "scope": "portée",
+      "priority_route": "tracé de la route prioritaire",
+      "label": "inscription",
+      "repetition": "rappel"
+    }
   }
 }

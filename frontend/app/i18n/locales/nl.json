@@ -9,7 +9,8 @@
     "chapters": "Hoofdstukken",
     "overview": "Overzicht",
     "questions": "Vragen",
-    "language": "Taal"
+    "language": "Taal",
+    "signs": "Verkeerstekens"
   },
   "languageNames": {
     "en": "English",
@@ -36,7 +37,8 @@
     "step2Text": "Elke les verwijst naar het artikel waarop ze gebaseerd is.",
     "step3Title": "Oefen met de vragen van het hoofdstuk",
     "step3Text": "Zie meteen waarom een antwoord juist is.",
-    "chaptersHint": "Volg ze in volgorde of ga meteen naar het hoofdstuk dat je nodig hebt."
+    "chaptersHint": "Volg ze in volgorde of ga meteen naar het hoofdstuk dat je nodig hebt.",
+    "signsText": "Alle verkeerstekens van de nieuwe Code van de openbare weg, per categorie, met het artikel dat ze vastlegt."
   },
   "chapter": {
     "number": "Hoofdstuk {{number}}",
@@ -61,5 +63,45 @@
   "errors": {
     "notFound": "Pagina niet gevonden",
     "unexpected": "Er is iets misgegaan"
+  },
+  "signs": {
+    "metaDescription": "Alle verkeerstekens van de Belgische Code van de openbare weg, per categorie, met het artikel dat ze vastlegt.",
+    "intro": "De verkeerstekens zoals het koninklijk besluit van 3 juni 2024 ze opsomt (de nieuwe Code van de openbare weg, van kracht op 1 juni 2027). Namen, uitleg en afbeeldingen worden nog toegevoegd.",
+    "signCount_one": "{{count}} verkeersteken",
+    "signCount_other": "{{count}} verkeerstekens",
+    "category": "Categorie {{code}}",
+    "categoryMetaDescription": "{{name}}: alle verkeerstekens van deze categorie in de Belgische Code van de openbare weg, met het artikel dat ze vastlegt.",
+    "signsHeading": "Verkeerstekens",
+    "categoryPanels": "Onderborden toegestaan onder alle verkeerstekens van deze categorie",
+    "signTitle": "Verkeersteken {{code}}",
+    "signMetaDescription": "{{code}} ({{category}}) in de Belgische Code van de openbare weg: het artikel dat het vastlegt en de verwante verkeerstekens.",
+    "noName": "De naam en de uitleg van dit verkeersteken zijn nog niet geschreven. Raadpleeg intussen de officiële tekst hieronder.",
+    "ownCode": "Eigen code van deze site: de wet geeft dit verkeersteken geen code.",
+    "unnamed": "Naam nog niet geschreven",
+    "law": "In de wet",
+    "role": {
+      "defines": "Vastgelegd in",
+      "cited": "Ook vermeld in",
+      "transitional": "Overgangsbepaling"
+    },
+    "related": "Verwante verkeerstekens",
+    "ends": "Beëindigt",
+    "endedBy": "Beëindigd door",
+    "composedOf": "Samengesteld uit",
+    "partOf": "Deel van",
+    "similarTo": "Niet te verwarren met",
+    "panels": "Onderborden toegestaan onder dit verkeersteken",
+    "panelFor": "Kan geplaatst worden onder",
+    "wholeCategory": "alle verkeerstekens van categorie {{code}}",
+    "effect": {
+      "distance": "afstand",
+      "time_period": "tijdvak",
+      "vehicle_category": "voertuigcategorie",
+      "exception": "uitzondering",
+      "scope": "toepassingsgebied",
+      "priority_route": "verloop van de voorrangsweg",
+      "label": "opschrift",
+      "repetition": "herhaling"
+    }
   }
 }

@@ -2,7 +2,7 @@
 
 What this app is and how it is built. This is the source of truth for scope, architecture and data model. Coding rules and what needs approval: [SPEC_BOUNDARIES.md](SPEC_BOUNDARIES.md). Decisions with their reasons: [docs/adr/](docs/adr/).
 
-Last updated: 2026-11-25 (Phase 8b: lessons and questions cite provisions of the 2024 code; `law_reference` removed).
+Last updated: 2026-11-25 (Phase 8d: road-sign pages under `/{lang}/signs/`).
 
 ## 1. Problem statement
 
@@ -134,9 +134,17 @@ The URL scheme is permanent once published.
 | `/{lang}/{chapter}` | Chapter overview | yes | yes |
 | `/{lang}/{chapter}/{lesson}` | Lesson | yes | yes, unless it is an English fallback |
 | `/{lang}/{chapter}/quiz` | Chapter quiz | yes | yes, unless it is an English fallback |
+| `/{lang}/signs` | Sign catalogue: the categories that have signs (Phase 8d) | yes | yes, unless it is an English fallback |
+| `/{lang}/signs/{category}` | One sign category, such as `/fr/signs/c` | yes | yes, unless it is an English fallback |
+| `/{lang}/signs/{category}/{sign}` | One sign, such as `/fr/signs/c/c43` or `/nl/signs/m/m33-p-2` | yes | yes, unless it is an English fallback |
 | `/sitemap.xml` | Sitemap (resource route) | yes | — |
 
-`lang` is one of `en`, `fr`, `nl`. Slugs are the same in every language. `quiz` is reserved and cannot be a lesson slug.
+`lang` is one of `en`, `fr`, `nl`. Slugs are the same in every language. `quiz` is reserved and cannot be a lesson slug; `signs` cannot be a chapter slug, because `content/signs/` is the sign catalogue.
+
+**Sign URLs (approved 2026-11-25, Phase 8d):**
+- A category's slug is its code in lower case (`c`, `m`, later `traffic-light`). A sign's slug comes from its code (`c43`, `m33-p-2`).
+- Only the signs of the federal act in force (no region, not replaced) have pages. Every sign of that act gets a page, even before its name is written; such a page shows the code, its category and its law links.
+- A sign without a name holds nothing to translate but its category name, so its page counts as translated wherever the category is.
 
 ### Visual design ("design B", owner-approved 2026-11-25)
 
@@ -198,14 +206,17 @@ Implemented in Phase 3. The exact shapes are in the OpenAPI schema (`/api/v1/doc
 | `/api/v1/chapters/{chapter}?lang=` | `getChapter` | Chapter overview: title, optional description, lessons, `questionCount` |
 | `/api/v1/chapters/{chapter}/lessons/{lesson}?lang=` | `getLesson` | Lesson: `bodyMd`, `metaDescription`, regions, chapter, law links, `contentLang`, `availableLangs` |
 | `/api/v1/chapters/{chapter}/quiz?lang=` | `getQuiz` | Questions with options, `correctOptionKey`, explanation, related lesson, law link, `isSeriousFault`, regions |
-| `/api/v1/pages` | `listPages` | Every page (`kind`: home, chapter, lesson, quiz; slugs; `availableLangs`; `updatedAt`), for the pre-render list and the sitemap |
+| `/api/v1/signs?lang=` | `getSignCatalogue` | Sign categories that have signs: code, name, `signCount` |
+| `/api/v1/signs/{category}?lang=` | `getSignCategory` | One category: name, description, its signs (code, slug, name or null), the panels allowed under all of them |
+| `/api/v1/signs/{category}/{sign}?lang=` | `getSign` | One sign: name and meaning (null until written), category, law links by role, related signs (ends, ended by, made of, part of, similar to), panel rules |
+| `/api/v1/pages` | `listPages` | Every page (`kind`: home, chapter, lesson, quiz, signs, sign_category, sign; slugs; `availableLangs`; `updatedAt`), for the pre-render list and the sitemap |
 | `/api/v1/health` | `getHealth` | ok |
 
 **Rules:**
 - `lang` is required: a missing or unknown value is a 422.
 - **Fallback:** an untranslated lesson or chapter is served in English, and `contentLang` says so. A quiz is in `lang` only if every question has that translation; otherwise the whole quiz is in English.
 - **Law links:** `url` is the French text on `fr` and `en` pages and the Dutch text on `nl` pages. This uses the page language, even when the lesson itself falls back to English. `urlLang` lets the frontend show its own note when the link's language differs from the page language.
-- **404s:** an unknown chapter or lesson. A chapter without questions has no quiz, so `/quiz` returns 404 and `/pages` doesn't list it.
+- **404s:** an unknown chapter or lesson. A chapter without questions has no quiz, so `/quiz` returns 404 and `/pages` doesn't list it. A sign category without signs has no page either, and a sign asked for under another category than its own is a 404.
 
 ### Module layout
 

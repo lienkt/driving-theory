@@ -34,6 +34,26 @@
 
 - kind: yours
   area: Content
+  title: The footer still cites the 1975 decree
+  body:
+    - >-
+      `footer.source` says the lessons are written from the Royal Decree of 1 December 1975. Since
+      D8 and Phase 8b they cite the decree of 3 June 2024. New wording in en, fr and nl?
+
+- kind: yours
+  area: Content
+  title: Sign names, explanations and pictures
+  body:
+    - >-
+      All 266 sign pages (Phase 8d) show only the code, the category, the law links and the
+      relations. Names in FR and NL come from the Moniteur belge (D9); EN names and explanations are
+      ours; pictures must be our own SVGs or Wikimedia Commons files with source and licence (D7).
+    - >-
+      Not built yet: how sign images get into the static build, lessons that list the signs they
+      teach (`lesson_sign`), and 1975 equivalents.
+
+- kind: yours
+  area: Content
   title: Regional codes in v1 (open question 12)
   body:
     - >-
@@ -103,7 +123,8 @@
     - >-
       Menu labels, the home page (heading, intro, three steps), the chapter page, the footer, the
       fallback notice and the quiz link are my own translations, in
-      `frontend/app/i18n/locales/`. Design B added about 20 new strings.
+      `frontend/app/i18n/locales/`. Design B added about 20 new strings, and the sign pages
+      (Phase 8d) about 40 more under `signs.*`, including the panel effects.
 
 - kind: yours
   area: Content

@@ -4,6 +4,7 @@
   - Phase 8a, migration `10ad45fe0a4d`: the schema;
   - Phase 8c: the importer and content;
   - Phase 8b, migration `f67ace53f043`: lessons and questions cite provisions, and `law_reference` is gone. The owner approved the provision mapping of the 7 existing lessons, and dropping their 8 old law references.
+  - Phase 8d: road-sign pages under `/{lang}/signs/`.
 - Related: CONTEXT.md decisions D7, D8 and D9 and open questions 2 and 4; ADR-002 (content as files)
 
 ## Context
@@ -152,7 +153,10 @@ Each phase is approved separately.
   - `content/law-references.yaml` is gone. Lessons cite `provisions: [code-2024:art-10]` and questions cite `provision:`.
   - The API's `LawLink` now carries the provision's `heading`. The client was regenerated.
 - **8c.** Importer for `content/law/` and `content/signs/`. Import the 2024 outline and the sign codes, checked against the Moniteur belge.
-- **8d.** Sign catalogue pages. These are new URLs, so they need approval of the URL scheme.
+- **8d.** Sign catalogue pages. These are new URLs, so they need approval of the URL scheme. Done on 2026-11-25:
+  - The owner chose `/{lang}/signs/{category}/{sign}` (category in the URL, a page per category) and pages for all signs at once, even those with only a code so far.
+  - Three endpoints: `getSignCatalogue`, `getSignCategory`, `getSign`. `/pages` gains the kinds `signs`, `sign_category` and `sign`.
+  - Not in 8d: sign images (no `sign_asset` is imported yet, and how images get into the build is undecided), lessons that teach a sign (`lesson_sign` has no content format yet), and 1975 equivalents (the 1975 decree isn't imported).
 
 ## Alternatives considered
 

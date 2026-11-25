@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.db.session import get_session
 from app.models import Language
 from app.repositories.content import ContentRepository
+from app.repositories.signs import SignRepository
 from app.schemas.content import (
     ChapterDetail,
     ChapterListResponse,
@@ -17,6 +18,7 @@ from app.schemas.content import (
 )
 from app.schemas.error import ErrorResponse
 from app.services.content import ContentService
+from app.services.signs import SignService
 
 router = APIRouter(tags=["content"])
 
@@ -66,6 +68,9 @@ def get_quiz(chapter: str, lang: Lang, service: Service) -> QuizResponse:
 
 
 @router.get("/pages", operation_id="listPages")
-def list_pages(service: Service) -> PagesResponse:
-    """Every page, for the pre-render list and the sitemap."""
-    return service.list_pages()
+def list_pages(
+    service: Service, session: Annotated[Session, Depends(get_session)]
+) -> PagesResponse:
+    """Every page, for the pre-render list and the sitemap: content, then road signs."""
+    content = service.list_pages().pages
+    return PagesResponse(pages=[*content, *SignService(SignRepository(session)).pages()])

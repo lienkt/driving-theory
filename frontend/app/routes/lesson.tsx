@@ -2,6 +2,8 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { FallbackNotice } from "~/components/FallbackNotice";
+import { LawLinkList } from "~/components/LawLinkList";
+import { MarkdownBody } from "~/components/MarkdownBody";
 import { getI18n } from "~/i18n";
 import { createApiClient } from "~/lib/api";
 import { pageTitle, requireLanguage, unwrap } from "~/lib/loaders";
@@ -56,59 +58,15 @@ export default function LessonPage({ loaderData }: Route.ComponentProps) {
           {lesson.title}
         </h1>
       </header>
-      <div className="flex flex-col gap-4 text-base leading-7 text-ink-soft">
-        {lesson.bodyMd.split(/\n\s*\n/).map((block, index) => {
-          const heading = /^##\s+(.+)$/.exec(block);
-          if (heading) {
-            return (
-              <h2
-                key={index}
-                className="font-display text-2xl leading-tight font-extrabold text-ink"
-              >
-                {heading[1]}
-              </h2>
-            );
-          }
-          return <p key={index}>{renderInlineMarkdown(block.replaceAll("\n", " "))}</p>;
-        })}
-      </div>
+      <MarkdownBody markdown={lesson.bodyMd} />
       {lesson.lawReferences.length > 0 && (
         <section aria-labelledby="law-references" className="border-t border-line pt-5">
           <h2 id="law-references" className="mb-3 font-display text-xl font-extrabold">
             {getI18n(lang).t("home.step2Title")}
           </h2>
-          <ul className="flex flex-col gap-2">
-            {lesson.lawReferences.map((reference) => (
-              <li key={reference.key} className="flex flex-col">
-                <a
-                  href={reference.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  hrefLang={reference.urlLang}
-                  className="font-medium text-sign-blue underline underline-offset-4"
-                >
-                  {reference.heading
-                    ? `${reference.article} – ${reference.heading}`
-                    : reference.article}
-                </a>
-                <span className="text-sm text-muted">{reference.act}</span>
-              </li>
-            ))}
-          </ul>
+          <LawLinkList links={lesson.lawReferences} />
         </section>
       )}
     </article>
   );
-}
-
-function renderInlineMarkdown(text: string) {
-  return text
-    .split(/(\*\*[^*]+\*\*)/g)
-    .map((part, index) =>
-      part.startsWith("**") && part.endsWith("**") ? (
-        <strong key={index}>{part.slice(2, -2)}</strong>
-      ) : (
-        part
-      ),
-    );
 }

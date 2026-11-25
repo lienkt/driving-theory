@@ -12,7 +12,7 @@ import en from "~/i18n/locales/en.json";
 import fr from "~/i18n/locales/fr.json";
 import nl from "~/i18n/locales/nl.json";
 import { createApiClient } from "~/lib/api";
-import type { ChapterSummary, PageEntry } from "~/lib/api-types";
+import type { ChapterSummary, PageEntry, SignCategoryDetail } from "~/lib/api-types";
 import { pagePath } from "~/lib/paths";
 import { alternateUrls, canonicalUrl, isFallback } from "~/lib/seo";
 import { DEFAULT_SITE_URL } from "~/lib/site-url";
@@ -30,10 +30,20 @@ if (pagesResult.data === undefined) throw new Error(`GET ${API_URL}/api/v1/pages
 const pages = pagesResult.data.pages;
 
 const sidebars = new Map<Language, ChapterSummary[]>();
+// Sign categories by language and slug: their names and their signs' names.
+const signCategories = new Map<string, SignCategoryDetail>();
 for (const lang of LANGUAGES) {
   const result = await api.GET("/api/v1/chapters", { params: { query: { lang } } });
   if (result.data === undefined) throw new Error(`GET /api/v1/chapters?lang=${lang} failed`);
   sidebars.set(lang, result.data.chapters);
+  for (const page of pages.filter((p) => p.kind === "sign_category")) {
+    const category = page.categorySlug ?? "";
+    const detail = await api.GET("/api/v1/signs/{category}", {
+      params: { path: { category }, query: { lang } },
+    });
+    if (detail.data === undefined) throw new Error(`GET /api/v1/signs/${category} failed`);
+    signCategories.set(`${lang}:${category}`, detail.data);
+  }
 }
 
 /** The <h1> each page must show, from the API (or the UI strings for home). */
@@ -48,6 +58,16 @@ function expectedHeading(lang: Language, page: PageEntry): string | null {
       return chapter?.lessons.find((l) => l.slug === page.lessonSlug)?.title ?? null;
     case "quiz":
       return null; // Phase 6 decides the quiz heading; only "not empty" is checked.
+    case "signs":
+      return UI[lang].nav.signs;
+    case "sign_category":
+      return signCategories.get(`${lang}:${page.categorySlug ?? ""}`)?.name ?? null;
+    case "sign": {
+      const category = signCategories.get(`${lang}:${page.categorySlug ?? ""}`);
+      const sign = category?.signs.find((s) => s.slug === page.signSlug);
+      if (!sign) return null;
+      return sign.name ?? UI[lang].signs.signTitle.replace("{{code}}", sign.code);
+    }
   }
 }
 

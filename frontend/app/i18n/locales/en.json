@@ -9,7 +9,8 @@
     "chapters": "Chapters",
     "overview": "Overview",
     "questions": "Questions",
-    "language": "Language"
+    "language": "Language",
+    "signs": "Road signs"
   },
   "languageNames": {
     "en": "English",
@@ -36,7 +37,8 @@
     "step2Text": "Every lesson links to the article it comes from.",
     "step3Title": "Practise the chapter questions",
     "step3Text": "See right away why an answer is right.",
-    "chaptersHint": "Follow them in order, or go straight to the one you need."
+    "chaptersHint": "Follow them in order, or go straight to the one you need.",
+    "signsText": "Every sign of the new Highway Code, by category, with the article that defines it."
   },
   "chapter": {
     "number": "Chapter {{number}}",
@@ -61,5 +63,45 @@
   "errors": {
     "notFound": "Page not found",
     "unexpected": "Something went wrong"
+  },
+  "signs": {
+    "metaDescription": "Every road sign of the Belgian Highway Code, by category, linked to the article that defines it.",
+    "intro": "Signs as the Royal Decree of 3 June 2024 lists them (the new Highway Code, in force from 1 June 2027). Names, explanations and pictures are still being added.",
+    "signCount_one": "{{count}} sign",
+    "signCount_other": "{{count}} signs",
+    "category": "Category {{code}}",
+    "categoryMetaDescription": "{{name}}: every sign of this category in the Belgian Highway Code, with the article that defines it.",
+    "signsHeading": "Signs",
+    "categoryPanels": "Supplementary panels allowed under every sign of this category",
+    "signTitle": "Sign {{code}}",
+    "signMetaDescription": "{{code}} ({{category}}) in the Belgian Highway Code: the article that defines it and the related signs.",
+    "noName": "The name and explanation of this sign haven't been written yet. Until then, see the official text below.",
+    "ownCode": "Our own code: the law gives this signal no code.",
+    "unnamed": "Name not written yet",
+    "law": "In the law",
+    "role": {
+      "defines": "Defined in",
+      "cited": "Also mentioned in",
+      "transitional": "Transitional rule"
+    },
+    "related": "Related signs",
+    "ends": "Ends",
+    "endedBy": "Ended by",
+    "composedOf": "Made of",
+    "partOf": "Part of",
+    "similarTo": "Easily confused with",
+    "panels": "Supplementary panels allowed under this sign",
+    "panelFor": "Can go under",
+    "wholeCategory": "every sign of category {{code}}",
+    "effect": {
+      "distance": "distance",
+      "time_period": "time period",
+      "vehicle_category": "vehicle category",
+      "exception": "exception",
+      "scope": "scope",
+      "priority_route": "course of the priority road",
+      "label": "label",
+      "repetition": "repetition"
+    }
   }
 }
