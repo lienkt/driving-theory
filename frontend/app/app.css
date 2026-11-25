@@ -1,1 +1,119 @@
 @import "tailwindcss";
+
+/*
+ * Design B: Belgian road signs. Sign blue (information and mandatory signs) is the brand
+ * colour, sign red marks a wrong answer, asphalt grey carries the lane-marking stripe.
+ * Overpass (an open-source take on highway-sign lettering) for headings, Inter for text;
+ * until their files are in public/fonts/, the system fonts below are used.
+ */
+@theme {
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-display:
+    "Overpass", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial,
+    sans-serif;
+
+  --color-sign-blue: #0a4fa3;
+  --color-sign-blue-dark: #083b7a;
+  --color-sign-blue-tint: #e7eef8;
+  --color-sign-blue-line: #b9cbe6;
+  --color-sign-red: #c41e3a;
+  --color-asphalt: #2a3036;
+  --color-ink: #1c2126;
+  --color-ink-soft: #3d454d;
+  --color-muted: #5b636b;
+  --color-ground: #f4f5f2;
+  --color-line: #daddd6;
+  --color-line-strong: #c9cdc5;
+  --color-chip: #eceee9;
+  --color-note: #fff4d6;
+  --color-note-ink: #7a4f00;
+}
+
+/* The white dashed centre line on asphalt under the header. */
+@utility lane-stripe {
+  height: 8px;
+  background:
+    repeating-linear-gradient(90deg, #fff 0 26px, transparent 26px 52px) center / 100% 2px no-repeat,
+    var(--color-asphalt);
+}
+
+/* A number on a blue square with a white inner border, like an information sign. */
+@utility sign-tile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: var(--color-sign-blue);
+  box-shadow:
+    inset 0 0 0 3px var(--color-sign-blue),
+    inset 0 0 0 4.5px #fff;
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/*
+ * Sidebar chapters: the number comes from a CSS counter, so <summary> holds only the
+ * chapter title (the accessible name stays clean).
+ */
+.chapter-list {
+  counter-reset: chapter;
+}
+.chapter-list > li {
+  counter-increment: chapter;
+}
+.chapter-summary {
+  list-style: none;
+}
+.chapter-summary::-webkit-details-marker {
+  display: none;
+}
+.chapter-summary::before {
+  content: counter(chapter);
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 0.3rem;
+  background: var(--color-sign-blue-tint);
+  color: var(--color-sign-blue);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+details[open] > .chapter-summary::before {
+  background: var(--color-sign-blue);
+  color: #fff;
+}
+.chapter-summary::after {
+  content: "";
+  margin-left: auto;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid var(--color-muted);
+  border-bottom: 2px solid var(--color-muted);
+  transform: rotate(-45deg);
+  transition: transform 0.12s;
+}
+details[open] > .chapter-summary::after {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-summary::after {
+    transition: none;
+  }
+}

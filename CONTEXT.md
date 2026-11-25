@@ -136,6 +136,14 @@ The URL scheme is permanent once published.
 
 `lang` is one of `en`, `fr`, `nl`. Slugs are the same in every language. `quiz` is reserved and cannot be a lesson slug.
 
+### Visual design ("design B", owner-approved 2026-11-25)
+
+- **Look:** taken from Belgian road signs. Sign blue `#0a4fa3` is the brand colour (links, buttons, number tiles). Sign red `#c41e3a` is kept for wrong answers. An asphalt stripe with a white dashed centre line runs under the header. Ground `#f4f5f2` with white cards.
+- **Type:** Overpass for headings (an open-source take on highway-sign lettering), Inter for text. The fonts must be self-hosted, never loaded from Google Fonts, so visitors' browsers don't contact Google. Until the font files are in `frontend/public/fonts/`, the system fonts are used.
+- **Where it lives:** the tokens and the `lane-stripe`/`sign-tile` utilities are in `frontend/app/app.css` (Tailwind `@theme`). Use the token classes (`bg-sign-blue`, `text-muted`, `font-display` …), not raw colours.
+- **Mockup:** home, lesson, quiz and quiz-on-a-phone screens are in the owner's design canvas. Phases 5 and 6 follow it for the lesson and quiz pages.
+- **Home:** the `<h1>` is `home.heading`, and the page has no sidebar on wide screens because it lists the chapters itself.
+
 ### SEO rules
 
 - Every page has `<html lang>`, a `<title>`, a meta description, a canonical URL and hreflang alternates (`en`, `fr`, `nl`, `x-default` → `en`).

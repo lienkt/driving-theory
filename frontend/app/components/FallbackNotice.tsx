@@ -7,10 +7,7 @@ export function FallbackNotice({ lang, contentLang }: { lang: Language; contentL
   const { t } = useTranslation();
   if (lang === contentLang) return null;
   return (
-    <p
-      role="note"
-      className="mb-4 rounded border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900"
-    >
+    <p role="note" className="mb-5 rounded-xl bg-note px-4 py-3 text-sm font-medium text-note-ink">
       {t("fallback.notice")}
     </p>
   );

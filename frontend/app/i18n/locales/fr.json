@@ -21,12 +21,33 @@
     "metaDescription": "Leçons et questions d'entraînement gratuites pour l'examen théorique belge du permis B, avec des liens vers le texte officiel de la loi.",
     "intro": "Leçons et questions d'entraînement gratuites pour l'examen théorique belge du permis B. Choisissez un chapitre pour commencer.",
     "chapterLessons_one": "{{count}} leçon",
-    "chapterLessons_other": "{{count}} leçons"
+    "chapterLessons_other": "{{count}} leçons",
+    "chapterQuestions_one": "{{count}} question",
+    "chapterQuestions_other": "{{count}} questions",
+    "eyebrow": "Permis B · examen théorique",
+    "heading": "Maîtrisez le code de la route avant de prendre le volant.",
+    "chapterCount_one": "{{count}} chapitre",
+    "chapterCount_other": "{{count}} chapitres",
+    "lawLinked": "Avec des liens vers le texte officiel de la loi",
+    "howTitle": "Comment ça marche",
+    "step1Title": "Lisez une courte leçon",
+    "step1Text": "Une règle à la fois, dans votre langue.",
+    "step2Title": "Vérifiez le texte officiel",
+    "step2Text": "Chaque leçon renvoie à l'article dont elle provient.",
+    "step3Title": "Entraînez-vous avec les questions du chapitre",
+    "step3Text": "Voyez tout de suite pourquoi une réponse est correcte.",
+    "chaptersHint": "Suivez-les dans l'ordre ou allez directement à celui qu'il vous faut."
   },
   "chapter": {
+    "number": "Chapitre {{number}}",
     "lessons": "Leçons",
     "noLessons": "Pas encore de leçons.",
-    "quizLink": "S'entraîner avec les questions du chapitre ({{count}})"
+    "quizLink": "S'entraîner avec les questions du chapitre ({{count}})",
+    "quizHint": "Une question à la fois, avec l'explication et l'article dont elle provient."
+  },
+  "footer": {
+    "source": "Les leçons sont rédigées à partir de l'arrêté royal du 1er décembre 1975 (code de la route).",
+    "independent": "Site indépendant, sans lien avec les autorités belges."
   },
   "fallback": {
     "notice": "Cette page n'est pas encore traduite ; elle est affichée en anglais."

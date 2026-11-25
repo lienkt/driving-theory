@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router";
 
+import { Logo } from "~/components/Logo";
 import { getI18n } from "~/i18n";
 import { DEFAULT_LANGUAGE, LANGUAGES } from "~/i18n/languages";
 import { pickLanguage } from "~/lib/browser-language";
@@ -30,21 +31,35 @@ export default function RootRedirect() {
   }, [navigate]);
 
   return (
-    <main className="mx-auto max-w-md p-6">
-      <h1 className="text-2xl font-semibold">{getI18n(DEFAULT_LANGUAGE).t("app.name")}</h1>
-      <ul className="mt-6 space-y-3">
-        {LANGUAGES.map((lang) => {
-          const { t } = getI18n(lang);
-          return (
-            <li key={lang} lang={lang}>
-              <a href={homePath(lang)} hrefLang={lang} className="text-teal-800 underline">
-                {t(`languageNames.${lang}`)}
-              </a>
-              <span className="ml-2 text-sm text-gray-600">{t("redirect.choose")}</span>
-            </li>
-          );
-        })}
-      </ul>
-    </main>
+    <div className="flex min-h-screen flex-col">
+      <div aria-hidden="true" className="lane-stripe" />
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 px-4 py-10">
+        <div className="flex items-center gap-3">
+          <Logo size={44} />
+          <h1 className="font-display text-2xl font-extrabold tracking-tight">
+            {getI18n(DEFAULT_LANGUAGE).t("app.name")}
+          </h1>
+        </div>
+        <ul className="flex flex-col gap-3">
+          {LANGUAGES.map((lang) => {
+            const { t } = getI18n(lang);
+            return (
+              <li key={lang} lang={lang}>
+                <a
+                  href={homePath(lang)}
+                  hrefLang={lang}
+                  className="flex min-h-14 items-center justify-between gap-4 rounded-xl border border-line bg-white px-5 py-3 text-ink no-underline transition-colors hover:border-sign-blue"
+                >
+                  <span className="font-display text-lg font-bold">
+                    {t(`languageNames.${lang}`)}
+                  </span>
+                  <span className="text-sm text-muted">{t("redirect.choose")}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </main>
+    </div>
   );
 }

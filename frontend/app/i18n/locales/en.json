@@ -21,12 +21,33 @@
     "metaDescription": "Free lessons and practice questions for the Belgian category B driving theory exam, linked to the official law text.",
     "intro": "Free lessons and practice questions for the Belgian category B theory exam. Choose a chapter to start.",
     "chapterLessons_one": "{{count}} lesson",
-    "chapterLessons_other": "{{count}} lessons"
+    "chapterLessons_other": "{{count}} lessons",
+    "chapterQuestions_one": "{{count}} question",
+    "chapterQuestions_other": "{{count}} questions",
+    "eyebrow": "Category B · theory exam",
+    "heading": "Know the Highway Code before you take the wheel.",
+    "chapterCount_one": "{{count}} chapter",
+    "chapterCount_other": "{{count}} chapters",
+    "lawLinked": "Linked to the official law text",
+    "howTitle": "How it works",
+    "step1Title": "Read a short lesson",
+    "step1Text": "One rule at a time, in your language.",
+    "step2Title": "Check the official text",
+    "step2Text": "Every lesson links to the article it comes from.",
+    "step3Title": "Practise the chapter questions",
+    "step3Text": "See right away why an answer is right.",
+    "chaptersHint": "Follow them in order, or go straight to the one you need."
   },
   "chapter": {
+    "number": "Chapter {{number}}",
     "lessons": "Lessons",
     "noLessons": "No lessons yet.",
-    "quizLink": "Practise with the chapter questions ({{count}})"
+    "quizLink": "Practise with the chapter questions ({{count}})",
+    "quizHint": "One question at a time, with the explanation and the article it comes from."
+  },
+  "footer": {
+    "source": "Lessons are written from the Royal Decree of 1 December 1975 (the Highway Code).",
+    "independent": "Independent site, not affiliated with the Belgian authorities."
   },
   "fallback": {
     "notice": "This page isn't translated yet, so it is shown in English."

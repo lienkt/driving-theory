@@ -36,6 +36,9 @@ describe("chapter overview (T4.7)", () => {
     renderChapter(speed); // contentLang "en" on a French page
 
     expect(await screen.findByRole("heading", { level: 1, name: "Speed" })).toBeInTheDocument();
+    expect(
+      screen.getByText(fr.chapter.number.replace("{{number}}", String(speed.position))),
+    ).toBeInTheDocument();
     expect(screen.getByRole("note")).toHaveTextContent(fr.fallback.notice);
     expect(screen.getByRole("link", { name: "Limits" })).toHaveAttribute(
       "href",

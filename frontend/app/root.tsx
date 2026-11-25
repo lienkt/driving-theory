@@ -31,7 +31,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body className="min-h-screen bg-white text-gray-900 antialiased">
+      <body className="min-h-screen bg-ground font-sans text-ink antialiased">
         <I18nextProvider i18n={getI18n(lang)}>{children}</I18nextProvider>
         <ScrollRestoration />
         <Scripts />
@@ -47,15 +47,15 @@ export default function App() {
 /** Shown by the SPA fallback page until the client router takes over. */
 export function HydrateFallback() {
   const { t } = useTranslation();
-  return <p className="p-6">{t("common.loading")}</p>;
+  return <p className="p-6 text-muted">{t("common.loading")}</p>;
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   const { t } = useTranslation();
   const notFound = isRouteErrorResponse(error) && error.status === 404;
   return (
-    <main className="mx-auto max-w-2xl p-6">
-      <h1 className="text-2xl font-semibold">
+    <main className="mx-auto max-w-2xl px-4 py-16">
+      <h1 className="font-display text-3xl font-extrabold tracking-tight">
         {notFound ? t("errors.notFound") : t("errors.unexpected")}
       </h1>
     </main>

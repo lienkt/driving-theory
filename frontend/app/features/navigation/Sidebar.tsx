@@ -30,8 +30,10 @@ function SidebarLink({ to, current, onNavigate, children }: SidebarLinkProps) {
       to={to}
       aria-current={active ? "page" : undefined}
       onClick={onNavigate}
-      className={`block rounded px-3 py-1.5 text-sm ${
-        active ? "bg-teal-50 font-medium text-teal-800" : "text-gray-700 hover:bg-gray-100"
+      className={`flex min-h-10 items-center rounded-lg px-2.5 py-1.5 text-[0.9375rem] no-underline ${
+        active
+          ? "bg-sign-blue-tint font-semibold text-sign-blue"
+          : "text-ink-soft hover:bg-ground hover:text-ink"
       }`}
     >
       {children}
@@ -41,7 +43,8 @@ function SidebarLink({ to, current, onNavigate, children }: SidebarLinkProps) {
 
 /**
  * Chapters in their fixed order, each collapsible (native <details>, so it works
- * before hydration and without JavaScript). The current chapter starts open.
+ * before hydration and without JavaScript). The current chapter starts open. The
+ * numbers come from a CSS counter (app.css), so each <summary> is the title alone.
  */
 export function Sidebar({ lang, chapters, onNavigate }: SidebarProps) {
   const { t } = useTranslation();
@@ -50,14 +53,14 @@ export function Sidebar({ lang, chapters, onNavigate }: SidebarProps) {
 
   return (
     <nav aria-label={t("nav.chapters")}>
-      <ol className="space-y-1">
+      <ol className="chapter-list space-y-0.5">
         {chapters.map((chapter) => (
           <li key={chapter.slug}>
             <details open={chapter.slug === currentChapter}>
-              <summary className="cursor-pointer rounded px-3 py-2 font-medium text-gray-900 hover:bg-gray-100">
+              <summary className="chapter-summary flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 leading-snug font-medium text-ink hover:bg-ground">
                 {chapter.title}
               </summary>
-              <ul className="mt-1 ml-3 space-y-0.5 border-l border-gray-200 pl-2">
+              <ul className="mt-0.5 mb-2 ml-5 space-y-0.5 border-l-2 border-dashed border-line-strong pl-3">
                 <li>
                   <SidebarLink
                     to={chapterPath(lang, chapter.slug)}

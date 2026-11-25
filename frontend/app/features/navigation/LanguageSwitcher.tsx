@@ -10,8 +10,8 @@ export function LanguageSwitcher({ lang }: { lang: Language }) {
   const { pathname } = useLocation();
 
   return (
-    <nav aria-label={t("nav.language")}>
-      <ul className="flex gap-1">
+    <nav aria-label={t("nav.language")} className="flex-none">
+      <ul className="flex gap-0.5 rounded-xl bg-chip p-[3px]">
         {LANGUAGES.map((code) => {
           const current = code === lang;
           return (
@@ -22,8 +22,8 @@ export function LanguageSwitcher({ lang }: { lang: Language }) {
                 lang={code}
                 aria-label={t(`languageNames.${code}`)}
                 aria-current={current ? "true" : undefined}
-                className={`rounded px-2 py-1 text-sm font-medium uppercase ${
-                  current ? "bg-teal-700 text-white" : "text-gray-700 hover:bg-gray-100"
+                className={`flex h-[38px] min-w-[38px] items-center justify-center rounded-lg px-2 font-display text-sm font-bold uppercase no-underline sm:min-w-11 ${
+                  current ? "bg-sign-blue text-white" : "text-ink-soft hover:bg-white"
                 }`}
               >
                 {code}

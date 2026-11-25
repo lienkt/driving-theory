@@ -21,12 +21,33 @@
     "metaDescription": "Gratis lessen en oefenvragen voor het Belgische theorie-examen rijbewijs B, met links naar de officiële wettekst.",
     "intro": "Gratis lessen en oefenvragen voor het Belgische theorie-examen rijbewijs B. Kies een hoofdstuk om te beginnen.",
     "chapterLessons_one": "{{count}} les",
-    "chapterLessons_other": "{{count}} lessen"
+    "chapterLessons_other": "{{count}} lessen",
+    "chapterQuestions_one": "{{count}} vraag",
+    "chapterQuestions_other": "{{count}} vragen",
+    "eyebrow": "Rijbewijs B · theorie-examen",
+    "heading": "Ken de wegcode voordat je achter het stuur kruipt.",
+    "chapterCount_one": "{{count}} hoofdstuk",
+    "chapterCount_other": "{{count}} hoofdstukken",
+    "lawLinked": "Met links naar de officiële wettekst",
+    "howTitle": "Zo werkt het",
+    "step1Title": "Lees een korte les",
+    "step1Text": "Eén regel tegelijk, in je eigen taal.",
+    "step2Title": "Controleer de officiële tekst",
+    "step2Text": "Elke les verwijst naar het artikel waarop ze gebaseerd is.",
+    "step3Title": "Oefen met de vragen van het hoofdstuk",
+    "step3Text": "Zie meteen waarom een antwoord juist is.",
+    "chaptersHint": "Volg ze in volgorde of ga meteen naar het hoofdstuk dat je nodig hebt."
   },
   "chapter": {
+    "number": "Hoofdstuk {{number}}",
     "lessons": "Lessen",
     "noLessons": "Nog geen lessen.",
-    "quizLink": "Oefen met de vragen van dit hoofdstuk ({{count}})"
+    "quizLink": "Oefen met de vragen van dit hoofdstuk ({{count}})",
+    "quizHint": "Eén vraag tegelijk, met de uitleg en het artikel waarop ze gebaseerd is."
+  },
+  "footer": {
+    "source": "De lessen zijn geschreven op basis van het koninklijk besluit van 1 december 1975 (de wegcode).",
+    "independent": "Onafhankelijke site, niet verbonden aan de Belgische overheid."
   },
   "fallback": {
     "notice": "Deze pagina is nog niet vertaald en wordt in het Engels getoond."

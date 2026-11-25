@@ -29,11 +29,37 @@ describe("home page (T4.7)", () => {
       </I18nextProvider>,
     );
 
-    expect(await screen.findByRole("heading", { name: fr.app.name })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { level: 1, name: fr.home.heading }),
+    ).toBeInTheDocument();
     expect(screen.getByText(fr.home.intro)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Speed/ })).toHaveAttribute("href", "/fr/speed");
     expect(screen.getByText("2 leçons")).toBeInTheDocument();
     expect(screen.getByText("0 leçon")).toBeInTheDocument();
+    expect(screen.getByText("3 questions")).toBeInTheDocument();
+    expect(screen.getByText("2 chapitres")).toBeInTheDocument();
+  });
+
+  it("explains the three steps in the page's language", async () => {
+    const Stub = createRoutesStub([
+      {
+        id: LAYOUT_ROUTE_ID,
+        path: "/:lang",
+        loader: () => ({ lang: "fr", chapters }),
+        Component: () => <Outlet />,
+        children: [{ index: true, Component: LangHome }],
+      },
+    ]);
+    render(
+      <I18nextProvider i18n={getI18n("fr")}>
+        <Stub initialEntries={["/fr"]} />
+      </I18nextProvider>,
+    );
+
+    const steps = await screen.findByRole("complementary", { name: fr.home.howTitle });
+    expect(steps).toHaveTextContent(fr.home.step1Title);
+    expect(steps).toHaveTextContent(fr.home.step2Title);
+    expect(steps).toHaveTextContent(fr.home.step3Title);
   });
 
   it("gives each language its own title and description", () => {

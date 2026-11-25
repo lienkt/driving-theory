@@ -90,6 +90,19 @@ describe("sidebar (T4.3)", () => {
     );
     expect(screen.getByRole("main")).toHaveAttribute("id", "main");
   });
+
+  it("leaves the sidebar out on the home page, which lists the chapters itself", async () => {
+    renderShell("/en");
+    await screen.findByText("page content");
+    expect(screen.queryByRole("navigation", { name: "Chapters" })).not.toBeInTheDocument();
+    // The mobile menu still opens the chapter list.
+    expect(screen.getByRole("button", { name: "Open menu" })).toBeInTheDocument();
+  });
+
+  it("shows the source of the lessons in the footer", async () => {
+    renderShell("/fr/speed", "fr");
+    expect(await screen.findByRole("contentinfo")).toHaveTextContent(fr.footer.source);
+  });
 });
 
 it("marks the current page even with a trailing slash (pre-rendered URL)", async () => {

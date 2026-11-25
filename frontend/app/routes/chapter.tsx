@@ -44,41 +44,70 @@ export default function ChapterPage({ loaderData }: Route.ComponentProps) {
   const { lang, chapter } = loaderData;
 
   return (
-    <>
-      <FallbackNotice lang={lang} contentLang={chapter.contentLang} />
-      <h1 className="text-3xl font-semibold">{chapter.title}</h1>
-      {chapter.description && (
-        <p className="mt-3 max-w-prose text-gray-700">{chapter.description}</p>
-      )}
+    <div className="flex flex-col gap-6">
+      <article className="flex flex-col gap-6 rounded-2xl border border-line bg-white px-5 py-7 sm:px-10 sm:py-10">
+        <FallbackNotice lang={lang} contentLang={chapter.contentLang} />
+        <header className="flex items-center gap-4 sm:gap-5">
+          <span aria-hidden="true" className="sign-tile size-14 text-2xl sm:size-16 sm:text-3xl">
+            {chapter.position}
+          </span>
+          <div className="min-w-0">
+            <p className="font-display text-sm font-bold tracking-[0.14em] text-sign-blue uppercase">
+              {t("chapter.number", { number: chapter.position })}
+            </p>
+            <h1 className="font-display text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">
+              {chapter.title}
+            </h1>
+          </div>
+        </header>
+        {chapter.description && (
+          <p className="max-w-[40em] text-lg text-ink-soft">{chapter.description}</p>
+        )}
 
-      <h2 className="mt-8 text-xl font-semibold">{t("chapter.lessons")}</h2>
-      {chapter.lessons.length === 0 ? (
-        <p className="mt-2 text-gray-600">{t("chapter.noLessons")}</p>
-      ) : (
-        <ol className="mt-3 list-decimal space-y-1 pl-6">
-          {chapter.lessons.map((lesson) => (
-            <li key={lesson.slug}>
-              <Link
-                to={lessonPath(lang, chapter.slug, lesson.slug)}
-                className="text-teal-800 underline"
-              >
-                {lesson.title}
-              </Link>
-            </li>
-          ))}
-        </ol>
-      )}
+        <section aria-labelledby="lessons" className="flex flex-col gap-3">
+          <h2 id="lessons" className="font-display text-2xl font-extrabold tracking-tight">
+            {t("chapter.lessons")}
+          </h2>
+          {chapter.lessons.length === 0 ? (
+            <p className="rounded-xl border-[1.5px] border-dashed border-line-strong px-4 py-3.5 text-muted">
+              {t("chapter.noLessons")}
+            </p>
+          ) : (
+            <ol className="flex flex-col gap-2">
+              {chapter.lessons.map((lesson, index) => (
+                <li key={lesson.slug}>
+                  <Link
+                    to={lessonPath(lang, chapter.slug, lesson.slug)}
+                    className="flex min-h-11 items-center gap-3.5 rounded-xl border border-line px-4 py-3 font-medium text-ink no-underline transition-colors hover:border-sign-blue"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="flex size-7 flex-none items-center justify-center rounded-md bg-sign-blue-tint font-display text-sm font-extrabold text-sign-blue"
+                    >
+                      {index + 1}
+                    </span>
+                    <span className="min-w-0 flex-1">{lesson.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+      </article>
 
       {chapter.questionCount > 0 && (
-        <p className="mt-8">
+        <section className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-2xl bg-sign-blue px-6 py-5 text-white shadow-[inset_0_0_0_4px_var(--color-sign-blue),inset_0_0_0_6px_#fff] sm:px-7">
+          <p className="max-w-[32em] text-[0.9375rem] text-sign-blue-tint">
+            {t("chapter.quizHint")}
+          </p>
           <Link
             to={quizPath(lang, chapter.slug)}
-            className="inline-block rounded bg-teal-700 px-4 py-2 font-medium text-white hover:bg-teal-800"
+            className="inline-flex min-h-11 items-center rounded-xl bg-white px-5 py-2 font-display font-extrabold text-sign-blue no-underline hover:bg-sign-blue-tint"
           >
             {t("chapter.quizLink", { count: chapter.questionCount })}
           </Link>
-        </p>
+        </section>
       )}
-    </>
+    </div>
   );
 }

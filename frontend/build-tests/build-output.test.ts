@@ -41,7 +41,7 @@ function expectedHeading(lang: Language, page: PageEntry): string | null {
   const chapter = sidebars.get(lang)?.find((c) => c.slug === page.chapterSlug);
   switch (page.kind) {
     case "home":
-      return UI[lang].app.name;
+      return UI[lang].home.heading;
     case "chapter":
       return chapter?.title ?? null;
     case "lesson":
