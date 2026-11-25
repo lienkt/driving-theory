@@ -2,7 +2,7 @@
 
 What this app is and how it is built. This is the source of truth for scope, architecture and data model. Coding rules and what needs approval: [SPEC_BOUNDARIES.md](SPEC_BOUNDARIES.md). Decisions with their reasons: [docs/adr/](docs/adr/).
 
-Last updated: 2026-11-25 (Phase 0: versions, layout, ADRs).
+Last updated: 2026-11-25 (Phase 1: database schema implemented).
 
 ## 1. Problem statement
 
@@ -219,6 +219,8 @@ Later features get their own modules beside these: exam mode (`exams`), accounts
 
 ## 3. Database schema
 
+Implemented in Phase 1: models in `backend/app/models/`, first migration `3485a01b453b` (`initial_content_schema`). Constraint names follow the naming convention in `app/db/base.py` (for example `uq_lesson_chapter_id_slug`). Tests: `backend/tests/db/`.
+
 **Enums:**
 - `language`: `en`, `fr`, `nl`
 - `region`: `brussels`, `flanders`, `wallonia`
@@ -234,8 +236,8 @@ Every table has `created_at` and `updated_at`.
 | Table | Key columns | Constraints |
 |---|---|---|
 | `chapter` | `id`, `slug`, `position` | `slug` unique, lowercase kebab-case; `position` unique |
-| `chapter_translation` | `chapter_id`, `lang`, `title`, `description` | PK (`chapter_id`, `lang`); FK → `chapter` on delete cascade |
-| `lesson` | `id`, `chapter_id`, `slug`, `position`, `regions` | unique (`chapter_id`, `slug`); unique (`chapter_id`, `position`); `slug <> 'quiz'` |
+| `chapter_translation` | `chapter_id`, `lang`, `title`, `description` (optional) | PK (`chapter_id`, `lang`); FK → `chapter` on delete cascade |
+| `lesson` | `id`, `chapter_id`, `slug`, `position`, `regions` | unique (`chapter_id`, `slug`); unique (`chapter_id`, `position`); `slug` lowercase kebab-case and `<> 'quiz'` |
 | `lesson_translation` | `lesson_id`, `lang`, `title`, `meta_description`, `body_md` | PK (`lesson_id`, `lang`); FK cascade |
 | `law_reference` | `id`, `key`, `act`, `article`, `url_fr`, `url_nl`, `verified` | `key` unique; `url_fr` and `url_nl` not null; `verified` defaults to false (article stays "TODO: verify" until confirmed) |
 | `lesson_law_reference` | `lesson_id`, `law_reference_id`, `position` | PK (`lesson_id`, `law_reference_id`) |
@@ -243,6 +245,12 @@ Every table has `created_at` and `updated_at`.
 | `question_translation` | `question_id`, `lang`, `prompt`, `explanation` | PK (`question_id`, `lang`) |
 | `option` | `id`, `question_id`, `key`, `position`, `is_correct` | unique (`question_id`, `key`); unique (`question_id`, `position`); partial unique index allowing at most one correct option per question |
 | `option_translation` | `option_id`, `lang`, `text` | PK (`option_id`, `lang`) |
+
+**Delete rules:**
+- Deleting a chapter, lesson, question or option also deletes its translations and children (`ON DELETE CASCADE`).
+- A lesson or law reference still used by a question, or a law reference still cited by a lesson, can't be deleted (`ON DELETE RESTRICT`).
+
+**Timestamps:** `created_at` and `updated_at` default to `now()`. The ORM refreshes `updated_at` on every update it makes.
 
 **Rules the importer enforces** (the database can't):
 - every lesson, question and option has an `en` translation;

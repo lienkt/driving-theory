@@ -20,6 +20,21 @@ env:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    # The database tests create and migrate driving_theory_test on this server.
+    services:
+      db:
+        image: postgres:19.0
+        env:
+          POSTGRES_USER: driving_theory
+          POSTGRES_PASSWORD: driving_theory
+          POSTGRES_DB: driving_theory
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U driving_theory -d driving_theory"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      DATABASE_URL: postgresql+psycopg://driving_theory:driving_theory@localhost:5432/driving_theory
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
