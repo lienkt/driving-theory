@@ -1,85 +1,292 @@
 # Danger signs (Art. 64). Justel writes A1 (a, b, c, d) and A7 (a,b,c): written here as A1a ... A7c.
 # Codes as printed in Justel (FR, consolidated to 31 August 2026), read on 2026-11-25.
-# Names, meanings and images come later; verified stays false (D9).
+# Names (Phase 8e): FR and NL as printed in Justel (FR and NL, consolidated to 31 August
+# 2026), read on 2026-11-25, unless marked as our short wording; EN names are ours.
+# Images: our own drafts (CC0), drawn from the text; Justel shows no pictures, so each
+# must be checked against the Moniteur belge. Meanings come later; verified stays false (D9).
 
 - code: A1a
+  name:
+    en: "Dangerous bend to the left"
+    fr: "Virage dangereux à gauche"
+    nl: "Gevaarlijke bocht naar links"
+  images:
+    - {file: "A1a.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A1b
+  name:
+    en: "Dangerous bend to the right"
+    fr: "Virage dangereux à droite"
+    nl: "Gevaarlijke bocht naar rechts"
+  images:
+    - {file: "A1b.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A1c
+  name:
+    en: "Double bend or series of bends, the first to the left"
+    fr: "Double virage ou succession de plus de deux virages, le premier à gauche"
+    nl: "Dubbele bocht of opeenvolging van meer dan twee bochten, de eerste naar links"
+  images:
+    - {file: "A1c.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A1d
+  name:
+    en: "Double bend or series of bends, the first to the right"
+    fr: "Double virage ou succession de plus de deux virages, le premier à droite"
+    nl: "Dubbele bocht of opeenvolging van meer dan twee bochten, de eerste naar rechts"
+  images:
+    - {file: "A1d.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A3
+  name:
+    en: "Dangerous descent"
+    fr: "Descente dangereuse"
+    nl: "Gevaarlijke daling"
+  images:
+    - {variant: "10", value: "10 %", file: "A3-10.svg", source: "own", license: "CC0-1.0"}
   value_kind: gradient
   defined_in: art-64
 - code: A5
+  name:
+    en: "Steep climb"
+    fr: "Montée dangereuse"
+    nl: "Steile helling"
+  images:
+    - {variant: "10", value: "10 %", file: "A5-10.svg", source: "own", license: "CC0-1.0"}
   value_kind: gradient
   defined_in: art-64
 - code: A7a
+  name:
+    en: "Road narrows"
+    fr: "Rétrécissement de la chaussée"
+    nl: "Rijbaanversmalling"
   defined_in: art-64
 - code: A7b
+  name:
+    en: "Road narrows"
+    fr: "Rétrécissement de la chaussée"
+    nl: "Rijbaanversmalling"
   defined_in: art-64
 - code: A7c
+  name:
+    en: "Road narrows"
+    fr: "Rétrécissement de la chaussée"
+    nl: "Rijbaanversmalling"
   defined_in: art-64
 # TODO: verify. From the Vias outline (German text, before the 2026 amendment); Justel shows an unreadable code between A9 and A11.
 - code: A8
   defined_in: art-64
 - code: A9
+  name:
+    en: "Soft verge"
+    fr: "Accotement non stabilisé"
+    nl: "Zachte berm"
   defined_in: art-64
 - code: A11
+  name:
+    en: "Road leads onto a quay or riverbank"
+    fr: "Débouché sur un quai ou une berge"
+    nl: "Uitweg op kaai of oever"
+  images:
+    - {file: "A11.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A13
+  name:
+    en: "Uneven road or road in poor condition"
+    fr: "Revêtement irrégulier ou en mauvais état"
+    nl: "Oneffen wegdek of wegdek in slechte staat"
+  images:
+    - {file: "A13.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A14
+  name:
+    en: "Raised road feature"
+    fr: "Dispositif surélevé"
+    nl: "Verhoogde inrichting"
   defined_in: art-64
 - code: A15
+  name:
+    en: "Slippery road"
+    fr: "Chaussée glissante"
+    nl: "Glibberige rijbaan"
+  images:
+    - {file: "A15.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A16
+  name:
+    en: "Ice or snow"
+    fr: "Verglas ou neige"
+    nl: "IJzel of sneeuw"
+  images:
+    - {file: "A16.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A17
+  name:
+    en: "Loose chippings"
+    fr: "Projection de gravillons"
+    nl: "Kiezelprojectie"
+  images:
+    - {file: "A17.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A18
+  name:
+    en: "Fog"
+    fr: "Brouillard"
+    nl: "Mist"
   defined_in: art-64
 - code: A19
+  name:
+    en: "Falling rocks or rocks on the road"
+    fr: "Chutes de pierres ou présence de pierres"
+    nl: "Vallende stenen of aanwezigheid van stenen"
+  images:
+    - {file: "A19.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A21
+  name:
+    en: "Pedestrian crossing"
+    fr: "Passage pour piétons"
+    nl: "Oversteekplaats voor voetgangers"
+  images:
+    - {file: "A21.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A23
+  name:
+    en: "Place often used by children"
+    fr: "Endroit spécialement fréquenté par des enfants"
+    nl: "Plaats waar speciaal veel kinderen komen"
+  images:
+    - {file: "A23.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A24
+  name:
+    en: "Place often used by horse riders"
+    fr: "Endroit spécialement fréquenté par des cavaliers"
+    nl: "Plaats waar speciaal veel ruiters komen"
   defined_in: art-64
 - code: A25
+  name:  # FR/NL: our short wording of the official text
+    en: "Cyclists and moped riders crossing"
+    fr: "Traversée pour cyclistes et conducteurs de cyclomoteurs à deux roues"
+    nl: "Oversteekplaats voor fietsers en bestuurders van tweewielige bromfietsen"
+  images:
+    - {file: "A25.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A27
+  name:
+    en: "Animals crossing"
+    fr: "Traversée d'animaux"
+    nl: "Doortocht van dieren"
   defined_in: art-64
 - code: A31
+  name:
+    en: "Roadworks"
+    fr: "Travaux"
+    nl: "Werken"
+  images:
+    - {file: "A31.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A32
+  name:
+    en: "Traffic queue"
+    fr: "File"
+    nl: "File"
   defined_in: art-64
 - code: A33
+  name:
+    en: "Traffic lights"
+    fr: "Signaux lumineux de circulation"
+    nl: "Verkeerslichten"
+  images:
+    - {file: "A33.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A34
+  name:
+    en: "Accident"
+    fr: "Accident"
+    nl: "Ongeval"
   defined_in: art-64
 - code: A35
+  name:
+    en: "Low-flying aircraft"
+    fr: "Survol d'avions à basse altitude"
+    nl: "Overtocht van vliegtuigen op geringe hoogte"
+  images:
+    - {file: "A35.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A37
+  name:
+    en: "Side wind"
+    fr: "Vent latéral"
+    nl: "Zijwind"
+  images:
+    - {file: "A37.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A39
+  name:
+    en: "Two-way traffic after a one-way section"
+    fr: "Circulation admise dans les deux sens après une section de chaussée à sens unique"
+    nl: "Verkeer toegelaten in beide richtingen na een gedeelte van de rijbaan met éénrichtingsverkeer"
+  images:
+    - {file: "A39.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A41
+  name:
+    en: "Level crossing with barriers"
+    fr: "Passage à niveau avec barrières"
+    nl: "Overweg met slagbomen"
+  images:
+    - {file: "A41.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A43
+  name:
+    en: "Level crossing without barriers"
+    fr: "Passage à niveau sans barrières"
+    nl: "Overweg zonder slagbomen"
+  images:
+    - {file: "A43.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A45
+  name:
+    en: "Single-track level crossing"
+    fr: "Passage à niveau à voie unique"
+    nl: "Overweg voor enkel spoor"
+  images:
+    - {file: "A45.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A47
+  name:
+    en: "Level crossing with two or more tracks"
+    fr: "Passage à niveau à deux ou plusieurs voies"
+    nl: "Overweg voor twee of meer sporen"
+  images:
+    - {file: "A47.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A49
+  name:
+    en: "Rails laid in the road"
+    fr: "Croisement de la voie publique par une ou plusieurs voies ferrées établies sur la chaussée"
+    nl: "Kruising van een openbare weg door een of meer in de rijbaan aangelegde sporen"
+  images:
+    - {file: "A49.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A51
+  name:
+    en: "Other danger"
+    fr: "Danger non défini par un symbole spécial"
+    nl: "Gevaar dat niet door een speciaal symbool wordt bepaald"
+  images:
+    - {file: "A51.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A52
+  name:
+    en: "Ruts"
+    fr: "Ornières"
+    nl: "Spoorvorming"
   defined_in: art-64
 - code: A53
+  name:
+    en: "Retractable bollards"
+    fr: "Bornes rétractables"
+    nl: "Verzinkbare paaltjes"
   defined_in: art-64

@@ -1,10 +1,31 @@
 # Stopping and parking signs (Art. 68).
 # Codes as printed in Justel (FR, consolidated to 31 August 2026), read on 2026-11-25.
-# Names, meanings and images come later; verified stays false (D9).
+# Names (Phase 8e): FR and NL as printed in Justel (FR and NL, consolidated to 31 August
+# 2026), read on 2026-11-25, unless marked as our short wording; EN names are ours.
+# Images: our own drafts (CC0), drawn from the text; Justel shows no pictures, so each
+# must be checked against the Moniteur belge. Meanings come later; verified stays false (D9).
 
 - code: E1
+  name:
+    en: "No parking"
+    fr: "Stationnement interdit"
+    nl: "Parkeerverbod"
+  images:
+    - {file: "E1.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-68
 - code: E3
+  name:
+    en: "No stopping or parking"
+    fr: "Arrêt et stationnement interdits"
+    nl: "Stilstaan en parkeren verboden"
+  images:
+    - {file: "E3.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-68
 - code: E9
+  name:
+    en: "Parking allowed"
+    fr: "Stationnement autorisé"
+    nl: "Parkeren toegelaten"
+  images:
+    - {file: "E9.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-68

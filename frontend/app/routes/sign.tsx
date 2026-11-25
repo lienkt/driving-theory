@@ -1,16 +1,17 @@
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { FallbackNotice } from "~/components/FallbackNotice";
 import { LawLinkList } from "~/components/LawLinkList";
 import { MarkdownBody } from "~/components/MarkdownBody";
-import { PanelRules, SignCode, SignLink } from "~/features/signs/SignParts";
+import { PanelRules, SignLink, SignPicture } from "~/features/signs/SignParts";
 import { getI18n } from "~/i18n";
 import type { Language } from "~/i18n/languages";
 import type { SignDetail, SignRef } from "~/lib/api-types";
 import { createApiClient } from "~/lib/api";
 import { pageTitle, requireLanguage, unwrap } from "~/lib/loaders";
-import { signCategoryPath, signPath, signsPath } from "~/lib/paths";
+import { signCategoryPath, signImageUrl, signPath, signsPath } from "~/lib/paths";
 import { seoLinks } from "~/lib/seo";
 import { SITE_URL } from "~/lib/site-url";
 
@@ -82,7 +83,12 @@ export default function SignPage({ loaderData }: Route.ComponentProps) {
         </Link>
       </nav>
       <header className="flex items-center gap-4 sm:gap-5">
-        <SignCode code={sign.code} large />
+        <SignPicture
+          code={sign.code}
+          imagePath={sign.images[0]?.path}
+          alt={signImageAlt(lang, sign, sign.images[0]?.value)}
+          large
+        />
         <div className="min-w-0">
           <p className="font-display text-sm font-bold tracking-[0.14em] text-sign-blue uppercase">
             {t("signs.category", { code: sign.category.code })}
@@ -103,6 +109,8 @@ export default function SignPage({ loaderData }: Route.ComponentProps) {
           </p>
         )
       )}
+
+      <ImageSection lang={lang} sign={sign} />
 
       <LawSection sign={sign} />
 
@@ -151,6 +159,66 @@ export default function SignPage({ loaderData }: Route.ComponentProps) {
         </section>
       )}
     </article>
+  );
+}
+
+function signImageAlt(lang: Language, sign: SignDetail, value?: string | null): string {
+  const heading = sign.name ? `${sign.code} – ${sign.name}` : signHeading(lang, sign);
+  return value ? getI18n(lang).t("signs.variant", { sign: heading, value }) : heading;
+}
+
+/** Further images (other values), then who drew each image and under which licence (D7). */
+function ImageSection({ lang, sign }: { lang: Language; sign: SignDetail }) {
+  const { t } = useTranslation();
+  if (sign.images.length === 0) return null;
+  const others = sign.images.slice(1);
+  const credits = new Map<string, ReactNode>();
+  for (const image of sign.images) {
+    if (image.source === "own") {
+      credits.set(`own:${image.license}`, t("signs.credit.own", { license: image.license }));
+      continue;
+    }
+    const author = image.author ?? t("signs.credit.unknownAuthor");
+    credits.set(
+      `${image.sourceUrl ?? ""}:${author}:${image.license}`,
+      <>
+        {t("signs.credit.external", { author, license: image.license })}
+        {image.sourceUrl && (
+          <>
+            {" ("}
+            <a href={image.sourceUrl} target="_blank" rel="noreferrer" className="underline">
+              {t("signs.credit.source")}
+            </a>
+            {")"}
+          </>
+        )}
+      </>,
+    );
+  }
+  return (
+    <div className="flex flex-col gap-3">
+      {others.length > 0 && (
+        <ul className="flex flex-wrap gap-3">
+          {others.map((image) => (
+            <li key={image.path}>
+              <img
+                src={signImageUrl(image.path)}
+                alt={signImageAlt(lang, sign, image.value)}
+                width={64}
+                height={64}
+                loading="lazy"
+                className="size-16 object-contain"
+              />
+            </li>
+          ))}
+        </ul>
+      )}
+      <ul className="text-xs text-muted">
+        {[...credits].map(([key, credit]) => (
+          <li key={key}>{credit}</li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

@@ -18,6 +18,7 @@ from app.importer.schemas import (
     Translated,
 )
 from app.models.enums import (
+    AssetSource,
     Language,
     PanelEffect,
     ProvisionKind,
@@ -129,6 +130,29 @@ class PanelTarget(LawContentModel):
         return self
 
 
+# A file next to the category's YAML: content/signs/<act>/<category>/<file>.
+ImageFile = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9][A-Za-z0-9._-]*\.(svg|png)$")]
+
+
+class SignImageEntry(LawContentModel):
+    """One picture of a sign (D7): our own drawing or a Wikimedia Commons file."""
+
+    variant: Key = "default"  # "default", "50", "a": unique per sign
+    value: Text | None = None  # the value shown, for signs with a variable part ("50")
+    file: ImageFile
+    source: AssetSource
+    source_url: HttpsUrl | None = None  # required unless the drawing is our own
+    author: NonEmpty | None = None
+    license: NonEmpty  # an SPDX identifier ("CC0-1.0", "CC-BY-SA-4.0") or "public-domain"
+    license_url: HttpsUrl | None = None
+
+    @model_validator(mode="after")
+    def _check(self) -> SignImageEntry:
+        if self.source is not AssetSource.OWN and self.source_url is None:
+            raise ValueError("an image that isn't our own needs source_url")
+        return self
+
+
 class SignEntry(LawContentModel):
     """One sign, in the act's order. Its slug and position are derived."""
 
@@ -149,11 +173,14 @@ class SignEntry(LawContentModel):
     composed_of: list[SignCode] = []
     similar_to: list[SignCode] = []
     panel_for: list[PanelTarget] = []
+    images: list[SignImageEntry] = []  # the first is the one shown in lists
 
     @model_validator(mode="after")
     def _check(self) -> SignEntry:
         for name in ("cited_in", "transitional_in", "ends", "composed_of", "similar_to"):
             _no_repeats(getattr(self, name), name)
+        _no_repeats([image.variant for image in self.images], "images (variant)")
+        _no_repeats([image.file for image in self.images], "images (file)")
         if (
             self.valid_from is not None
             and self.valid_until is not None

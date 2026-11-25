@@ -3,7 +3,7 @@ import { Link } from "react-router";
 
 import type { Language } from "~/i18n/languages";
 import type { PanelRule, SignRef } from "~/lib/api-types";
-import { signCategoryPath, signPath } from "~/lib/paths";
+import { signCategoryPath, signImageUrl, signPath } from "~/lib/paths";
 
 /** A sign's code on a white plate, until the sign pages have pictures. */
 export function SignCode({ code, large = false }: { code: string; large?: boolean }) {
@@ -18,7 +18,33 @@ export function SignCode({ code, large = false }: { code: string; large?: boolea
   );
 }
 
-/** A link to a sign page: its code, then its name or "name not written yet". */
+/** The sign's picture, or its code on a white plate while it has none. */
+export function SignPicture({
+  code,
+  imagePath,
+  large = false,
+  alt = "",
+}: {
+  code: string;
+  imagePath?: string | null;
+  large?: boolean;
+  alt?: string;
+}) {
+  if (!imagePath) return <SignCode code={code} large={large} />;
+  const size = large ? 128 : 48;
+  return (
+    <img
+      src={signImageUrl(imagePath)}
+      alt={alt}
+      width={size}
+      height={size}
+      loading={large ? "eager" : "lazy"}
+      className={`flex-none object-contain ${large ? "size-24 sm:size-32" : "size-12"}`}
+    />
+  );
+}
+
+/** A link to a sign page: its picture or code, then its name or "name not written yet". */
 export function SignLink({ lang, sign }: { lang: Language; sign: SignRef }) {
   const { t } = useTranslation();
   return (
@@ -26,9 +52,14 @@ export function SignLink({ lang, sign }: { lang: Language; sign: SignRef }) {
       to={signPath(lang, sign.categorySlug, sign.slug)}
       className="flex h-full min-h-11 items-center gap-3 rounded-xl border border-line bg-white px-3 py-2.5 text-ink no-underline transition-colors hover:border-sign-blue"
     >
-      <SignCode code={sign.code} />{" "}
-      <span className={`min-w-0 flex-1 text-[0.9375rem] ${sign.name ? "" : "text-muted"}`}>
-        {sign.name ?? t("signs.unnamed")}
+      <SignPicture code={sign.code} imagePath={sign.imagePath} />{" "}
+      <span className="flex min-w-0 flex-1 flex-col">
+        {sign.imagePath && (
+          <span className="font-display text-sm font-extrabold text-ink">{sign.code}</span>
+        )}{" "}
+        <span className={`text-[0.9375rem] ${sign.name ? "" : "text-muted"}`}>
+          {sign.name ?? t("signs.unnamed")}
+        </span>
       </span>
     </Link>
   );

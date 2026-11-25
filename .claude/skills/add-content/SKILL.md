@@ -44,7 +44,11 @@ description: Use when adding or changing lessons, quiz questions, law references
    - Each question has a `lesson` from the same chapter, one `provision`, exactly one option with `correct: true`, at least two options, and an explanation.
    - Set `is_serious_fault: true` only when the law classes the error as serious, and mark it "TODO: verify" for the owner.
 7. **Never delete** an act, provision, sign category, sign, chapter, lesson, question or option from `content/` once it has been imported. The import will fail and list it. Ask the owner instead.
-8. **Road signs:** add them to `content/signs/<act>/<CAT>.yaml` (ADR-004). Images must be our own SVG or a Wikimedia Commons file, with the source URL, author, license and license URL recorded. Sign images aren't imported yet, so ask before adding one.
+8. **Road signs:** add them to `content/signs/<act>/<CAT>.yaml` (ADR-004). Images must be our own SVG or a Wikimedia Commons file (D7):
+   - put the file in `content/signs/<act>/<CAT>/` and list it under the sign: `images: [{variant: "50", value: "50", file: C43-50.svg, source: own, license: CC0-1.0}]`;
+   - a Wikimedia Commons file also needs `source_url`, `author` and `license_url`;
+   - SVGs must be plain drawings: no scripts, event handlers, external links or DOCTYPE, and a `viewBox`;
+   - the first image is the one shown in lists. Show new drawings to the owner before importing them.
 9. **Validate** with `make validate-content`, and fix every error. It needs no database.
 10. **Stop and show me:**
     - the changed files

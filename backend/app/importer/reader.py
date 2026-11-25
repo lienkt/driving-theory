@@ -20,6 +20,7 @@ Derived, never written by hand: provision keys ("art-10.p-1"), provision positio
 (document order), sign slugs ("z1-c43") and sign positions (category order, then list order).
 """
 
+import hashlib
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field
@@ -30,7 +31,14 @@ import yaml
 from pydantic import TypeAdapter, ValidationError
 
 from app.importer.errors import ContentError, ContentValidationError, from_validation_error
-from app.importer.law_schemas import ActFile, ProvisionEntry, SignCategoryEntry, SignEntry
+from app.importer.images import MEDIA_TYPES, image_problem
+from app.importer.law_schemas import (
+    ActFile,
+    ProvisionEntry,
+    SignCategoryEntry,
+    SignEntry,
+    SignImageEntry,
+)
 from app.importer.schemas import ChapterFile, LessonPage, QuestionEntry
 from app.importer.validate import check_law_and_signs, check_references
 from app.models.chapter import SLUG_PATTERN
@@ -133,12 +141,22 @@ class ActContent:
 
 
 @dataclass(frozen=True)
+class ImageContent:
+    entry: SignImageEntry
+    file_path: str  # relative to content/: "signs/code-2024/C/C43-50.svg"
+    media_type: str
+    data: bytes
+    sha256: str
+
+
+@dataclass(frozen=True)
 class SignContent:
     act_key: str
     category_code: str
     position: int  # within the act: category order, then list order
     slug: str
     entry: SignEntry
+    images: list[ImageContent] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -351,8 +369,12 @@ class _Reader:
 
     def _read_act_signs(self, folder: Path, order: dict[str, int]) -> list[SignContent]:
         files: list[tuple[int, str, list[SignEntry]]] = []
+        image_folders: list[Path] = []
         for path in sorted(folder.iterdir()):
             if path.name.startswith("."):
+                continue
+            if path.is_dir() and path.name in order:
+                image_folders.append(path)  # images of that category's signs
                 continue
             code = path.name.removesuffix(".yaml")
             if path.suffix != ".yaml" or code not in order:
@@ -367,11 +389,54 @@ class _Reader:
                 files.append((order[code], code, entries))
 
         signs: list[SignContent] = []
+        used: set[Path] = set()
         for _, code, entries in sorted(files, key=lambda item: item[0]):
             for entry in entries:
                 position = len(signs) + 1
-                signs.append(SignContent(folder.name, code, position, sign_slug(entry.code), entry))
+                images = [self._read_image(folder / code, image, used) for image in entry.images]
+                signs.append(
+                    SignContent(
+                        folder.name,
+                        code,
+                        position,
+                        sign_slug(entry.code),
+                        entry,
+                        [image for image in images if image is not None],
+                    )
+                )
+        parsed = {code for _, code, _ in files}
+        for image_folder in image_folders:
+            if image_folder.name not in parsed:
+                continue  # its YAML is broken: that error is enough
+            for path in sorted(image_folder.iterdir()):
+                if not path.name.startswith(".") and path not in used:
+                    unused = f"unexpected file (no sign in {image_folder.name}.yaml uses it)"
+                    self.error(path, unused)
         return signs
+
+    def _read_image(
+        self, folder: Path, image: SignImageEntry, used: set[Path]
+    ) -> ImageContent | None:
+        path = folder / image.file
+        if path in used:
+            self.error(path, "is used by two signs")
+            return None
+        used.add(path)
+        if not path.is_file():
+            self.error(path, "file is missing")
+            return None
+        data = path.read_bytes()
+        problem = image_problem(image.file, data)
+        if problem:
+            self.error(path, problem)
+            return None
+        return ImageContent(
+            entry=image,
+            file_path=self._relative(path),
+            media_type=MEDIA_TYPES[path.suffix],
+            data=data,
+            sha256=hashlib.sha256(data).hexdigest(),
+        )
 
     # --- helpers ---------------------------------------------------------------------------
 

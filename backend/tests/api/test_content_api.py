@@ -256,4 +256,6 @@ def test_openapi_lists_every_endpoint(api: TestClient) -> None:
         "/api/v1/signs": "getSignCatalogue",
         "/api/v1/signs/{category}": "getSignCategory",
         "/api/v1/signs/{category}/{sign}": "getSign",
+        "/api/v1/sign-images": "listSignImages",
+        "/api/v1/sign-images/{path}": "getSignImage",
     }

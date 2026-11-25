@@ -10,6 +10,7 @@ from app.models import (
     LegalProvision,
     PanelUse,
     Sign,
+    SignAsset,
     SignCategory,
     SignProvision,
     SignProvisionRole,
@@ -43,7 +44,15 @@ class SignRepository:
 
     def signs(self, act_id: int, category_id: int | None = None) -> Sequence[Sign]:
         """The act's signs in its order, with their names."""
-        query = select(Sign).options(selectinload(Sign.translations)).where(Sign.act_id == act_id)
+        query = (
+            select(Sign)
+            .options(
+                selectinload(Sign.translations),
+                # The image files themselves are only read by image_file().
+                selectinload(Sign.assets).defer(SignAsset.data),
+            )
+            .where(Sign.act_id == act_id)
+        )
         if category_id is not None:
             query = query.where(Sign.category_id == category_id)
         query = query.order_by(Sign.position)
@@ -78,3 +87,19 @@ class SignRepository:
         )
         rows = [(role, provision) for role, provision in self.session.execute(query)]
         return sorted(rows, key=lambda row: (_ROLE_ORDER.index(row[0]), row[1].position))
+
+    def image_files(self) -> Sequence[tuple[str, str, str]]:
+        """(file path, media type, sha256) of every image, by path."""
+        query = select(SignAsset.file_path, SignAsset.media_type, SignAsset.sha256).order_by(
+            SignAsset.file_path
+        )
+        return [
+            (path, media_type, sha256) for path, media_type, sha256 in self.session.execute(query)
+        ]
+
+    def image_file(self, file_path: str) -> tuple[bytes, str] | None:
+        """The file's bytes and media type."""
+        row = self.session.execute(
+            select(SignAsset.data, SignAsset.media_type).where(SignAsset.file_path == file_path)
+        ).one_or_none()
+        return (row[0], row[1]) if row else None

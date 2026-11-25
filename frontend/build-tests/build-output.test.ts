@@ -2,6 +2,7 @@
  * T7.3: every pre-rendered page holds its real content and correct SEO tags.
  * Run after `pnpm build`, with the same API and SITE_URL: `make check-build`.
  */
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -13,7 +14,7 @@ import fr from "~/i18n/locales/fr.json";
 import nl from "~/i18n/locales/nl.json";
 import { createApiClient } from "~/lib/api";
 import type { ChapterSummary, PageEntry, SignCategoryDetail } from "~/lib/api-types";
-import { pagePath } from "~/lib/paths";
+import { pagePath, SIGN_IMAGES_DIR, signImageUrl } from "~/lib/paths";
 import { alternateUrls, canonicalUrl, isFallback } from "~/lib/seo";
 import { DEFAULT_SITE_URL } from "~/lib/site-url";
 import { sitemapUrls } from "~/lib/sitemap";
@@ -129,6 +130,32 @@ describe("pre-rendered pages", () => {
 
   it("has the SPA fallback for paths that aren't pre-rendered (ADR-003)", () => {
     expect(existsSync(join(BUILD, "__spa-fallback.html"))).toBe(true);
+  });
+});
+
+const imagesResult = await api.GET("/api/v1/sign-images");
+if (imagesResult.data === undefined) throw new Error("GET /api/v1/sign-images failed");
+const images = imagesResult.data.images;
+
+describe("sign images (Phase 8e)", () => {
+  it.each(images.map((image) => ({ ...image, url: signImageUrl(image.path) })))(
+    "$url is copied unchanged",
+    ({ path, sha256 }) => {
+      const file = join(BUILD, SIGN_IMAGES_DIR, path);
+      expect(existsSync(file), `${file} exists`).toBe(true);
+      expect(createHash("sha256").update(readFileSync(file)).digest("hex")).toBe(sha256);
+    },
+  );
+
+  it("every image a page shows is in the build", () => {
+    const shown = new Set<string>();
+    for (const { path } of cases.filter((c) => c.page.kind.startsWith("sign"))) {
+      for (const img of readPage(path).querySelectorAll(`img[src^="/${SIGN_IMAGES_DIR}/"]`)) {
+        shown.add(img.getAttribute("src") ?? "");
+      }
+    }
+    const copied = new Set(images.map((image) => signImageUrl(image.path)));
+    expect([...shown].filter((src) => !copied.has(src))).toEqual([]);
   });
 });
 

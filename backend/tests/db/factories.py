@@ -127,6 +127,7 @@ def make_asset(session: Session, sign: Sign, variant: str = "default") -> SignAs
         source=AssetSource.OWN,
         license="CC0-1.0",
         sha256="0" * 64,
+        data=b"<svg/>",
     )
     session.add(asset)
     session.flush()

@@ -13,6 +13,7 @@ from sqlalchemy import (
     ForeignKeyConstraint,
     Identity,
     Index,
+    LargeBinary,
     Text,
     UniqueConstraint,
     false,
@@ -171,6 +172,9 @@ class SignAsset(TimestampMixin, Base):
     license: Mapped[str] = mapped_column(Text)
     license_url: Mapped[str | None] = mapped_column(Text)
     sha256: Mapped[str] = mapped_column(Text)
+    # The file itself: the database is the single source of truth (D1), and the static
+    # build copies images out of it (Phase 8e). sha256 is the hash of these bytes.
+    data: Mapped[bytes] = mapped_column(LargeBinary)
 
     sign: Mapped[Sign] = relationship(back_populates="assets")
 

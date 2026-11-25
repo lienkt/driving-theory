@@ -17,7 +17,13 @@ from typing import Any
 from sqlalchemy import select
 
 from app.importer.law_schemas import SignCategoryEntry
-from app.importer.reader import ActContent, ContentTree, ProvisionContent, SignContent
+from app.importer.reader import (
+    ActContent,
+    ContentTree,
+    ImageContent,
+    ProvisionContent,
+    SignContent,
+)
 from app.importer.validate import OFFICIAL_CATEGORY
 from app.models import (
     LegalAct,
@@ -26,6 +32,7 @@ from app.models import (
     LegalProvisionText,
     PanelUse,
     Sign,
+    SignAsset,
     SignCategory,
     SignCategoryTranslation,
     SignProvision,
@@ -227,8 +234,40 @@ class LawAndSignImport(RowWriter):
             self._sync_translations(
                 sign.translations, texts, SignTranslation, {"sign": sign}, "sign translations"
             )
+            self._sync_images(sign, content.images)
             signs[(content.act_key, entry.code)] = sign
         return signs
+
+    def _sync_images(self, sign: Sign, images: Sequence[ImageContent]) -> None:
+        """Images follow the files, keyed by variant. A deleted image that a question
+        still shows is refused by the database (RESTRICT)."""
+        existing = {asset.variant: asset for asset in sign.assets}
+        for image in images:
+            entry = image.entry
+            values = {
+                "value": entry.value,
+                "file_path": image.file_path,
+                "media_type": image.media_type,
+                "source": entry.source,
+                "source_url": entry.source_url,
+                "author": entry.author,
+                "license": entry.license,
+                "license_url": entry.license_url,
+                "sha256": image.sha256,
+            }
+            asset = existing.get(entry.variant)
+            if asset is None:
+                asset = SignAsset(sign=sign, variant=entry.variant, data=image.data, **values)
+                self._create(asset, "sign images")
+            elif asset.sha256 != image.sha256:
+                self._assign(asset, {**values, "data": image.data}, "sign images")
+            else:
+                self._assign(asset, values, "sign images")
+        wanted = {image.entry.variant for image in images}
+        for variant, asset in existing.items():
+            if variant not in wanted:
+                sign.assets.remove(asset)
+                self.report.deleted["sign images"] += 1
 
     def _sync_sign_links(
         self,

@@ -121,6 +121,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/sign-images": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Sign Images
+         * @description Every sign image file, for the build to copy into the static site.
+         */
+        get: operations["listSignImages"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sign-images/{path}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Sign Image
+         * @description One image file, such as code-2024/C/C43-50.svg.
+         */
+        get: operations["getSignImage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/signs": {
         parameters: {
             query?: never;
@@ -185,6 +225,12 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * AssetSource
+         * @description Where a sign image comes from (D7).
+         * @enum {string}
+         */
+        AssetSource: "own" | "wikimedia_commons";
         /** ChapterDetail */
         ChapterDetail: {
             /** Availablelangs */
@@ -241,6 +287,11 @@ export interface components {
         /** ErrorResponse */
         ErrorResponse: {
             error: components["schemas"]["ErrorDetail"];
+        };
+        /** HTTPValidationError */
+        HTTPValidationError: {
+            /** Detail */
+            detail?: components["schemas"]["ValidationError"][];
         };
         /** HealthResponse */
         HealthResponse: {
@@ -476,6 +527,8 @@ export interface components {
             endedBy: components["schemas"]["SignRef"][];
             /** Ends */
             ends: components["schemas"]["SignRef"][];
+            /** Images */
+            images: components["schemas"]["SignImage"][];
             /** Isofficialcode */
             isOfficialCode: boolean;
             /** Lawreferences */
@@ -496,6 +549,41 @@ export interface components {
             slug: string;
             /** Verified */
             verified: boolean;
+        };
+        /**
+         * SignImage
+         * @description One picture of a sign, with what its licence asks us to show (D7).
+         */
+        SignImage: {
+            /** Author */
+            author: string | null;
+            /** License */
+            license: string;
+            /** Licenseurl */
+            licenseUrl: string | null;
+            /** Path */
+            path: string;
+            source: components["schemas"]["AssetSource"];
+            /** Sourceurl */
+            sourceUrl: string | null;
+            /** Value */
+            value: string | null;
+            /** Variant */
+            variant: string;
+        };
+        /** SignImageFile */
+        SignImageFile: {
+            /** Mediatype */
+            mediaType: string;
+            /** Path */
+            path: string;
+            /** Sha256 */
+            sha256: string;
+        };
+        /** SignImageList */
+        SignImageList: {
+            /** Images */
+            images: components["schemas"]["SignImageFile"][];
         };
         /**
          * SignKind
@@ -522,10 +610,25 @@ export interface components {
             categorySlug: string;
             /** Code */
             code: string;
+            /** Imagepath */
+            imagePath?: string | null;
             /** Name */
             name: string | null;
             /** Slug */
             slug: string;
+        };
+        /** ValidationError */
+        ValidationError: {
+            /** Context */
+            ctx?: Record<string, never>;
+            /** Input */
+            input?: unknown;
+            /** Location */
+            loc: (string | number)[];
+            /** Message */
+            msg: string;
+            /** Error Type */
+            type: string;
         };
     };
     responses: never;
@@ -734,6 +837,67 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PagesResponse"];
+                };
+            };
+        };
+    };
+    listSignImages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SignImageList"];
+                };
+            };
+        };
+    };
+    getSignImage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                path: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The file */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/png": unknown;
+                    "image/svg+xml": unknown;
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
         };

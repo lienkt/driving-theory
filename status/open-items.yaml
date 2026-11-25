@@ -34,15 +34,17 @@
 
 - kind: yours
   area: Content
-  title: Sign names, explanations and pictures
+  title: Check the sign drawings and names against the Moniteur belge
   body:
     - >-
-      All 266 sign pages (Phase 8d) show only the code, the category, the law links and the
-      relations. Names in FR and NL come from the Moniteur belge (D9); EN names and explanations are
-      ours; pictures must be our own SVGs or Wikimedia Commons files with source and licence (D7).
+      63 drawings of A–E signs (Phase 8e) are drafts from the text: Justel shows no pictures. B19
+      and B21 arrow sides, the value shown on A3, A5, C21, C26, C27, C29, C43 and C45, and every
+      pictogram need checking. 106 names come from Justel; some are our short wording (marked in
+      the YAML).
     - >-
-      Not built yet: how sign images get into the static build, lessons that list the signs they
-      teach (`lesson_sign`), and 1975 equivalents.
+      Still to decide or draw: A8 (Justel shows an unreadable code between A9 and A11, read as A10
+      "pont mobile"), D13 (pairing unclear), the signs new in 2024 and those whose arrow direction
+      the text leaves open (A7a–c, C32a/b, D1a–g, D3, D8, D9–D16), and categories F, M, P, R, V, Z.
 
 - kind: yours
   area: Content

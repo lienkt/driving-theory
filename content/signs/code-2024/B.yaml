@@ -1,22 +1,77 @@
 # Priority signs (Art. 65). B11 is an end sign but doesn't name the sign it ends: no relation yet.
 # Codes as printed in Justel (FR, consolidated to 31 August 2026), read on 2026-11-25.
-# Names, meanings and images come later; verified stays false (D9).
+# Names (Phase 8e): FR and NL as printed in Justel (FR and NL, consolidated to 31 August
+# 2026), read on 2026-11-25, unless marked as our short wording; EN names are ours.
+# Images: our own drafts (CC0), drawn from the text; Justel shows no pictures, so each
+# must be checked against the Moniteur belge. Meanings come later; verified stays false (D9).
 
 - code: B1
+  name:
+    en: "Give way"
+    fr: "Céder la priorité"
+    nl: "Voorrang verlenen"
+  images:
+    - {file: "B1.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-65
 - code: B5
+  name:
+    en: "Stop and give way"
+    fr: "Marquer l'arrêt et céder la priorité"
+    nl: "Stoppen en voorrang verlenen"
+  images:
+    - {file: "B5.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-65
 - code: B9
+  name:
+    en: "Priority road"
+    fr: "Voie prioritaire"
+    nl: "Voorrangsweg"
+  images:
+    - {file: "B9.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-65
 - code: B11
+  name:
+    en: "End of priority road"
+    fr: "Fin de voie prioritaire"
+    nl: "Einde van voorrangsweg"
+  images:
+    - {file: "B11.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-65
 - code: B15
+  name:
+    en: "Priority at the next junction"
+    fr: "Priorité au prochain carrefour"
+    nl: "Voorrang op het volgende kruispunt"
+  images:
+    - {file: "B15.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-65
 - code: B17
+  name:
+    en: "Junction with priority to the right"
+    fr: "Carrefour où la priorité de droite est applicable"
+    nl: "Kruispunt waar de voorrang van rechts geldt"
+  images:
+    - {file: "B17.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-65
 - code: B19
+  name:  # FR/NL: our short wording of the official text
+    en: "Narrow passage: give way to oncoming traffic"
+    fr: "Passage étroit : céder le passage aux conducteurs venant en sens opposé"
+    nl: "Smalle doorgang: voorrang verlenen aan de bestuurders die uit de tegenovergestelde richting komen"
+  images:
+    - {file: "B19.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-65
 - code: B21
+  name:  # FR/NL: our short wording of the official text
+    en: "Narrow passage: priority over oncoming traffic"
+    fr: "Passage étroit : priorité par rapport aux conducteurs venant en sens opposé"
+    nl: "Smalle doorgang: voorrang ten opzichte van de bestuurders die uit de tegenovergestelde richting komen"
+  images:
+    - {file: "B21.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-65
 - code: B22
+  name:  # FR/NL: our short wording of the official text
+    en: "Cyclists and speed pedelecs may pass the traffic light"
+    fr: "Autorisation pour les cyclistes et les speedpedelecs de franchir le signal lumineux"
+    nl: "Toelating voor fietsers en speedpedelecs om door het verkeerslicht te rijden"
   defined_in: art-65

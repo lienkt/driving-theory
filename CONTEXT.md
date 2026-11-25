@@ -2,7 +2,7 @@
 
 What this app is and how it is built. This is the source of truth for scope, architecture and data model. Coding rules and what needs approval: [SPEC_BOUNDARIES.md](SPEC_BOUNDARIES.md). Decisions with their reasons: [docs/adr/](docs/adr/).
 
-Last updated: 2026-11-25 (Phase 8d: road-sign pages under `/{lang}/signs/`).
+Last updated: 2026-11-25 (Phase 8e: sign images in the database, copied into the static build; sign names).
 
 ## 1. Problem statement
 
@@ -208,7 +208,9 @@ Implemented in Phase 3. The exact shapes are in the OpenAPI schema (`/api/v1/doc
 | `/api/v1/chapters/{chapter}/quiz?lang=` | `getQuiz` | Questions with options, `correctOptionKey`, explanation, related lesson, law link, `isSeriousFault`, regions |
 | `/api/v1/signs?lang=` | `getSignCatalogue` | Sign categories that have signs: code, name, `signCount` |
 | `/api/v1/signs/{category}?lang=` | `getSignCategory` | One category: name, description, its signs (code, slug, name or null), the panels allowed under all of them |
-| `/api/v1/signs/{category}/{sign}?lang=` | `getSign` | One sign: name and meaning (null until written), category, law links by role, related signs (ends, ended by, made of, part of, similar to), panel rules |
+| `/api/v1/signs/{category}/{sign}?lang=` | `getSign` | One sign: name and meaning (null until written), category, images with source and licence, law links by role, related signs (ends, ended by, made of, part of, similar to), panel rules |
+| `/api/v1/sign-images` | `listSignImages` | Every sign image file (`path`, `mediaType`, `sha256`), for the build to copy |
+| `/api/v1/sign-images/{path}` | `getSignImage` | One image file, such as `code-2024/C/C43-50.svg` (raw SVG or PNG) |
 | `/api/v1/pages` | `listPages` | Every page (`kind`: home, chapter, lesson, quiz, signs, sign_category, sign; slugs; `availableLangs`; `updatedAt`), for the pre-render list and the sitemap |
 | `/api/v1/health` | `getHealth` | ok |
 
@@ -318,7 +320,7 @@ Every table has `created_at` and `updated_at`.
 | `sign_category`, `sign_category_translation` | `code`, `kind`, `position`; `name`, `description` | `code` is a capital letter or a kebab-case key (`traffic-light`); `code`, `kind` and `position` unique |
 | `sign` | `id`, `act_id`, `category_id`, `code`, `slug`, `family`, `shape`, `value_kind`, `is_official_code`, `position`, `regions`, `valid_from`/`until`, `verified` | unique per act: `code`, `slug`, `position`; code pattern allows `C43`, `F34b.1`, `Z1-C43`, `M33-P.2`; a category that still has signs can't be deleted; `regions` follows D5 |
 | `sign_translation` | `sign_id`, `lang`, `name`, `meaning_md` | PK (`sign_id`, `lang`) |
-| `sign_asset` | `id`, `sign_id`, `variant`, `value`, `file_path`, `media_type`, `source`, `source_url`, `author`, `license`, `license_url`, `sha256` | unique (`sign_id`, `variant`) and `file_path`; SVG or PNG; an external source needs its URL; licence not empty; `sha256` is 64 hex characters |
+| `sign_asset` | `id`, `sign_id`, `variant`, `value`, `file_path`, `media_type`, `source`, `source_url`, `author`, `license`, `license_url`, `sha256`, `data` | unique (`sign_id`, `variant`) and `file_path`; SVG or PNG; an external source needs its URL; licence not empty; `sha256` is 64 hex characters and is the hash of `data`, the file itself (added in Phase 8e, migration `aeecc40bd79c`) |
 | `sign_relation` | `sign_id`, `related_sign_id`, `kind`, `valid_until` | PK (`sign_id`, `related_sign_id`, `kind`); never to itself; `valid_until` only for `equivalent_to`; index (`related_sign_id`, `kind`) for reverse lookups |
 | `panel_use` | `id`, `panel_sign_id`, `main_sign_id`, `main_category_id`, `effect` | exactly one of `main_sign_id`, `main_category_id`; a panel never under itself |
 | `sign_provision` | `sign_id`, `provision_id`, `role` | PK (all three) |

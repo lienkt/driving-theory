@@ -5,7 +5,7 @@ slug is its code in lower case ("c", "traffic-light"); a sign's slug comes from 
 ("c43", "m33-p-2"). Only the signs of the federal act in force have pages.
 """
 
-from app.models.enums import Language, PanelEffect, SignKind, SignProvisionRole
+from app.models.enums import AssetSource, Language, PanelEffect, SignKind, SignProvisionRole
 from app.schemas.base import ApiModel
 from app.schemas.content import LawLink
 
@@ -23,6 +23,22 @@ class SignRef(ApiModel):
     slug: str
     category_slug: str
     name: str | None
+    image_path: str | None = None  # the sign's first image (SignImage.path), if it has one
+
+
+class SignImage(ApiModel):
+    """One picture of a sign, with what its licence asks us to show (D7)."""
+
+    # "code-2024/C/C43-50.svg". The site serves it at /sign-images/<path>; the API at
+    # /api/v1/sign-images/<path>, which the build copies from.
+    path: str
+    variant: str
+    value: str | None  # the value shown on a sign with a variable part ("50")
+    source: AssetSource  # own or wikimedia_commons
+    source_url: str | None
+    author: str | None
+    license: str
+    license_url: str | None
 
 
 class PanelRule(ApiModel):
@@ -88,6 +104,7 @@ class SignDetail(ApiModel):
     content_lang: Language
     available_langs: list[Language]
     category: SignCategoryRef
+    images: list[SignImage]  # the default image first
     law_references: list[SignLawLink]
     ends: list[SignRef]  # C45 ends C43
     ended_by: list[SignRef]
@@ -98,3 +115,16 @@ class SignDetail(ApiModel):
     panels: list[PanelRule]
     # For a panel (category M): the signs and categories it may go under.
     panel_for: list[PanelRule]
+
+
+# --- GET /sign-images -------------------------------------------------------------------
+
+
+class SignImageFile(ApiModel):
+    path: str
+    media_type: str
+    sha256: str  # of the file, so the build can check what it copied
+
+
+class SignImageList(ApiModel):
+    images: list[SignImageFile]

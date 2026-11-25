@@ -102,6 +102,13 @@
       "priority_route": "course of the priority road",
       "label": "label",
       "repetition": "repetition"
-    }
+    },
+    "credit": {
+      "own": "Drawing: this site, licence {{license}}.",
+      "external": "Image: {{author}}, licence {{license}}",
+      "source": "source",
+      "unknownAuthor": "unknown author"
+    },
+    "variant": "{{sign}}, showing {{value}}"
   }
 }

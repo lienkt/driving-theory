@@ -133,6 +133,7 @@ The importer derives what isn't written by hand:
 **Validation rules:**
 - A verified sign needs names in all three languages and a `defined_in`.
 - Images (`sign_asset`) and official wording files come with the first image or the first cited provision.
+- Images (Phase 8e) are listed per sign as `images: [{variant, value, file, source, license, …}]`; the files sit in `content/signs/<act>/<CAT>/`. The importer refuses SVGs with scripts, event handlers, external links or a DOCTYPE, and image files no sign uses.
 
 Lessons list their `provisions`, `signs` and `terms` in `_chapter.yaml`. Questions list `provision`, `signs` (optionally a specific asset), and `sign_asset` per option.
 
@@ -156,7 +157,11 @@ Each phase is approved separately.
 - **8d.** Sign catalogue pages. These are new URLs, so they need approval of the URL scheme. Done on 2026-11-25:
   - The owner chose `/{lang}/signs/{category}/{sign}` (category in the URL, a page per category) and pages for all signs at once, even those with only a code so far.
   - Three endpoints: `getSignCatalogue`, `getSignCategory`, `getSign`. `/pages` gains the kinds `signs`, `sign_category` and `sign`.
-  - Not in 8d: sign images (no `sign_asset` is imported yet, and how images get into the build is undecided), lessons that teach a sign (`lesson_sign` has no content format yet), and 1975 equivalents (the 1975 decree isn't imported).
+  - Not in 8d: sign images (done in 8e), lessons that teach a sign (`lesson_sign` has no content format yet), and 1975 equivalents (the 1975 decree isn't imported).
+- **8e.** Sign images and names. Done on 2026-11-25:
+  - The owner chose our own SVG drawings (CC0), stored in the database (`sign_asset.data`, migration `aeecc40bd79c`, D1) and copied into `build/client/sign-images/` by React Router's `buildEnd` hook; in dev, Vite proxies `/sign-images` to the API. Two endpoints: `listSignImages`, `getSignImage`.
+  - Justel shows no sign pictures ("Image non reprise pour des raisons techniques"), so the 63 drawings of categories A–E are drafts from the text and must be checked against the Moniteur belge. Signs new in 2024 whose design we don't know, and codes whose arrow direction or pairing the text leaves unclear (A7a–c, C32a/b, D1a–g, D3, D8, D9–D16), have no drawing yet.
+  - 106 of the 108 A–E signs have FR and NL names as printed in Justel, or our short wording of a long official sentence (marked in the YAML), and our EN names. A8 (unreadable code in Justel, possibly A10 "pont mobile") and D13 (pairing unclear) have none.
 
 ## Alternatives considered
 

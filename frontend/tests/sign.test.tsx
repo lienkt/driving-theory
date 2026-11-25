@@ -37,6 +37,7 @@ const c45: SignDetail = {
   contentLang: "fr",
   availableLangs: ["en", "fr", "nl"],
   category,
+  images: [],
   lawReferences: [{ role: "defines", link: law }],
   ends: [ref("C43", "c", "Limite (test)")],
   endedBy: [],
@@ -112,6 +113,61 @@ describe("sign page (Phase 8d)", () => {
     expect(screen.getByText("gras").tagName).toBe("STRONG");
     expect(screen.getByText(fr.signs.ownCode)).toBeInTheDocument();
     expect(screen.queryByText(fr.signs.noName)).not.toBeInTheDocument();
+  });
+
+  it("shows the images with who drew them", async () => {
+    const own = {
+      variant: "default",
+      value: "50",
+      source: "own" as const,
+      sourceUrl: null,
+      author: null,
+      license: "CC0-1.0",
+      licenseUrl: null,
+    };
+    renderSign({
+      ...c45,
+      code: "C43",
+      slug: "c43",
+      name: "Limite (test)",
+      images: [
+        { ...own, path: "code-test/C/C43-50.svg" },
+        {
+          ...own,
+          path: "code-test/C/C43-70.svg",
+          variant: "70",
+          value: "70",
+          source: "wikimedia_commons",
+          sourceUrl: "https://commons.wikimedia.org/wiki/File:Example.svg",
+          author: "Someone",
+          license: "CC-BY-SA-4.0",
+        },
+      ],
+    });
+
+    expect(await screen.findByAltText("C43 – Limite (test), avec 50")).toHaveAttribute(
+      "src",
+      "/sign-images/code-test/C/C43-50.svg",
+    );
+    expect(screen.getByAltText("C43 – Limite (test), avec 70")).toHaveAttribute(
+      "src",
+      "/sign-images/code-test/C/C43-70.svg",
+    );
+    expect(screen.getByText("Dessin : ce site, licence CC0-1.0.")).toBeInTheDocument();
+    expect(screen.getByText(/Image : Someone, licence CC-BY-SA-4.0/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "source" })).toHaveAttribute(
+      "href",
+      "https://commons.wikimedia.org/wiki/File:Example.svg",
+    );
+  });
+
+  it("shows a related sign by its picture once it has one", async () => {
+    renderSign({
+      ...c45,
+      ends: [{ ...ref("C43", "c", "Limite (test)"), imagePath: "code-test/C/C43-50.svg" }],
+    });
+    const link = await screen.findByRole("link", { name: "C43 Limite (test)" });
+    expect(link.querySelector("img")).toHaveAttribute("src", "/sign-images/code-test/C/C43-50.svg");
   });
 
   it("loads the sign from its category and slug", async () => {

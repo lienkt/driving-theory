@@ -16,6 +16,7 @@ from app.models import (
     PanelEffect,
     PanelUse,
     Sign,
+    SignAsset,
     SignCategory,
     SignRelationKind,
 )
@@ -29,6 +30,9 @@ from app.schemas.signs import (
     SignCategoryRef,
     SignCategorySummary,
     SignDetail,
+    SignImage,
+    SignImageFile,
+    SignImageList,
     SignLawLink,
     SignRef,
 )
@@ -37,6 +41,18 @@ from app.services.law_links import law_link
 from app.services.translation import available_langs, pick, serve_lang
 
 _EFFECT_ORDER = list(PanelEffect)
+# sign_asset.file_path is relative to content/; image paths in the API start below signs/.
+_IMAGE_ROOT = "signs/"
+
+
+def image_path(asset: SignAsset) -> str:
+    """ "signs/code-2024/C/C43-50.svg" -> "code-2024/C/C43-50.svg"."""
+    return asset.file_path.removeprefix(_IMAGE_ROOT)
+
+
+def _images(sign: Sign) -> list[SignAsset]:
+    """The default image first, then the others in the order they were added."""
+    return sorted(sign.assets, key=lambda asset: (asset.variant != "default", asset.id))
 
 
 def category_slug(category: SignCategory) -> str:
@@ -132,6 +148,19 @@ class SignService:
             content_lang=content_lang,
             available_langs=langs,
             category=_category_ref(sign_category, lang),
+            images=[
+                SignImage(
+                    path=image_path(asset),
+                    variant=asset.variant,
+                    value=asset.value,
+                    source=asset.source,
+                    source_url=asset.source_url,
+                    author=asset.author,
+                    license=asset.license,
+                    license_url=asset.license_url,
+                )
+                for asset in _images(sign)
+            ],
             # The page's language decides the law text, even when the sign falls back.
             law_references=[
                 SignLawLink(role=role, link=law_link(provision, lang))
@@ -152,6 +181,20 @@ class SignService:
                 catalogue, [r for r in rules if r.panel_sign_id == sign.id], lang
             ),
         )
+
+    def list_images(self) -> SignImageList:
+        return SignImageList(
+            images=[
+                SignImageFile(path=path.removeprefix(_IMAGE_ROOT), media_type=media, sha256=sha)
+                for path, media, sha in self.repository.image_files()
+            ]
+        )
+
+    def get_image(self, path: str) -> tuple[bytes, str]:
+        found = self.repository.image_file(_IMAGE_ROOT + path)
+        if found is None:
+            raise NotFoundError("Sign image not found")
+        return found
 
     def pages(self) -> list[PageEntry]:
         """The catalogue, then each category followed by its signs. None without signs."""
@@ -330,7 +373,14 @@ def _category_ref(category: SignCategory, lang: Language) -> SignCategoryRef:
 
 def _sign_ref(sign: Sign, category: SignCategory, lang: Language) -> SignRef:
     name = pick(_by_lang(sign.translations), lang)[0].name if sign.translations else None
-    return SignRef(code=sign.code, slug=sign.slug, category_slug=category_slug(category), name=name)
+    images = _images(sign)
+    return SignRef(
+        code=sign.code,
+        slug=sign.slug,
+        category_slug=category_slug(category),
+        name=name,
+        image_path=image_path(images[0]) if images else None,
+    )
 
 
 def _category_rows(category: SignCategory) -> Iterable[TimestampMixin]:

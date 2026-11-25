@@ -400,6 +400,7 @@ def test_asset_variant_is_unique_per_sign(db_session: Session, sign: Sign) -> No
             source=AssetSource.OWN,
             license="CC0-1.0",
             sha256="0" * 64,
+            data=b"<svg/>",
         )
     )
     assert_flush_fails(db_session, "uq_sign_asset_sign_id_variant")

@@ -2,81 +2,276 @@
 # ends: only where the text names the sign it ends (C37, C41, C45). C46 ends all local
 # prohibitions for moving vehicles without naming them: no relation yet.
 # Codes as printed in Justel (FR, consolidated to 31 August 2026), read on 2026-11-25.
-# Names, meanings and images come later; verified stays false (D9).
+# Names (Phase 8e): FR and NL as printed in Justel (FR and NL, consolidated to 31 August
+# 2026), read on 2026-11-25, unless marked as our short wording; EN names are ours.
+# Images: our own drafts (CC0), drawn from the text; Justel shows no pictures, so each
+# must be checked against the Moniteur belge. Meanings come later; verified stays false (D9).
 
 - code: C1
+  name:
+    en: "No entry for any driver"
+    fr: "Sens interdit à tout conducteur"
+    nl: "Verboden richting voor iedere bestuurder"
+  images:
+    - {file: "C1.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C3
+  name:
+    en: "Closed to all drivers in both directions"
+    fr: "Accès interdit, dans les deux sens, à tout conducteur"
+    nl: "Verboden toegang, in beide richtingen, voor iedere bestuurder"
+  images:
+    - {file: "C3.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C5
+  name:
+    en: "No motor vehicles with more than two wheels"
+    fr: "Accès interdit aux véhicules à moteur à plus de deux roues et aux motocyclettes avec side-car"
+    nl: "Verboden toegang voor motorvoertuigen met meer dan twee wielen en voor motorfietsen met zijspan"
+  images:
+    - {file: "C5.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C6
+  name:  # FR/NL: our short wording of the official text
+    en: "No quads"
+    fr: "Accès interdit aux véhicules à moteur à quatre roues construits pour terrain non praticable"
+    nl: "Verboden toegang voor motorvoertuigen met vier wielen, geconstrueerd voor onverhard terrein"
   defined_in: art-66
 - code: C7
+  name:
+    en: "No motorcycles"
+    fr: "Accès interdit aux motocyclettes"
+    nl: "Verboden toegang voor motorfietsen"
+  images:
+    - {file: "C7.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C8
+  name:
+    en: "No agricultural vehicles"
+    fr: "Accès interdit aux véhicules agricoles"
+    nl: "Verboden toegang voor landbouwvoertuigen"
   defined_in: art-66
 - code: C9
+  name:
+    en: "No mopeds"
+    fr: "Accès interdit aux cyclomoteurs"
+    nl: "Verboden toegang voor bromfietsen"
+  images:
+    - {file: "C9.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C11
+  name:
+    en: "No cycles"
+    fr: "Accès interdit aux cycles"
+    nl: "Verboden toegang voor rijwielen"
+  images:
+    - {file: "C11.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C13
+  name:
+    en: "No horse-drawn vehicles"
+    fr: "Accès interdit aux véhicules attelés"
+    nl: "Verboden toegang voor gespannen"
+  images:
+    - {file: "C13.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C15
+  name:
+    en: "No horse riders"
+    fr: "Accès interdit aux cavaliers"
+    nl: "Verboden toegang voor ruiters"
+  images:
+    - {file: "C15.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C17
+  name:
+    en: "No handcarts"
+    fr: "Accès interdit aux charrettes à bras"
+    nl: "Verboden toegang voor handkarren"
+  images:
+    - {file: "C17.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C19
+  name:
+    en: "No pedestrians"
+    fr: "Accès interdit aux piétons"
+    nl: "Verboden toegang voor voetgangers"
+  images:
+    - {file: "C19.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C21
+  name:  # FR/NL: our short wording of the official text
+    en: "No vehicles over the mass shown"
+    fr: "Accès interdit aux véhicules dont la masse en charge dépasse la masse indiquée"
+    nl: "Verboden toegang voor voertuigen waarvan de massa in beladen toestand hoger is dan de aangeduide massa"
+  images:
+    - {variant: "3-5t", value: "3,5 t", file: "C21-3-5t.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C22
+  name:  # FR/NL: our short wording of the official text
+    en: "No vehicles over the axle load shown"
+    fr: "Accès interdit aux véhicules dont la masse en charge par essieu dépasse la masse indiquée"
+    nl: "Verboden toegang voor voertuigen waarvan de massa in beladen toestand per as hoger is dan de aangeduide massa"
   defined_in: art-66
 - code: C23
+  name:
+    en: "No buses or coaches"
+    fr: "Accès interdit aux autobus et autocars"
+    nl: "Verboden toegang voor autobussen en autocars"
+  images:
+    - {file: "C23.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C24
+  name:  # FR/NL: our short wording of the official text
+    en: "No goods vehicles"
+    fr: "Accès interdit aux véhicules conçus pour le transport de marchandises"
+    nl: "Verboden toegang voor voertuigen ontworpen voor het vervoer van goederen"
+  images:
+    - {file: "C24.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C25a
+  name:  # FR/NL: our short wording of the official text
+    en: "No vehicles carrying dangerous goods"
+    fr: "Accès interdit aux véhicules transportant des marchandises dangereuses"
+    nl: "Verboden toegang voor voertuigen die gevaarlijke goederen vervoeren"
   defined_in: art-66
 - code: C25b
+  name:  # FR/NL: our short wording of the official text
+    en: "No vehicles carrying flammable or explosive goods"
+    fr: "Accès interdit aux véhicules transportant des marchandises inflammables ou explosives"
+    nl: "Verboden toegang voor voertuigen die ontvlambare of ontplofbare stoffen vervoeren"
   defined_in: art-66
 - code: C25c
+  name:  # FR/NL: our short wording of the official text
+    en: "No vehicles carrying goods that pollute water"
+    fr: "Accès interdit aux véhicules transportant des marchandises de nature à polluer les eaux"
+    nl: "Verboden toegang voor voertuigen die waterverontreinigende stoffen vervoeren"
   defined_in: art-66
 - code: C26
+  name:  # FR/NL: our short wording of the official text
+    en: "No vehicles longer than shown"
+    fr: "Accès interdit aux véhicules dont la longueur dépasse celle indiquée"
+    nl: "Verboden toegang voor voertuigen waarvan de lengte groter is dan de aangeduide"
+  images:
+    - {variant: "10m", value: "10 m", file: "C26-10m.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C27
+  name:  # FR/NL: our short wording of the official text
+    en: "No vehicles wider than shown"
+    fr: "Accès interdit aux véhicules dont la largeur dépasse celle indiquée"
+    nl: "Verboden toegang voor voertuigen waarvan de breedte groter is dan de aangeduide"
+  images:
+    - {variant: "2-3m", value: "2,3 m", file: "C27-2-3m.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C29
+  name:  # FR/NL: our short wording of the official text
+    en: "No vehicles higher than shown"
+    fr: "Accès interdit aux véhicules dont la hauteur dépasse celle indiquée"
+    nl: "Verboden toegang voor voertuigen waarvan de hoogte groter is dan de aangeduide"
+  images:
+    - {variant: "3-5m", value: "3,5 m", file: "C29-3-5m.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C30
+  name:
+    en: "No vehicles towing a caravan"
+    fr: "Accès interdit aux véhicules qui tirent une remorque de camping"
+    nl: "Verboden toegang voor voertuigen die een kampeeraanhangwagen trekken"
   defined_in: art-66
 - code: C31
+  name:
+    en: "No motorhomes"
+    fr: "Accès interdit aux autocaravanes"
+    nl: "Verboden toegang voor kampeerwagens"
   defined_in: art-66
 - code: C32a
+  name:  # FR/NL: our short wording of the official text
+    en: "No turning at the next junction"
+    fr: "Interdiction de tourner au prochain carrefour"
+    nl: "Verbod af te slaan aan het volgend kruispunt"
   defined_in: art-66
 - code: C32b
+  name:  # FR/NL: our short wording of the official text
+    en: "No turning at the next junction"
+    fr: "Interdiction de tourner au prochain carrefour"
+    nl: "Verbod af te slaan aan het volgend kruispunt"
   defined_in: art-66
 - code: C33
+  name:  # FR/NL: our short wording of the official text
+    en: "No U-turn"
+    fr: "Interdiction de faire demi-tour"
+    nl: "Verbod om te keren"
+  images:
+    - {file: "C33.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C35
+  name:  # FR/NL: our short wording of the official text
+    en: "No overtaking"
+    fr: "Interdiction de dépasser"
+    nl: "Verbod om in te halen"
+  images:
+    - {file: "C35.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C37
+  name:
+    en: "End of no overtaking"
+    fr: "Fin de l'interdiction prévue par le signal C35"
+    nl: "Einde van het verbod opgelegd door het verkeersbord C35"
+  images:
+    - {file: "C37.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
   ends: [C35]
 - code: C39
+  name:  # FR/NL: our short wording of the official text
+    en: "No overtaking for lorries"
+    fr: "Interdiction de dépasser pour les camions"
+    nl: "Verbod om in te halen voor vrachtwagens"
+  images:
+    - {file: "C39.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C41
+  name:
+    en: "End of no overtaking for lorries"
+    fr: "Fin de l'interdiction prévue par le signal C39"
+    nl: "Einde van het verbod opgelegd door het verkeersbord C39"
+  images:
+    - {file: "C41.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
   ends: [C39]
 - code: C43
+  name:  # FR/NL: our short wording of the official text
+    en: "Speed limit"
+    fr: "Limitation de vitesse"
+    nl: "Snelheidsbeperking"
+  images:
+    - {variant: "50", value: "50", file: "C43-50.svg", source: "own", license: "CC0-1.0"}
   value_kind: speed
   defined_in: art-66
 - code: C45
+  name:
+    en: "End of speed limit"
+    fr: "Fin de la limitation de vitesse prévue par le signal C43"
+    nl: "Einde van de snelheidsbeperking opgelegd door het verkeersbord C43"
+  images:
+    - {variant: "50", value: "50", file: "C45-50.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
   ends: [C43]
 - code: C46
+  name:
+    en: "End of all local restrictions"
+    fr: "Fin de toutes les interdictions locales imposées aux véhicules en mouvement"
+    nl: "Einde van alle plaatselijke verbodsbepalingen opgelegd aan de voertuigen in beweging"
+  images:
+    - {file: "C46.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C47
+  name:
+    en: "No passing without paying"
+    fr: "Interdiction de passer sans payer"
+    nl: "Verbod voorbij te rijden zonder te betalen"
   defined_in: art-66
 - code: C49
+  name:  # FR/NL: our short wording of the official text
+    en: "No entry under a selective access policy"
+    fr: "Accès interdit selon une politique d'accès sélective"
+    nl: "Verboden toegang volgens een selectief toegangsbeleid"
   defined_in: art-66

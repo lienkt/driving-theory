@@ -23,6 +23,10 @@ export const signCategoryPath = (lang: Language, category: string) =>
 export const signPath = (lang: Language, category: string, sign: string) =>
   `/${lang}/${SIGNS_SEGMENT}/${category}/${sign}`;
 
+/** Sign images, copied from the API at build time (Phase 8e); proxied to the API in dev. */
+export const SIGN_IMAGES_DIR = "sign-images";
+export const signImageUrl = (path: string) => `/${SIGN_IMAGES_DIR}/${path}`;
+
 /** The URL of one page from GET /api/v1/pages, in one language. */
 export function pagePath(lang: Language, page: PageEntry): string {
   switch (page.kind) {
