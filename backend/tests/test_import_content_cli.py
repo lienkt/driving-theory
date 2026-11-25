@@ -12,8 +12,8 @@ def test_check_accepts_valid_content(tmp_path: Path, capsys: pytest.CaptureFixtu
     assert main([str(write_content(tmp_path, sample_files())), "--check"]) == 0
 
     out = capsys.readouterr().out
-    assert "Content is valid: 2 chapters, 2 lessons, 2 questions, 2 law references." in out
-    assert "Law references still to verify (TODO: verify): law-a, law-b" in out
+    assert "Content is valid: 2 chapters, 2 lessons, 2 questions." in out
+    assert "Law and signs (ADR-004): 1 acts, 2 provisions, 0 sign categories, 0 signs." in out
 
 
 def test_check_lists_every_error_and_exits_1(

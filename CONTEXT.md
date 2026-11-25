@@ -2,7 +2,7 @@
 
 What this app is and how it is built. This is the source of truth for scope, architecture and data model. Coding rules and what needs approval: [SPEC_BOUNDARIES.md](SPEC_BOUNDARIES.md). Decisions with their reasons: [docs/adr/](docs/adr/).
 
-Last updated: 2026-11-25 (Phase 8a: law structure and sign catalogue tables; D8 and D9: new legal basis and law sources).
+Last updated: 2026-11-25 (Phase 8b: lessons and questions cite provisions of the 2024 code; `law_reference` removed).
 
 ## 1. Problem statement
 
@@ -268,22 +268,22 @@ Every table has `created_at` and `updated_at`.
 | `chapter_translation` | `chapter_id`, `lang`, `title`, `description` (optional) | PK (`chapter_id`, `lang`); FK → `chapter` on delete cascade |
 | `lesson` | `id`, `chapter_id`, `slug`, `position`, `regions` | unique (`chapter_id`, `slug`); unique (`chapter_id`, `position`); `slug` lowercase kebab-case and `<> 'quiz'` |
 | `lesson_translation` | `lesson_id`, `lang`, `title`, `meta_description`, `body_md` | PK (`lesson_id`, `lang`); FK cascade |
-| `law_reference` | `id`, `key`, `act`, `article`, `url_fr`, `url_nl`, `verified` | `key` unique; `url_fr` and `url_nl` not null; `verified` defaults to false (article stays "TODO: verify" until confirmed) |
-| `lesson_law_reference` | `lesson_id`, `law_reference_id`, `position` | PK (`lesson_id`, `law_reference_id`) |
-| `question` | `id`, `key`, `chapter_id`, `lesson_id`, `law_reference_id`, `position`, `regions`, `is_serious_fault` | `key` unique and stable; unique (`chapter_id`, `position`); `lesson_id` and `law_reference_id` not null (open question 2); `is_serious_fault` defaults to false |
+| `question` | `id`, `key`, `chapter_id`, `lesson_id`, `provision_id`, `position`, `regions`, `is_serious_fault` | `key` unique and stable; unique (`chapter_id`, `position`); `lesson_id` and `provision_id` not null (one provision per question, open question 2); `is_serious_fault` defaults to false |
 | `question_translation` | `question_id`, `lang`, `prompt`, `explanation` | PK (`question_id`, `lang`) |
 | `option` | `id`, `question_id`, `key`, `position`, `is_correct` | unique (`question_id`, `key`); unique (`question_id`, `position`); partial unique index allowing at most one correct option per question |
 | `option_translation` | `option_id`, `lang`, `text` | PK (`option_id`, `lang`) |
 
 **Delete rules:**
 - Deleting a chapter, lesson, question or option also deletes its translations and children (`ON DELETE CASCADE`).
-- A lesson or law reference still used by a question, or a law reference still cited by a lesson, can't be deleted (`ON DELETE RESTRICT`).
+- A lesson or provision still used by a question, or a provision still cited by a lesson, can't be deleted (`ON DELETE RESTRICT`).
+- `law_reference` and `lesson_law_reference` were removed in Phase 8b (migration `f67ace53f043`). Lessons and questions now cite `legal_provision`.
 
 **Timestamps:** `created_at` and `updated_at` default to `now()`. The ORM refreshes `updated_at` on every update it makes.
 
 **Rules the importer enforces** (the database can't):
 - every lesson, question and option has an `en` translation;
-- every question has exactly one correct option and a law reference;
+- every question has exactly one correct option and cites a provision (`code-2024:art-10`) that is in `content/law/`;
+- every provision a lesson cites is in `content/law/`;
 - a question's lesson belongs to the same chapter as the question;
 - the region convention above;
 - every road sign has a source and a license.
@@ -292,7 +292,9 @@ Every table has `created_at` and `updated_at`.
 
 ### Law structure and road-sign catalogue (Phase 8a, ADR-004)
 
-**These tables are purely additive.** Nothing writes to them yet: Phase 8b switches law references to `legal_provision`, and Phase 8c imports the law outline and the signs.
+**Phase 8a added these tables, purely additively.** Since then:
+- Phase 8c imports the outline of the 2024 code and the sign catalogue into them, from `content/law/` and `content/signs/`;
+- Phase 8b made lessons and questions cite `legal_provision`, with migration `f67ace53f043`.
 
 | Table | Key columns | Constraints |
 |---|---|---|
@@ -312,14 +314,14 @@ Every table has `created_at` and `updated_at`.
 | `lesson_provision` | `lesson_id`, `provision_id`, `position` | unique (`lesson_id`, `position`); a cited provision can't be deleted |
 | `lesson_sign`, `lesson_term` | `lesson_id`, `sign_id`, `role` (defaults to `teaches`), `position`; `lesson_id`, `term_id` | a sign or term in use can't be deleted |
 | `question_sign` | `question_id`, `sign_id`, `asset_id`, `position` | the image must be one of that sign's images: (`sign_id`, `asset_id`) → `sign_asset`; a sign in use can't be deleted |
-| `question.provision_id`, `option.sign_asset_id` | new optional columns | nothing they point to can be deleted; `question.provision_id` becomes required in Phase 8b |
+| `question.provision_id`, `option.sign_asset_id` | new columns | nothing they point to can be deleted; `question.provision_id` has been required since Phase 8b |
 
 **Delete rules follow the ones above.** Translations, texts, assets and relations are deleted with their parent (`CASCADE`). Anything a lesson, question, option or term still uses is `RESTRICT`. The importer rules for these tables arrive with Phase 8c (ADR-004).
 
 ## 4. Open questions
 
 1. ~~TypeScript version~~ Resolved 2026-11-25: 6.0.3, because typescript-eslint 8.74.0 needs TypeScript below 6.1.
-2. **Question law references:** one required `question.law_reference_id` (current draft), or a `question_law_reference` join table so a question can cite several articles?
+2. **Question law references:** one required `question.provision_id` (current), or a `question_provision` join table so a question can cite several provisions?
 3. **JSON field case:** camelCase on the wire through Pydantic aliases (`ApiModel` in `app/schemas/base.py`). Phase 3 shipped with it; not yet explicitly confirmed. Changing it means changing `ApiModel` and regenerating the client.
 4. ~~Road signs in the data model~~ Resolved 2026-11-25: a sign catalogue with typed relations, linked to lessons, questions and law provisions (ADR-004).
 5. **hreflang on fallback pages:** implemented in Phase 7 as proposed. Only languages with a real translation are listed, which follows from D4. Not yet explicitly confirmed.

@@ -233,7 +233,6 @@ class ContentCounts:
     chapters: int
     lessons: int
     questions: int
-    law_references: int
 
 
 def _load_yaml(path: Path) -> Any:
@@ -251,8 +250,7 @@ def count_content(content: Path) -> ContentCounts:
             chapter = _load_yaml(folder / "_chapter.yaml") or {}
             lessons += len(chapter.get("lessons") or [])
             questions += len(_load_yaml(folder / "questions.yaml") or [])
-    law = _load_yaml(content / "law-references.yaml") or []
-    return ContentCounts(chapters, lessons, questions, len(law))
+    return ContentCounts(chapters, lessons, questions)
 
 
 @dataclass(frozen=True)

@@ -56,10 +56,12 @@ def test_missing_content_folder(tmp_path: Path) -> None:
         load_content(tmp_path / "nope")
 
 
-def test_missing_law_references_file(tmp_path: Path) -> None:
-    files = sample_files()
-    del files["law-references.yaml"]
-    assert "content/law-references.yaml: file is missing" in errors_for(tmp_path, files)
+def test_a_leftover_law_references_file_is_an_error(tmp_path: Path) -> None:
+    """law-references.yaml was replaced by content/law/ in Phase 8b (ADR-004)."""
+    files = sample_files() | {"law-references.yaml": []}
+    assert "content/law-references.yaml: unexpected file (expected folders only)" in errors_for(
+        tmp_path, files
+    )
 
 
 def test_missing_chapter_file(tmp_path: Path) -> None:
@@ -140,14 +142,6 @@ def test_duplicate_chapter_position(tmp_path: Path) -> None:
     ]
 
 
-def test_duplicate_law_reference_key(tmp_path: Path) -> None:
-    files = sample_files()
-    files["law-references.yaml"].append(files["law-references.yaml"][0])
-    assert errors_for(tmp_path, files) == [
-        'content/law-references.yaml: key "law-a" is listed 2 times'
-    ]
-
-
 def test_duplicate_lesson_slug(tmp_path: Path) -> None:
     files = sample_files()
     files["alpha/_chapter.yaml"]["lessons"].append({"slug": "first"})
@@ -156,20 +150,23 @@ def test_duplicate_lesson_slug(tmp_path: Path) -> None:
     ]
 
 
-def test_lesson_law_ref_must_exist(tmp_path: Path) -> None:
+def test_lesson_provisions_must_exist(tmp_path: Path) -> None:
     files = sample_files()
-    files["alpha/_chapter.yaml"]["lessons"][0]["law_refs"] = ["law-x"]
+    files["alpha/_chapter.yaml"]["lessons"][0]["provisions"] = ["code-test:art-9", "other:art-1"]
     assert errors_for(tmp_path, files) == [
-        'content/alpha/_chapter.yaml: lesson "first": law_ref "law-x" is not in law-references.yaml'
+        'content/alpha/_chapter.yaml: lesson "first": provision "code-test:art-9": "art-9" is '
+        "not in law/code-test/structure.yaml",
+        'content/alpha/_chapter.yaml: lesson "first": provision "other:art-1": act "other" has '
+        "no outline in law/",
     ]
 
 
-def test_question_law_ref_must_exist(tmp_path: Path) -> None:
+def test_question_provision_must_exist(tmp_path: Path) -> None:
     files = sample_files()
-    files["alpha/questions.yaml"][0]["law_ref"] = "law-x"
+    files["alpha/questions.yaml"][0]["provision"] = "code-test:art-9"
     assert errors_for(tmp_path, files) == [
-        'content/alpha/questions.yaml: question "alpha-q1": law_ref "law-x" is not in '
-        "law-references.yaml"
+        'content/alpha/questions.yaml: question "alpha-q1": provision "code-test:art-9": '
+        '"art-9" is not in law/code-test/structure.yaml'
     ]
 
 
@@ -188,7 +185,7 @@ def test_question_keys_are_unique_across_chapters(tmp_path: Path) -> None:
     files = sample_files()
     files["beta/_chapter.yaml"]["lessons"] = [{"slug": "b-lesson"}]
     files["beta/b-lesson.en.md"] = lesson_page("B")
-    files["beta/questions.yaml"] = [question("alpha-q1", "b-lesson", "law-a")]
+    files["beta/questions.yaml"] = [question("alpha-q1", "b-lesson", "code-test:art-1")]
     assert errors_for(tmp_path, files) == [
         'content/beta/questions.yaml: question "alpha-q1": key is also used in alpha/questions.yaml'
     ]

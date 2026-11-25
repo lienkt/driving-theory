@@ -5,4 +5,6 @@ title:
   en: Crossing, passing and overtaking
   fr: Croisement et dépassement
   nl: Kruisen en inhalen
-lessons: []
+lessons:
+  - slug: meeting-and-overtaking
+    provisions: [code-2024:art-16, code-2024:art-17, code-2024:art-18]

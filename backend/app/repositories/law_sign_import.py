@@ -69,7 +69,8 @@ class LawAndSignImport(RowWriter):
         removed += [f"sign {act}/{code}" for act, code in sign_rows if (act, code) not in signs]
         return removed
 
-    def sync(self, tree: ContentTree) -> None:
+    def sync(self, tree: ContentTree) -> dict[str, LegalProvision]:
+        """Returns every provision by "<act key>:<provision key>", for lessons and questions."""
         acts = self._sync_acts(tree.acts)
         provisions = {
             content.key: self._sync_provisions(acts[content.key], content.provisions)
@@ -78,6 +79,11 @@ class LawAndSignImport(RowWriter):
         categories = self._sync_categories(tree.sign_categories)
         signs = self._sync_signs(tree.signs, acts, categories)
         self._sync_sign_links(tree.signs, signs, provisions, categories)
+        return {
+            f"{act_key}:{key}": provision
+            for act_key, act_provisions in provisions.items()
+            for key, provision in act_provisions.items()
+        }
 
     # --- acts and their outline -------------------------------------------------------
 

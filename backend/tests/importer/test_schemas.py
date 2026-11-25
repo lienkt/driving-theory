@@ -5,9 +5,9 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from app.importer.schemas import ChapterFile, LawReferenceEntry, LessonEntry, QuestionEntry
+from app.importer.schemas import ChapterFile, LessonEntry, QuestionEntry
 from app.models import Language, Region
-from tests.content_samples import law, question
+from tests.content_samples import question
 
 
 def test_regions_are_sorted() -> None:
@@ -38,9 +38,22 @@ def test_bad_lesson_slugs(slug: str) -> None:
         LessonEntry.model_validate({"slug": slug})
 
 
-def test_law_refs_listed_once() -> None:
+def test_provisions_listed_once() -> None:
     with pytest.raises(ValidationError, match="twice"):
-        LessonEntry.model_validate({"slug": "x", "law_refs": ["a", "a"]})
+        LessonEntry.model_validate({"slug": "x", "provisions": ["a:art-1", "a:art-1"]})
+
+
+@pytest.mark.parametrize(
+    "ref", ["art-10", "code-2024", "code-2024:", "Code-2024:art-10", "code-2024:art-10."]
+)
+def test_a_provision_is_cited_as_act_colon_key(ref: str) -> None:
+    with pytest.raises(ValidationError):
+        LessonEntry.model_validate({"slug": "x", "provisions": [ref]})
+
+
+def test_a_provision_reference_accepts_nested_keys() -> None:
+    entry = LessonEntry.model_validate({"slug": "x", "provisions": ["code-2024:art-2.g-i"]})
+    assert entry.provisions == ["code-2024:art-2.g-i"]
 
 
 def test_english_title_is_required() -> None:
@@ -68,21 +81,15 @@ def test_blank_text_is_rejected() -> None:
         ChapterFile.model_validate({"position": 1, "title": {"en": "   "}})
 
 
-def test_law_reference_is_unverified_by_default_and_needs_https() -> None:
-    assert LawReferenceEntry.model_validate(law("k")).verified is False
-    with pytest.raises(ValidationError):
-        LawReferenceEntry.model_validate({**law("k"), "url_fr": "http://example.invalid"})
-
-
 def test_valid_question() -> None:
-    entry = QuestionEntry.model_validate(question("q", "lesson", "law"))
+    entry = QuestionEntry.model_validate(question("q", "lesson", "code-test:art-1"))
     assert [option.key for option in entry.options] == ["a", "b", "c"]
     assert set(entry.prompt) == {Language.EN, Language.FR}
 
 
 @pytest.mark.parametrize("correct", [[], ["a", "b"]])
 def test_question_needs_exactly_one_correct_option(correct: list[str]) -> None:
-    data = question("q", "lesson", "law")
+    data = question("q", "lesson", "code-test:art-1")
     for option in data["options"]:
         option["correct"] = option["key"] in correct
     with pytest.raises(ValidationError, match="exactly one correct option"):
@@ -90,21 +97,21 @@ def test_question_needs_exactly_one_correct_option(correct: list[str]) -> None:
 
 
 def test_option_keys_are_unique() -> None:
-    data = question("q", "lesson", "law")
+    data = question("q", "lesson", "code-test:art-1")
     data["options"][1]["key"] = "a"
     with pytest.raises(ValidationError, match="share a key"):
         QuestionEntry.model_validate(data)
 
 
 def test_question_needs_two_options() -> None:
-    data = question("q", "lesson", "law")
+    data = question("q", "lesson", "code-test:art-1")
     data["options"] = data["options"][:1]
     with pytest.raises(ValidationError, match="at least 2"):
         QuestionEntry.model_validate(data)
 
 
 def test_question_translation_is_all_or_nothing() -> None:
-    data: dict[str, Any] = question("q", "lesson", "law")
+    data: dict[str, Any] = question("q", "lesson", "code-test:art-1")
     del data["options"][2]["text"]["fr"]
     with pytest.raises(ValidationError, match="option c has languages en"):
         QuestionEntry.model_validate(data)

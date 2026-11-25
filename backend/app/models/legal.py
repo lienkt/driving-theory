@@ -5,6 +5,7 @@ belge, which also corrects the outline (D9). The official wording exists in FR a
 """
 
 from datetime import date
+from typing import TYPE_CHECKING
 
 from sqlalchemy import (
     CheckConstraint,
@@ -28,6 +29,9 @@ from app.models.enums import (
     region_type,
 )
 from app.models.mixins import TimestampMixin
+
+if TYPE_CHECKING:
+    from app.models.lesson import Lesson
 
 # Citation key of a provision, unique within its act: kebab-case segments joined by dots,
 # from the article down ("art-10", "art-10.p-1.pt-3", "art-2.g-i.pt-14", "ch-8.s-3").
@@ -119,6 +123,7 @@ class LegalProvision(TimestampMixin, Base):
     # False until checked against the Moniteur belge (D9).
     verified: Mapped[bool] = mapped_column(server_default=false())
 
+    act: Mapped[LegalAct] = relationship()
     texts: Mapped[list[LegalProvisionText]] = relationship(
         back_populates="provision", cascade="all, delete-orphan", passive_deletes=True
     )
@@ -204,7 +209,7 @@ class TermTranslation(TimestampMixin, Base):
 
 
 class LessonProvision(TimestampMixin, Base):
-    """A lesson citing a provision. Replaces lesson_law_reference in Phase 8b."""
+    """A lesson citing a provision, in display order (replaced lesson_law_reference, 8b)."""
 
     __tablename__ = "lesson_provision"
     __table_args__ = (UniqueConstraint("lesson_id", "position"),)
@@ -217,6 +222,9 @@ class LessonProvision(TimestampMixin, Base):
         ForeignKey("legal_provision.id", ondelete="RESTRICT"), primary_key=True, index=True
     )
     position: Mapped[int]
+
+    lesson: Mapped[Lesson] = relationship(back_populates="provisions")
+    provision: Mapped[LegalProvision] = relationship()
 
 
 class LessonTerm(TimestampMixin, Base):

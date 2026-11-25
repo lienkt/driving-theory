@@ -8,12 +8,13 @@ from app.schemas.base import ApiModel
 
 
 class LawLink(ApiModel):
-    """A link to the official text, which exists only in French and Dutch."""
+    """A link to a provision of the official text, which exists only in French and Dutch."""
 
-    key: str
-    act: str
-    article: str  # "TODO: verify" until the owner confirms it
-    verified: bool
+    key: str  # "<act key>:<provision key>", such as "code-2024:art-10"
+    act: str  # the act's title in the page language
+    article: str  # the citation, such as "Art. 10 § 1, 3°"
+    heading: str | None  # the provision's heading in the page language, if it has one
+    verified: bool  # false until checked against the Moniteur belge (D9)
     url: str
     url_lang: Language  # fr or nl; differs from the page language on English pages
 

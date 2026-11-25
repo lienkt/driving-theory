@@ -117,19 +117,21 @@ def test_lesson_in_french(api: TestClient) -> None:
         "chapter": {"slug": "alpha", "title": "Alpha (fr)"},
         "lawReferences": [
             {
-                "key": "law-a",
-                "act": "Test act",
-                "article": "TODO: verify",
+                "key": "code-test:art-1",
+                "act": "Code test",
+                "article": "Art. 1",
+                "heading": "Un",
                 "verified": False,
-                "url": "https://example.invalid/fr/law-a",
+                "url": "https://example.invalid/fr/code",
                 "urlLang": "fr",
             },
             {
-                "key": "law-b",
-                "act": "Test act",
-                "article": "TODO: verify",
+                "key": "code-test:art-2",
+                "act": "Code test",
+                "article": "Art. 2",
+                "heading": None,
                 "verified": False,
-                "url": "https://example.invalid/fr/law-b",
+                "url": "https://example.invalid/fr/code",
                 "urlLang": "fr",
             },
         ],
@@ -140,9 +142,12 @@ def test_lesson_falls_back_to_english_but_links_the_dutch_text(api: TestClient) 
     body = get(api, "/chapters/alpha/lessons/first?lang=nl")
     assert (body["title"], body["contentLang"]) == ("First", "en")
     assert body["chapter"]["title"] == "Alpha (nl)"
-    assert [(link["url"], link["urlLang"]) for link in body["lawReferences"]] == [
-        ("https://example.invalid/nl/law-a", "nl"),
-        ("https://example.invalid/nl/law-b", "nl"),
+    assert [
+        (link["url"], link["urlLang"], link["act"], link["heading"])
+        for link in body["lawReferences"]
+    ] == [
+        ("https://example.invalid/nl/code", "nl", "Testcode", "Een"),
+        ("https://example.invalid/nl/code", "nl", "Testcode", None),
     ]
 
 
@@ -182,11 +187,12 @@ def test_quiz_in_english(api: TestClient) -> None:
         "correctOptionKey": "a",
         "lesson": {"slug": "first", "title": "First"},
         "lawReference": {
-            "key": "law-a",
-            "act": "Test act",
-            "article": "TODO: verify",
+            "key": "code-test:art-1",
+            "act": "Test code",
+            "article": "Art. 1",
+            "heading": "One",
             "verified": False,
-            "url": "https://example.invalid/fr/law-a",
+            "url": "https://example.invalid/fr/code",
             "urlLang": "fr",
         },
     }

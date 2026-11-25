@@ -5,20 +5,34 @@ from collections.abc import Sequence
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
-from app.models import Chapter, Lesson, LessonLawReference, Option, Question
+from app.models import (
+    Chapter,
+    LegalAct,
+    LegalProvision,
+    Lesson,
+    LessonProvision,
+    Option,
+    Question,
+)
 
+# A cited provision with what its law link needs: the act's titles and URLs, its headings.
+_LESSON_PROVISION = selectinload(Chapter.lessons).selectinload(Lesson.provisions)
 _CHAPTER_LOADS = (
     selectinload(Chapter.translations),
     selectinload(Chapter.lessons).selectinload(Lesson.translations),
-    selectinload(Chapter.lessons)
-    .selectinload(Lesson.law_references)
-    .selectinload(LessonLawReference.law_reference),
+    _LESSON_PROVISION.selectinload(LessonProvision.provision)
+    .selectinload(LegalProvision.act)
+    .selectinload(LegalAct.translations),
+    _LESSON_PROVISION.selectinload(LessonProvision.provision).selectinload(LegalProvision.texts),
 )
 _QUESTION_LOADS = (
     selectinload(Question.translations),
     selectinload(Question.options).selectinload(Option.translations),
     selectinload(Question.lesson).selectinload(Lesson.translations),
-    selectinload(Question.law_reference),
+    selectinload(Question.provision)
+    .selectinload(LegalProvision.act)
+    .selectinload(LegalAct.translations),
+    selectinload(Question.provision).selectinload(LegalProvision.texts),
 )
 
 

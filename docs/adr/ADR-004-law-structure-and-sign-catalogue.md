@@ -1,6 +1,9 @@
 # ADR-004: The law as a structure, and a road-sign catalogue
 
-- Status: Accepted (2026-11-25). The schema (Phase 8a, migration `10ad45fe0a4d`) was approved and applied on 2026-11-25.
+- Status: Accepted (2026-11-25), and implemented the same day:
+  - Phase 8a, migration `10ad45fe0a4d`: the schema;
+  - Phase 8c: the importer and content;
+  - Phase 8b, migration `f67ace53f043`: lessons and questions cite provisions, and `law_reference` is gone. The owner approved the provision mapping of the 7 existing lessons, and dropping their 8 old law references.
 - Related: CONTEXT.md decisions D7, D8 and D9 and open questions 2 and 4; ADR-002 (content as files)
 
 ## Context
@@ -87,7 +90,7 @@ Signs form one catalogue that both point to. Relations, validity dates and regio
 
 | Table or column | Replaces or adds |
 |---|---|
-| `lesson_provision`, `question.provision_id` | will replace `lesson_law_reference` and `question.law_reference_id` in Phase 8b. Still one provision per question (open question 2) |
+| `lesson_provision`, `question.provision_id` | replaced `lesson_law_reference` and `question.law_reference_id` in Phase 8b. Still one provision per question (open question 2) |
 | `lesson_sign` (role `teaches` / `mentions`, ordered), `lesson_term` | new |
 | `question_sign` (ordered; optional `asset_id`, kept to the same sign by a composite foreign key) | new |
 | `option.sign_asset_id` | new: an answer that is an image |
@@ -144,9 +147,10 @@ The importer also checks:
 
 Each phase is approved separately.
 - **8a.** Add the new tables: law, signs, links. Purely additive; existing code is untouched.
-- **8b.** Switch the importer and the API to `legal_provision`, and make `question.provision_id` required.
-  - Before `law_reference` and `lesson_law_reference` can be dropped, their rows need a data migration. On 2026-11-25 the dev database already held 8 law references and 7 lesson links, imported from content added outside this phase.
-  - Regenerate the client.
+- **8b.** Switch the importer and the API to `legal_provision`, and make `question.provision_id` required. Done on 2026-11-25:
+  - The dev database held 8 law references (7 of them unused 1975 references) and 7 lesson links, imported from content added outside this phase. The owner approved remapping the 7 lessons to provisions of the 2024 code and dropping the old rows. There was no data migration.
+  - `content/law-references.yaml` is gone. Lessons cite `provisions: [code-2024:art-10]` and questions cite `provision:`.
+  - The API's `LawLink` now carries the provision's `heading`. The client was regenerated.
 - **8c.** Importer for `content/law/` and `content/signs/`. Import the 2024 outline and the sign codes, checked against the Moniteur belge.
 - **8d.** Sign catalogue pages. These are new URLs, so they need approval of the URL scheme.
 

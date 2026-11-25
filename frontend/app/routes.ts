@@ -9,8 +9,6 @@ export default [
   route(":lang", "routes/lang-layout.tsx", [
     index("routes/lang-home.tsx"),
     route(":chapter", "routes/chapter.tsx"),
-    // Phase 5 adds ":chapter/:lesson" and Phase 6 ":chapter/quiz". With ssr:false a
-    // route with a loader must have at least one pre-rendered page, so they arrive
-    // together with real lessons and questions.
+    route(":chapter/:lesson", "routes/lesson.tsx"),
   ]),
 ] satisfies RouteConfig;

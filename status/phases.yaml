@@ -85,10 +85,8 @@ phases:
     status: done
     delivered: >-
       19 new tables for the law outline and the road-sign catalogue (ADR-004), migration
-      `10ad45fe0a4d` (approved and applied to the dev database), 78 constraint tests. Next: 8b
-      switches law references to provisions, 8c imports the outline and the signs.
-    commits: []
-
+      `10ad45fe0a4d` (approved and applied to the dev database), 78 constraint tests.
+    commits: [2afe78c]
   - id: 8c
     name: Law and sign import
     kind: extra
@@ -97,7 +95,16 @@ phases:
       Importer for `content/law/` and `content/signs/` with 25 tests. The 2024 outline (118
       provisions, headings in en/fr/nl) and 266 sign codes from Justel, with 37 relations and 5
       panel rules, imported into the dev database (all still unverified, D9).
-    commits: [cf047a0]
+    commits: [cf047a0, a048dd9]
+  - id: 8b
+    name: Lessons cite provisions
+    kind: extra
+    status: done
+    delivered: >-
+      Lessons and questions cite provisions of the 2024 code (`code-2024:art-10`); migration
+      `f67ace53f043` drops `law_reference`. The 7 lessons made outside the phases now cite 23
+      provisions (mapping approved), and their lesson page shows the article and its heading.
+    commits: []
 
 decisions:
   - when: Planning

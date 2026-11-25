@@ -13,32 +13,32 @@ Lessons and questions are written by us from the official law text, in three lan
 
 ```
 content/
-  law-references.yaml        # list of: key, act, article ("TODO: verify"), url_fr, url_nl, verified
-  signs/                     # road signs: not imported yet (CONTEXT.md open question 4)
+  law/code-2024/             # the law outline (ADR-004): act.yaml, structure.yaml
+  signs/                     # the road-sign catalogue (ADR-004): categories.yaml, code-2024/<CAT>.yaml
   speed/                     # folder name = chapter slug
     _chapter.yaml            # position, title {en, fr, nl}, description {…} (optional),
-                             # lessons: list of {slug, regions, law_refs}, in sidebar order
+                             # lessons: list of {slug, regions, provisions}, in sidebar order
     built-up-areas.en.md     # front matter: title, meta_description; body: Markdown
     built-up-areas.fr.md
     built-up-areas.nl.md
-    questions.yaml           # list of: key, lesson, law_ref, regions, is_serious_fault,
+    questions.yaml           # list of: key, lesson, provision, regions, is_serious_fault,
                              # prompt {…}, explanation {…}, options [{key, correct, text {…}}]
 ```
 
-Field names follow the data model (CONTEXT.md §3). Updated 2026-11-25 when the importer was built (Phase 2):
+Field names follow the data model (CONTEXT.md §3). Updated 2026-11-25 when the importer was built (Phase 2), and again in Phase 8b, when `law-references.yaml` gave way to provisions of `content/law/` (ADR-004):
 - **Positions are not written by hand.** Lessons, questions and options get their position from the order of their list. Chapters have an explicit `position`, because each chapter is a separate file.
-- **Shared lesson data lives once**, in `_chapter.yaml` (`regions`, `law_refs`). The `.md` files only hold what differs per language.
+- **Shared lesson data lives once**, in `_chapter.yaml` (`regions`, `provisions`). The `.md` files only hold what differs per language.
 - **"Not translated yet" means the file or text is absent**, such as a missing `built-up-areas.fr.md` or a missing `fr` key. English is required everywhere. For a question, the prompt, explanation and every option must have the same languages.
 - **Unknown fields and unexpected files are errors**, so typos never disappear silently.
 - `make validate-content` checks everything without a database.
 
 **The database is the single source of truth for the site (D1).** `make import-content` runs `backend/scripts/import_content.py`, and the logic lives in `backend/app/importer/`. It works in two steps:
-1. **Validate everything first.** Errors are reported with file and field, for example `content/speed/questions.yaml: question 3: law_ref "x" does not exist`, and nothing is written if any file is invalid.
+1. **Validate everything first.** Errors are reported with file and field, for example `content/speed/questions.yaml: question 3: provision "code-2024:art-99" is not in law/code-2024/structure.yaml`, and nothing is written if any file is invalid.
 2. **Upsert in one transaction**, keyed by slugs and stable keys. Running it twice changes nothing (not a single UPDATE), and ids stay stable for future progress and exam tables.
 
 **Removed content (decided 2026-11-25, Phase 2):**
-- Chapters, lessons, questions, options and law references are never deleted by the importer. If `content/` no longer has one that is in the database, the import fails, lists them, and writes nothing. Renaming a slug or key counts as a removal, and this protects published URLs and future ids.
-- Translations and lesson ↔ law links follow the files: removing `built-up-areas.fr.md` deletes that translation, and the site falls back to English.
+- Chapters, lessons, questions and options are never deleted by the importer. If `content/` no longer has one that is in the database, the import fails, lists them, and writes nothing. Renaming a slug or key counts as a removal, and this protects published URLs and future ids.
+- Translations and lesson ↔ provision links follow the files: removing `built-up-areas.fr.md` deletes that translation, and the site falls back to English.
 - Retiring content on purpose will need a separate, explicit step, to be designed when it's first needed.
 
 **Rules the importer enforces:**

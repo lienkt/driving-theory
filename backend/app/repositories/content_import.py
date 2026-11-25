@@ -1,13 +1,13 @@
-"""Write a validated content tree to the database (ADR-002).
+"""Write a validated content tree to the database (ADR-002, ADR-004).
 
 - Rows are matched by slug or key, so ids stay stable across imports.
 - Only values that differ are written: a second run issues no UPDATE at all.
-- Chapters, lessons, questions, options and law references are never deleted.
-  If content/ lost one, RemovedContentError is raised before anything is written.
-- Translations and lesson ↔ law links follow the files: a removed ``fr`` file deletes
-  that translation (the site then falls back to English).
-- The law outline and the sign catalogue (ADR-004) follow the same rules; they are
-  written by ``law_sign_import.py``.
+- Chapters, lessons, questions and options are never deleted. If content/ lost one,
+  RemovedContentError is raised before anything is written.
+- Translations and lesson ↔ provision links follow the files: a removed ``fr`` file
+  deletes that translation (the site then falls back to English).
+- The law outline and the sign catalogue follow the same rules; they are written first,
+  by ``law_sign_import.py``, so lessons and questions can cite their provisions.
 
 The caller owns the transaction: on any exception, roll back.
 """
@@ -24,9 +24,9 @@ from app.importer.schemas import QuestionEntry
 from app.models import (
     Chapter,
     ChapterTranslation,
-    LawReference,
+    LegalProvision,
     Lesson,
-    LessonLawReference,
+    LessonProvision,
     LessonTranslation,
     Option,
     OptionTranslation,
@@ -38,6 +38,8 @@ from app.repositories.law_sign_import import LawAndSignImport
 
 __all__ = ["ContentImportRepository", "ImportReport"]
 
+Provisions = Mapping[str, LegalProvision]  # by "<act key>:<provision key>"
+
 
 class ContentImportRepository(RowWriter):
     def __init__(self, session: Session) -> None:
@@ -46,30 +48,23 @@ class ContentImportRepository(RowWriter):
     def sync(self, tree: ContentTree) -> ImportReport:
         law_and_signs = LawAndSignImport(self.session, self.report)
         self._refuse_removals(tree, law_and_signs.removed(tree))
-        laws = self._sync_law_references(tree)
+        provisions = law_and_signs.sync(tree)
         chapters = self._sync_chapters(tree.chapters)
         lessons: dict[tuple[str, str], Lesson] = {}
         for content in tree.chapters:
-            lessons |= self._sync_lessons(chapters[content.slug], content.lessons, laws)
-        self._sync_questions(tree.chapters, chapters, lessons, laws)
-        law_and_signs.sync(tree)
+            lessons |= self._sync_lessons(chapters[content.slug], content.lessons, provisions)
+        self._sync_questions(tree.chapters, chapters, lessons, provisions)
         self.session.flush()
         return self.report
 
     # --- removals -----------------------------------------------------------------
 
     def _refuse_removals(self, tree: ContentTree, also_removed: Sequence[str]) -> None:
-        laws = {law.key for law in tree.law_references}
         chapters = {chapter.slug for chapter in tree.chapters}
         lessons = {(c.slug, lesson.slug) for c in tree.chapters for lesson in c.lessons}
         questions = {q.key: q for c in tree.chapters for q in c.questions}
 
         removed = list(also_removed)
-        removed += [
-            f"law reference {key}"
-            for key in self.session.scalars(select(LawReference.key))
-            if key not in laws
-        ]
         removed += [
             f"chapter {slug}"
             for slug in self.session.scalars(select(Chapter.slug))
@@ -92,19 +87,6 @@ class ContentImportRepository(RowWriter):
                 removed.append(f"option {option_key} of question {question_key}")
         if removed:
             raise RemovedContentError(sorted(set(removed)))
-
-    # --- law references -------------------------------------------------------------
-
-    def _sync_law_references(self, tree: ContentTree) -> dict[str, LawReference]:
-        existing = {law.key: law for law in self.session.scalars(select(LawReference))}
-        for entry in tree.law_references:
-            values = entry.model_dump()
-            law = existing.get(entry.key)
-            if law is None:
-                existing[entry.key] = self._create(LawReference(**values), "law references")
-            else:
-                self._assign(law, values, "law references")
-        return existing
 
     # --- chapters ---------------------------------------------------------------------
 
@@ -134,7 +116,7 @@ class ContentImportRepository(RowWriter):
     # --- lessons ----------------------------------------------------------------------
 
     def _sync_lessons(
-        self, chapter: Chapter, contents: Sequence[LessonContent], laws: Mapping[str, LawReference]
+        self, chapter: Chapter, contents: Sequence[LessonContent], provisions: Provisions
     ) -> dict[tuple[str, str], Lesson]:
         existing = {lesson.slug: lesson for lesson in chapter.lessons}
         self._park([(existing[c.slug], c.position) for c in contents if c.slug in existing])
@@ -153,24 +135,36 @@ class ContentImportRepository(RowWriter):
                 {"lesson": lesson},
                 "lesson translations",
             )
-            self._sync_lesson_law_references(lesson, content.law_refs, laws)
+            self._sync_lesson_provisions(lesson, content.provisions, provisions)
         return {(chapter.slug, slug): lesson for slug, lesson in existing.items()}
 
-    def _sync_lesson_law_references(
-        self, lesson: Lesson, keys: Sequence[str], laws: Mapping[str, LawReference]
+    def _sync_lesson_provisions(
+        self, lesson: Lesson, refs: Sequence[str], provisions: Provisions
     ) -> None:
-        links = {link.law_reference.key: link for link in lesson.law_references}
-        for position, key in enumerate(keys, start=1):
-            link = links.get(key)
-            if link is None:
-                link = LessonLawReference(lesson=lesson, law_reference=laws[key], position=position)
-                self._create(link, "lesson law references")
+        links = {link.provision_id: link for link in lesson.provisions}
+        wanted = {provisions[ref].id: position for position, ref in enumerate(refs, start=1)}
+        for provision_id, link in list(links.items()):
+            if provision_id not in wanted:
+                lesson.provisions.remove(link)
+                self.report.deleted["lesson provisions"] += 1
+        # (lesson_id, position) is unique: move reordered links out of the way first.
+        moving = [
+            link for pid, link in links.items() if pid in wanted and link.position != wanted[pid]
+        ]
+        for index, link in enumerate(moving, start=1):
+            link.position = -index
+        if moving:
+            self.session.flush()
+        for provision_id, position in wanted.items():
+            current = links.get(provision_id)
+            if current is None:
+                new = LessonProvision(lesson=lesson, provision_id=provision_id, position=position)
+                self._create(new, "lesson provisions")
+            elif current in moving:
+                current.position = position
+                self.report.updated["lesson provisions"] += 1
             else:
-                self._assign(link, {"position": position}, "lesson law references")
-        for key, link in links.items():
-            if key not in keys:
-                lesson.law_references.remove(link)
-                self.report.deleted["lesson law references"] += 1
+                self._assign(current, {"position": position}, "lesson provisions")
 
     # --- questions and options ------------------------------------------------------
 
@@ -179,7 +173,7 @@ class ContentImportRepository(RowWriter):
         contents: Sequence[ChapterContent],
         chapters: Mapping[str, Chapter],
         lessons: Mapping[tuple[str, str], Lesson],
-        laws: Mapping[str, LawReference],
+        provisions: Provisions,
     ) -> None:
         existing = {question.key: question for question in self.session.scalars(select(Question))}
         wanted = [
@@ -193,7 +187,7 @@ class ContentImportRepository(RowWriter):
             values: dict[str, Any] = {
                 "chapter": chapters[chapter.slug],
                 "lesson": lessons[(chapter.slug, entry.lesson)],
-                "law_reference": laws[entry.law_ref],
+                "provision": provisions[entry.provision],
                 "position": position,
                 "regions": entry.regions,
                 "is_serious_fault": entry.is_serious_fault,

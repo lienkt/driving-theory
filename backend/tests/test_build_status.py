@@ -84,9 +84,9 @@ def test_counts_content_from_the_files(tmp_path: Path) -> None:
     (content / "speed" / "questions.yaml").write_text("- {id: 1}\n- {id: 2}\n- {id: 3}\n")
     (content / "roads").mkdir()
     (content / "roads" / "_chapter.yaml").write_text("lessons: []\n")
-    (content / "law-references.yaml").write_text("[]\n")
+    (content / "law").mkdir()  # not a chapter: no _chapter.yaml
 
-    assert bs.count_content(content) == bs.ContentCounts(2, 2, 3, 0)
+    assert bs.count_content(content) == bs.ContentCounts(2, 2, 3)
 
 
 def test_escapes_text_and_turns_backticks_into_code() -> None:

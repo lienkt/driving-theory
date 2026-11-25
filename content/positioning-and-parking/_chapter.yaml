@@ -5,4 +5,6 @@ title:
   en: Positioning and parking
   fr: Position sur la chaussée et stationnement
   nl: Plaats op de rijbaan en parkeren
-lessons: []
+lessons:
+  - slug: position-on-the-road
+    provisions: [code-2024:art-9, code-2024:art-14, code-2024:art-19, code-2024:art-20, code-2024:art-21, code-2024:art-22]

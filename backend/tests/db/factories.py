@@ -7,7 +7,6 @@ from sqlalchemy.orm import Session
 from app.models import (
     AssetSource,
     Chapter,
-    LawReference,
     LegalAct,
     LegalProvision,
     Lesson,
@@ -37,28 +36,18 @@ def make_lesson(
     return lesson
 
 
-def make_law_reference(session: Session, key: str = "speed-built-up-area") -> LawReference:
-    law = LawReference(
-        key=key,
-        act="TODO: verify",
-        article="TODO: verify",
-        url_fr="https://example.invalid/fr",
-        url_nl="https://example.invalid/nl",
-    )
-    session.add(law)
-    session.flush()
-    return law
-
-
 def make_question(
     session: Session,
     lesson: Lesson,
-    law: LawReference,
+    provision: LegalProvision | None = None,
     key: str = "speed-q1",
     position: int = 1,
 ) -> Question:
+    """Without a provision, the question cites one of its own act ("act-<key>")."""
+    if provision is None:
+        provision = make_provision(session, make_act(session, key=f"act-{key}"))
     question = Question(
-        key=key, chapter=lesson.chapter, lesson=lesson, law_reference=law, position=position
+        key=key, chapter=lesson.chapter, lesson=lesson, provision=provision, position=position
     )
     session.add(question)
     session.flush()

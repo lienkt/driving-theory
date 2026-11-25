@@ -107,7 +107,7 @@ class ContentService:
             available_langs=available_langs(t.lang for t in lesson.translations),
             chapter=ChapterRef(slug=chapter.slug, title=self._chapter_title(chapter, lang)[0]),
             # The page's language decides the law text, even when the lesson falls back.
-            law_references=[law_link(link.law_reference, lang) for link in lesson.law_references],
+            law_references=[law_link(link.provision, lang) for link in lesson.provisions],
         )
 
     def get_quiz(self, chapter_slug: str, lang: Language) -> QuizResponse:
@@ -204,7 +204,7 @@ class ContentService:
             ],
             correct_option_key=next(o.key for o in question.options if o.is_correct),
             lesson=LessonRef(slug=question.lesson.slug, title=lesson_page.title),
-            law_reference=law_link(question.law_reference, lang),
+            law_reference=law_link(question.provision, lang),
         )
 
     @staticmethod
@@ -223,14 +223,14 @@ class ContentService:
 
     @staticmethod
     def _lesson_updated(chapter: Chapter, lesson: Lesson) -> datetime:
-        links = lesson.law_references
+        links = lesson.provisions
         return max(
             _stamps(
                 chain(
                     [lesson],
                     lesson.translations,
                     links,
-                    (link.law_reference for link in links),
+                    (link.provision for link in links),
                     chapter.translations,
                 )
             )
@@ -242,7 +242,7 @@ class ContentService:
             _stamps(
                 chain.from_iterable(
                     chain(
-                        [q, q.law_reference],
+                        [q, q.provision],
                         q.translations,
                         q.lesson.translations,
                         q.options,

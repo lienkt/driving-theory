@@ -11,7 +11,7 @@ from app.models.mixins import TimestampMixin
 
 if TYPE_CHECKING:
     from app.models.chapter import Chapter
-    from app.models.law import LawReference
+    from app.models.legal import LegalProvision
     from app.models.lesson import Lesson
 
 
@@ -23,16 +23,11 @@ class Question(TimestampMixin, Base):
     # Stable across re-imports, so future exam and progress tables can point at question.id.
     key: Mapped[str] = mapped_column(Text, unique=True)
     chapter_id: Mapped[int] = mapped_column(ForeignKey("chapter.id", ondelete="CASCADE"))
-    # RESTRICT: a lesson or law reference still used by a question can't be deleted.
+    # RESTRICT: a lesson or provision still used by a question can't be deleted.
     # The importer checks that the lesson belongs to the question's chapter.
     lesson_id: Mapped[int] = mapped_column(ForeignKey("lesson.id", ondelete="RESTRICT"))
-    # One law reference per question (open question 2 in CONTEXT.md).
-    law_reference_id: Mapped[int] = mapped_column(
-        ForeignKey("law_reference.id", ondelete="RESTRICT")
-    )
-    # Its replacement (ADR-004): optional until Phase 8b drops law_reference_id.
-    # RESTRICT: a provision cited by a question can't be deleted.
-    provision_id: Mapped[int | None] = mapped_column(
+    # One provision per question (open question 2 in CONTEXT.md; ADR-004).
+    provision_id: Mapped[int] = mapped_column(
         ForeignKey("legal_provision.id", ondelete="RESTRICT"), index=True
     )
     position: Mapped[int]
@@ -41,7 +36,7 @@ class Question(TimestampMixin, Base):
 
     chapter: Mapped[Chapter] = relationship()
     lesson: Mapped[Lesson] = relationship()
-    law_reference: Mapped[LawReference] = relationship()
+    provision: Mapped[LegalProvision] = relationship()
     translations: Mapped[list[QuestionTranslation]] = relationship(
         back_populates="question", cascade="all, delete-orphan", passive_deletes=True
     )

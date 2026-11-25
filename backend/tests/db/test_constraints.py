@@ -9,7 +9,7 @@ from app.models import (
     Chapter,
     ChapterTranslation,
     Language,
-    LessonLawReference,
+    LessonProvision,
     LessonTranslation,
     Option,
     OptionTranslation,
@@ -18,10 +18,11 @@ from app.models import (
     Region,
 )
 from tests.db.factories import (
+    make_act,
     make_chapter,
-    make_law_reference,
     make_lesson,
     make_option,
+    make_provision,
     make_question,
 )
 
@@ -156,50 +157,17 @@ def test_unknown_region_is_rejected(db_session: Session) -> None:
         )
 
 
-# --- law references --------------------------------------------------------------------
+# --- lesson provisions (ADR-004) -------------------------------------------------------
 
 
-def test_law_reference_key_is_unique(db_session: Session) -> None:
-    make_law_reference(db_session, key="art-11")
-    with pytest.raises(IntegrityError, match="uq_law_reference_key"):
-        make_law_reference(db_session, key="art-11")
-
-
-def test_law_reference_is_unverified_by_default(db_session: Session) -> None:
-    law = make_law_reference(db_session)
-    db_session.refresh(law)
-    assert law.verified is False
-
-
-@pytest.mark.parametrize("column", ["url_fr", "url_nl"])
-def test_law_reference_urls_are_required(db_session: Session, column: str) -> None:
-    other = "url_nl" if column == "url_fr" else "url_fr"
-    with pytest.raises(IntegrityError, match=f'null value in column "{column}"'):
-        db_session.execute(
-            text(
-                f"INSERT INTO law_reference (key, act, article, {other}) "
-                "VALUES ('k', 'act', 'art', 'https://example.invalid')"
-            )
-        )
-
-
-def test_lesson_cites_a_law_reference_once(db_session: Session) -> None:
+def test_lesson_cites_a_provision_once(db_session: Session) -> None:
     lesson = make_lesson(db_session, make_chapter(db_session))
-    law = make_law_reference(db_session)
-    db_session.add(LessonLawReference(lesson=lesson, law_reference=law, position=1))
+    provision = make_provision(db_session, make_act(db_session))
+    db_session.add(LessonProvision(lesson_id=lesson.id, provision_id=provision.id, position=1))
     db_session.flush()
-    db_session.add(LessonLawReference(lesson_id=lesson.id, law_reference_id=law.id, position=2))
-    with pytest.raises(IntegrityError, match="pk_lesson_law_reference"):
+    db_session.add(LessonProvision(lesson_id=lesson.id, provision_id=provision.id, position=2))
+    with pytest.raises(IntegrityError, match="pk_lesson_provision"):
         db_session.flush()
-
-
-def test_cited_law_reference_cannot_be_deleted(db_session: Session) -> None:
-    lesson = make_lesson(db_session, make_chapter(db_session))
-    law = make_law_reference(db_session)
-    db_session.add(LessonLawReference(lesson=lesson, law_reference=law, position=1))
-    db_session.flush()
-    with pytest.raises(IntegrityError, match="fk_lesson_law_reference_law_reference_id"):
-        db_session.execute(text("DELETE FROM law_reference WHERE id = :id"), {"id": law.id})
 
 
 # --- questions -------------------------------------------------------------------------
@@ -207,7 +175,7 @@ def test_cited_law_reference_cannot_be_deleted(db_session: Session) -> None:
 
 def test_question_key_is_unique(db_session: Session) -> None:
     lesson = make_lesson(db_session, make_chapter(db_session))
-    law = make_law_reference(db_session)
+    law = make_provision(db_session, make_act(db_session))
     make_question(db_session, lesson, law, key="q1", position=1)
     with pytest.raises(IntegrityError, match="uq_question_key"):
         make_question(db_session, lesson, law, key="q1", position=2)
@@ -215,27 +183,27 @@ def test_question_key_is_unique(db_session: Session) -> None:
 
 def test_question_position_is_unique_within_a_chapter(db_session: Session) -> None:
     lesson = make_lesson(db_session, make_chapter(db_session))
-    law = make_law_reference(db_session)
+    law = make_provision(db_session, make_act(db_session))
     make_question(db_session, lesson, law, key="q1", position=1)
     with pytest.raises(IntegrityError, match="uq_question_chapter_id_position"):
         make_question(db_session, lesson, law, key="q2", position=1)
 
 
-@pytest.mark.parametrize("column", ["lesson_id", "law_reference_id"])
-def test_question_needs_a_lesson_and_a_law_reference(db_session: Session, column: str) -> None:
+@pytest.mark.parametrize("column", ["lesson_id", "provision_id"])
+def test_question_needs_a_lesson_and_a_provision(db_session: Session, column: str) -> None:
     lesson = make_lesson(db_session, make_chapter(db_session))
-    law = make_law_reference(db_session)
+    law = make_provision(db_session, make_act(db_session))
     values: dict[str, int | None] = {
         "chapter_id": lesson.chapter_id,
         "lesson_id": lesson.id,
-        "law_reference_id": law.id,
+        "provision_id": law.id,
     }
     values[column] = None
     with pytest.raises(IntegrityError, match=f'null value in column "{column}"'):
         db_session.execute(
             text(
-                "INSERT INTO question (key, chapter_id, lesson_id, law_reference_id, position) "
-                "VALUES ('q', :chapter_id, :lesson_id, :law_reference_id, 1)"
+                "INSERT INTO question (key, chapter_id, lesson_id, provision_id, position) "
+                "VALUES ('q', :chapter_id, :lesson_id, :provision_id, 1)"
             ),
             values,
         )
@@ -245,7 +213,6 @@ def test_question_defaults(db_session: Session) -> None:
     question = make_question(
         db_session,
         make_lesson(db_session, make_chapter(db_session)),
-        make_law_reference(db_session),
     )
     db_session.refresh(question)
     assert question.is_serious_fault is False
@@ -256,7 +223,7 @@ def test_question_defaults(db_session: Session) -> None:
 
 def test_lesson_used_by_a_question_cannot_be_deleted(db_session: Session) -> None:
     lesson = make_lesson(db_session, make_chapter(db_session))
-    make_question(db_session, lesson, make_law_reference(db_session))
+    make_question(db_session, lesson)
     with pytest.raises(IntegrityError, match="fk_question_lesson_id_lesson"):
         db_session.execute(text("DELETE FROM lesson WHERE id = :id"), {"id": lesson.id})
 
@@ -267,7 +234,7 @@ def test_lesson_used_by_a_question_cannot_be_deleted(db_session: Session) -> Non
 @pytest.fixture
 def question(db_session: Session) -> Question:
     lesson = make_lesson(db_session, make_chapter(db_session))
-    return make_question(db_session, lesson, make_law_reference(db_session))
+    return make_question(db_session, lesson)
 
 
 def test_at_most_one_correct_option(db_session: Session, question: Question) -> None:
@@ -283,9 +250,7 @@ def test_several_wrong_options_and_one_correct_per_question(
     make_option(db_session, question, key="b", position=2)
     make_option(db_session, question, key="c", position=3)
 
-    second = make_question(
-        db_session, question.lesson, question.law_reference, key="q2", position=2
-    )
+    second = make_question(db_session, question.lesson, question.provision, key="q2", position=2)
     make_option(db_session, second, key="a", position=1, is_correct=True)  # other question
 
     correct = db_session.scalars(select(Option).where(Option.is_correct)).all()

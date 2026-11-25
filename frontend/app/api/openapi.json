@@ -199,7 +199,7 @@
         "type": "string"
       },
       "LawLink": {
-        "description": "A link to the official text, which exists only in French and Dutch.",
+        "description": "A link to a provision of the official text, which exists only in French and Dutch.",
         "properties": {
           "act": {
             "title": "Act",
@@ -208,6 +208,17 @@
           "article": {
             "title": "Article",
             "type": "string"
+          },
+          "heading": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Heading"
           },
           "key": {
             "title": "Key",
@@ -229,6 +240,7 @@
           "key",
           "act",
           "article",
+          "heading",
           "verified",
           "url",
           "urlLang"

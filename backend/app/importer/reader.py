@@ -3,13 +3,13 @@
 Layout::
 
     content/
-      law-references.yaml          list of law references
-      law/<act>/act.yaml           one legal act: identity, dates, titles, URLs
+      law/<act>/act.yaml          one legal act: identity, dates, titles, URLs
       law/<act>/structure.yaml     its outline: chapters, sections, articles, ... (nested)
       signs/categories.yaml        sign categories, in display order
       signs/<act>/<category>.yaml  the act's signs of that category, in the act's order
       <chapter>/                   folder name = chapter slug ("law" and "signs" are taken)
-        _chapter.yaml              position, title, description, lessons (sidebar order)
+        _chapter.yaml              position, title, description, lessons (sidebar order),
+                                   each lesson citing provisions ("code-2024:art-10")
         <lesson>.<lang>.md         front matter: title, meta_description; body: Markdown
         questions.yaml             chapter quiz, in display order (optional)
 
@@ -31,17 +31,11 @@ from pydantic import TypeAdapter, ValidationError
 
 from app.importer.errors import ContentError, ContentValidationError, from_validation_error
 from app.importer.law_schemas import ActFile, ProvisionEntry, SignCategoryEntry, SignEntry
-from app.importer.schemas import (
-    ChapterFile,
-    LawReferenceEntry,
-    LessonPage,
-    QuestionEntry,
-)
+from app.importer.schemas import ChapterFile, LessonPage, QuestionEntry
 from app.importer.validate import check_law_and_signs, check_references
 from app.models.chapter import SLUG_PATTERN
 from app.models.enums import Language, ProvisionKind, Region
 
-LAW_REFERENCES_FILE = "law-references.yaml"
 CHAPTER_FILE = "_chapter.yaml"
 QUESTIONS_FILE = "questions.yaml"
 LAW_DIR = "law"
@@ -52,7 +46,6 @@ CATEGORIES_FILE = "categories.yaml"
 IGNORED_ROOT_ENTRIES = frozenset({"README.md"})
 LESSON_FILE = re.compile(r"^(?P<slug>[^.]+)\.(?P<lang>[a-z]+)\.md$")
 
-_law_references = TypeAdapter(list[LawReferenceEntry])
 _questions = TypeAdapter(list[QuestionEntry])
 _act = TypeAdapter(ActFile)
 _structure = TypeAdapter(list[ProvisionEntry])
@@ -107,7 +100,7 @@ class LessonContent:
     slug: str
     position: int
     regions: list[Region]
-    law_refs: list[str]
+    provisions: list[str]  # "<act key>:<provision key>", display order
     pages: dict[Language, LessonPage]
 
 
@@ -150,7 +143,6 @@ class SignContent:
 
 @dataclass(frozen=True)
 class ContentTree:
-    law_references: list[LawReferenceEntry]
     chapters: list[ChapterContent]
     acts: list[ActContent] = field(default_factory=list)
     sign_categories: list[SignCategoryEntry] = field(default_factory=list)
@@ -180,9 +172,8 @@ class _Reader:
     def read(self) -> ContentTree:
         if not self.root.is_dir():
             self.error(self.root, "content folder not found")
-            return ContentTree([], [])
+            return ContentTree([])
 
-        law_references: list[LawReferenceEntry] = []
         chapters: list[ChapterContent] = []
         acts: list[ActContent] = []
         categories: list[SignCategoryEntry] = []
@@ -190,9 +181,7 @@ class _Reader:
         for entry in sorted(self.root.iterdir()):
             if entry.name.startswith(".") or entry.name in IGNORED_ROOT_ENTRIES:
                 continue
-            if entry.name == LAW_REFERENCES_FILE:
-                law_references = self._parse(entry, _law_references) or []
-            elif entry.name == LAW_DIR and entry.is_dir():
+            if entry.name == LAW_DIR and entry.is_dir():
                 acts = self._read_law(entry)
             elif entry.name == SIGNS_DIR and entry.is_dir():
                 categories, signs = self._read_signs(entry)
@@ -201,12 +190,9 @@ class _Reader:
                 if chapter is not None:
                     chapters.append(chapter)
             else:
-                self.error(entry, "unexpected file (expected law-references.yaml or folders)")
+                self.error(entry, "unexpected file (expected folders only)")
 
-        if not (self.root / LAW_REFERENCES_FILE).exists():
-            self.error(self.root / LAW_REFERENCES_FILE, "file is missing")
         return ContentTree(
-            law_references,
             sorted(chapters, key=lambda c: c.position),
             acts,
             categories,
@@ -238,7 +224,7 @@ class _Reader:
             if Language.EN not in lesson_pages:
                 self.error(folder / f"{entry.slug}.en.md", "file is missing (English is required)")
             lessons.append(
-                LessonContent(entry.slug, position, entry.regions, entry.law_refs, lesson_pages)
+                LessonContent(entry.slug, position, entry.regions, entry.provisions, lesson_pages)
             )
         for slug in sorted(pages.keys() - listed):
             self.error(folder / f"{slug}.en.md", f'lesson "{slug}" is not listed in {CHAPTER_FILE}')

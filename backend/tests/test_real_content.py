@@ -33,8 +33,15 @@ def test_content_is_valid_and_chapters_are_in_order(tree: ContentTree) -> None:
     assert [c.position for c in tree.chapters] == list(range(1, len(CHAPTERS) + 1))
 
 
-def test_no_law_reference_is_marked_verified_without_the_owner(tree: ContentTree) -> None:
-    # Only the owner flips verified to true; until then the article stays "TODO: verify".
-    for law in tree.law_references:
-        if not law.verified:
-            assert "TODO: verify" in law.article, law.key
+def test_nothing_is_marked_verified_without_the_owner(tree: ContentTree) -> None:
+    # Only the owner flips verified to true, after checking the Moniteur belge (D9).
+    # Update this test when the owner confirms the first act, provision or sign.
+    assert not any(act.act.verified for act in tree.acts)
+    assert not any(p.verified for act in tree.acts for p in act.provisions)
+    assert not any(sign.entry.verified for sign in tree.signs)
+
+
+def test_every_lesson_cites_a_provision(tree: ContentTree) -> None:
+    for chapter in tree.chapters:
+        for lesson in chapter.lessons:
+            assert lesson.provisions, f"{chapter.slug}/{lesson.slug}"

@@ -11,8 +11,8 @@
       Art. 10 is adapted speed and Art. 11 priority. Its wording must come from the Moniteur belge
       (D9) in French and Dutch; the outline alone comes from the Vias sites.
     - >-
-      Blocks verified law references, the Speed lessons and Phase 8c. Numeric speed limits may sit
-      in the regional codes (open question 12).
+      Blocks verified provisions and the Speed lessons. Numeric speed limits may sit in the
+      regional codes (open question 12).
   options:
     - title: Try the official ELI / Justel link
       text: "`ejustice.just.fgov.be/eli/arrete/2024/06/03/2024005817/justel`, as found in the new content files."
@@ -22,16 +22,15 @@
 
 - kind: yours
   area: Content
-  title: Changes made outside Phase 8a (14:12 to 15:23)
+  title: "`scripts/scrape_traffic_code.py`, made outside the phases"
   body:
     - >-
-      Seven English lessons, eight law references, a lesson route (`frontend/app/routes/lesson.tsx`)
-      and `scripts/scrape_traffic_code.py` appeared uncommitted, and the lessons were imported into
-      the dev database.
+      The seven English lessons and the lesson route made outside the phases are committed with
+      Phase 8b, citing 2024 provisions instead of the old 1975 references. The lessons' wording is
+      still to be checked against the Moniteur belge.
     - >-
-      Points to check: seven references cite the 1975 decree through Vias links (D8 and D9 now say
-      2024 code and Moniteur belge); the scraper saves article text from the Vias site, which D9
-      allows for the outline only; `lesson.tsx` fails `make lint` (prefer-regexp-exec).
+      The scraper is still uncommitted. It saves article text from the Vias site, which D9 allows
+      for the outline only. Keep it, or delete it?
 
 - kind: yours
   area: Content

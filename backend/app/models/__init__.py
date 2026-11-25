@@ -14,7 +14,6 @@ from app.models.enums import (
     SignShape,
     SignValueKind,
 )
-from app.models.law import LawReference, LessonLawReference
 from app.models.legal import (
     LegalAct,
     LegalActTranslation,
@@ -46,13 +45,11 @@ __all__ = [
     "Chapter",
     "ChapterTranslation",
     "Language",
-    "LawReference",
     "LegalAct",
     "LegalActTranslation",
     "LegalProvision",
     "LegalProvisionText",
     "Lesson",
-    "LessonLawReference",
     "LessonProvision",
     "LessonSign",
     "LessonSignRole",

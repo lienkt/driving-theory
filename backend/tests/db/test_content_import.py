@@ -14,9 +14,9 @@ from app.models import (
     Chapter,
     ChapterTranslation,
     Language,
-    LawReference,
+    LegalProvision,
     Lesson,
-    LessonLawReference,
+    LessonProvision,
     LessonTranslation,
     Option,
     OptionTranslation,
@@ -67,12 +67,15 @@ def test_first_import_creates_everything(db_session: Session, tmp_path: Path) ->
     report = run_import(db_session, tmp_path, sample_files())
 
     assert report.created == {
+        "acts": 1,
+        "act translations": 3,
+        "provisions": 2,
+        "provision headings": 3,
         "chapters": 2,
         "chapter translations": 4,
-        "law references": 2,
         "lessons": 2,
         "lesson translations": 3,
-        "lesson law references": 2,
+        "lesson provisions": 2,
         "questions": 2,
         "question translations": 3,
         "options": 6,
@@ -81,10 +84,10 @@ def test_first_import_creates_everything(db_session: Session, tmp_path: Path) ->
     expected_rows = {
         Chapter: 2,
         ChapterTranslation: 4,
-        LawReference: 2,
+        LegalProvision: 2,
         Lesson: 2,
         LessonTranslation: 3,
-        LessonLawReference: 2,
+        LessonProvision: 2,
         Question: 2,
         QuestionTranslation: 3,
         Option: 6,
@@ -95,7 +98,7 @@ def test_first_import_creates_everything(db_session: Session, tmp_path: Path) ->
 
     first = lesson(db_session, "first")
     assert first.chapter.slug == "alpha"
-    assert [link.law_reference.key for link in first.law_references] == ["law-a", "law-b"]
+    assert [link.provision.key for link in first.provisions] == ["art-1", "art-2"]
     assert lesson(db_session, "second").regions == [Region.BRUSSELS]
     q1 = question(db_session, "alpha-q1")
     assert q1.lesson is first
@@ -104,8 +107,8 @@ def test_first_import_creates_everything(db_session: Session, tmp_path: Path) ->
         ("b", 2, False),
         ("c", 3, False),
     ]
-    law = db_session.scalars(select(LawReference).where(LawReference.key == "law-a")).one()
-    assert (law.article, law.verified) == ("TODO: verify", False)
+    assert q1.provision.key == "art-1"
+    assert q1.provision.verified is False
 
 
 def test_second_import_changes_nothing(db_session: Session, tmp_path: Path) -> None:
@@ -208,11 +211,13 @@ def test_changing_the_correct_option(db_session: Session, tmp_path: Path) -> Non
     assert report.updated == {"options": 2}  # a and c; b keeps position 2
 
 
-def test_removed_translation_and_law_link_are_deleted(db_session: Session, tmp_path: Path) -> None:
+def test_removed_translation_and_provision_link_are_deleted(
+    db_session: Session, tmp_path: Path
+) -> None:
     run_import(db_session, tmp_path, sample_files())
     files = sample_files()
     del files["alpha/first.fr.md"]
-    files["alpha/_chapter.yaml"]["lessons"][0]["law_refs"] = ["law-b"]
+    files["alpha/_chapter.yaml"]["lessons"][0]["provisions"] = ["code-test:art-2"]
     files["alpha/questions.yaml"][0] = {
         **files["alpha/questions.yaml"][0],
         "prompt": {"en": "Prompt alpha-q1 (en)"},
@@ -227,15 +232,13 @@ def test_removed_translation_and_law_link_are_deleted(db_session: Session, tmp_p
 
     assert report.deleted == {
         "lesson translations": 1,
-        "lesson law references": 1,
+        "lesson provisions": 1,
         "question translations": 1,
         "option translations": 3,
     }
     first = lesson(db_session, "first")
     assert [t.lang for t in first.translations] == [Language.EN]
-    assert [(link.law_reference.key, link.position) for link in first.law_references] == [
-        ("law-b", 1)
-    ]
+    assert [(link.provision.key, link.position) for link in first.provisions] == [("art-2", 1)]
 
 
 @pytest.mark.parametrize(
@@ -245,7 +248,7 @@ def test_removed_translation_and_law_link_are_deleted(db_session: Session, tmp_p
         ("chapter", "chapter beta"),
         ("question", "question alpha-q2"),
         ("option", "option c of question alpha-q1"),
-        ("law", "law reference law-b"),
+        ("provision", "provision code-test/art-2"),
     ],
 )
 def test_removed_content_is_refused(
@@ -264,9 +267,9 @@ def test_removed_content_is_refused(
     elif change == "option":
         files["alpha/questions.yaml"][0]["options"].pop()
     else:
-        files["law-references.yaml"].pop()
-        files["alpha/_chapter.yaml"]["lessons"][0]["law_refs"] = ["law-a"]
-        files["alpha/questions.yaml"][1]["law_ref"] = "law-a"
+        files["law/code-test/structure.yaml"].pop()
+        files["alpha/_chapter.yaml"]["lessons"][0]["provisions"] = ["code-test:art-1"]
+        files["alpha/questions.yaml"][1]["provision"] = "code-test:art-1"
 
     with written_statements(db_session) as statements, pytest.raises(RemovedContentError) as info:
         run_import(db_session, tmp_path, files)

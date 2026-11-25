@@ -38,7 +38,6 @@ from tests.db.factories import (
     make_asset,
     make_category,
     make_chapter,
-    make_law_reference,
     make_lesson,
     make_option,
     make_provision,
@@ -504,11 +503,7 @@ def test_question_image_must_be_of_the_same_sign(
     c43 = make_sign(db_session, act, category, code="C43", slug="c43", position=1)
     c45 = make_sign(db_session, act, category, code="C45", slug="c45", position=2)
     c45_image = make_asset(db_session, c45)
-    question = make_question(
-        db_session,
-        make_lesson(db_session, make_chapter(db_session)),
-        make_law_reference(db_session),
-    )
+    question = make_question(db_session, make_lesson(db_session, make_chapter(db_session)))
     db_session.add(
         QuestionSign(question_id=question.id, sign_id=c43.id, asset_id=c45_image.id, position=1)
     )
@@ -516,11 +511,7 @@ def test_question_image_must_be_of_the_same_sign(
 
 
 def test_sign_shown_in_a_question_cannot_be_deleted(db_session: Session, sign: Sign) -> None:
-    question = make_question(
-        db_session,
-        make_lesson(db_session, make_chapter(db_session)),
-        make_law_reference(db_session),
-    )
+    question = make_question(db_session, make_lesson(db_session, make_chapter(db_session)))
     db_session.add(QuestionSign(question_id=question.id, sign_id=sign.id, position=1))
     db_session.flush()
     with pytest.raises(IntegrityError, match="fk_question_sign_sign_id_sign"):
@@ -539,11 +530,7 @@ def test_sign_taught_by_a_lesson_cannot_be_deleted(db_session: Session, sign: Si
 
 
 def test_image_used_as_an_answer_cannot_be_deleted(db_session: Session, sign: Sign) -> None:
-    question = make_question(
-        db_session,
-        make_lesson(db_session, make_chapter(db_session)),
-        make_law_reference(db_session),
-    )
+    question = make_question(db_session, make_lesson(db_session, make_chapter(db_session)))
     option: Option = make_option(db_session, question, key="a", position=1, is_correct=True)
     image = make_asset(db_session, sign)
     option.sign_asset_id = image.id
@@ -555,13 +542,7 @@ def test_image_used_as_an_answer_cannot_be_deleted(db_session: Session, sign: Si
 def test_provision_cited_by_a_question_cannot_be_deleted(
     db_session: Session, provision: LegalProvision
 ) -> None:
-    question = make_question(
-        db_session,
-        make_lesson(db_session, make_chapter(db_session)),
-        make_law_reference(db_session),
-    )
-    question.provision_id = provision.id
-    db_session.flush()
+    make_question(db_session, make_lesson(db_session, make_chapter(db_session)), provision)
     with pytest.raises(IntegrityError, match="fk_question_provision_id_legal_provision"):
         delete_row(db_session, "legal_provision", provision.id)
 

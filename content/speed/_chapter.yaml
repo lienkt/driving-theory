@@ -5,4 +5,6 @@ title:
   en: Speed
   fr: La vitesse
   nl: De snelheid
-lessons: []
+lessons:
+  - slug: choose-a-safe-speed
+    provisions: [code-2024:art-10, code-2024:art-7]

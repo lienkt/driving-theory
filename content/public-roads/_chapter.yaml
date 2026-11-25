@@ -5,4 +5,6 @@ title:
   en: Public roads
   fr: La voie publique
   nl: De openbare weg
-lessons: []
+lessons:
+  - slug: parts-of-the-public-road
+    provisions: [code-2024:art-2.g-i]

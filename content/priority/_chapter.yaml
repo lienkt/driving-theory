@@ -5,4 +5,6 @@ title:
   en: Priority – right of way
   fr: La priorité
   nl: De voorrang
-lessons: []
+lessons:
+  - slug: priority-at-intersections
+    provisions: [code-2024:art-11, code-2024:art-12, code-2024:art-15, code-2024:art-6]

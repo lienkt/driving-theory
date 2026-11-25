@@ -12,7 +12,7 @@ from app.models.mixins import TimestampMixin
 
 if TYPE_CHECKING:
     from app.models.chapter import Chapter
-    from app.models.law import LessonLawReference
+    from app.models.legal import LessonProvision
 
 
 class Lesson(TimestampMixin, Base):
@@ -35,11 +35,12 @@ class Lesson(TimestampMixin, Base):
     translations: Mapped[list[LessonTranslation]] = relationship(
         back_populates="lesson", cascade="all, delete-orphan", passive_deletes=True
     )
-    law_references: Mapped[list[LessonLawReference]] = relationship(
+    # The provisions the lesson cites, in display order (ADR-004).
+    provisions: Mapped[list[LessonProvision]] = relationship(
         back_populates="lesson",
         cascade="all, delete-orphan",
         passive_deletes=True,
-        order_by="LessonLawReference.position",
+        order_by="LessonProvision.position",
     )
 
 

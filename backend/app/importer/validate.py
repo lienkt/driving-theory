@@ -11,19 +11,24 @@ from app.models.enums import SignKind
 if TYPE_CHECKING:
     from app.importer.reader import ContentTree, SignContent
 
-LAW_FILE = "law-references.yaml"
 CATEGORIES_FILE = "signs/categories.yaml"
 # An official category is one capital letter ("C"); its codes start with it ("C43").
 OFFICIAL_CATEGORY = re.compile(r"^[A-Z]$")
 
 
+def _provision_problem(ref: str, provisions: set[str]) -> str | None:
+    """Why "<act>:<key>" points nowhere, or None when it exists."""
+    if ref in provisions:
+        return None
+    act, _, key = ref.partition(":")
+    if not any(p.startswith(f"{act}:") for p in provisions):
+        return f'provision "{ref}": act "{act}" has no outline in law/'
+    return f'provision "{ref}": "{key}" is not in law/{act}/structure.yaml'
+
+
 def check_references(tree: ContentTree) -> list[ContentError]:
     errors: list[ContentError] = []
-
-    law_keys = Counter(law.key for law in tree.law_references)
-    for key, count in sorted(law_keys.items()):
-        if count > 1:
-            errors.append(ContentError(LAW_FILE, f'key "{key}" is listed {count} times'))
+    provisions = {f"{act.key}:{p.key}" for act in tree.acts for p in act.provisions}
 
     positions: dict[int, str] = {}
     question_chapters: dict[str, str] = {}
@@ -49,14 +54,10 @@ def check_references(tree: ContentTree) -> list[ContentError]:
                 )
 
         for lesson in chapter.lessons:
-            for key in lesson.law_refs:
-                if key not in law_keys:
-                    errors.append(
-                        ContentError(
-                            chapter_file,
-                            f'lesson "{lesson.slug}": law_ref "{key}" is not in {LAW_FILE}',
-                        )
-                    )
+            for ref in lesson.provisions:
+                problem = _provision_problem(ref, provisions)
+                if problem:
+                    errors.append(ContentError(chapter_file, f'lesson "{lesson.slug}": {problem}'))
 
         for question in chapter.questions:
             where = f'question "{question.key}"'
@@ -72,13 +73,9 @@ def check_references(tree: ContentTree) -> list[ContentError]:
                         f'"{chapter.slug}"',
                     )
                 )
-            if question.law_ref not in law_keys:
-                errors.append(
-                    ContentError(
-                        questions_file,
-                        f'{where}: law_ref "{question.law_ref}" is not in {LAW_FILE}',
-                    )
-                )
+            problem = _provision_problem(question.provision, provisions)
+            if problem:
+                errors.append(ContentError(questions_file, f"{where}: {problem}"))
 
     return errors
 

@@ -198,13 +198,15 @@ export interface components {
         Language: "en" | "fr" | "nl";
         /**
          * LawLink
-         * @description A link to the official text, which exists only in French and Dutch.
+         * @description A link to a provision of the official text, which exists only in French and Dutch.
          */
         LawLink: {
             /** Act */
             act: string;
             /** Article */
             article: string;
+            /** Heading */
+            heading: string | null;
             /** Key */
             key: string;
             /** Url */

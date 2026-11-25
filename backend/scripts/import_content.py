@@ -41,11 +41,8 @@ def main(
     questions = sum(len(chapter.questions) for chapter in tree.chapters)
     print(
         f"Content is valid: {len(tree.chapters)} chapters, {lessons} lessons, "
-        f"{questions} questions, {len(tree.law_references)} law references."
+        f"{questions} questions."
     )
-    unverified = [law.key for law in tree.law_references if not law.verified]
-    if unverified:
-        print(f"Law references still to verify (TODO: verify): {', '.join(unverified)}")
     if tree.acts or tree.signs:
         provisions = [p for act in tree.acts for p in act.provisions]
         print(

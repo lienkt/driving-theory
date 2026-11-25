@@ -5,4 +5,6 @@ title:
   en: Road users
   fr: Les usagers de la route
   nl: De weggebruikers
-lessons: []
+lessons:
+  - slug: shared-responsibility
+    provisions: [code-2024:art-7, code-2024:art-34, code-2024:art-37, code-2024:art-39]

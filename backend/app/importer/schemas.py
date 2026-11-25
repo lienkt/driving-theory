@@ -15,6 +15,7 @@ from pydantic import (
 
 from app.models.chapter import SLUG_PATTERN
 from app.models.enums import Language, Region
+from app.models.legal import PROVISION_KEY_PATTERN
 
 NonEmpty = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 Slug = Annotated[str, StringConstraints(pattern=SLUG_PATTERN)]
@@ -60,16 +61,12 @@ class ContentModel(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
-# --- content/law-references.yaml ----------------------------------------------------
-
-
-class LawReferenceEntry(ContentModel):
-    key: Key
-    act: NonEmpty
-    article: NonEmpty  # "TODO: verify" until the owner confirms it
-    url_fr: HttpsUrl
-    url_nl: HttpsUrl
-    verified: bool = False  # only the owner sets this to true
+# A provision of an act in content/law/ (ADR-004): "<act key>:<provision key>",
+# such as "code-2024:art-10" or "code-2024:art-2.g-i".
+ProvisionRef = Annotated[
+    str,
+    StringConstraints(pattern=f"^{SLUG_PATTERN[1:-1]}:{PROVISION_KEY_PATTERN[1:-1]}$"),
+]
 
 
 # --- content/<chapter>/_chapter.yaml ------------------------------------------------
@@ -78,12 +75,12 @@ class LawReferenceEntry(ContentModel):
 class LessonEntry(ContentModel):
     slug: LessonSlug
     regions: Regions = []
-    law_refs: list[Key] = []
+    provisions: list[ProvisionRef] = []  # display order
 
     @model_validator(mode="after")
-    def _law_refs_once(self) -> LessonEntry:
-        if len(set(self.law_refs)) != len(self.law_refs):
-            raise ValueError("law_refs lists a law reference twice")
+    def _provisions_once(self) -> LessonEntry:
+        if len(set(self.provisions)) != len(self.provisions):
+            raise ValueError("provisions lists a provision twice")
         return self
 
 
@@ -115,7 +112,7 @@ class OptionEntry(ContentModel):
 class QuestionEntry(ContentModel):
     key: Key  # stable forever: never reuse or rename
     lesson: LessonSlug
-    law_ref: Key
+    provision: ProvisionRef
     regions: Regions = []
     is_serious_fault: bool = False
     prompt: Translated
