@@ -46,6 +46,22 @@ def main(
     unverified = [law.key for law in tree.law_references if not law.verified]
     if unverified:
         print(f"Law references still to verify (TODO: verify): {', '.join(unverified)}")
+    if tree.acts or tree.signs:
+        provisions = [p for act in tree.acts for p in act.provisions]
+        print(
+            f"Law and signs (ADR-004): {len(tree.acts)} acts, {len(provisions)} provisions, "
+            f"{len(tree.sign_categories)} sign categories, {len(tree.signs)} signs."
+        )
+        to_check = (
+            sum(not act.act.verified for act in tree.acts),
+            sum(not p.verified for p in provisions),
+            sum(not sign.entry.verified for sign in tree.signs),
+        )
+        if any(to_check):
+            print(
+                "Not yet verified against the Moniteur belge (D9): "
+                f"{to_check[0]} acts, {to_check[1]} provisions, {to_check[2]} signs."
+            )
     if args.check:
         return 0
 

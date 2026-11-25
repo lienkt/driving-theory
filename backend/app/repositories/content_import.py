@@ -6,13 +6,13 @@
   If content/ lost one, RemovedContentError is raised before anything is written.
 - Translations and lesson ↔ law links follow the files: a removed ``fr`` file deletes
   that translation (the site then falls back to English).
+- The law outline and the sign catalogue (ADR-004) follow the same rules; they are
+  written by ``law_sign_import.py``.
 
 The caller owns the transaction: on any exception, roll back.
 """
 
-from collections import Counter
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, field
 from typing import Any
 
 from sqlalchemy import select
@@ -24,7 +24,6 @@ from app.importer.schemas import QuestionEntry
 from app.models import (
     Chapter,
     ChapterTranslation,
-    Language,
     LawReference,
     Lesson,
     LessonLawReference,
@@ -34,61 +33,39 @@ from app.models import (
     Question,
     QuestionTranslation,
 )
+from app.repositories.import_base import ImportReport, RowWriter
+from app.repositories.law_sign_import import LawAndSignImport
 
-Positioned = Chapter | Lesson | Question | Option
-Translation = ChapterTranslation | LessonTranslation | QuestionTranslation | OptionTranslation
-
-
-@dataclass
-class ImportReport:
-    created: Counter[str] = field(default_factory=Counter)
-    updated: Counter[str] = field(default_factory=Counter)
-    deleted: Counter[str] = field(default_factory=Counter)
-
-    @property
-    def changed(self) -> bool:
-        return bool(self.created or self.updated or self.deleted)
-
-    def summary(self) -> str:
-        if not self.changed:
-            return "Content is already up to date: nothing changed."
-        parts = []
-        for verb, counts in (
-            ("created", self.created),
-            ("updated", self.updated),
-            ("deleted", self.deleted),
-        ):
-            if counts:
-                items = ", ".join(f"{count} {kind}" for kind, count in sorted(counts.items()))
-                parts.append(f"{verb}: {items}")
-        return "Imported content. " + "; ".join(parts) + "."
+__all__ = ["ContentImportRepository", "ImportReport"]
 
 
-class ContentImportRepository:
+class ContentImportRepository(RowWriter):
     def __init__(self, session: Session) -> None:
-        self.session = session
-        self.report = ImportReport()
+        super().__init__(session, ImportReport())
 
     def sync(self, tree: ContentTree) -> ImportReport:
-        self._refuse_removals(tree)
+        law_and_signs = LawAndSignImport(self.session, self.report)
+        self._refuse_removals(tree, law_and_signs.removed(tree))
         laws = self._sync_law_references(tree)
         chapters = self._sync_chapters(tree.chapters)
         lessons: dict[tuple[str, str], Lesson] = {}
         for content in tree.chapters:
             lessons |= self._sync_lessons(chapters[content.slug], content.lessons, laws)
         self._sync_questions(tree.chapters, chapters, lessons, laws)
+        law_and_signs.sync(tree)
         self.session.flush()
         return self.report
 
     # --- removals -----------------------------------------------------------------
 
-    def _refuse_removals(self, tree: ContentTree) -> None:
+    def _refuse_removals(self, tree: ContentTree, also_removed: Sequence[str]) -> None:
         laws = {law.key for law in tree.law_references}
         chapters = {chapter.slug for chapter in tree.chapters}
         lessons = {(c.slug, lesson.slug) for c in tree.chapters for lesson in c.lessons}
         questions = {q.key: q for c in tree.chapters for q in c.questions}
 
-        removed = [
+        removed = list(also_removed)
+        removed += [
             f"law reference {key}"
             for key in self.session.scalars(select(LawReference.key))
             if key not in laws
@@ -270,50 +247,3 @@ class ContentImportRepository:
                 {"option": option},
                 "option translations",
             )
-
-    # --- helpers ----------------------------------------------------------------------
-
-    def _park(self, moves: Sequence[tuple[Positioned, int]]) -> None:
-        """Move rows whose position changes to a free temporary position first, so
-        swapping two positions never hits a unique constraint halfway."""
-        moving = [row for row, position in moves if row.position != position]
-        for row in moving:
-            row.position = -row.id
-        if moving:
-            self.session.flush()
-
-    def _create[T](self, row: T, kind: str) -> T:
-        self.session.add(row)
-        self.session.flush()
-        self.report.created[kind] += 1
-        return row
-
-    def _assign(self, row: object, values: Mapping[str, Any], kind: str | None) -> None:
-        """Set only the values that differ, and count the row as updated if any did."""
-        changed = False
-        for name, value in values.items():
-            if getattr(row, name) != value:
-                setattr(row, name, value)
-                changed = True
-        if changed and kind is not None:
-            self.report.updated[kind] += 1
-
-    def _sync_translations[T: Translation](
-        self,
-        current: list[T],
-        texts: Mapping[Language, Mapping[str, Any]],
-        model: type[T],
-        parent: Mapping[str, object],
-        kind: str,
-    ) -> None:
-        by_lang = {translation.lang: translation for translation in current}
-        for lang, values in texts.items():
-            translation = by_lang.get(lang)
-            if translation is None:
-                self._create(model(lang=lang, **parent, **values), kind)
-            else:
-                self._assign(translation, values, kind)
-        for lang, translation in by_lang.items():
-            if lang not in texts:
-                current.remove(translation)
-                self.report.deleted[kind] += 1

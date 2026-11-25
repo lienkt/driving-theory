@@ -1,21 +1,28 @@
-"""Read content/ into a validated tree (ADR-002). Never touches the database.
+"""Read content/ into a validated tree (ADR-002, ADR-004). Never touches the database.
 
 Layout::
 
     content/
       law-references.yaml          list of law references
-      signs/                       road signs (not imported yet: open question 4)
-      <chapter>/                   folder name = chapter slug
+      law/<act>/act.yaml           one legal act: identity, dates, titles, URLs
+      law/<act>/structure.yaml     its outline: chapters, sections, articles, ... (nested)
+      signs/categories.yaml        sign categories, in display order
+      signs/<act>/<category>.yaml  the act's signs of that category, in the act's order
+      <chapter>/                   folder name = chapter slug ("law" and "signs" are taken)
         _chapter.yaml              position, title, description, lessons (sidebar order)
         <lesson>.<lang>.md         front matter: title, meta_description; body: Markdown
         questions.yaml             chapter quiz, in display order (optional)
 
 A missing ``<lesson>.fr.md`` or a missing ``fr`` text in a question means "not
 translated yet": the site then shows English with a notice. English is required.
+
+Derived, never written by hand: provision keys ("art-10.p-1"), provision positions
+(document order), sign slugs ("z1-c43") and sign positions (category order, then list order).
 """
 
 import re
-from dataclasses import dataclass
+from collections.abc import Sequence
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import frontmatter
@@ -23,24 +30,76 @@ import yaml
 from pydantic import TypeAdapter, ValidationError
 
 from app.importer.errors import ContentError, ContentValidationError, from_validation_error
+from app.importer.law_schemas import ActFile, ProvisionEntry, SignCategoryEntry, SignEntry
 from app.importer.schemas import (
     ChapterFile,
     LawReferenceEntry,
     LessonPage,
     QuestionEntry,
 )
-from app.importer.validate import check_references
+from app.importer.validate import check_law_and_signs, check_references
 from app.models.chapter import SLUG_PATTERN
-from app.models.enums import Language, Region
+from app.models.enums import Language, ProvisionKind, Region
 
 LAW_REFERENCES_FILE = "law-references.yaml"
 CHAPTER_FILE = "_chapter.yaml"
 QUESTIONS_FILE = "questions.yaml"
-IGNORED_ROOT_ENTRIES = frozenset({"signs", "README.md"})
+LAW_DIR = "law"
+SIGNS_DIR = "signs"
+ACT_FILE = "act.yaml"
+STRUCTURE_FILE = "structure.yaml"
+CATEGORIES_FILE = "categories.yaml"
+IGNORED_ROOT_ENTRIES = frozenset({"README.md"})
 LESSON_FILE = re.compile(r"^(?P<slug>[^.]+)\.(?P<lang>[a-z]+)\.md$")
 
 _law_references = TypeAdapter(list[LawReferenceEntry])
 _questions = TypeAdapter(list[QuestionEntry])
+_act = TypeAdapter(ActFile)
+_structure = TypeAdapter(list[ProvisionEntry])
+_categories = TypeAdapter(list[SignCategoryEntry])
+_signs = TypeAdapter(list[SignEntry])
+
+# Which kind of outline node may sit inside which (None: the top of the outline).
+_K = ProvisionKind
+ALLOWED_PARENTS: dict[ProvisionKind, frozenset[ProvisionKind | None]] = {
+    _K.CHAPTER: frozenset({None}),
+    _K.SECTION: frozenset({_K.CHAPTER}),
+    _K.ARTICLE: frozenset({None, _K.CHAPTER, _K.SECTION}),
+    _K.GROUP: frozenset({_K.ARTICLE}),
+    _K.PARAGRAPH: frozenset({_K.ARTICLE, _K.GROUP}),
+    _K.POINT: frozenset({_K.ARTICLE, _K.GROUP, _K.PARAGRAPH}),
+    _K.LETTER: frozenset({_K.ARTICLE, _K.PARAGRAPH, _K.POINT}),
+    _K.ANNEX: frozenset({None}),
+}
+KEY_PREFIX = {
+    _K.CHAPTER: "ch",
+    _K.SECTION: "s",
+    _K.ARTICLE: "art",
+    _K.GROUP: "g",
+    _K.PARAGRAPH: "p",
+    _K.POINT: "pt",
+    _K.LETTER: "l",
+    _K.ANNEX: "annex",
+}
+# Articles, chapters and annexes are numbered across the whole act, so their keys stand
+# alone ("art-10"); the others are cited through their parent ("art-10.p-1.pt-3").
+STANDALONE_KINDS = frozenset({_K.CHAPTER, _K.ARTICLE, _K.ANNEX})
+
+
+def provision_key(kind: ProvisionKind, number: str, parent_key: str | None) -> str:
+    part = f"{KEY_PREFIX[kind]}-{_key_part(number)}"
+    if kind in STANDALONE_KINDS or parent_key is None:
+        return part
+    return f"{parent_key}.{part}"
+
+
+def sign_slug(code: str) -> str:
+    """The code in URLs: "Z1-C43" -> "z1-c43", "M33-P.2" -> "m33-p-2"."""
+    return _key_part(code)
+
+
+def _key_part(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
 @dataclass(frozen=True)
@@ -63,9 +122,39 @@ class ChapterContent:
 
 
 @dataclass(frozen=True)
+class ProvisionContent:
+    key: str
+    parent_key: str | None
+    position: int  # document order within the act
+    kind: ProvisionKind
+    number: str
+    heading: dict[Language, str]
+    verified: bool
+
+
+@dataclass(frozen=True)
+class ActContent:
+    key: str
+    act: ActFile
+    provisions: list[ProvisionContent]
+
+
+@dataclass(frozen=True)
+class SignContent:
+    act_key: str
+    category_code: str
+    position: int  # within the act: category order, then list order
+    slug: str
+    entry: SignEntry
+
+
+@dataclass(frozen=True)
 class ContentTree:
     law_references: list[LawReferenceEntry]
     chapters: list[ChapterContent]
+    acts: list[ActContent] = field(default_factory=list)
+    sign_categories: list[SignCategoryEntry] = field(default_factory=list)
+    signs: list[SignContent] = field(default_factory=list)
 
 
 def load_content(root: Path) -> ContentTree:
@@ -74,7 +163,7 @@ def load_content(root: Path) -> ContentTree:
     tree = reader.read()
     # Cross-file checks only make sense once every file parsed; otherwise one broken
     # file would cause a cascade of follow-up errors.
-    errors = reader.errors or check_references(tree)
+    errors = reader.errors or [*check_references(tree), *check_law_and_signs(tree)]
     if errors:
         raise ContentValidationError(errors)
     return tree
@@ -95,11 +184,18 @@ class _Reader:
 
         law_references: list[LawReferenceEntry] = []
         chapters: list[ChapterContent] = []
+        acts: list[ActContent] = []
+        categories: list[SignCategoryEntry] = []
+        signs: list[SignContent] = []
         for entry in sorted(self.root.iterdir()):
             if entry.name.startswith(".") or entry.name in IGNORED_ROOT_ENTRIES:
                 continue
             if entry.name == LAW_REFERENCES_FILE:
                 law_references = self._parse(entry, _law_references) or []
+            elif entry.name == LAW_DIR and entry.is_dir():
+                acts = self._read_law(entry)
+            elif entry.name == SIGNS_DIR and entry.is_dir():
+                categories, signs = self._read_signs(entry)
             elif entry.is_dir():
                 chapter = self._read_chapter(entry)
                 if chapter is not None:
@@ -109,7 +205,15 @@ class _Reader:
 
         if not (self.root / LAW_REFERENCES_FILE).exists():
             self.error(self.root / LAW_REFERENCES_FILE, "file is missing")
-        return ContentTree(law_references, sorted(chapters, key=lambda c: c.position))
+        return ContentTree(
+            law_references,
+            sorted(chapters, key=lambda c: c.position),
+            acts,
+            categories,
+            signs,
+        )
+
+    # --- chapters and lessons -------------------------------------------------------------
 
     def _read_chapter(self, folder: Path) -> ChapterContent | None:
         if not re.fullmatch(SLUG_PATTERN, folder.name):
@@ -174,6 +278,116 @@ class _Reader:
         except ValidationError as error:
             self.errors.extend(from_validation_error(self._relative(path), error))
             return None
+
+    # --- law (ADR-004) ---------------------------------------------------------------------
+
+    def _read_law(self, folder: Path) -> list[ActContent]:
+        acts = []
+        for entry in sorted(folder.iterdir()):
+            if entry.name.startswith("."):
+                continue
+            if not entry.is_dir() or not re.fullmatch(SLUG_PATTERN, entry.name):
+                self.error(entry, "expected a folder named after the act's key (kebab-case)")
+                continue
+            act = self._read_act(entry)
+            if act is not None:
+                acts.append(act)
+        return acts
+
+    def _read_act(self, folder: Path) -> ActContent | None:
+        for path in sorted(folder.iterdir()):
+            if not path.name.startswith(".") and path.name not in (ACT_FILE, STRUCTURE_FILE):
+                self.error(path, f"unexpected file (expected {ACT_FILE} or {STRUCTURE_FILE})")
+        act_path = folder / ACT_FILE
+        if not act_path.exists():
+            self.error(act_path, "file is missing")
+            return None
+        act = self._parse(act_path, _act)
+        structure_path = folder / STRUCTURE_FILE
+        entries = self._parse(structure_path, _structure) if structure_path.exists() else []
+        if act is None or entries is None:
+            return None
+        return ActContent(folder.name, act, self._flatten(structure_path, entries))
+
+    def _flatten(self, path: Path, entries: Sequence[ProvisionEntry]) -> list[ProvisionContent]:
+        """The nested outline as a list in document order, with derived keys."""
+        provisions: list[ProvisionContent] = []
+        seen: set[str] = set()
+
+        def visit(items: Sequence[ProvisionEntry], parent: ProvisionContent | None) -> None:
+            for item in items:
+                parent_key = parent.key if parent else None
+                key = provision_key(item.kind, item.number, parent_key)
+                if (parent.kind if parent else None) not in ALLOWED_PARENTS[item.kind]:
+                    place = f"inside {parent_key}" if parent_key else "at the top of the outline"
+                    self.error(path, f'"{key}" ({item.kind.value}) cannot be {place}')
+                if key in seen:
+                    self.error(path, f'"{key}" is listed twice')
+                seen.add(key)
+                provision = ProvisionContent(
+                    key=key,
+                    parent_key=parent_key,
+                    position=len(provisions) + 1,
+                    kind=item.kind,
+                    number=item.number,
+                    heading=dict(item.heading),
+                    verified=item.verified,
+                )
+                provisions.append(provision)
+                visit(item.children, provision)
+
+        visit(entries, None)
+        return provisions
+
+    # --- signs (ADR-004) -------------------------------------------------------------------
+
+    def _read_signs(self, folder: Path) -> tuple[list[SignCategoryEntry], list[SignContent]]:
+        categories_path = folder / CATEGORIES_FILE
+        if not categories_path.exists():
+            self.error(categories_path, "file is missing")
+            return [], []
+        categories = self._parse(categories_path, _categories)
+        if categories is None:
+            return [], []  # the sign files can't be checked without their categories
+        order = {category.code: index for index, category in enumerate(categories)}
+
+        signs: list[SignContent] = []
+        for entry in sorted(folder.iterdir()):
+            if entry.name.startswith(".") or entry.name == CATEGORIES_FILE:
+                continue
+            if not entry.is_dir() or not re.fullmatch(SLUG_PATTERN, entry.name):
+                self.error(
+                    entry, f"expected {CATEGORIES_FILE} or a folder named after an act's key"
+                )
+                continue
+            signs += self._read_act_signs(entry, order)
+        return categories, signs
+
+    def _read_act_signs(self, folder: Path, order: dict[str, int]) -> list[SignContent]:
+        files: list[tuple[int, str, list[SignEntry]]] = []
+        for path in sorted(folder.iterdir()):
+            if path.name.startswith("."):
+                continue
+            code = path.name.removesuffix(".yaml")
+            if path.suffix != ".yaml" or code not in order:
+                self.error(
+                    path,
+                    "unexpected file (expected <category code>.yaml, "
+                    f"for a category listed in {CATEGORIES_FILE})",
+                )
+                continue
+            entries = self._parse(path, _signs)
+            if entries is not None:
+                files.append((order[code], code, entries))
+
+        signs: list[SignContent] = []
+        for _, code, entries in sorted(files, key=lambda item: item[0]):
+            for entry in entries:
+                position = len(signs) + 1
+                signs.append(SignContent(folder.name, code, position, sign_slug(entry.code), entry))
+        return signs
+
+    # --- helpers ---------------------------------------------------------------------------
 
     def _parse[T](self, path: Path, adapter: TypeAdapter[T]) -> T | None:
         try:

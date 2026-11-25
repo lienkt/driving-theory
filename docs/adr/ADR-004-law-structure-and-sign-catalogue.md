@@ -108,6 +108,28 @@ content/signs/code-2024/C/C43-70.svg    # images; source and licence recorded in
 content/terms.yaml
 ```
 
+**Updated 2026-11-25, when the importer was built (Phase 8c).**
+
+The format is now:
+- `content/law/<act>/act.yaml`: the act's identity.
+- `content/law/<act>/structure.yaml`: the nested outline (`kind`, `number`, `heading`, `verified`, `children`).
+- `content/signs/categories.yaml`: the sign categories.
+- `content/signs/<act>/<category code>.yaml`: **one list per category**, instead of one file per sign. Each entry holds:
+  - `code`, `family`, `shape`, `value_kind`, `regions`, `valid_from` and `valid_until`, `verified`;
+  - `name`, `meaning`;
+  - `defined_in`, `cited_in`, `transitional_in`;
+  - `ends`, `composed_of`, `similar_to`, `panel_for`.
+
+The importer derives what isn't written by hand:
+- provision keys, such as `art-10.p-1.pt-3`;
+- positions: document order for provisions; category order, then list order, for signs;
+- sign slugs, such as `m33-p-2`;
+- `is_official_code`, which is true for one-letter categories.
+
+**Validation rules:**
+- A verified sign needs names in all three languages and a `defined_in`.
+- Images (`sign_asset`) and official wording files come with the first image or the first cited provision.
+
 Lessons list their `provisions`, `signs` and `terms` in `_chapter.yaml`. Questions list `provision`, `signs` (optionally a specific asset), and `sign_asset` per option.
 
 The importer also checks:

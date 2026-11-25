@@ -40,9 +40,15 @@ def test_chapters_are_ordered_by_position(tmp_path: Path) -> None:
     assert [chapter.slug for chapter in tree.chapters] == ["beta", "alpha"]
 
 
-def test_ignores_signs_and_hidden_files(tmp_path: Path) -> None:
-    files = sample_files() | {"signs/signs.yaml": [], ".DS_Store": "x", "alpha/.DS_Store": "x"}
+def test_ignores_hidden_files(tmp_path: Path) -> None:
+    files = sample_files() | {".DS_Store": "x", "alpha/.DS_Store": "x"}
     load_content(write_content(tmp_path, files))
+
+
+def test_signs_folder_needs_its_categories(tmp_path: Path) -> None:
+    """Since Phase 8c, signs/ is read (ADR-004), no longer ignored."""
+    files = sample_files() | {"signs/signs.yaml": []}
+    assert "content/signs/categories.yaml: file is missing" in errors_for(tmp_path, files)
 
 
 def test_missing_content_folder(tmp_path: Path) -> None:
