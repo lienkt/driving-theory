@@ -4,6 +4,86 @@
  */
 
 export interface paths {
+    "/api/v1/chapters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Chapters
+         * @description Sidebar: every chapter in order, with its lessons.
+         */
+        get: operations["listChapters"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chapters/{chapter}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Chapter
+         * @description Chapter overview page.
+         */
+        get: operations["getChapter"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chapters/{chapter}/lessons/{lesson}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Lesson
+         * @description Lesson page: Markdown body, regions and law links.
+         */
+        get: operations["getLesson"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/chapters/{chapter}/quiz": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Quiz
+         * @description Chapter quiz, with the correct option and explanation (checked in the browser).
+         */
+        get: operations["getQuiz"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/health": {
         parameters: {
             query?: never;
@@ -21,10 +101,87 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/pages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Pages
+         * @description Every page, for the pre-render list and the sitemap.
+         */
+        get: operations["listPages"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** ChapterDetail */
+        ChapterDetail: {
+            /** Availablelangs */
+            availableLangs: components["schemas"]["Language"][];
+            contentLang: components["schemas"]["Language"];
+            /** Description */
+            description: string | null;
+            /** Lessons */
+            lessons: components["schemas"]["LessonSummary"][];
+            /** Position */
+            position: number;
+            /** Questioncount */
+            questionCount: number;
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+        };
+        /** ChapterListResponse */
+        ChapterListResponse: {
+            /** Chapters */
+            chapters: components["schemas"]["ChapterSummary"][];
+        };
+        /** ChapterRef */
+        ChapterRef: {
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+        };
+        /** ChapterSummary */
+        ChapterSummary: {
+            contentLang: components["schemas"]["Language"];
+            /** Lessons */
+            lessons: components["schemas"]["LessonSummary"][];
+            /** Position */
+            position: number;
+            /** Questioncount */
+            questionCount: number;
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+        };
+        /** ErrorDetail */
+        ErrorDetail: {
+            /** Code */
+            code: string;
+            /** Details */
+            details?: unknown | null;
+            /** Message */
+            message: string;
+        };
+        /** ErrorResponse */
+        ErrorResponse: {
+            error: components["schemas"]["ErrorDetail"];
+        };
         /** HealthResponse */
         HealthResponse: {
             /**
@@ -33,6 +190,145 @@ export interface components {
              */
             status: "ok";
         };
+        /**
+         * Language
+         * @description Site languages. Must match ``frontend/app/i18n/languages.ts`` (ADR-001).
+         * @enum {string}
+         */
+        Language: "en" | "fr" | "nl";
+        /**
+         * LawLink
+         * @description A link to the official text, which exists only in French and Dutch.
+         */
+        LawLink: {
+            /** Act */
+            act: string;
+            /** Article */
+            article: string;
+            /** Key */
+            key: string;
+            /** Url */
+            url: string;
+            urlLang: components["schemas"]["Language"];
+            /** Verified */
+            verified: boolean;
+        };
+        /** LessonDetail */
+        LessonDetail: {
+            /** Availablelangs */
+            availableLangs: components["schemas"]["Language"][];
+            /** Bodymd */
+            bodyMd: string;
+            chapter: components["schemas"]["ChapterRef"];
+            contentLang: components["schemas"]["Language"];
+            /** Lawreferences */
+            lawReferences: components["schemas"]["LawLink"][];
+            /** Metadescription */
+            metaDescription: string;
+            /** Position */
+            position: number;
+            /** Regions */
+            regions: components["schemas"]["Region"][];
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+        };
+        /** LessonRef */
+        LessonRef: {
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+        };
+        /** LessonSummary */
+        LessonSummary: {
+            /** Availablelangs */
+            availableLangs: components["schemas"]["Language"][];
+            contentLang: components["schemas"]["Language"];
+            /** Position */
+            position: number;
+            /** Regions */
+            regions: components["schemas"]["Region"][];
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+        };
+        /**
+         * PageEntry
+         * @description One page, in every language. The frontend builds the /{lang}/... URL.
+         */
+        PageEntry: {
+            /** Availablelangs */
+            availableLangs: components["schemas"]["Language"][];
+            /** Chapterslug */
+            chapterSlug?: string | null;
+            kind: components["schemas"]["PageKind"];
+            /** Lessonslug */
+            lessonSlug?: string | null;
+            /**
+             * Updatedat
+             * Format: date-time
+             */
+            updatedAt: string;
+        };
+        /**
+         * PageKind
+         * @enum {string}
+         */
+        PageKind: "home" | "chapter" | "lesson" | "quiz";
+        /** PagesResponse */
+        PagesResponse: {
+            /** Pages */
+            pages: components["schemas"]["PageEntry"][];
+        };
+        /** QuizOption */
+        QuizOption: {
+            /** Key */
+            key: string;
+            /** Text */
+            text: string;
+        };
+        /** QuizQuestion */
+        QuizQuestion: {
+            /** Correctoptionkey */
+            correctOptionKey: string;
+            /** Explanation */
+            explanation: string;
+            /** Isseriousfault */
+            isSeriousFault: boolean;
+            /** Key */
+            key: string;
+            lawReference: components["schemas"]["LawLink"];
+            lesson: components["schemas"]["LessonRef"];
+            /** Options */
+            options: components["schemas"]["QuizOption"][];
+            /** Position */
+            position: number;
+            /** Prompt */
+            prompt: string;
+            /** Regions */
+            regions: components["schemas"]["Region"][];
+        };
+        /**
+         * QuizResponse
+         * @description The whole quiz is in one language: ``lang`` if every question has it, else English.
+         */
+        QuizResponse: {
+            /** Availablelangs */
+            availableLangs: components["schemas"]["Language"][];
+            chapter: components["schemas"]["ChapterRef"];
+            contentLang: components["schemas"]["Language"];
+            /** Questions */
+            questions: components["schemas"]["QuizQuestion"][];
+        };
+        /**
+         * Region
+         * @description Belgian regions a rule can be specific to (decision D5).
+         * @enum {string}
+         */
+        Region: "brussels" | "flanders" | "wallonia";
     };
     responses: never;
     parameters: never;
@@ -42,6 +338,168 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    listChapters: {
+        parameters: {
+            query: {
+                /** @description Page language. Untranslated content is served in English (contentLang). */
+                lang: components["schemas"]["Language"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChapterListResponse"];
+                };
+            };
+            /** @description Missing or unknown lang */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    getChapter: {
+        parameters: {
+            query: {
+                /** @description Page language. Untranslated content is served in English (contentLang). */
+                lang: components["schemas"]["Language"];
+            };
+            header?: never;
+            path: {
+                chapter: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChapterDetail"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing or unknown lang */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    getLesson: {
+        parameters: {
+            query: {
+                /** @description Page language. Untranslated content is served in English (contentLang). */
+                lang: components["schemas"]["Language"];
+            };
+            header?: never;
+            path: {
+                chapter: string;
+                lesson: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonDetail"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing or unknown lang */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    getQuiz: {
+        parameters: {
+            query: {
+                /** @description Page language. Untranslated content is served in English (contentLang). */
+                lang: components["schemas"]["Language"];
+            };
+            header?: never;
+            path: {
+                chapter: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuizResponse"];
+                };
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing or unknown lang */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     getHealth: {
         parameters: {
             query?: never;
@@ -58,6 +516,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HealthResponse"];
+                };
+            };
+        };
+    };
+    listPages: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PagesResponse"];
                 };
             };
         };

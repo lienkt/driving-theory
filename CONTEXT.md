@@ -2,7 +2,7 @@
 
 What this app is and how it is built. This is the source of truth for scope, architecture and data model. Coding rules and what needs approval: [SPEC_BOUNDARIES.md](SPEC_BOUNDARIES.md). Decisions with their reasons: [docs/adr/](docs/adr/).
 
-Last updated: 2026-11-25 (Phase 2: content importer).
+Last updated: 2026-11-25 (Phase 3: read-only API).
 
 ## 1. Problem statement
 
@@ -174,14 +174,22 @@ content/ ──make import-content──► PostgreSQL ──► FastAPI /api/v1
 
 ### API (current contract, read-only `GET`)
 
-| Endpoint | Returns |
-|---|---|
-| `/api/v1/chapters?lang=` | Sidebar tree: chapters → lessons (titles, regions, available languages) |
-| `/api/v1/chapters/{chapter}?lang=` | Chapter overview |
-| `/api/v1/chapters/{chapter}/lessons/{lesson}?lang=` | Lesson: body, regions, law references, `contentLang`, `availableLangs` |
-| `/api/v1/chapters/{chapter}/quiz?lang=` | Questions with options, correct option, explanation, related lesson, law reference, `isSeriousFault`, regions |
-| `/api/v1/pages` | Every page with its languages and `updatedAt`, for the pre-render list and the sitemap |
-| `/api/v1/health` | ok |
+Implemented in Phase 3. The exact shapes are in the OpenAPI schema (`/api/v1/docs`, `frontend/app/api/openapi.json`).
+
+| Endpoint | operationId | Returns |
+|---|---|---|
+| `/api/v1/chapters?lang=` | `listChapters` | Sidebar tree: chapters (title, `questionCount`) → lessons (title, regions, `contentLang`, `availableLangs`) |
+| `/api/v1/chapters/{chapter}?lang=` | `getChapter` | Chapter overview: title, optional description, lessons, `questionCount` |
+| `/api/v1/chapters/{chapter}/lessons/{lesson}?lang=` | `getLesson` | Lesson: `bodyMd`, `metaDescription`, regions, chapter, law links, `contentLang`, `availableLangs` |
+| `/api/v1/chapters/{chapter}/quiz?lang=` | `getQuiz` | Questions with options, `correctOptionKey`, explanation, related lesson, law link, `isSeriousFault`, regions |
+| `/api/v1/pages` | `listPages` | Every page (`kind`: home, chapter, lesson, quiz; slugs; `availableLangs`; `updatedAt`), for the pre-render list and the sitemap |
+| `/api/v1/health` | `getHealth` | ok |
+
+**Rules:**
+- `lang` is required: a missing or unknown value is a 422.
+- **Fallback:** an untranslated lesson or chapter is served in English, and `contentLang` says so. A quiz is in `lang` only if every question has that translation; otherwise the whole quiz is in English.
+- **Law links:** `url` is the French text on `fr` and `en` pages and the Dutch text on `nl` pages. This uses the page language, even when the lesson itself falls back to English. `urlLang` lets the frontend show its own note when the link's language differs from the page language.
+- **404s:** an unknown chapter or lesson. A chapter without questions has no quiz, so `/quiz` returns 404 and `/pages` doesn't list it.
 
 ### Module layout
 
@@ -265,7 +273,7 @@ Every table has `created_at` and `updated_at`.
 
 1. ~~TypeScript version~~ Resolved 2026-11-25: 6.0.3, because typescript-eslint 8.74.0 needs TypeScript below 6.1.
 2. **Question law references:** one required `question.law_reference_id` (current draft), or a `question_law_reference` join table so a question can cite several articles?
-3. **JSON field case:** camelCase on the wire through Pydantic aliases. Implemented as the default in `app/schemas/base.py` (`ApiModel`); please confirm before Phase 3 adds real fields.
+3. **JSON field case:** camelCase on the wire through Pydantic aliases (`ApiModel` in `app/schemas/base.py`). Phase 3 shipped with it; not yet explicitly confirmed. Changing it means changing `ApiModel` and regenerating the client.
 4. **Road signs in the data model:**
    - how lessons and questions reference a sign (Markdown in lessons? a `question.sign_key`?);
    - whether sign metadata needs its own table, given that the database is the single source of truth.

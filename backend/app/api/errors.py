@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.schemas.error import ErrorDetail, ErrorResponse
+from app.services.errors import NotFoundError
 
 # Stable, snake_case codes for the statuses this read-only API returns.
 CODES: dict[int, str] = {
@@ -38,6 +39,10 @@ async def _validation_error(_: Request, exc: Exception) -> JSONResponse:
     return _body(422, "Invalid request parameters", details=exc.errors())
 
 
+async def _not_found(_: Request, exc: Exception) -> JSONResponse:
+    return _body(404, str(exc))
+
+
 async def _unexpected_error(_: Request, exc: Exception) -> JSONResponse:
     return _body(500, "Internal server error")
 
@@ -45,4 +50,5 @@ async def _unexpected_error(_: Request, exc: Exception) -> JSONResponse:
 def register_error_handlers(app: FastAPI) -> None:
     app.add_exception_handler(StarletteHTTPException, _http_error)
     app.add_exception_handler(RequestValidationError, _validation_error)
+    app.add_exception_handler(NotFoundError, _not_found)
     app.add_exception_handler(Exception, _unexpected_error)

@@ -1,6 +1,179 @@
 {
   "components": {
     "schemas": {
+      "ChapterDetail": {
+        "properties": {
+          "availableLangs": {
+            "items": {
+              "$ref": "#/components/schemas/Language"
+            },
+            "title": "Availablelangs",
+            "type": "array"
+          },
+          "contentLang": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "lessons": {
+            "items": {
+              "$ref": "#/components/schemas/LessonSummary"
+            },
+            "title": "Lessons",
+            "type": "array"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "questionCount": {
+            "title": "Questioncount",
+            "type": "integer"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "position",
+          "title",
+          "description",
+          "contentLang",
+          "availableLangs",
+          "questionCount",
+          "lessons"
+        ],
+        "title": "ChapterDetail",
+        "type": "object"
+      },
+      "ChapterListResponse": {
+        "properties": {
+          "chapters": {
+            "items": {
+              "$ref": "#/components/schemas/ChapterSummary"
+            },
+            "title": "Chapters",
+            "type": "array"
+          }
+        },
+        "required": [
+          "chapters"
+        ],
+        "title": "ChapterListResponse",
+        "type": "object"
+      },
+      "ChapterRef": {
+        "properties": {
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "title"
+        ],
+        "title": "ChapterRef",
+        "type": "object"
+      },
+      "ChapterSummary": {
+        "properties": {
+          "contentLang": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "lessons": {
+            "items": {
+              "$ref": "#/components/schemas/LessonSummary"
+            },
+            "title": "Lessons",
+            "type": "array"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "questionCount": {
+            "title": "Questioncount",
+            "type": "integer"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "position",
+          "title",
+          "contentLang",
+          "questionCount",
+          "lessons"
+        ],
+        "title": "ChapterSummary",
+        "type": "object"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "details": {
+            "anyOf": [
+              {},
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorDetail",
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse",
+        "type": "object"
+      },
       "HealthResponse": {
         "properties": {
           "status": {
@@ -14,6 +187,378 @@
         ],
         "title": "HealthResponse",
         "type": "object"
+      },
+      "Language": {
+        "description": "Site languages. Must match ``frontend/app/i18n/languages.ts`` (ADR-001).",
+        "enum": [
+          "en",
+          "fr",
+          "nl"
+        ],
+        "title": "Language",
+        "type": "string"
+      },
+      "LawLink": {
+        "description": "A link to the official text, which exists only in French and Dutch.",
+        "properties": {
+          "act": {
+            "title": "Act",
+            "type": "string"
+          },
+          "article": {
+            "title": "Article",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          },
+          "urlLang": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "verified": {
+            "title": "Verified",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "key",
+          "act",
+          "article",
+          "verified",
+          "url",
+          "urlLang"
+        ],
+        "title": "LawLink",
+        "type": "object"
+      },
+      "LessonDetail": {
+        "properties": {
+          "availableLangs": {
+            "items": {
+              "$ref": "#/components/schemas/Language"
+            },
+            "title": "Availablelangs",
+            "type": "array"
+          },
+          "bodyMd": {
+            "title": "Bodymd",
+            "type": "string"
+          },
+          "chapter": {
+            "$ref": "#/components/schemas/ChapterRef"
+          },
+          "contentLang": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "lawReferences": {
+            "items": {
+              "$ref": "#/components/schemas/LawLink"
+            },
+            "title": "Lawreferences",
+            "type": "array"
+          },
+          "metaDescription": {
+            "title": "Metadescription",
+            "type": "string"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "regions": {
+            "items": {
+              "$ref": "#/components/schemas/Region"
+            },
+            "title": "Regions",
+            "type": "array"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "position",
+          "title",
+          "metaDescription",
+          "bodyMd",
+          "regions",
+          "contentLang",
+          "availableLangs",
+          "chapter",
+          "lawReferences"
+        ],
+        "title": "LessonDetail",
+        "type": "object"
+      },
+      "LessonRef": {
+        "properties": {
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "title"
+        ],
+        "title": "LessonRef",
+        "type": "object"
+      },
+      "LessonSummary": {
+        "properties": {
+          "availableLangs": {
+            "items": {
+              "$ref": "#/components/schemas/Language"
+            },
+            "title": "Availablelangs",
+            "type": "array"
+          },
+          "contentLang": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "regions": {
+            "items": {
+              "$ref": "#/components/schemas/Region"
+            },
+            "title": "Regions",
+            "type": "array"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "position",
+          "title",
+          "regions",
+          "contentLang",
+          "availableLangs"
+        ],
+        "title": "LessonSummary",
+        "type": "object"
+      },
+      "PageEntry": {
+        "description": "One page, in every language. The frontend builds the /{lang}/... URL.",
+        "properties": {
+          "availableLangs": {
+            "items": {
+              "$ref": "#/components/schemas/Language"
+            },
+            "title": "Availablelangs",
+            "type": "array"
+          },
+          "chapterSlug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chapterslug"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/PageKind"
+          },
+          "lessonSlug": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lessonslug"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "title": "Updatedat",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "availableLangs",
+          "updatedAt"
+        ],
+        "title": "PageEntry",
+        "type": "object"
+      },
+      "PageKind": {
+        "enum": [
+          "home",
+          "chapter",
+          "lesson",
+          "quiz"
+        ],
+        "title": "PageKind",
+        "type": "string"
+      },
+      "PagesResponse": {
+        "properties": {
+          "pages": {
+            "items": {
+              "$ref": "#/components/schemas/PageEntry"
+            },
+            "title": "Pages",
+            "type": "array"
+          }
+        },
+        "required": [
+          "pages"
+        ],
+        "title": "PagesResponse",
+        "type": "object"
+      },
+      "QuizOption": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "text"
+        ],
+        "title": "QuizOption",
+        "type": "object"
+      },
+      "QuizQuestion": {
+        "properties": {
+          "correctOptionKey": {
+            "title": "Correctoptionkey",
+            "type": "string"
+          },
+          "explanation": {
+            "title": "Explanation",
+            "type": "string"
+          },
+          "isSeriousFault": {
+            "title": "Isseriousfault",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "lawReference": {
+            "$ref": "#/components/schemas/LawLink"
+          },
+          "lesson": {
+            "$ref": "#/components/schemas/LessonRef"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/QuizOption"
+            },
+            "title": "Options",
+            "type": "array"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "prompt": {
+            "title": "Prompt",
+            "type": "string"
+          },
+          "regions": {
+            "items": {
+              "$ref": "#/components/schemas/Region"
+            },
+            "title": "Regions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "key",
+          "position",
+          "prompt",
+          "explanation",
+          "isSeriousFault",
+          "regions",
+          "options",
+          "correctOptionKey",
+          "lesson",
+          "lawReference"
+        ],
+        "title": "QuizQuestion",
+        "type": "object"
+      },
+      "QuizResponse": {
+        "description": "The whole quiz is in one language: ``lang`` if every question has it, else English.",
+        "properties": {
+          "availableLangs": {
+            "items": {
+              "$ref": "#/components/schemas/Language"
+            },
+            "title": "Availablelangs",
+            "type": "array"
+          },
+          "chapter": {
+            "$ref": "#/components/schemas/ChapterRef"
+          },
+          "contentLang": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/QuizQuestion"
+            },
+            "title": "Questions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "chapter",
+          "contentLang",
+          "availableLangs",
+          "questions"
+        ],
+        "title": "QuizResponse",
+        "type": "object"
+      },
+      "Region": {
+        "description": "Belgian regions a rule can be specific to (decision D5).",
+        "enum": [
+          "brussels",
+          "flanders",
+          "wallonia"
+        ],
+        "title": "Region",
+        "type": "string"
       }
     }
   },
@@ -24,6 +569,248 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/api/v1/chapters": {
+      "get": {
+        "description": "Sidebar: every chapter in order, with its lessons.",
+        "operationId": "listChapters",
+        "parameters": [
+          {
+            "description": "Page language. Untranslated content is served in English (contentLang).",
+            "in": "query",
+            "name": "lang",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Language",
+              "description": "Page language. Untranslated content is served in English (contentLang)."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChapterListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing or unknown lang"
+          }
+        },
+        "summary": "List Chapters",
+        "tags": [
+          "content"
+        ]
+      }
+    },
+    "/api/v1/chapters/{chapter}": {
+      "get": {
+        "description": "Chapter overview page.",
+        "operationId": "getChapter",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "chapter",
+            "required": true,
+            "schema": {
+              "title": "Chapter",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page language. Untranslated content is served in English (contentLang).",
+            "in": "query",
+            "name": "lang",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Language",
+              "description": "Page language. Untranslated content is served in English (contentLang)."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChapterDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing or unknown lang"
+          }
+        },
+        "summary": "Get Chapter",
+        "tags": [
+          "content"
+        ]
+      }
+    },
+    "/api/v1/chapters/{chapter}/lessons/{lesson}": {
+      "get": {
+        "description": "Lesson page: Markdown body, regions and law links.",
+        "operationId": "getLesson",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "chapter",
+            "required": true,
+            "schema": {
+              "title": "Chapter",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "lesson",
+            "required": true,
+            "schema": {
+              "title": "Lesson",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page language. Untranslated content is served in English (contentLang).",
+            "in": "query",
+            "name": "lang",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Language",
+              "description": "Page language. Untranslated content is served in English (contentLang)."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonDetail"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing or unknown lang"
+          }
+        },
+        "summary": "Get Lesson",
+        "tags": [
+          "content"
+        ]
+      }
+    },
+    "/api/v1/chapters/{chapter}/quiz": {
+      "get": {
+        "description": "Chapter quiz, with the correct option and explanation (checked in the browser).",
+        "operationId": "getQuiz",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "chapter",
+            "required": true,
+            "schema": {
+              "title": "Chapter",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page language. Untranslated content is served in English (contentLang).",
+            "in": "query",
+            "name": "lang",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/Language",
+              "description": "Page language. Untranslated content is served in English (contentLang)."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuizResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Missing or unknown lang"
+          }
+        },
+        "summary": "Get Quiz",
+        "tags": [
+          "content"
+        ]
+      }
+    },
     "/api/v1/health": {
       "get": {
         "operationId": "getHealth",
@@ -42,6 +829,28 @@
         "summary": "Get Health",
         "tags": [
           "health"
+        ]
+      }
+    },
+    "/api/v1/pages": {
+      "get": {
+        "description": "Every page, for the pre-render list and the sitemap.",
+        "operationId": "listPages",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Pages",
+        "tags": [
+          "content"
         ]
       }
     }
