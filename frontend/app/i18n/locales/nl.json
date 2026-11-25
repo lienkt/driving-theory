@@ -1,0 +1,18 @@
+{
+  "app": {
+    "name": "Rijbewijstheorie België"
+  },
+  "home": {
+    "metaTitle": "Rijbewijstheorie België – Theorie-examen categorie B",
+    "metaDescription": "Gratis lessen en oefenvragen voor het Belgische theorie-examen rijbewijs B, met links naar de officiële wettekst.",
+    "placeholder": "De cursus wordt nog gebouwd. Lessen en quizzen verschijnen hier binnenkort.",
+    "apiStatus": "API-status bij het bouwen van deze pagina: {{status}}"
+  },
+  "common": {
+    "loading": "Laden…"
+  },
+  "errors": {
+    "notFound": "Pagina niet gevonden",
+    "unexpected": "Er is iets misgegaan"
+  }
+}

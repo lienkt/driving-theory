@@ -4,15 +4,15 @@
 Free, responsive website for the Belgian category B driving theory exam in en/fr/nl: lessons and per-chapter quizzes, each linked to the official law text. Pages are pre-rendered static HTML (React Router), built from a read-only FastAPI + PostgreSQL API that runs at build time only. The database is the single source of truth; content is authored in `content/` and imported.
 
 ## Commands
-TODO: available once the project is scaffolded. Makefile targets wrap these.
+Run from the repo root. Needs Node 26 LTS, pnpm 12, uv (Python 3.14), Docker.
 - Install: `cd backend && uv sync` · `cd frontend && pnpm install`
-- Dev: `make dev` (docker-compose: postgres, backend, frontend)
+- Dev: `make dev` (docker compose: postgres :5432, API :8000, frontend :5173)
 - Lint: `cd backend && uv run ruff check . && uv run mypy app` · `cd frontend && pnpm lint && pnpm typecheck`
 - Format: `cd backend && uv run ruff format .` · `cd frontend && pnpm format`
 - Test: `cd backend && uv run pytest` · `cd frontend && pnpm test`
 - Whole repo: `make lint` · `make format` · `make test`
-- Generate API client: `make gen-api` · Import content: `make import-content`
-- Migrate database: `make migrate` · Build static site: `make build`
+- Generate API client: `make gen-api` (after every API change) · Import content: `make import-content`
+- Migrate database: `make migrate` · Build static site: `make build` (starts db + API, pre-renders from it)
 
 ## Conventions
 - Python snake_case, TypeScript camelCase; mypy strict and TypeScript strict.
@@ -32,5 +32,6 @@ Ask before guessing. Mark missing information instead of inventing it.
 ## More detail
 - [CONTEXT.md](CONTEXT.md): problem, scope, decisions, architecture, schema, open questions
 - [SPEC_BOUNDARIES.md](SPEC_BOUNDARIES.md): conventions and what needs approval
+- [docs/adr/](docs/adr/): architecture decisions (i18n + URLs, content as files, pre-rendering)
 - [.claude/skills/](.claude/skills/): db-migration, add-content, api-change playbooks
 - Safety harness: `.claude/settings.json` + `.claude/hooks/` (Claude Code), `.codex/rules/default.rules` (Codex, project must be trusted), `.githooks/pre-push` (enable once: `git config core.hooksPath .githooks`); self-test: `scripts/test-harness.sh`

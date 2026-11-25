@@ -1,0 +1,63 @@
+import type { ReactNode } from "react";
+import { I18nextProvider, useTranslation } from "react-i18next";
+import {
+  isRouteErrorResponse,
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+  useParams,
+} from "react-router";
+
+import { getI18n } from "~/i18n";
+import { DEFAULT_LANGUAGE, isLanguage, type Language } from "~/i18n/languages";
+
+import type { Route } from "./+types/root";
+import "./app.css";
+
+function useLanguage(): Language {
+  const { lang } = useParams();
+  return isLanguage(lang) ? lang : DEFAULT_LANGUAGE;
+}
+
+export function Layout({ children }: { children: ReactNode }) {
+  const lang = useLanguage();
+  return (
+    <html lang={lang}>
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <Meta />
+        <Links />
+      </head>
+      <body className="min-h-screen bg-white text-gray-900 antialiased">
+        <I18nextProvider i18n={getI18n(lang)}>{children}</I18nextProvider>
+        <ScrollRestoration />
+        <Scripts />
+      </body>
+    </html>
+  );
+}
+
+export default function App() {
+  return <Outlet />;
+}
+
+/** Shown by the SPA fallback page until the client router takes over. */
+export function HydrateFallback() {
+  const { t } = useTranslation();
+  return <p className="p-6">{t("common.loading")}</p>;
+}
+
+export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+  const { t } = useTranslation();
+  const notFound = isRouteErrorResponse(error) && error.status === 404;
+  return (
+    <main className="mx-auto max-w-2xl p-6">
+      <h1 className="text-2xl font-semibold">
+        {notFound ? t("errors.notFound") : t("errors.unexpected")}
+      </h1>
+    </main>
+  );
+}

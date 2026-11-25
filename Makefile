@@ -1,29 +1,59 @@
-# Makefile: whole-repo commands (also run by .githooks/pre-push).
-# Each backend/frontend step is skipped with a note until that part is scaffolded
-# and installed, so the hooks keep working before the code exists.
-# Other targets (dev, gen-api, import-content, migrate, build, validate-content)
-# are added when the project is scaffolded.
+# Makefile: whole-repo commands (lint and test are also run by .githooks/pre-push).
+# Backend/frontend steps are skipped with a note until that part is installed.
+#
+# Build-time data (ADR-003): the frontend build reads every page's data from the
+# running FastAPI API (API_URL). `make build` starts db + backend with docker compose;
+# CI starts Postgres and uvicorn itself and then runs `make build-frontend`.
 
 SHELL := /bin/bash
+
+API_URL      ?= http://localhost:8000
+DATABASE_URL ?= postgresql+psycopg://driving_theory:driving_theory@localhost:5432/driving_theory
+export DATABASE_URL
 
 # Ready = scaffolded (backend) / dependencies installed (frontend)
 BACKEND_READY  := $(wildcard backend/pyproject.toml)
 FRONTEND_PKG   := $(wildcard frontend/package.json)
 FRONTEND_READY := $(wildcard frontend/node_modules/.bin)
 
-.PHONY: lint format test \
+.PHONY: dev lint format test gen-api migrate import-content build build-frontend services-up \
         lint-backend lint-frontend format-backend format-frontend test-backend test-frontend
+
+# --- Everyday ---------------------------------------------------------------------
+dev: ## Start postgres, backend (reload) and the frontend dev server
+	docker compose up --build
 
 lint: lint-backend lint-frontend
 format: format-backend format-frontend
 test: test-backend test-frontend
 
-# --- Backend (uv) ----------------------------------------------------------------
+# --- API client (never hand-written) ----------------------------------------------
+gen-api: ## Export the OpenAPI schema (no server needed) and regenerate frontend types
+	cd backend && uv run python -m scripts.export_openapi ../frontend/app/api/openapi.json
+	cd frontend && pnpm gen-api
+
+# --- Database and content ---------------------------------------------------------
+migrate: ## Apply Alembic migrations to DATABASE_URL
+	cd backend && uv run alembic upgrade head
+
+import-content: ## Upsert content/ into the database (Phase 2)
+	@echo "make: import-content is not implemented yet (Phase 2); nothing imported"
+
+# --- Build (pre-render every page from the API) -----------------------------------
+build: services-up migrate import-content build-frontend
+
+services-up: ## Start db + backend and wait until both are healthy
+	docker compose up --build --detach --wait db backend
+
+build-frontend: ## Pre-render the static site; needs the API at API_URL
+	cd frontend && API_URL=$(API_URL) pnpm build
+
+# --- Backend (uv) -----------------------------------------------------------------
 lint-backend:
 ifeq ($(BACKEND_READY),)
 	@echo "make: skipped backend lint (backend/pyproject.toml not found; backend not scaffolded yet)"
 else
-	cd backend && uv run ruff check . && uv run mypy app
+	cd backend && uv run ruff check . && uv run ruff format --check . && uv run mypy app
 endif
 
 format-backend:
@@ -40,14 +70,14 @@ else
 	cd backend && uv run pytest
 endif
 
-# --- Frontend (pnpm) -------------------------------------------------------------
+# --- Frontend (pnpm) --------------------------------------------------------------
 lint-frontend:
 ifeq ($(FRONTEND_PKG),)
 	@echo "make: skipped frontend lint (frontend/package.json not found)"
 else ifeq ($(FRONTEND_READY),)
 	@echo "make: skipped frontend lint (dependencies not installed; run: cd frontend && pnpm install)"
 else
-	cd frontend && pnpm lint && pnpm typecheck
+	cd frontend && pnpm lint && pnpm typecheck && pnpm exec prettier --check .
 endif
 
 format-frontend:

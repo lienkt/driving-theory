@@ -1,0 +1,16 @@
+# Frontend dev server image (docker-compose only; production is static files).
+FROM node:26.13.1-slim
+
+# Node 25+ no longer ships Corepack, so the pinned pnpm is bootstrapped once with the
+# npm that comes with Node. pnpm is the only package manager used for the project itself.
+RUN npm install --global pnpm@12.23.0
+
+WORKDIR /app
+
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
+
+COPY . .
+
+EXPOSE 5173
+CMD ["pnpm", "dev", "--host", "0.0.0.0", "--port", "5173"]

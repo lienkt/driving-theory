@@ -1,0 +1,63 @@
+# Local development: Postgres, the API with reload, and the Vite dev server.
+# The credentials are local-only defaults, not secrets. Override them in your own
+# environment if needed (variable names are listed in .env.example).
+name: driving-theory
+
+services:
+  db:
+    image: postgres:19.0
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-driving_theory}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-driving_theory}
+      POSTGRES_DB: ${POSTGRES_DB:-driving_theory}
+    ports:
+      - "5432:5432"
+    volumes:
+      # Postgres 18+ images keep their data under /var/lib/postgresql/<major>/
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  backend:
+    build: ./backend
+    command: ["uv", "run", "--no-sync", "fastapi", "dev", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-driving_theory}:${POSTGRES_PASSWORD:-driving_theory}@db:5432/${POSTGRES_DB:-driving_theory}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    environment:
+      # Loaders run on the dev server and call the API inside the compose network.
+      API_URL: http://backend:8000
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  db-data:

@@ -1,0 +1,140 @@
+# CI: lint + tests for backend and frontend, a check that the generated API client is
+# up to date, and a production build that pre-renders every page from the API (ADR-003).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_VERSION: "0.13.10"
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - name: Install dependencies
+        working-directory: backend
+        run: uv sync --locked
+      - run: make lint-backend
+      - run: make test-backend
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: frontend/package.json
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - name: Install dependencies
+        working-directory: frontend
+        run: pnpm install --frozen-lockfile
+      - run: make lint-frontend
+      - run: make test-frontend
+
+  api-client:
+    name: generated API client is up to date
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: frontend/package.json
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - run: cd backend && uv sync --locked
+      - run: cd frontend && pnpm install --frozen-lockfile
+      - run: make gen-api
+      - name: Fail if the committed client differs from the API
+        run: git diff --exit-code -- frontend/app/api
+
+  build:
+    name: production build (pre-render from the API)
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: postgres:19.0
+        env:
+          POSTGRES_USER: driving_theory
+          POSTGRES_PASSWORD: driving_theory
+          POSTGRES_DB: driving_theory
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U driving_theory -d driving_theory"
+          --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      DATABASE_URL: postgresql+psycopg://driving_theory:driving_theory@localhost:5432/driving_theory
+      API_URL: http://localhost:8000
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: ${{ env.UV_VERSION }}
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: frontend/package.json
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - run: cd backend && uv sync --locked
+      - run: cd frontend && pnpm install --frozen-lockfile
+      - name: Load data into the database (single source of truth, D1)
+        run: |
+          make migrate
+          make import-content
+      - name: Start the API for the build
+        working-directory: backend
+        run: |
+          uv run --no-sync uvicorn app.main:app --port 8000 &
+          uv run --no-sync python -c "
+          import time, urllib.request
+          for _ in range(30):
+              try:
+                  urllib.request.urlopen('http://localhost:8000/api/v1/health'); break
+              except OSError:
+                  time.sleep(1)
+          else:
+              raise SystemExit('API did not become healthy')
+          "
+      - run: make build-frontend
+      - name: Check that the pre-rendered pages contain real content
+        run: |
+          for lang in en fr nl; do
+            page="frontend/build/client/$lang/index.html"
+            grep -q "<html lang=\"$lang\"" "$page"
+            grep -q "<title>" "$page"
+            grep -q "<h1" "$page"
+          done

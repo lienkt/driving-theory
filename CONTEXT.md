@@ -1,8 +1,8 @@
 # CONTEXT.md
 
-What this app is and how it is built. This is the source of truth for scope, architecture and data model. Coding rules and what needs approval: [SPEC_BOUNDARIES.md](SPEC_BOUNDARIES.md).
+What this app is and how it is built. This is the source of truth for scope, architecture and data model. Coding rules and what needs approval: [SPEC_BOUNDARIES.md](SPEC_BOUNDARIES.md). Decisions with their reasons: [docs/adr/](docs/adr/).
 
-Last updated: 2026-11-25.
+Last updated: 2026-11-25 (Phase 0: versions, layout, ADRs).
 
 ## 1. Problem statement
 
@@ -77,34 +77,36 @@ The future exam mode, accounts and admin must not be blocked by today's design.
 
 ### Stack
 
-Versions were checked on npm and PyPI on 2026-11-25. Everything is pinned at scaffold time.
+Installed and pinned on 2026-11-25. Lockfiles: `backend/uv.lock`, `frontend/pnpm-lock.yaml`.
 
 | Area | Package | Version |
 |---|---|---|
-| Backend | Python | 3.14.x (TODO: verify patch) |
-| | FastAPI (`fastapi[standard]`, includes uvicorn) | 0.165.0 |
-| | Pydantic v2 / pydantic-settings | 2.14.4 / TODO: pin at scaffold |
-| | SQLAlchemy 2 / Alembic | 2.1.9 / 1.20.1 |
-| | psycopg (v3) | TODO: pin at scaffold |
-| | PyYAML, python-frontmatter | TODO: pin at scaffold |
-| | pytest / httpx (test client) | 9.2.0 / TODO: pin at scaffold |
-| | ruff / mypy | 0.17.6 / 2.4.1 |
-| | uv | 0.13.10 |
-| Database | PostgreSQL (docker-compose) | TODO: verify major and image tag |
-| Frontend | Node.js | TODO: verify LTS |
-| | pnpm | 12.23.0 |
+| Backend | Python (`backend/.python-version`) | 3.14.10 |
+| | FastAPI `[standard]` (includes uvicorn 0.54.0, fastapi-cli) | 0.165.0 |
+| | Pydantic / pydantic-settings | 2.14.4 / 2.16.3 |
+| | SQLAlchemy / Alembic | 2.1.9 / 1.20.1 |
+| | psycopg `[binary]` (v3) | 3.3.9 |
+| | PyYAML / python-frontmatter | 6.0.4 / 1.3.0 |
+| | pytest / httpx | 9.2.0 / 0.28.1 |
+| | ruff / mypy / types-PyYAML | 0.17.6 / 2.4.1 / 6.0.12.20261122 |
+| | uv (CI and Docker; local 0.13.7 also works) | 0.13.10 |
+| | FastAPI agent skill (`uvx library-skills@0.0.21`) | linked to the installed FastAPI, in `backend/.claude/skills/` and `backend/.agents/skills/` |
+| Database | PostgreSQL (docker-compose and CI image `postgres:19.0`) | 19.0 |
+| Frontend | Node.js (`.node-version`, Docker, CI) | 26.13.1 LTS |
+| | pnpm (`packageManager`) | 12.23.0 |
 | | React / React DOM | 19.3.1 |
-| | React Router + @react-router/dev (framework mode) | 8.5.3 |
+| | react-router / @react-router/dev | 8.5.3 |
 | | Vite | 8.3.8 |
-| | TypeScript | 6.0.x (TODO: verify patch). Not 7.0.2: typescript-eslint 8.74.0 needs TypeScript below 6.1 (open question 1) |
-| | react-i18next / i18next | 18.0.3 / 27.2.7 |
-| | react-markdown | TODO: pin at scaffold |
-| | openapi-typescript + openapi-fetch | TODO: pin at scaffold |
-| | Tailwind CSS v4 (CSS-first config, no `tailwind.config` file) | 4.3.5 |
-| | shadcn CLI (Radix primitives) | 4.23.0 |
-| | Vitest + Testing Library + jsdom | 5.1.1 / TODO / TODO |
-| | ESLint / typescript-eslint / Prettier | 10.15.0 / 8.74.0 / 3.10.1 |
-| Infra | monorepo, docker-compose, Makefile, GitHub Actions | — |
+| | TypeScript | 6.0.3 (not 7.x: typescript-eslint 8.74.0 needs TypeScript below 6.1) |
+| | i18next / react-i18next | 27.2.7 / 18.0.3 |
+| | openapi-typescript / openapi-fetch | 7.13.0 / 0.17.0 |
+| | Tailwind CSS + @tailwindcss/vite (CSS-first, no `tailwind.config`) | 4.3.5 |
+| | Vitest / @testing-library/react / jest-dom / jsdom | 5.1.1 / 16.3.3 / 8.0.0 / 31.0.1 |
+| | ESLint / @eslint/js / typescript-eslint / eslint-plugin-react-hooks / globals | 10.15.0 / 10.0.1 / 8.74.0 / 7.1.1 / 17.14.0 |
+| | Prettier | 3.10.1 |
+| | @types/react / @types/react-dom / @types/node | 19.3.1 / 19.3.0 / 26.6.7 |
+| Later phases | react-markdown 10.1.0 (Phase 5); shadcn CLI 4.23.0 and @testing-library/user-event 14.6.13 (Phase 4) | approved, not installed yet |
+| Infra | docker-compose, Makefile, GitHub Actions (actions pinned to commit SHAs) | — |
 
 ### Parts
 
@@ -186,36 +188,32 @@ content/ ──make import-content──► PostgreSQL ──► FastAPI /api/v1
 ```
 backend/
   app/
-    main.py          app factory, mounts routers
+    main.py          app factory, mounts /api/v1, standard error handlers
     core/            settings (pydantic-settings)
-    db/              engine, session, declarative base
+    db/              engine, session, declarative base (constraint naming convention)
     models/          SQLAlchemy models               (protected)
-    schemas/         Pydantic request/response models
+    schemas/         Pydantic models (ApiModel: camelCase JSON)
     repositories/    queries; only layer that uses SQLAlchemy sessions
     services/        business rules (fallback, law links)
     api/             routers under /api/v1          (protected: public contract)
-    importer/        parse, validate, upsert, CLI
+    importer/        content parsing, validation, upsert (Phase 2)
+  scripts/           thin CLIs: export_openapi.py, import_content.py (Phase 2)
   alembic/versions/  migrations (never edit existing ones)
   tests/
 frontend/
   app/
-    root.tsx, routes.ts
+    root.tsx, routes.ts, app.css
     routes/          thin route modules (loaders, meta)
-    features/        navigation, lesson, quiz (pure state machine), i18n, seo
-    components/ui/   shadcn components
-    api/             generated client, never edited by hand
-    locales/         en.json, fr.json, nl.json
-  react-router.config.ts   ssr: false + prerender list from /api/v1/pages
-content/
-  chapters.yaml
-  law-references.yaml
-  signs/             SVG files + signs.yaml (source, author, license, license URL)
-  <chapter>/
-    lessons/<lesson>/  lesson.yaml (slug, order, region, law_refs) + en.md, fr.md, nl.md
-    questions.yaml
+    components/      shared UI, components/ui/ for shadcn (Phase 4)
+    features/        navigation, lesson, quiz (pure state machine)
+    i18n/            languages.ts, index.ts, locales/en.json, fr.json, nl.json
+    lib/             api.ts (client on the generated types)
+    api/             generated: openapi.json + schema.d.ts (never edited by hand)
+  tests/             Vitest + Testing Library
+  react-router.config.ts   ssr: false + prerender list
+content/             see ADR-002
+docs/adr/            architecture decisions
 ```
-
-The folder layout under `content/` and the frontmatter field names are proposed and get fixed at scaffold time.
 
 Later features get their own modules beside these: exam mode (`exams`), accounts (`users`), admin.
 
@@ -257,16 +255,16 @@ Every table has `created_at` and `updated_at`.
 
 ## 4. Open questions
 
-1. **TypeScript:** pin 6.0.x instead of 7.0.2 because typescript-eslint 8.74.0 needs TypeScript below 6.1? (Re-check at scaffold time.)
+1. ~~TypeScript version~~ Resolved 2026-11-25: 6.0.3, because typescript-eslint 8.74.0 needs TypeScript below 6.1.
 2. **Question law references:** one required `question.law_reference_id` (current draft), or a `question_law_reference` join table so a question can cite several articles?
-3. **JSON field case:** camelCase on the wire through Pydantic aliases (proposed), so the generated TypeScript types are camelCase?
+3. **JSON field case:** camelCase on the wire through Pydantic aliases. Implemented as the default in `app/schemas/base.py` (`ApiModel`); please confirm before Phase 3 adds real fields.
 4. **Road signs in the data model:**
    - how lessons and questions reference a sign (Markdown in lessons? a `question.sign_key`?);
    - whether sign metadata needs its own table, given that the database is the single source of truth.
 5. **hreflang on fallback pages:** proposed to list only languages that have a real translation, which follows from D4. Please confirm.
 6. **`/` redirect:** use a remembered language (`localStorage`) before the browser language?
-7. **Generated API client:** commit it with a CI drift check (proposed), or generate it in CI only?
+7. ~~Generated API client~~ Resolved 2026-11-25: committed in `frontend/app/api/`; CI job `api-client` fails if `make gen-api` changes it.
 8. **Analytics:** none for now. Revisit later (a privacy-friendly tool without cookies?).
-9. **Exact versions** still to pin: Python 3.14 patch, Node LTS, PostgreSQL image, TypeScript 6.0.x patch, and the approved packages marked TODO above.
+9. ~~Exact versions~~ Resolved 2026-11-25: see Stack.
 10. **Site domain:** needed when hosting is chosen; `SITE_URL` stays a placeholder until then.
 11. **README.md** overlaps with §1. Shorten it to an intro plus a link to this file?
