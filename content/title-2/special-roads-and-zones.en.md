@@ -3,7 +3,7 @@ title: "Title II · Articles 20–22undecies — Special roads and zones"
 meta_description: "Learn the rules for level crossings, motorways, roads for motor vehicles and special zones under Articles 20–22undecies."
 ---
 
-> **Regional reference:** This is a study guide to the 1975 decree. Justel records that the decree has been replaced in Brussels and Wallonia. Check the current rules for the region where you drive.
+> **All three regions:** the 1975 decree applies in Flanders, Brussels and Wallonia until 31 May 2027. The articles in this lesson have no regional versions: the rules are the same in all three regions.
 
 ## Title II — Rules for using the public road
 

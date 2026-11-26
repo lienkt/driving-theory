@@ -7,9 +7,16 @@ type LegalLanguage = "fr" | "nl";
 
 export function FullLawText({ appLanguage }: { appLanguage: Language }) {
   const { t } = useTranslation();
-  const [legalLanguage, setLegalLanguage] = useState<LegalLanguage>(
-    appLanguage === "nl" ? "nl" : "fr",
-  );
+  // The official text exists in French and Dutch only: Dutch pages show the Dutch text,
+  // French and English pages the French one. Switching the site language switches it
+  // too (state adjusted while rendering); the buttons still let the reader compare.
+  const pageDefault: LegalLanguage = appLanguage === "nl" ? "nl" : "fr";
+  const [legalLanguage, setLegalLanguage] = useState<LegalLanguage>(pageDefault);
+  const [seenLanguage, setSeenLanguage] = useState(appLanguage);
+  if (appLanguage !== seenLanguage) {
+    setSeenLanguage(appLanguage);
+    setLegalLanguage(pageDefault);
+  }
 
   return (
     <section aria-labelledby="full-law-text-title" className="border-t border-line pt-5">

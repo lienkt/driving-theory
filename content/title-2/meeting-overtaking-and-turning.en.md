@@ -3,7 +3,7 @@ title: "Title II · Articles 15–19 — Meeting, overtaking and turning"
 meta_description: "Study how to meet oncoming traffic, overtake safely and turn under Articles 15–19 of the 1975 decree."
 ---
 
-> **Regional reference:** This is a study guide to the 1975 decree. Justel records that the decree has been replaced in Brussels and Wallonia. Check the current rules for the region where you drive.
+> **All three regions:** the 1975 decree applies in Flanders, Brussels and Wallonia until 31 May 2027. The articles in this lesson have no regional versions: the rules are the same in all three regions.
 
 ## Title II — Rules for using the public road
 

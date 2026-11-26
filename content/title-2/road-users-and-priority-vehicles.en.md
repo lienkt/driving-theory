@@ -3,7 +3,7 @@ title: "Title II · Articles 37–43ter — Road users and priority vehicles"
 meta_description: "Study rules for pedestrians, cyclists, groups, public transport and priority vehicles in Articles 37–43ter."
 ---
 
-> **Regional reference:** This is a study guide to the 1975 decree. Justel records that the decree has been replaced in Brussels and Wallonia. Check the current rules for the region where you drive.
+> **All three regions:** the 1975 decree applies in Flanders, Brussels and Wallonia until 31 May 2027. The articles in this lesson have no regional versions: the rules are the same in all three regions.
 
 ## Title II — Rules for using the public road
 

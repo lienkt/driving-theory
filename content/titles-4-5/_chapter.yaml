@@ -11,8 +11,6 @@ description:
   nl: 'Artikelen 81 tot 87: technische voorschriften, opheffing, overgangsbepalingen en inwerkingtreding.'
 lessons:
 - slug: technical-and-transitional-provisions
-  regions:
-  - flanders
   provisions:
   - code-1975:art-81
   - code-1975:art-82

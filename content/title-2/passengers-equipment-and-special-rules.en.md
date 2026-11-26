@@ -3,7 +3,7 @@ title: "Title II · Articles 28–36 — Vehicle equipment and occupant protecti
 meta_description: "Review vehicle lighting, sound warnings, mirrors, seat belts and protective equipment under Articles 28–36 of the 1975 decree."
 ---
 
-> **Regional reference:** This is a study guide to the 1975 decree. Justel records that the decree has been replaced in Brussels and Wallonia. Check current regional and technical vehicle rules.
+> **All three regions:** the 1975 decree applies in Flanders, Brussels and Wallonia until 31 May 2027. The articles in this lesson have no regional versions: the rules are the same in all three regions.
 
 ## Title II — Rules for using the public road
 

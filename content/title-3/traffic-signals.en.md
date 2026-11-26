@@ -3,7 +3,7 @@ title: "Title III · Article 60 & Chapter I — Traffic signals"
 meta_description: "Understand the general categories of traffic signs and the signal meanings covered by Articles 60–64 of the 1975 decree."
 ---
 
-> **Regional reference:** This is a study guide to the 1975 decree. Justel records that the decree has been replaced in Brussels and Wallonia. Road signs and regional rules may have changed.
+> **All three regions:** the 1975 decree applies in Flanders, Brussels and Wallonia until 31 May 2027. Some articles in this lesson have a version for each region; the differences are set out under "By region".
 
 ## Title III — Road signs
 
@@ -20,3 +20,7 @@ Article 61 defines the circular red, amber and green signals: red prohibits cros
 #### Articles 62–64 — Other signal systems
 
 Articles 62–64 cover additional signal systems, including signals above lanes, special public-transport signals and pedestrian signals. Lane signals apply to the lane or part of the road above which they are displayed. Pedestrian lights govern whether a pedestrian may enter the carriageway. The exact signal shape matters: compare it with the official article and obey any officer's instruction that takes precedence.
+
+## By region
+
+Articles 60, 61 and 64 have Flemish or Walloon versions. They mainly concern how the lights are placed. The meaning of the lights for drivers, as explained here, is the same in Flanders, Brussels and Wallonia.

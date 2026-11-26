@@ -11,8 +11,6 @@ description:
   nl: 'Artikelen 60 tot 80: verkeerslichten, verkeersborden en wegmarkeringen.'
 lessons:
 - slug: traffic-signals
-  regions:
-  - flanders
   provisions:
   - code-1975:art-60
   - code-1975:art-61
@@ -22,8 +20,6 @@ lessons:
   - code-1975:art-63
   - code-1975:art-64
 - slug: road-signs-and-markings
-  regions:
-  - flanders
   provisions:
   - code-1975:art-65
   - code-1975:art-66
@@ -41,3 +37,4 @@ lessons:
   - code-1975:art-78
   - code-1975:art-79
   - code-1975:art-80
+  - code-1975:art-68-region-wallonne

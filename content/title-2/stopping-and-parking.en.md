@@ -3,7 +3,7 @@ title: "Title II · Articles 23–27quinquies — Stopping and parking"
 meta_description: "Learn how to position a stopped or parked vehicle, where stopping is prohibited and how limited parking works under Articles 23–27quinquies."
 ---
 
-> **Regional reference:** This is a study guide to the 1975 decree. Justel records that the decree has been replaced in Brussels and Wallonia. Local signs and current Flemish rules also apply.
+> **All three regions:** the 1975 decree applies in Flanders, Brussels and Wallonia until 31 May 2027. The articles in this lesson have no regional versions: the rules are the same in all three regions.
 
 ## Title II — Rules for using the public road
 

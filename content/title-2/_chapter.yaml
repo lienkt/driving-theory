@@ -13,31 +13,25 @@ description:
   nl: 'Artikelen 7 tot 59: gedrag op de weg, snelheid, voorrang, inhalen, parkeren en de andere weggebruikers.'
 lessons:
 - slug: general-conduct-and-drivers
-  regions:
-  - flanders
   provisions:
   - code-1975:art-7
   - code-1975:art-7bis
   - code-1975:art-7ter
   - code-1975:art-8
 - slug: position-and-speed
-  regions:
-  - flanders
   provisions:
   - code-1975:art-9
   - code-1975:art-10
   - code-1975:art-11-region-flamande
+  - code-1975:art-11-region-de-bruxelles-capitale
+  - code-1975:art-11-region-wallonne
 - slug: priority-and-manoeuvres
-  regions:
-  - flanders
   provisions:
   - code-1975:art-12
   - code-1975:art-12bis
   - code-1975:art-13
   - code-1975:art-14
 - slug: meeting-overtaking-and-turning
-  regions:
-  - flanders
   provisions:
   - code-1975:art-15
   - code-1975:art-16
@@ -45,8 +39,6 @@ lessons:
   - code-1975:art-18
   - code-1975:art-19
 - slug: special-roads-and-zones
-  regions:
-  - flanders
   provisions:
   - code-1975:art-20
   - code-1975:art-21
@@ -62,8 +54,6 @@ lessons:
   - code-1975:art-22decies
   - code-1975:art-22undecies
 - slug: stopping-and-parking
-  regions:
-  - flanders
   provisions:
   - code-1975:art-23
   - code-1975:art-24
@@ -75,8 +65,6 @@ lessons:
   - code-1975:art-27quater
   - code-1975:art-27quinquies
 - slug: passengers-equipment-and-special-rules
-  regions:
-  - flanders
   provisions:
   - code-1975:art-28
   - code-1975:art-29
@@ -91,8 +79,6 @@ lessons:
   - code-1975:art-35
   - code-1975:art-36
 - slug: road-users-and-priority-vehicles
-  regions:
-  - flanders
   provisions:
   - code-1975:art-37
   - code-1975:art-38
@@ -108,8 +94,6 @@ lessons:
   - code-1975:art-43bis
   - code-1975:art-43ter
 - slug: passengers-loads-and-special-rules
-  regions:
-  - flanders
   provisions:
   - code-1975:art-44
   - code-1975:art-45

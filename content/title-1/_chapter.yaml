@@ -13,8 +13,6 @@ description:
     en regels.'
 lessons:
 - slug: preliminary-provisions
-  regions:
-  - flanders
   provisions:
   - code-1975:art-1
   - code-1975:art-2
@@ -24,3 +22,4 @@ lessons:
   - code-1975:art-4
   - code-1975:art-5
   - code-1975:art-6
+  - code-1975:art-3-region-de-bruxelles-capitale
