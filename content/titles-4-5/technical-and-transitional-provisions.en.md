@@ -7,15 +7,15 @@ meta_description: "See what Articles 81–87 cover and how to read the repeal, t
 
 ## Title IV — Technical requirements
 
-### Articles 81–83 — Technical provisions
+### Articles 81–83 — Technical requirements
 
-Articles 81–83 contain technical provisions for vehicles, equipment and related road-use requirements. They sit alongside the traffic rules but do not replace vehicle approval, registration or inspection requirements in other legislation. For a vehicle-specific question, check the article and the separate technical regulation it refers to.
+Articles 81–83 set technical requirements for motor vehicles and their trailers (Article 81), cycles and their trailers (Article 82), the maximum width of personal mobility devices (Article 82bis) and animal-drawn vehicles (Article 83). The equipment of a motor vehicle includes, for example, the warning triangle used under Article 51. Vehicle approval and inspection are governed by separate technical regulations.
 
 ## Title V — Repeal, transitional provisions and entry into force
 
 ### Articles 84–87 — Repeal and transition
 
-Articles 84–87 address repeal, transitional measures, entry into force and implementation. These provisions explain how the decree replaced earlier rules and how later changes take effect. Justel's current record also lists regional acts that replace the 1975 decree in Brussels and Wallonia. This module is therefore a structured study reference, not a statement that the 1975 text applies throughout Belgium today.
+Articles 84–87 cover the repeal of earlier rules, transitional provisions, entry into force and implementation. The 1975 decree applies in the three regions, with regional versions of some articles, until 31 May 2027. From 1 June 2027 the federal Highway Code of 3 June 2024 replaces it.
 
 ## By region
 

@@ -11,9 +11,9 @@ meta_description: "Learn the general duties shared by road users and the basic d
 
 Article 7 requires users to follow the regulation and to behave without creating danger or unnecessary obstruction. Drivers must take particular care around vulnerable road users, especially where children, older people or people with disabilities may be present. Road users must not create hazards by leaving objects or obstacles on the public road, nor damage the road through unsuitable speed or loading.
 
-### Articles 7bis and 7ter — User classifications
+### Articles 7bis and 7ter — Personal mobility devices and motorised cycles
 
-Articles 7bis and 7ter set out how specified mobility-device users and other road users are treated for the purposes of the decree. Classification determines which rules apply. Do not infer a user's legal status from appearance alone; check the definitions and the applicable article.
+Article 7bis sets the rules for users of personal mobility devices, and Article 7ter for riders of motorised cycles. Which rules apply to someone depends on these categories, as defined in Article 2.
 
 ### Article 8 — Duties of drivers
 

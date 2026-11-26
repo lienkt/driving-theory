@@ -15,9 +15,13 @@ Article 44 regulates passenger transport and the seats available in a vehicle. T
 
 Articles 45–48bis cover loads, load securing, vehicle dimensions, vehicle trains and dangerous goods. A load must be positioned and secured so that it does not endanger traffic. The rules set maximum dimensions and special requirements for some goods. Check the applicable regional version and the exact conditions in each linked article.
 
-### Articles 49–59/1 — Towing, incidents and special situations
+### Articles 49–59/1 — Towing, breakdowns, accidents and special situations
 
-Articles 49–59/1 contain further rules for towing, incidents, events, exceptional situations and authorised trials. The requirements depend on the vehicle, load, route and circumstances. Use the linked official articles before relying on an exception.
+Article 49 covers trains of vehicles (towing). Article 50 forbids speed contests and sports events on the public road without special permission from the competent authority.
+
+Article 51 covers a broken-down vehicle or a load fallen on the road. Where stopping is forbidden, the driver must signal the vehicle at a distance with the **warning triangle**, and may also switch on all direction indicators or use a flashing amber lamp. Article 52 covers accidents: everyone involved must take the measures needed for the safety and flow of traffic.
+
+Articles 53–59/1 cover animal-drawn vehicles, handcarts, animals, riders in groups, vehicles towing boats, folklore vehicles, port and airport zones, restrictions during a thaw, miscellaneous provisions and trials.
 
 ## By region
 

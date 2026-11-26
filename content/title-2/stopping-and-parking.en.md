@@ -15,6 +15,6 @@ Article 23 distinguishes the placement of a stopped or parked vehicle. On a two-
 
 Articles 24 and 25 list places where stopping, parking or parking alone is prohibited. The general test is whether the vehicle would create danger or unnecessary obstruction; the articles then identify specific places and distances. Check signs, road markings and the exact prohibition before stopping near junctions, crossings, cycle facilities or narrow passages.
 
-### Articles 26–27quinquies — Regulated and paid parking
+### Articles 26–27quinquies — Regulated parking
 
-Articles 26–27quinquies cover regulated parking, including time limits, parking discs, meters, paid spaces, permits and facilities for people with disabilities. Follow the sign and any local instructions at the space. Where a disc or permit is required, display it as directed and observe the maximum permitted time. The detailed conditions and exceptions are in the linked official articles.
+Article 26 covers alternate parking by half-month across a whole built-up area. Article 27 covers limited-duration parking with the parking disc, and paid parking at meters and ticket machines. Article 27bis covers spaces reserved for people with disabilities, Article 27ter other reserved spaces, Article 27quater electronic checks, and Article 27quinquies the wheel clamp. Follow the sign at the space; where a parking disc is required, set it as the article says and respect the maximum time.

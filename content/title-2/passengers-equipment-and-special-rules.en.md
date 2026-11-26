@@ -7,13 +7,17 @@ meta_description: "Review vehicle lighting, sound warnings, mirrors, seat belts 
 
 ## Title II — Rules for using the public road
 
-### Articles 28–32bis — Vehicle lighting and equipment
+### Article 28 — Opening doors
 
-Articles 28–32bis set requirements for vehicle lights and their use. The exact requirements depend on the vehicle and the road conditions; use the official articles and current technical rules when checking a particular light or equipment requirement.
+You may not open a vehicle door, leave it open, or get in or out of a vehicle without making sure that this causes no danger or obstruction for other road users, in particular pedestrians and riders of two-wheelers.
+
+### Articles 29–32bis — Use of lights
+
+Articles 29–32bis set when and how lights are used: on vehicles travelling on the road, on mopeds and motorcycles, when stopped or parked, special lights, and all direction indicators at the same time (hazard lights). The requirements depend on the vehicle and the conditions; check the article for a particular light.
 
 ### Article 33 — Sound warnings
 
-Article 33 limits sound warnings to short, necessary warnings, chiefly to avoid an accident and, outside built-up areas, to announce an intended overtake. At night, except in imminent danger, the decree calls for alternating dipped and main-beam flashes instead of a sound warning.
+Article 33 limits sound warnings to short, necessary warnings, chiefly to avoid an accident and, outside built-up areas, to announce an intended overtake. Between dusk and dawn, except in imminent danger, the decree calls for alternating dipped and main-beam flashes instead of a sound warning.
 
 ### Articles 34–34bis — Mirrors and aerodynamic devices
 

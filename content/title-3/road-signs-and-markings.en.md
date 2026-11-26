@@ -21,9 +21,9 @@ Articles 72–77 define road markings, including longitudinal lines, lane divisi
 
 ### Chapter IV — Miscellaneous provisions
 
-#### Articles 78–80 — Supplementary and vehicle signs
+#### Articles 78–80 — Roadworks, beacons and placement
 
-Articles 78–80 contain supplementary provisions, including signs displayed on vehicles. A temporary or vehicle-mounted sign may govern a specific transport or traffic situation. Follow the sign's legal meaning and the instructions from qualified officers; the precedence rules in Article 6 still apply.
+Article 78 covers the signs for roadworks and obstacles, Article 79 the beacons along the public road, and Article 80 how road signs must be placed. Signs at roadworks apply like any other sign, and instructions from qualified officers still take precedence (Article 6).
 
 ## By region
 

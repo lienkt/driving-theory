@@ -17,9 +17,9 @@ Article 60 divides road signs into traffic lights, road signs and road markings.
 
 Article 61 defines the circular red, amber and green signals: red prohibits crossing the stop line; steady amber generally prohibits crossing unless stopping cannot be done safely; green permits crossing, subject to the other road users and rules. Direction arrows limit permission or prohibition to the direction shown. Flashing signals have their own meaning and must not be treated as ordinary green permission.
 
-#### Articles 62–64 — Other signal systems
+#### Articles 62–64 — Other light signals
 
-Articles 62–64 cover additional signal systems, including signals above lanes, special public-transport signals and pedestrian signals. Lane signals apply to the lane or part of the road above which they are displayed. Pedestrian lights govern whether a pedestrian may enter the carriageway. The exact signal shape matters: compare it with the official article and obey any officer's instruction that takes precedence.
+Article 62 covers the arrow that lets traffic clear a junction, Article 62bis signals above lanes or other parts of the road, Article 62ter special signals for scheduled public transport, Article 63 two-colour signals, and Article 64 flashing lights. A signal above a lane applies to that lane. Instructions from a qualified officer take precedence over all signals (Article 6).
 
 ## By region
 

@@ -13,8 +13,8 @@ Articles 37 and 38 govern priority vehicles and the response required from other
 
 ### Articles 39–40ter — Public transport and road users
 
-Articles 39–40ter set rules for buses, trolleybuses, pedestrians, cyclists and other road users. They set duties both for the people in those groups and for drivers who meet or pass them. Drivers must approach pedestrian and cycle crossings carefully, avoid overtaking a vehicle stopped for a crossing where the prohibition applies, and yield to pedestrians crossing the road they are turning into. Keep the required lateral clearance when passing cyclists; the official article gives separate minimum distances inside and outside built-up areas.
+Articles 39–40ter set rules for buses, trolleybuses, pedestrians, cyclists and other road users. They set duties both for the people in those groups and for drivers who meet or pass them. Drivers must approach pedestrian and cycle crossings carefully, avoid overtaking a vehicle stopped for a crossing where the prohibition applies, and yield to pedestrians crossing the road they are turning into. When passing a cyclist or the rider of a two-wheeled moped, leave a lateral distance of at least **1 metre**, and outside built-up areas at least **1.5 metres** (Article 40ter).
 
-### Articles 40quater–43ter — Organized groups and further user rules
+### Articles 40quater–43ter — Cycle races, processions, pedestrians, cyclists and groups
 
-Articles 40quater–43ter add rules for organized groups, including cycling and motorcycling groups, and specify when signallers or group leaders may direct traffic. The exact requirements depend on the type and size of group; read the linked official articles for those conditions.
+Article 40quater covers behaviour towards participants in a cycle race, and Article 41 towards military columns, processions and groups of pedestrians. Articles 42 and 43 set the rules for pedestrians and for riders of bicycles and mopeds themselves. Articles 43bis and 43ter cover cyclists and motorcyclists riding in a group.

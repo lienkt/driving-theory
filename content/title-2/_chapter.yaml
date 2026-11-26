@@ -22,8 +22,9 @@ lessons:
   provisions:
   - code-1975:art-9
   - code-1975:art-10
-  - code-1975:art-11-region-flamande
+  - code-1975:art-11
   - code-1975:art-11-region-de-bruxelles-capitale
+  - code-1975:art-11-region-flamande
   - code-1975:art-11-region-wallonne
 - slug: priority-and-manoeuvres
   provisions:
@@ -97,11 +98,19 @@ lessons:
   provisions:
   - code-1975:art-44
   - code-1975:art-45
+  - code-1975:art-45-region-flamande
+  - code-1975:art-45-region-wallonne
   - code-1975:art-45bis
+  - code-1975:art-45bis-region-de-bruxelles-capitale
+  - code-1975:art-45bis-region-flamande
   - code-1975:art-46
+  - code-1975:art-46-region-flamande
+  - code-1975:art-46-region-wallonne
   - code-1975:art-47
   - code-1975:art-47bis
   - code-1975:art-48
+  - code-1975:art-48-region-flamande
+  - code-1975:art-48-region-wallonne
   - code-1975:art-48bis
   - code-1975:art-49
   - code-1975:art-50

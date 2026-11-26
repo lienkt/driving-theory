@@ -13,21 +13,32 @@ lessons:
 - slug: traffic-signals
   provisions:
   - code-1975:art-60
+  - code-1975:art-60-region-flamande
   - code-1975:art-61
+  - code-1975:art-61-region-flamande
+  - code-1975:art-61-region-wallonne
   - code-1975:art-62
   - code-1975:art-62bis
   - code-1975:art-62ter
   - code-1975:art-63
   - code-1975:art-64
+  - code-1975:art-64-region-wallonne
 - slug: road-signs-and-markings
   provisions:
   - code-1975:art-65
+  - code-1975:art-65-region-flamande
+  - code-1975:art-65-region-wallonne
   - code-1975:art-66
+  - code-1975:art-66-region-wallonne
   - code-1975:art-67
+  - code-1975:art-67-region-wallonne
   - code-1975:art-68
+  - code-1975:art-68-region-wallonne
   - code-1975:art-69
+  - code-1975:art-69-region-wallonne
   - code-1975:art-70
   - code-1975:art-71
+  - code-1975:art-71-region-de-bruxelles-capitale
   - code-1975:art-72
   - code-1975:art-73
   - code-1975:art-74
@@ -37,4 +48,3 @@ lessons:
   - code-1975:art-78
   - code-1975:art-79
   - code-1975:art-80
-  - code-1975:art-68-region-wallonne
