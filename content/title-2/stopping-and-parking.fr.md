@@ -48,15 +48,7 @@ Les engins de déplacement destinés aux personnes à mobilité réduite peuvent
 
 23.4. Les motocyclettes peuvent être rangées hors de la chaussée et des bandes de stationnement visées a l'article 75.2 de telle manière qu'elles ne gênent pas ou ne rendent pas dangereuse la circulation des autres usagers.) En vigueur : 01-03-2007>
 
-(1)
-
 (NOTE : art. 4 annulé par l'arrêt n° 219.699 du Conseil d'Etat, section du contentieux administratif, XVe chambre, du 11-06-2012, voir M.B. du 30-07-2012, p. 45299.
-
-(2)
-
-(3)
-
-(4)
 
 ## Art. 24 — Interdiction de l'arret et du stationnement
 
@@ -85,10 +77,6 @@ Il est interdit de mettre un véhicule à l'arrêt ou en stationnement à tout e
 11° sur les dispositifs surélevés, sauf réglementation locale.
 
 Les dispositions des 9° et 10° ne sont pas applicables aux véhicules dont la hauteur, chargement compris ne dépasse pas 1,65 m, lorsque le bord inférieur de ces signaux se trouve à 2 mètres au moins au-dessus de la chaussée.
-
-(1)
-
-(2)
 
 ## Art. 25 — Interdiction de stationnement
 
@@ -125,8 +113,6 @@ Les dispositions des 9° et 10° ne sont pas applicables aux véhicules dont la 
 15° sur les bandes latérales visées à l'article 75.3.
 
 25.2. Il est interdit d'exposer sur la voie publique des véhicules en vue de la vente ou de la location.
-
-(1)
 
 ## Art. 26 — Stationnement alterne semi-mensuel dans toute une agglomeration
 
@@ -210,8 +196,6 @@ La durée de stationnement autorisée ne peut toutefois pas être supérieure à
 
 (27.6. Le stationnement à durée limitée, visé aux points 27.1. et 27.2. ne s'applique pas aux véhicules en stationnement devant les accès de propriétés et dont le signe d'immatriculation est reproduit lisiblement sur ces accès.)
 
-(1)
-
 ## Art. 27bis — Emplacements de stationnement reserves aux (personnes handicapees)
 
 Les emplacements de stationnement signalés comme prévu à l'article 70.2.1.3° c) sont réservés aux véhicules utilises par les (personnes handicapées) qui sont titulaires de la carte spéciale visée à l'article 27.4.3. ou du document qui y est assimilé par l'article 27.4.1.
@@ -229,5 +213,3 @@ La commune peut remplacer l'utilisation de la carte communale de stationnement p
 ## Art. 27quinquies — Usage d'un sabot
 
 En cas d'infraction aux dispositions des articles 27.1.1, 27.1.2, 27.1.4, 27.2, 27.3, 27ter et 27quater, il peut être fait usage d'un sabot destiné à immobiliser le véhicule.
-
-(1)

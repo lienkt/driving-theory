@@ -174,26 +174,6 @@ Wanneer een verkeersbord slechts betrekking heeft op een uitrit rechts van een r
 
 (Model niet opgenomen om technische redenen. Zie B.St. 23/10/1991, p. 23817)
 
-(1)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
-(7)
-
-(8)
-
-(9)
-
-(10)
-
-(11)
-
 ### Vlaams Gewest
 
 65.1. De verkeersborden worden ingedeeld in zes categorieën :
@@ -356,16 +336,6 @@ Wanneer een verkeersbord slechts betrekking heeft op een uitrit rechts van een r
 
 (Model niet opgenomen om technische redenen. Zie B.St. 23/10/1991, p. 23817)
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
 ### Waals Gewest
 
 65.1. De verkeersborden worden ingedeeld in zes categorieën :
@@ -519,24 +489,6 @@ De minister bevoegd voor het wegverkeer kan de plaatsingsvoorwaarden en de afmet
 Wanneer een verkeersbord slechts betrekking heeft op een uitrit rechts van een rijbaan die in rijstroken is verdeeld, wordt het aangevuld met een onderbord van volgend model :
 
 (Model niet opgenomen om technische redenen. Zie B.St. 23/10/1991, p. 23817)
-
-(1)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
-(7)
-
-(8)
-
-(9)
-
-(10)
 
 ## Art. 66 — Gevaarsborden
 
@@ -742,8 +694,6 @@ Gevaar dat niet door een speciaal symbool wordt bepaald
 
 Een onderbord duidt de aard van het gevaar aan
 
-(1)
-
 ### Waals Gewest
 
 66.1. ...
@@ -942,8 +892,6 @@ Gevaar dat niet door een speciaal symbool wordt bepaald
 
 Een onderbord duidt de aard van het gevaar aan
 
-(1)
-
 ## Art. 67 — Verkeersborden betreffende de voorrang
 
 ### Brussels Hoofdstedelijk Gewest en Vlaams Gewest
@@ -1044,10 +992,6 @@ Krachtens verkeersbord B23 mogen fietsers en bestuurders van speed pedelecs de i
 
 3° Het voorrangsbord B23 mag alleen worden gebruikt op voorwaarde dat de fietsers geen verkeersstroom moeten dwarsen.
 
-(1)
-
-(2)
-
 ### Waals Gewest
 
 67.1. ...
@@ -1145,12 +1089,6 @@ Krachtens verkeersbord B23 mogen fietsers en bestuurders van speed pedelecs de i
 2°. (Een onderbord van het model M 1 of M 8 bedoeld in artikel 65.2. mag de verkeersborden B 1 en B 5 aanvullen wanneer de verkeersborden alleen betrekking hebben op de fietsers of op fietsers en bestuurders van tweewielige bromfietsen.)
 
 3° Het voorrangsbord B23 mag alleen worden gebruikt op voorwaarde dat de fietsers geen verkeersstroom moeten dwarsen.
-
-(1)
-
-(2)
-
-(3)
 
 ## Art. 68 — Verbodsborden
 
@@ -1383,16 +1321,6 @@ Indien het verbod evenmin geldt voor de bestuurders van tweewielige bromfietsen 
 Het verkeersbord C3 of C31 in combinatie met een onderbord van het model M.11 bedoeld in artikel 65.2, betekent dat het verbod evenmin geldt voor de bestuurders van speed pedelecs.
 
 Het verkeersbord C3 of C31 in combinatie met een onderbord van het model M.12 bedoeld in artikel 65.2, betekent dat het verbod evenmin geldt voor de bestuurders van tweewielige bromfietsen klasse A en speed pedelecs.
-
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
 
 ### Waals Gewest
 
@@ -1636,16 +1564,6 @@ Het verkeersbord C3 of C31 in combinatie met een onderbord van het model M.11 be
 
 Het verkeersbord C3 of C31 in combinatie met een onderbord van het model M.12 bedoeld in artikel 65.2, betekent dat het verbod evenmin geldt voor de bestuurders van tweewielige bromfietsen klasse A en speed pedelecs.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
 ## Art. 69 — Gebodsborden
 
 ### Brussels Hoofdstedelijk Gewest en Vlaams Gewest
@@ -1740,10 +1658,6 @@ Het verkeersbord D1 in combinatie met een onderbord van het model M.12 bedoeld i
 
 7° Het verkeersbord D7 in combinatie met een onderbord van het model M.16 bedoeld in artikel 65.2, betekent dat het fietspad niet mag gevolgd worden door de bestuurders van tweewielige bromfietsen klasse B en speed pedelecs.
 
-(1)
-
-(2)
-
 ### Waals Gewest
 
 69.1. ...
@@ -1835,12 +1749,6 @@ Het verkeersbord D1 in combinatie met een onderbord van het model M.12 bedoeld i
 6° Het verkeersbord D7 in combinatie met een onderbord van het model M.15 bedoeld in artikel 65.2, betekent dat het fietspad niet mag gevolgd worden door de bestuurders van speed pedelecs.
 
 7° Het verkeersbord D7 in combinatie met een onderbord van het model M.16 bedoeld in artikel 65.2, betekent dat het fietspad niet mag gevolgd worden door de bestuurders van tweewielige bromfietsen klasse B en speed pedelecs.
-
-(1)
-
-(2)
-
-(3)
 
 ## Art. 70 — Verkeersborden betreffende het stilstaan en parkeren
 
@@ -2095,28 +2003,6 @@ b) Het veranderen van kant moet gebeuren op de laatste dag van elke periode tuss
 70.4. (Opgeheven)
 
 70.5. (Opgeheven)
-
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
-(7)
-
-(8)
-
-(9)
-
-(10)
-
-(11)
 
 ## Art. 71 — Aanwijzingsborden
 
@@ -2940,28 +2826,6 @@ Deze onderborden wijzigen de draagwijdte van het verkeersbord niet.)
 
 Gewijzigd door:
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
-(7)
-
-(8)
-
-(9)
-
-(10)
-
-(11)
-
 ### Vlaams Gewest en Waals Gewest
 
 71.1. De aanwijzingsborden worden aangebracht op de plaatsen die, gelet op de aard van de verstrekte aanduiding, geschikt zijn.
@@ -3780,28 +3644,6 @@ Deze onderborden wijzigen de draagwijdte van het verkeersbord niet.)
 
 Gewijzigd door:
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
-(7)
-
-(8)
-
-(9)
-
-(10)
-
-(11)
-
 ## Art. 72 — Overlangse markeringen die de rijstroken aanduiden
 
 72.1. Deze wegmarkeringen zijn wit en kunnen bestaan uit :
@@ -3839,20 +3681,6 @@ De bestuurders die deze strepen overschreden hebben om in te halen mogen ze even
 (Beeld niet opgenomen om technische redenen, zie B.St. van 16-03-2023, p. 31797)
 
 72.7. Een onderbroken streep met kortere tussenafstanden en langere trekken dan de rijstrookmarkering bedoeld in artikel 72.3, bakent een spitsstrook af.
-
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
-(7)
 
 ## Art. 73 — Overlangse voorlopige markeringen die de rijstroken aanduiden
 
@@ -3907,10 +3735,6 @@ Markeringen die de middenrijbaan aanduiden.
 Twee evenwijdige witte onderbroken strepen aan weerszijden van de rijbaan die bestaan uit telkens twee paar korte trekken, bakenen de denkbeeldige randen van de middenrijbaan af.
 
 (Beeld niet opgenomen om technische redenen, zie B.St. van 15-09-2022, p. 67350)
-
-(1)
-
-(2)
 
 ## Art. 76 — Dwarsmarkeringen
 
@@ -3981,12 +3805,6 @@ de plaats die deze beddingen met elkaar verbindt of het begin of einde aankondig
 een overweg.
 
 Stilstaan en parkeren op deze markering is verboden.
-
-(1)
-
-(2)
-
-(3)
 
 ## Art. 78 — Signaleren van werken en verkeersbelemmeringen
 

@@ -48,19 +48,7 @@ De voortbewegingstoestellen die bestemd zijn voor personen met een verminderde m
 
 23.4. Motorfietsen mogen buiten de rijbaan en de parkeerstroken bedoeld in artikel 75.2 opgesteld worden zonder het verkeer van de andere weggebruikers te hinderen of onveilig te maken.
 
-(1)
-
 (NOTA : art. 4 vernietigd bij het arrest nr 219.699 van de Raad van State, afdeling bestuursrechtspraak, XVde kamer, van 11-06-2012, zie B.St. van 30-07-2012, p. 45299.
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
 
 ## Art. 24 — Stilstaan- en parkeerverbod
 
@@ -89,10 +77,6 @@ Het is verboden een voertuig te laten stilstaan of te laten parkeren op elke pla
 11° op de verhoogde inrichtingen, behoudens plaatselijke reglementering.
 
 De bepalingen van 9° en 10° gelden niet voor de voertuigen waarvan de hoogte, lading inbegrepen, niet meer dan 1,65 m bedraagt, wanneer de onderkant van die verkeersborden of -lichten zich ten minste 2 meter boven de rijbaan bevindt.
-
-(1)
-
-(2)
 
 ## Art. 25 — Parkeerverbod
 
@@ -129,8 +113,6 @@ De bepalingen van 9° en 10° gelden niet voor de voertuigen waarvan de hoogte, 
 15° op de zijdelingse stroken bedoeld in artikel 75.3.
 
 25.2. Het is verboden op de openbare weg voertuigen voor verkoop of voor verhuring ten toon te stellen.
-
-(1)
 
 ## Art. 26 — Halfmaandelijks beurtelings parkeren in gans een bebouwde kom
 
@@ -214,8 +196,6 @@ De toegelaten parkeertijd mag echter de maximale toegelaten parkeertijd van de p
 
 (27.6. De beperkte parkeertijd, bedoeld in 27.1. en 27.2. is niet van toepassing op de voertuigen die geparkeerd staan voor de inrij van eigendommen en waarvan het inschrijvingsteken van dit voertuig leesbaar op die inrij is aangebracht.)
 
-(1)
-
 ## Art. 27bis — Parkeerplaatsen voorbehouden voor (personen met een handicap)
 
 De parkeerplaatsen gesignaleerd zoals voorzien in artikel 70.2.1.3° c) zijn voorbehouden voor voertuigen die gebruikt worden door de (personen met een handicap) die houder zijn van de speciale kaart bedoeld in artikel 27.4.3. of van het door artikel 27.4.1. hiermee gelijkgestelde document.
@@ -239,5 +219,3 @@ De gemeente kan het gebruik van de gemeentelijke parkeerkaart vervangen door een
 Gebruik van een wielklem
 
 Bij overtreding van de bepalingen van de artikelen 27.1.1, 27.1.2, 27.1.4, 27.2, 27.3, 27ter en 27quater, kan het voertuig met een wielklem worden geïmmobiliseerd.
-
-(1)

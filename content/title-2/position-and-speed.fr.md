@@ -82,20 +82,6 @@ L'obligation de passer d'un seul côté peut toutefois être imposée par le sig
 
 2° lorsque la voie publique comprend une chaussée composée de plus de deux bandes de circulation, les conducteurs qui circulent sur la bande de gauche serrent à gauche et ceux qui circulent sur les autres bandes serrent à droite, de manière à créer un couloir de secours à côté de la bande de gauche.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
-(7)
-
 ## Art. 10 — Vitesse
 
 10.1. 1° (Tout conducteur doit régler sa vitesse dans la mesure requise par la présence d'autres usagers et en particulier les plus vulnérables, les conditions climatiques, la disposition des lieux, leur encombrement, la densité de la circulation, le champ de visibilité, l'état de la route, l'état et le chargement de son véhicule; sa vitesse ne peut être ni une cause d'accident, ni une gêne pour la circulation.)
@@ -156,12 +142,6 @@ Les limitations de vitesse inférieures ou supérieures imposées ou permises pa
 
 5° à 25 km à l'heure pour les cyclomoteurs classe A.
 
-(1)
-
-(2)
-
-(3)
-
 ### Région flamande
 
 11.1. Dans les agglomérations, la vitesse est limitée à 50 km à l'heure.
@@ -214,10 +194,6 @@ Les limitations de vitesse inférieures résultant de l'article 11.3 restent d'a
 
 5° à 25 km à l'heure pour les cyclomoteurs classe A.
 
-(1)
-
-(2)
-
 ### Région wallonne
 
 11.1. Dans les agglomérations, la vitesse est limitée à 50 km à l'heure.
@@ -265,9 +241,3 @@ Les limitations de vitesse inférieures imposées par le signal C43 ou résultan
 4° à (45) km à l'heure pour les cyclomoteurs classe B;
 
 5° à 25 km à l'heure pour les cyclomoteurs classe A.
-
-(1)
-
-(2)
-
-(3)

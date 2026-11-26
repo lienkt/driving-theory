@@ -30,8 +30,6 @@ wegmarkeringen.
 
 60.2. De de Vlaamse minister, bevoegd voor het mobiliteitsbeleid, de openbare werken en het vervoer, bepaalt de minimum afmetingen en de bijzondere plaatsingsvoorwaarden van de verkeerstekens die niet in dit reglement voorzien zijn, evenals de manier waarop de werken en verkeersbelemmeringen moeten gesignaleerd worden.
 
-(1)
-
 ## Art. 61 — Driekleurige verkeerslichten
 
 ### Brussels Hoofdstedelijk Gewest
@@ -92,16 +90,6 @@ Zij mogen links worden herhaald alsmede links aan de andere kant van het kruispu
 
 61.5. De betekenis van de driekleurige verkeerslichten kan ten behoeve van de fietsers en bestuurders van speed pedelecs worden gewijzigd door middel van een verkeersbord van model B22 en B23 als bedoeld in artikel 67.3.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
 ### Vlaams Gewest
 
 61.1. De driekleurige verkeerslichten zijn cirkelvormig en hebben de volgende betekenis :
@@ -160,18 +148,6 @@ Zij mogen links worden herhaald alsmede links aan de andere kant van het kruispu
 
 61.5. De betekenis van de driekleurige verkeerslichten kan ten behoeve van de fietsers en bestuurders van speed pedelecs worden gewijzigd door middel van een verkeersbord van model B22 en B23 als bedoeld in artikel 67.3.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
 ### Waals Gewest
 
 61.1. De driekleurige verkeerslichten zijn cirkelvormig en hebben de volgende betekenis :
@@ -224,18 +200,6 @@ Zij mogen links worden herhaald alsmede links aan de andere kant van het kruispu
 
 61.5. De betekenis van de driekleurige verkeerslichten kan ten behoeve van de fietsers en bestuurders van speed pedelecs worden gewijzigd door middel van een verkeersbord van model B22 en B23 als bedoeld in artikel 67.3.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
 ## Art. 62 — Ontruimingspijl op een kruispunt
 
 Een naar links gerichte groene pijl afzonderlijk geplaatst bij het uitrijden van een kruispunt, betekent dat het tegenliggend verkeer op de rijbaan die de bestuurders bij het links afslaan gaan verlaten, tegengehouden wordt door een rood licht teneinde het ontruimen van het kruispunt te vergemakkelijken.
@@ -251,8 +215,6 @@ Verkeerslichten die boven de rijstroken of delen van de openbare weg geplaatst z
 2° het groene licht dat de vorm heeft van een naar onder gerichte pijl betekent toegelaten richting op de rijstrook of het deel van de openbare weg;
 
 3° het oranje licht, eventueel knipperend, dat de vorm heeft van een schuin naar onder gerichte pijl betekent verboden richting, behalve om de rijstrook of het deel van de openbare weg te verlaten in de richting die door de pijl wordt aangegeven, en in de gevallen bedoeld in artikel 9.7.
-
-(1)
 
 ## Art. 62ter
 
@@ -278,12 +240,6 @@ De betekenis van deze bijzondere verkeerslichten kan ten behoeve van de fietsers
 
 De betekenis van deze bijzondere verkeerslichten kan ten behoeve van de fietsers en de bestuurders van tweewielige bromfietsen worden gewijzigd door middel een bijkomend oranje-geel knipperend licht met een fietssilhouet en met een oranje-gele knipperende pijl, bedoeld in artikel 61.1, 9°.
 
-(1)
-
-(2)
-
-(3)
-
 ## Art. 63 — Tweekleurige verkeerslichten
 
 63.1. Voetgangerslichten.
@@ -305,12 +261,6 @@ De betekenis van deze bijzondere verkeerslichten kan ten behoeve van de fietsers
 63.2. Gecombineerde voetgangers-fietserslichten.
 
 Wanneer de lichten het verlichte silhouet van een fiets en een voetganger voorstellen, gelden deze lichten uitsluitend voor fietsers, voor bestuurders van tweewielige bromfietsen indien ze op het fietspad mogen rijden en voor voetgangers. Deze lichten hebben dezelfde betekenis als die bedoeld in artikel 63.1, 2.
-
-(1)
-
-(2)
-
-(3)
 
 ## Art. 64 — Verkeersknipperlichten
 
@@ -345,5 +295,3 @@ Het kan zijn :
 64.2. Twee beurtelings knipperende rode lichten ... betekenen voor alle weggebruikers dat het verboden is de stopstreep voorbij te rijden, of, zo er geen stopstreep is, het verkeerslicht zelf voorbij te rijden of voorbij te gaan.
 
 64.3. Een maanwit knipperlicht dat aan een overweg geplaatst is betekent dat het signaal mag voorbijgereden of -gegaan worden.
-
-(1)

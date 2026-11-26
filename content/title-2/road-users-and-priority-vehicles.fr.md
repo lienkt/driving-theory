@@ -38,24 +38,6 @@ i) d'un conducteur d'un véhicule utilisé pour le transport de détenus ;
 
 j) d'un coordinateur planification d'urgence.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
-(7)
-
-(8)
-
-(9)
-
 ## Art. 38 — Comportement a l'egard des vehicules prioritaires faisant usage de l'avertisseur sonore special
 
 Dès que l'approche d'un véhicule prioritaire est signalée par l'avertisseur sonore spécial, tout usager doit immédiatement dégager et céder le passage; au besoin, il doit s'arrêter.
@@ -114,8 +96,6 @@ Si cette distance minimale ne peut être respectée, le conducteur ne peut circu
 
 40.8. (...).
 
-(1)
-
 ## Art. 40bis — (comportement a l'egard des groupes d'enfants, d'ecoliers, de personnes handicapees ou agees.)
 
 1. Il est interdit aux usagers de couper un groupe d'enfants (, d'écoliers, de personnes handicapées ou âgées) :
@@ -142,8 +122,6 @@ Il ne peut s'approcher d'un passage pour cyclistes et conducteurs de cyclomoteur
 
 Il ne peut s'engager sur un passage pour cyclistes et conducteurs de cyclomoteurs à deux roues si l'encombrement de la circulation est tel qu'il serait vraisemblablement immobilisé sur ce passage.
 
-(1)
-
 ## Art. 40quater
 
 Comportement à l'égard des participants à une course cycliste.
@@ -159,8 +137,6 @@ Tout usager de la route doit immédiatement s'écarter, dégager la chaussée au
 4° à l'approche d'un véhicule ou de véhicules composant la caravane de course ou la caravane publicitaire.
 
 Les conducteurs doivent rester à l'arrêt jusqu'à ce que le véhicule de fermeture, qui annonce la fin de la caravane de course ou de la caravane publicitaire au moyen d'un drapeau vert, soit passé. Cela autorise la reprise de la circulation normale.
-
-(1)
 
 ## Art. 41
 
@@ -195,10 +171,6 @@ c) des groupes de cavaliers, [des groupes de piétons et] par des chefs de group
 e) des véhicules exceptionnels, par les accompagnateurs et les coordinateurs de la circulation.
 
 41.3.2. Pour arrêter la circulation, ces militaires, signaleurs, capitaines de route , chefs de groupe, surveillants de chantiers, accompagnateurs et coordinateurs de la circulation doivent faire usage d'un disque représentant le signal C 3 et dont les caractéristiques sont déterminées par le Ministre des Communications.
-
-(1)
-
-(2)
 
 ## Art. 42 — Pietons
 
@@ -252,16 +224,6 @@ Quand il existe un passage pour piétons a une distance de moins de 20 mètres e
 
 (42.4.6. Sauf s'ils y sont autorisés par des feux de signalisation, les piétons ne peuvent s'engager sur un passage pour piétons traversant des rails de tram ou un site propre de tram lorsqu'un tram approche.)
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
 ## Art. 43 — Conducteurs de bicyclettes et de cyclomoteurs
 
 43.1. (Il est interdit aux conducteurs de bicyclettes et de cyclomoteurs de rouler :
@@ -285,12 +247,6 @@ Lorsque les cyclomoteurs peuvent circuler sur le site spécial franchissable, il
 43.3. (Quand il existe un passage pour cyclistes et conducteurs de cyclomoteurs à deux roues, les cyclistes et les conducteurs de cyclomoteurs à deux roues se trouvant sur la piste cyclable sont tenus de l'emprunter.)
 
 (Ils ne peuvent s'y engager qu'avec prudence et en tenant compte des véhicules qui s'approchent.)
-
-(1)
-
-(2)
-
-(3)
 
 ## Art. 43bis — (cyclistes en groupe)
 

@@ -46,12 +46,6 @@ Het is de passagiers van deze voertuigen verboden de " amazonezit " aan te nemen
 
 De passagiers van bromfietsen, motorfietsen, driewielers met motor en vierwielers met motor moeten de voeten op de voetsteunen hebben.
 
-(1)
-
-(2)
-
-(3)
-
 ## Art. 45 — Lading van de voertuigen : algemene voorschriften
 
 ### Brussels Hoofdstedelijk Gewest
@@ -118,10 +112,6 @@ Elk onderdeel dat de lading omsluit, zoals een ketting, een dekzeil, een net, en
 
 45.7. Als het voertuig uitgerust is met een uitschuifbare inrichting ter ondersteuning van de lading, mag deze enkel uitgeschoven worden wanneer het voertuig geladen is.
 
-(1)
-
-(2)
-
 ### Waals Gewest
 
 45.1. (De lading van een voertuig moet zodanig geschikt zijn dat ze bij normale wegomstandigheden :
@@ -156,9 +146,7 @@ Elk onderdeel dat de lading omsluit, zoals een ketting, een dekzeil, een net, en
 
 45.6. Indien zij- of achterdeuren bij uitzondering moeten openblijven, moeten zij zodanig vastgezet worden dat zij niet uitsteken buiten de grootste zijomtrek van het voertuig.
 
-(1)
-
-## Art. 45bis — (1)
+## Art. 45bis — Lading van voertuigen: specifieke voorschriften
 
 ### Brussels Hoofdstedelijk Gewest
 
@@ -304,8 +292,6 @@ De zekeringsmethoden en -middelen zijn in overeenstemming met de meest recente v
 
 Norm Onderwerp EN 12195-1 Berekening van de sjorkrachten EN 12640 Sjorpunten EN 12642 Sterkte van de structuur van de laadvloer EN 12195-2 Sjorbanden gemaakt van kunstvezels EN 12195-3 Sjorkettingen EN 12195-4 Sjorstaalkabels ISO 1161, ISO 1496 ISO-container EN 283 Wissellaadbakken EN 12641 Dekzeilen EUMOS 40511 Palen - Rongen EUMOS 40509 Vervoer - Verpakking
 
-(1)
-
 ### Waals Gewest
 
 Lading van de voertuigen : specifieke voorschriften voor de voertuigen van groep C.
@@ -361,8 +347,6 @@ De stouwvoorziening of de geïntegreerde vergrendelvoorziening die wordt gebruik
 2° gebruikt en onderhouden worden in overeenstemming met de specificaties van de fabrikant en de geldende Europese en/of internationale normen.
 
 45bis.6. Voor een lading die op een voertuig van groep C omsloten, vastgezet of gestouwd wordt in overeenstemming met de voorschriften van de " Europese richtlijnen voor beste praktijken over het zekeren van lading voor wegtransport ", opgesteld onder auspiciën van de Europese Commissie, geldt dat het ladingzekeringssysteem voldoet aan de eisen van artikel 45bis.4, eerste lid.
-
-(1)
 
 ## Art. 46 — Lading van de voertuigen : afmetingen
 
@@ -470,10 +454,6 @@ Als de lading uit geperste balen vlas bestaat, mag de hoogte van het geladen voe
 
 De hoogte van een beladen voortbewegingstoestel mag niet meer dan 2,50 meter overschrijden.)
 
-(1)
-
-(2)
-
 ### Waals Gewest
 
 46.1. De breedte van een beladen voertuig, gemeten met al de uitstekende delen inbegrepen, mag de volgende maxima niet te boven gaan :
@@ -521,8 +501,6 @@ Indien de lading echter uit geperste vlasbalen bestaat, mag de hoogte van het be
 (46.4. De lading van een voortbewegingstoestel mag niet meer dan 0,50 meter vooraan en achteraan en 0,30 meter aan elke kant overschrijden.
 
 De hoogte van een beladen voortbewegingstoestel mag niet meer dan 2,50 meter overschrijden.)
-
-(1)
 
 ## Art. 47 — Lading van de voertuigen : signalisatie
 
@@ -574,7 +552,7 @@ Zij moeten voorzien zijn van diagonale afwisselend rode en witte strepen van ten
 
 De (retro-reflecterende) verkeerskegels vermeld onder 47bis1 en 47bis2 moeten ten minste 0,40 m hoog zijn en voorzien van afwisselend rode en witte strepen van ten minste 0,10 m breedte.
 
-## Art. 48
+## Art. 48 — Uitzonderlijk vervoer
 
 ### Brussels Hoofdstedelijk Gewest
 
@@ -585,8 +563,6 @@ De (retro-reflecterende) verkeerskegels vermeld onder 47bis1 en 47bis2 moeten te
 48.3. De vergunning vermeldt de maatregelen die moeten genomen worden ... om alle beschadiging van de openbare weg, van de aanhorigheden daarvan, van de erin liggende kunstwerken en van de aanpalende eigendommen te voorkomen.
 
 48.4. De Minister van Openbare Werken of zijn gemachtigde kan, vooraleer een vergunning af te leveren, het storten van een borgsom vereisen. Door van een vergunning gebruik te maken verbindt de gebruiker zich ertoe de schade en de kosten te betalen die uit het vervoer kunnen voortvloeien.
-
-(1)
 
 ### Vlaams Gewest
 
@@ -601,10 +577,6 @@ De (retro-reflecterende) verkeerskegels vermeld onder 47bis1 en 47bis2 moeten te
 48.3. ...
 
 48.4. ....
-
-(1)
-
-(2)
 
 ## Art. 48bis — Vervoer van gevaarlijke goederen
 
@@ -659,14 +631,6 @@ een aanhangwagen waarvan de hoofdkoppeling of de bevestiging ervan niet meer de 
 een auto (of een vierwieler met motor) die zich niet meer op eigen kracht (kunnen) verplaatsen of die niet alle veiligheidswaarborgen (bieden).
 
 Voor de toepassing van deze bepaling worden de speciale uitrustingen waarmede sommige voertuigen met het oog op het wegslepen zijn voorzien, niet als noodkoppelingen beschouwd.
-
-(1)
-
-(2)
-
-(3)
-
-(4)
 
 ## Art. 50 — Snelheidswedstrijden, sportwedstrijden
 
@@ -780,8 +744,6 @@ De artikelen 46, 48, 49.1, 59.6, 81.1.1, 81.1.2, 81.4.1, 81.4.2, 81.4.3 en 81.6 
 
 De bepalingen van dit algemeen reglement kunnen niet van toepassing zijn of gewijzigd zijn voor het verkeer tussen de laad- en loskaaien, de opslagplaatsen, de hangars en de magazijnen gelegen binnen de haven- en luchthavengebieden.
 
-(1)
-
 ## Art. 58 — Verkeersbeperkingen bij dooiweder
 
 De gouverneurs bepalen bij besluit op welke datum, op welk uur, en eventueel in welke gedeelten van de provincie bij dooiweder verkeersbeperkingen gelden. Die besluiten bepalen in welke voorwaarden de voertuigen gedurende die periode mogen rijden.
@@ -844,20 +806,8 @@ De signaalgevers moeten tenminste achttien jaar oud zijn.... Zij dragen om de li
 
 59.21. [De opzichters bedoeld in artikel 40bis.1.2° moeten ten minste 18 jaar oud zijn en gemachtigd zijn door de burgemeester van de gemeente waar zij hun taak uitoefenen, na een gepaste opleiding door de gemeentelijke politie of de rijkswacht. Zij dragen om de linkerarm een band met, horizontaal, de nationale kleuren en, in zwarte letters op de gele strook, de naam van de gemeente.]
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
 ## Art. 59/1
 
 Experimenten.
 
 De minister bevoegd voor het Wegverkeer of diens afgevaardigde kan in het kader van experimenten of pilootprojecten, bij wijze van uitzondering, onder de door hem vastgestelde voorwaarden en beperkt in de tijd, afwijkingen toestaan op de bepalingen van dit reglement.
-
-(1)

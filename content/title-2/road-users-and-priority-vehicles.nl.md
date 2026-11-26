@@ -38,24 +38,6 @@ i) een bestuurder van een voertuig gebruikt voor het vervoer van gedetineerden;
 
 j) een noodplanningscoördinator.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
-(7)
-
-(8)
-
-(9)
-
 ## Art. 38 — Gedrag tegenover prioritaire voertuigen die het speciaal geluidstoestel gebruiken
 
 Zodra het speciaal geluidstoestel het naderen van een prioritair voertuig aankondigt, moet elke weggebruiker onmiddellijk de doorgang vrijmaken en voorrang verlenen; zo nodig moet hij stoppen.
@@ -114,8 +96,6 @@ Indien deze minimumafstand niet nageleefd kan worden, mag de bestuurder slechts 
 
 40.8. (...)
 
-(1)
-
 ## Art. 40bis
 
 Gedrag tegenover groepen kinderen, scholieren, personen met een handicap en bejaarden.
@@ -146,8 +126,6 @@ Hij mag een oversteekplaats voor fietsers en bestuurders van tweewielige bromfie
 
 Hij mag een oversteekplaats voor fietsers en bestuurders van tweewielige bromfietsen niet oprijden wanneer het verkeer zodanig belemmerd is dat hij waarschijnlijk op die oversteekplaats zou moeten stoppen.
 
-(1)
-
 ## Art. 40quater
 
 Gedrag tegenover de deelnemers aan een wielerwedstrijd.
@@ -163,8 +141,6 @@ Elke weggebruiker moet onmiddellijk uitwijken, de rijbaan zo ver als mogelijk vr
 4° bij het naderen van een voertuig of de voertuigen van de wedstrijdkaravaan of de publiciteitskaravaan.
 
 De bestuurders moeten blijven staan tot dat het sluitingsvoertuig dat het einde van de wedstrijdkaravaan of de publiciteitskaravaan met een groene vlag aankondigt, gepasseerd is. Het normale verkeer is dan terug toegelaten.
-
-(1)
 
 ## Art. 41
 
@@ -199,10 +175,6 @@ c) van de [groepen voetgangers en] groepen ruiters, door groepsleiders.
 e) van uitzonderlijke voertuigen, door de begeleiders en de verkeerscoördinators.
 
 41.3.2. Om het verkeer stil te leggen, moeten de militairen, signaalgevers, wegkapiteins groepsleiders, werfopzichters, begeleiders en verkeerscoördinators gebruik maken van een schijf waarop het verkeersbord C 3 afgebeeld is en waarvan de karakteristieken bepaald worden door de Minister van Verkeerswezen.
-
-(1)
-
-(2)
 
 ## Art. 42 — Voetgangers
 
@@ -256,16 +228,6 @@ Wanneer er op minder dan ongeveer 20 meter afstand een oversteekplaats voor voet
 
 (42.4.6. Behalve indien het hun toegestaan is door verkeerslichten, mogen de voetgangers zich niet op een oversteekplaats voor voetgangers begeven waarover een tramspoor of een eigen trambedding loopt, wanneer een tram nadert.)
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
 ## Art. 43 — Fietsers en bromfietsers
 
 43.1. (Het is de fietsers en bromfietsers verboden te rijden :
@@ -289,10 +251,6 @@ Wanneer bromfietsers de bijzondere overrijdbare bedding mogen volgen, moeten zij
 43.3. (Wanneer er een oversteekplaats voor fietsers en bestuurders van tweewielige bromfietsen is, moeten de fietsers en de bestuurders van tweewielige bromfietsen die zich op het fietspad bevinden deze gebruiken.)
 
 (Zij mogen zich slechts voorzichtig op de oversteekplaats begeven met inachtneming van de naderende voertuigen.)
-
-(1)
-
-(2)
 
 ## Art. 43bis — (fietsers in groep.)
 

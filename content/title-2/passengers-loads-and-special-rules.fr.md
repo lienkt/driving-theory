@@ -46,12 +46,6 @@ Il est interdit aux passagers de ces véhicules d'y prendre la position dite " e
 
 Les passagers de cyclomoteurs, de motocyclettes, de tricycles à moteur et de quadricycles à moteur doivent avoir les pieds sur les repose-pieds.
 
-(1)
-
-(2)
-
-(3)
-
 ## Art. 45 — Chargement des vehicules : prescriptions generales
 
 ### Région de Bruxelles-Capitale
@@ -112,12 +106,6 @@ Tout élément entourant le chargement, tel qu'une chaîne, une bâche, un filet
 
 45.7. Si le véhicule est équipé d'un dispositif extensible en soutien de la charge, ce dispositif ne peut être étendu que quand le véhicule est chargé.
 
-(1)
-
-(2)
-
-(3)
-
 ### Région wallonne
 
 45.1. (Le chargement d'un véhicule doit être disposé de telle sorte que, dans des conditions de route normales, il ne puisse :
@@ -152,9 +140,7 @@ Tout élément entourant le chargement, tel qu'une chaîne, une bâche, un filet
 
 45.6. Si, exceptionnellement, des portières latérales ou arrières doivent rester ouvertes, elles doivent être fixées de manière à ne pas dépasser le contour latéral extrême du véhicule.
 
-(1)
-
-## Art. 45bis — (1)
+## Art. 45bis — Chargement des vehicules : prescriptions specifiques pour les vehicules du groupe c
 
 ### Région de Bruxelles-Capitale
 
@@ -300,8 +286,6 @@ Les moyens et méthodes d'arrimage sont conformes à la version la plus récente
 
 Norme Objet EN 12195-1 Calcul des forces de retenueEN 12640 Points d'arrimageEN 12642 Résistance de la structure de la carrosserie du véhiculeEN 12195-2 Sangles en fibres synthétiquesEN 12195-3 Chaînes d'arrimageEN 12195-4 Câbles d'arrimage en acierISO 1161, ISO 1496 Conteneurs ISOEN 283 Caisses mobilesEN 12641 BâchesEUMOS 40511 Poteaux - colonnesEUMOS 40509 Emballage de transport
 
-(1)
-
 ### Région wallonne
 
 45bis.1. Pour l'application du présent article, l'on entend par " véhicule du groupe C " : véhicule motorisé des catégories C1, C, C1+E ou C+E, comme définies à l'article 2 de l'arrêté royal du 23 mars 1998 relatif au permis de conduire, à l'exception des véhicules et des combinaisons de véhicules utilisées exclusivement par les forains et propres à cette profession.
@@ -355,8 +339,6 @@ Le dispositif de retenue ou le dispositif de verrouillage intégré utilisé pou
 2° être utilisé et entretenu conformément aux spécifications du constructeur et des normes européennes et/ou internationales en vigueur.
 
 45bis.6. Un chargement entouré, fixé ou retenu sur un véhicule du groupe C, conformément aux prescriptions des " Code de bonnes pratiques européen concernant l'arrimage des charges sur les véhicules routiers ", rédigées sous les auspices de la Commission européenne, implique que le système de sûreté du chargement satisfait aux exigences de l'article 45bis. 4, alinéa 1er.
-
-(1)
 
 ## Art. 46 — Chargement des vehicules : dimensions
 
@@ -464,10 +446,6 @@ Toutefois, si le chargement est constitué de balles de lin comprimées, la haut
 
 La hauteur d'un engin de déplacement chargé ne peut dépasser 2,50 mètres.)
 
-(1)
-
-(2)
-
 ### Région wallonne
 
 46.1. La largeur d'un véhicule chargé, mesurée toutes saillies comprises, ne peut excéder les limites suivantes :
@@ -515,8 +493,6 @@ Toutefois, si le chargement est constitué de balles de lin comprimées, la haut
 (46.4. Le chargement d'un engin de déplacement ne peut dépasser 0,50 mètre à l'avant et à l'arrière et 0,30 mètre de chaque côté.
 
 La hauteur d'un engin de déplacement chargé ne peut dépasser 2,50 mètres.)
-
-(1)
 
 ## Art. 47 — Chargement des vehicules : signalisation
 
@@ -568,7 +544,7 @@ Elles doivent être pourvues de bandes diagonales alternées de couleur rouge et
 
 Les cônes (rétroréfléchissants) visés au 47bis1 et 47bis2 doivent avoir une hauteur minimale de 0,40 m et être pourvus de bandes alternées de couleur rouge et blanche d'au moins 0,10 m de largeur.
 
-## Art. 48
+## Art. 48 — Transports exceptionnels
 
 ### Région de Bruxelles-Capitale
 
@@ -579,8 +555,6 @@ Les cônes (rétroréfléchissants) visés au 47bis1 et 47bis2 doivent avoir une
 48.3. L'autorisation prescrit les dispositions qui doivent être prises ... pour empêcher tout dégât à la voie publique, à ses dépendances, aux ouvrages qui y sont établis et aux propriétés riveraines.
 
 48.4. Le Ministre des Travaux publics ou son délégué peut, préalablement à la délivrance de l'autorisation, exiger le dépôt d'un cautionnement. Le fait de faire usage d'une autorisation implique que l'utilisateur s'engage à supporter le paiement des dommages et des frais pouvant résulter du transport.
-
-(1)
 
 ### Région flamande
 
@@ -595,10 +569,6 @@ Les cônes (rétroréfléchissants) visés au 47bis1 et 47bis2 doivent avoir une
 48.3. ....
 
 48.4. ....
-
-(1)
-
-(2)
 
 ## Art. 48bis — Transport des marchandises dangereuses
 
@@ -653,14 +623,6 @@ une remorque dont l'attache principale ou sa fixation ne présente plus la sécu
 un véhicule automobile (ou un quadricycle à moteur) dont le déplacement par ses propres moyens n'est plus possible ou qui ne présente pas toute garantie de sécurité.
 
 Pour l'application de la présente disposition les dispositifs spéciaux dont certains véhicules sont munis en vue de dépannages ne sont pas considérés comme attaches de fortune.
-
-(1)
-
-(2)
-
-(3)
-
-(4)
 
 ## Art. 50 — Luttes de vitesse, epreuves sportives
 
@@ -772,8 +734,6 @@ Les articles 46, 48, 49.1, 59.6, 81.1.1, 81.1.2, 81.4.1, 81.4.2, 81.4.3 et 81.6 
 
 Les dispositions du présent règlement général ne peuvent pas s'appliquer ou être modifiées pour le trafic entre les quais d'embarquement et de débarquement, les dépôts, les hangars et les magasins établis dans les zones portuaires et aéroportuaires.
 
-(1)
-
 ## Art. 58 — Limitations de la circulation en periode de degel
 
 Les gouverneurs fixent par arrêté, la date, l'heure, et éventuellement, les parties de la province auxquelles s'appliquent des limitations de la circulation en période de dégel. Ces arrêtés précisent les conditions dans lesquelles les véhicules peuvent circuler pendant cette période.
@@ -836,20 +796,8 @@ Les signaleurs doivent être âgés de dix-huit ans au moin.... Ils portent au b
 
 59.21. [Les surveillants visés à l'article 40bis.1.2° doivent être âgés d'au moins 18 ans et être habilités par le bourgmestre de la commune où ils effectuent leur surveillance, après une formation adéquate par la police communale ou la gendarmerie. Ils portent au bras gauche un brassard aux couleurs nationales disposées horizontalement, et indiquant en lettres noires dans la bande jaune le nom de la commune.]
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
 ## Art. 59/1
 
 Essais.
 
 Le Ministre qui a la circulation routière dans ses attributions ou son délégué peut dans le cadre d'essais ou de projets pilotes, à titre exceptionnel, autoriser des dérogations aux dispositions du présent règlement, aux conditions et pour une durée limitée qu'il détermine.
-
-(1)

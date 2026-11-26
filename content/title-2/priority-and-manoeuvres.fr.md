@@ -30,17 +30,11 @@ b) lorsqu'il débouche d'un chemin de terre ou d'un sentier sur une voie publiqu
 
 12.5. Le conducteur qui doit céder le passage ne peut poursuivre sa marche que s'il peut le faire sans risque d'accident, compte tenu de la position des autres usagers, de leur vitesse et de la distance à laquelle ils se trouvent.
 
-(1)
-
-(2)
-
 ## Art. 12bis — Tirette
 
 Les conducteurs qui, lorsque la circulation est fortement ralentie, circulent sur une bande de circulation qui prend fin ou sur laquelle la circulation est interrompue, peuvent s'intercaler sur la bande libre adjacente seulement juste devant le rétrécissement.
 
 Les conducteurs qui circulent sur cette bande libre, doivent céder tour à tour, juste devant le rétrécissement, la priorité à un conducteur qui s'intercale; si la circulation est interrompue aussi bien sur la bande de gauche que sur celle de droite, la priorité doit être cédée à un conducteur qui se trouve sur la bande de droite et ensuite à un conducteur qui se trouve sur la bande de gauche.
-
-(1)
 
 ## Art. 13 — Annonce d'une manoeuvre
 

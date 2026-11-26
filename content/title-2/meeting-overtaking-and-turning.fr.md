@@ -16,8 +16,6 @@ Le conducteur dont la progression est entravée par un obstacle ou la présence 
 
 15.4. Le croisement des véhicules sur rails qui empruntent le chaussée peut se faire à gauche, s'il ne peut s'effectuer à droite en raison de l'exiguïté du passage ou de la présence d'un véhicule à l'arrêt ou en stationnement ou de tout autre obstacle fixe et à condition de ne pas gêner ou mettre en danger les usagers circulant en sens inverse.
 
-(1)
-
 ## Art. 16 — Depassement
 
 16.1. Le dépassement n'est à considérer qu'à l'égard des conducteurs en mouvement.
@@ -74,10 +72,6 @@ Toutefois, le dépassement peut se faire à gauche s'il ne peut s'effectuer à d
 
 Le dépassement peut également se faire à gauche sur les chaussées à sens unique lorsque les nécessités de la circulation le justifient.
 
-(1)
-
-(2)
-
 ## Art. 17 — Interdiction de depasser
 
 17.1. Le dépassement par la gauche est interdit lorsque le conducteur ne peut apercevoir les usagers venant en sens inverse à une distance suffisante pour effectuer le dépassement sans risque d'accident.
@@ -106,16 +100,6 @@ Cette disposition n'est pas d'application en cas de dépassement de véhicules q
 
 17.3. Les conducteurs de trains de véhicules plus longs et plus lourds, circulant dans les conditions déterminées par les autorités compétentes en matière d'infrastructure, ne peuvent pas dépasser, en dehors des autoroutes, les véhicules roulant à plus de 50 km/h.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
 ## Art. 18 — Intervalle entre les vehicules
 
 18.1. Sur les ponts, les conducteurs de véhicules et trains de véhicules dont (la masse maximale autorisée) dépasse 7,5 tonnes, doivent maintenir entre eux un intervalle de 15 mètres au moins.
@@ -139,10 +123,6 @@ le dernier véhicule porte un fanion vert ou, de nuit, à l'avant un feu vert.
 Les fanions sont fixés sur le côté gauche des véhicules.
 
 En outre, les véhicules militaires circulant en convoi utilisent, tant de jour que de nuit, leurs feux de croisement ou leurs feux de route pour autant que l'emploi de ces derniers soit autorisé.
-
-(1)
-
-(2)
 
 ## Art. 19 — Changement de direction
 

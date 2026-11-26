@@ -34,10 +34,6 @@ Echter, de personen met een verminderde mobiliteit die gemotoriseerde voortbeweg
 
 De voorschriften die de andere weggebruikers moeten naleven ten opzichte van respectievelijk voetgangers en fietsers, gelden eveneens ten opzichte van gebruikers van voortbewegingstoestellen.
 
-(1)
-
-(2)
-
 ## Art. 7ter
 
 Bestuurders van een gemotoriseerd rijwiel.
@@ -47,8 +43,6 @@ De bestuurders van tweewielige gemotoriseerde rijwielen worden gelijkgesteld met
 De bestuurders van drie- of vierwielige gemotoriseerde rijwielen worden gelijkgesteld met de bestuurders van drie-of vierwielige rijwielen.
 
 De voorschriften die de andere weggebruikers moeten naleven ten opzichte van respectievelijk fietsers en bestuurders van drie- of vierwielige rijwielen, gelden eveneens ten opzichte van bestuurders van gemotoriseerde rijwielen.
-
-(1)
 
 ## Art. 8 — De bestuurders
 
@@ -131,19 +125,3 @@ Als het voertuig voorzien is van een inrichting ter voorkoming van diefstal, moe
 8.6. Het is iedere bestuurder verboden de motor in vrijloopstand herhaaldelijk te versnellen.
 
 De bestuurders mogen daarenboven de motor niet laten draaien in vrijloopstand, behalve ingeval van noodzaak.)
-
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
-(7)
-
-(8)

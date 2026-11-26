@@ -70,23 +70,11 @@ Les véhicules admis à la circulation sur les autoroutes ne peuvent y avoir acc
 
 21.8. Le Ministre qui a la gestion des autoroutes dans ses attributions (ou son délégué) peut, aux conditions qu'il détermine, autoriser les véhicules militaires circulant en convoi et les transports exceptionnels à accéder aux autoroutes et à y circuler à une vitesse inférieure à 70 km à l'heure.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
 ## Art. 22 — Circulation sur les routes pour automobiles
 
 22.1. La circulation sur les routes pour automobiles est réservée aux véhicules à moteur ainsi qu'à leurs remorques, à l'exception des cyclomoteurs, des véhicules agricoles et des trains de véhicules forains (... les quadricycles sans habitacle)
 
 22.2. Les dispositions de l'article 21.4. et 21.6. sont applicables sur les routes pour automobiles.
-
-(1)
 
 ## Art. 22bis — Circulation dans les zones residentielles (et dans les zones de rencontre)
 
@@ -117,8 +105,6 @@ b) les véhicules à l'arrêt ou en stationnement peuvent être rangés à droit
 3° ...
 
 22ter.2. Les (dispositifs surélevés) visés au 22ter.1. doivent satisfaire aux conditions d'implantation et aux prescriptions techniques fixées par Nous.
-
-(1)
 
 ## Art. 22quater — Zones dans lesquelles la vitesse est limitee a 30 km a l'heure
 
@@ -153,10 +139,6 @@ Les jeux sont autorisés.
 3. Lorsqu'il est fait usage de signaux F99b et F101b, les usagers empruntent la partie du chemin qui leur est désignée. Ils peuvent toutefois circuler sur l'autre partie du chemin à condition de céder le passage aux usagers qui s'y trouvent régulièrement.
 
 4. La vitesse est limitée à 30 km par heure.
-
-(1)
-
-(2)
 
 ## Art. 22sexies — Circulation dans les zones pietonnes
 
@@ -206,10 +188,6 @@ Les jeux sont autorisés.
 
 Le stationnement est interdit dans ces zones.
 
-(1)
-
-(2)
-
 ## Art. 22septies — Circulation dans les rues reservees au jeu
 
 1. Dans les rues réservées au jeu, toute la largeur de la voie publique est réservée pour les jeux, principalement des enfants.
@@ -242,10 +220,6 @@ Les usagers de ces chemins ne peuvent se mettre mutuellement en danger ni se gê
 
 22octies3. La vitesse est limitée à 30 km par heure.
 
-(1)
-
-(2)
-
 ## Art. 22novies
 
 CIRCULATION DANS zones cyclables.
@@ -255,16 +229,6 @@ Dans les zones cyclables, le cycliste peut utiliser toute la largeur de la chaus
 Toute zone cyclable est accessible aux véhicules à moteur. Ils ne peuvent toutefois pas dépasser les cyclistes. La vitesse ne peut jamais y être supérieure à 30 km/h.
 
 Pour l'application du présent article, sont assimilés aux cyclistes: les conducteurs de cycles ou de speed pedelecs.
-
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
 
 ## Art. 22decies — Circulation sur les bandes reservees aux heures de pointe
 
@@ -278,10 +242,6 @@ Si ni la signalisation visée à l'article 65.4 ni les signaux lumineux ne fonct
 
 3° pour changer de direction.
 
-(1)
-
-(2)
-
 ## Art. 22undecies
 
 Circulation dans les rues scolaires.
@@ -291,9 +251,3 @@ Dans les rues scolaires, la voie publique est réservée aux piétons et aux cyc
 Seuls les ... véhicules prioritaires visés à l'article 37, lorsque la nature de leur mission le justifie, ainsi que les véhicules en possession d'une autorisation délivrée par le gestionnaire de voirie ont accès à la rue scolaire.
 
 Les conducteurs qui circulent dans la rue scolaire le font au pas; ils cèdent le passage aux piétons et aux cyclistes, leur cèdent la priorité et, au besoin, s'arrêtent. Les conducteurs ... ne mettent en danger ni les piétons, ni les cyclistes et ne les gênent pas.
-
-(1)
-
-(2)
-
-(3)

@@ -16,8 +16,6 @@ De bestuurder, waarvan het doorrijden belemmerd wordt door een hindernis of door
 
 15.4. Het kruisen van spoorvoertuigen die de rijbaan volgen, mag links geschieden, wanneer het rechts niet kan wegens de engte van de doorgang of de aanwezigheid van een stilstaand of geparkeerd voertuig of enige andere vaste hindernis en op voorwaarde dat de tegemoetkomende weggebruikers niet gehinderd of in gevaar gebracht worden.
 
-(1)
-
 ## Art. 16 — Inhalen
 
 16.1. Het inhalen geldt slechts ten aanzien van bestuurders die in beweging zijn.
@@ -74,10 +72,6 @@ Het inhalen mag evenwel links geschieden wanneer het rechts niet kan wegens de e
 
 Het inhalen mag eveneens links geschieden op rijbanen met éénrichtingsverkeer, wanneer de behoeften van het verkeer het rechtvaardigen.
 
-(1)
-
-(2)
-
 ## Art. 17 — Inhaalverbod
 
 17.1. Links inhalen is verboden wanneer de bestuurder de tegemoetkomende weggebruikers niet van ver genoeg kan opmerken om het inhalen zonder gevaar voor ongevallen uit te voeren.
@@ -106,16 +100,6 @@ Deze bepaling is niet van toepassing bij het inhalen van voertuigen die gebruik 
 
 17.3. Bestuurders van langere en zwaardere slepen, die onder de voorwaarden bepaald door de overheden bevoegd voor de infrastructuur aan het verkeer deelnemen, mogen buiten autosnelwegen voertuigen die meer dan 50 km/u rijden niet inhalen.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
 ## Art. 18 — Afstand tussen de voertuigen
 
 18.1. Op bruggen moeten de bestuurders van voertuigen en slepen met een (maximale toegelaten massa) van meer dan 7,5 ton, onderling een afstand houden van ten minste 15 meter.
@@ -139,10 +123,6 @@ het laatste voertuig voert een groene wimpel of, bij nacht, vooraan een groen li
 De wimpels worden aan de linkerzijde van de voertuigen aangebracht.
 
 Bovendien moeten legervoertuigen die in konvooi rijden, zowel bij dag als bij nacht, met dimlichten rijden, of met grootlichten voor zover het gebruik van deze laatste toegelaten is.
-
-(1)
-
-(2)
 
 ## Art. 19 — Richtingsverandering
 

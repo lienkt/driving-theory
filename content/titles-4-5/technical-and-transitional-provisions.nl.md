@@ -168,14 +168,6 @@ Echter, de aanhangwagens gebruikt in het kader van pilootprojecten voor het goed
 
 Een aanhangwagen met een massa van meer dan 80 kg mag evenwel gebruikt worden wanneer hij beschikt over een remsysteem dat automatisch in werking treedt wanneer de fietser remt.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
 ## Art. 82bis — Voortbewegingstoestellen
 
 82bis.1. Reflectoren.
@@ -203,10 +195,6 @@ Gemotoriseerde voortbewegingstoestellen moeten uitgerust zijn met een voldoende 
 82bis.4. Afmetingen.
 
 De maximale breedte van een voortbewegingstoestel is 1 meter.
-
-(1)
-
-(2)
 
 ## Art. 83 — Gespannen
 
@@ -376,14 +364,6 @@ Tot 1 januari 2035 mogen de verkeersborden F111 en F113 met de vermelding "Fiets
 
 85.33. De voertuigen die gebruikt worden voor het schoolvervoer en de taxi's mogen gebruik maken van de busstroken tot 31 mei 2027, ook in afwezigheid van het bord of van het woord bedoeld in artikel 72.5, a) en b).
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
 ### Vlaams Gewest
 
 85.1. (...) (Was in werking alleen tot 01-01-1978.)
@@ -517,16 +497,6 @@ Einde van een zone met beperkte parkeertijd.
 Tot 1 januari 2035 mogen de verkeersborden F111 en F113 met de vermelding "Fietsstraat" behouden worden om respectievelijk het begin en het einde van een fietszone aan te duiden.".
 
 85.33. De voertuigen die gebruikt worden voor het schoolvervoer en de taxi's mogen gebruik maken van de busstroken tot 1 januari 2027, ook in afwezigheid van het bord of van het woord bedoeld in artikel 72.5, a) en b).
-
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
 
 ## Art. 86 — Inwerkingtreding
 

@@ -282,68 +282,6 @@ Cette zone contient une ou plusieurs voies publiques ou parties de voies publiqu
 
 Les véhicules à moteur alimentés totalement par l'électricité ou l'hydrogène, tels que visés dans la liste des carburants de substitution définis à l'article 2, a) et b) de la directive 96/53/CE, et qui ont fait l'objet d'une réception au titre du règlement (UE) 2018/858, dont la masse maximale autorisée excède 3 500 kg sans dépasser 4 250 kg sont assimilés à une camionnette, sauf pour l'application du signal C21.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
-(7)
-
-(8)
-
-(9)
-
-(10)
-
-(11)
-
-(12)
-
-(13)
-
-(14)
-
-(15)
-
-(16)
-
-(17)
-
-(18)
-
-(19)
-
-(20)
-
-(21)
-
-(22)
-
-(23)
-
-(24)
-
-(25)
-
-(26)
-
-(27)
-
-(28)
-
-(29)
-
-(30)
-
-(31)
-
 ### Région flamande
 
 Pour l'application des dispositions du présent règlement :
@@ -608,44 +546,6 @@ Cette zone contient une ou plusieurs voies publiques ou parties de voies publiqu
 
 2.74. " Dispositif surélevé " : un aménagement qui est placé en travers de la voie publique et qui est destiné à ralentir la vitesse.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
-(7)
-
-(8)
-
-(9)
-
-(10)
-
-(11)
-
-(12)
-
-(13)
-
-(14)
-
-(15)
-
-(16)
-
-(17)
-
-(18)
-
-(19)
-
 ## Art. 3 — Agents qualifies
 
 ### Région de Bruxelles-Capitale
@@ -686,16 +586,6 @@ Les agents qualifiés pour veiller à l'exécution des lois relatives à la poli
 
 15° Les capitaines et capitaines adjoints de port et les inspecteurs de port, visés par la loi du 5 mai 1936 fixant le statut des capitaines de port ainsi que le fonctionnaire dirigeant, le fonctionnaire dirigeant adjoint ou le fonctionnaire de niveau A désigné pour ce faire par le Conseil d'administration de la société régionale de droit public du Port de Bruxelles visés dans l'ordonnance de la Région de Bruxelles-Capitale du 3 décembre 1992 relative à l'exploitation et au développement du canal, du port, de l'avant-port et de leurs dépendances dans la Région de Bruxelles-Capitale, et ce dans le cadre exclusif des contrôles effectués sur les voies publiques du domaine portuaire, tel que délimité par les annexes 2 et 3 visées à l'article 1er, alinéa 2, de l'arrêté de l'Exécutif de la Région de Bruxelles-Capitale du 27 mai 1993 arrêtant le cahier des charges auquel est soumis le Port de Bruxelles.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
 ### Région flamande
 
 Les agents qualifiés pour veiller à l'exécution des lois relatives à la police de la circulation routière, ainsi que des règlements pris en exécution de celle-ci, sont :
@@ -730,10 +620,6 @@ Les agents qualifiés pour veiller à l'exécution des lois relatives à la poli
 
 (13° les membres intervenants des services publics d'incendie et des services de la Protection civile sur les lieux de l'intervention, exclusivement pour l'application de l'article 4 et pour autant que le personnel visé au point 1° ne soit pas présent sur le lieu de l'intervention.)
 
-(1)
-
-(2)
-
 ### Région wallonne
 
 Les agents qualifiés pour veiller à l'exécution des lois relatives à la police de la circulation routière, ainsi que des règlements pris en exécution de celle-ci, sont :
@@ -767,12 +653,6 @@ Les agents qualifiés pour veiller à l'exécution des lois relatives à la poli
 ((12°) Les agents des sociétés de transport en commun dans l'exercice de leur fonction, investis d'un mandat de police judiciaire (et uniquement pour ce qui concerne les articles 5 et les signaux C5 avec le panneau additionnel " Excepté 2+ " ou " 3+ ", F17 et F18, 72.5 et 72.6, 25.1, 2° et 6°, 62ter ainsi que 77.8.).)
 
 (13° les membres intervenants des services publics d'incendie et des services de la Protection civile sur les lieux de l'intervention, exclusivement pour l'application de l'article 4 et pour autant que le personnel visé au point 1° ne soit pas présent sur le lieu de l'intervention.)
-
-(1)
-
-(2)
-
-(3)
 
 ## Art. 4 — Force obligatoire des injonctions des agents qualifies
 
@@ -809,5 +689,3 @@ Les usagers doivent se conformer aux signaux lumineux de circulation, aux signau
 6.3. Le fonctionnement des signaux lumineux de circulation à un endroit déterminé y rend sans effet les signaux routiers relatifs à la priorité qui sont placés sur la même voie.
 
 Cette disposition ne s'applique ni au feu jaune-orange clignotant, ni aux signaux lumineux au-dessus des bandes de circulation ni aux signaux routiers relatifs à la priorité B22 et B23.
-
-(1)

@@ -30,10 +30,6 @@ Toutefois, les personnes à mobilité réduite qui utilisent des engins de dépl
 
 Les prescriptions que les autres usagers doivent respecter à l'égard des piétons et des cyclistes respectivement sont également applicables à l'égard des utilisateurs des engins de déplacement.
 
-(1)
-
-(2)
-
 ## Art. 7ter — Conducteurs d'un cycle motorise
 
 Les conducteurs de cycles motorisés à deux roues sont assimilés aux cyclistes.
@@ -41,8 +37,6 @@ Les conducteurs de cycles motorisés à deux roues sont assimilés aux cyclistes
 Les conducteurs de cycles motorisés à trois ou quatre roues sont assimilés aux conducteurs de cycles à trois ou quatre roues.
 
 Les prescriptions que les autres usagers doivent respecter à l'égard, des cyclistes et des conducteurs de cycles à trois ou quatre roues respectivement sont également applicables à l'égard des conducteurs de cycles motorisés.
-
-(1)
 
 ## Art. 8 — Les conducteurs
 
@@ -125,19 +119,3 @@ Si le véhicule est pourvu d'un dispositif antivol, celui-ci doit être utilisé
 8.6. Il est interdit à tout conducteur de procéder, au point mort, à des accélérations répétées du moteur.
 
 Les conducteurs doivent en outre veiller à ne pas laisser le moteur en marche au point mort sauf en cas de nécessité.]
-
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
-(7)
-
-(8)

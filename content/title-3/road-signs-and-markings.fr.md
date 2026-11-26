@@ -172,26 +172,6 @@ Lorsqu'un signal routier ne concerne qu'une sortie située à droite d'une chaus
 
 (Modèle non repris pour des raisons techniques. Voir MB 23/10/1991, p. 23817)
 
-(1)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
-(7)
-
-(8)
-
-(8)
-
-(9)
-
-(10)
-
 ### Région flamande
 
 65.1. Les signaux routiers sont divisés en six catégories :
@@ -350,16 +330,6 @@ Lorsqu'un signal routier ne concerne qu'une sortie située à droite d'une chaus
 
 (Modèle non repris pour des raisons techniques. Voir MB 23/10/1991, p. 23817)
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
 ### Région wallonne
 
 65.1. Les signaux routiers sont divisés en six catégories :
@@ -509,24 +479,6 @@ Le ministre compétent pour la circulation routière peut fixer les conditions d
 Lorsqu'un signal routier ne concerne qu'une sortie située à droite d'une chaussée divisée en bandes de circulation, il est complété par un panneau additionnel du modèle suivant :
 
 (Modèle non repris pour des raisons techniques. Voir MB 23/10/1991, p. 23817)
-
-(1)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
-(7)
-
-(8)
-
-(9)
-
-(10)
 
 ## Art. 66 — Signaux de danger
 
@@ -732,8 +684,6 @@ Danger non défini par un symbole spécial.
 
 Un panneau additionnel indique la nature du danger.
 
-(1)
-
 ### Région wallonne
 
 66.1. ...
@@ -932,8 +882,6 @@ Danger non défini par un symbole spécial.
 
 Un panneau additionnel indique la nature du danger.
 
-(1)
-
 ## Art. 67 — Signaux relatifs a la priorite
 
 ### Région de Bruxelles-Capitale et Région flamande
@@ -1034,12 +982,6 @@ Le panneau B23 autorise les cyclistes et les conducteurs de speed pedelecs à fr
 
 3° Le signal de priorité B23 ne peut être utilisé qu'à condition que les cyclistes ne doivent pas couper de flux de circulation.
 
-(1)
-
-(2)
-
-(3)
-
 ### Région wallonne
 
 67.1. ...
@@ -1137,14 +1079,6 @@ Le panneau B23 autorise les cyclistes et les conducteurs de speed pedelecs les s
 2°. (Un panneau additionnel du modèle M 1 ou M 8 prévu à l'article 65.2. peut compléter les signaux B 1 et B 5 lorsque ces signaux routiers ne concernent que les cyclistes ou cyclistes et les conducteurs de cyclomoteurs à deux roues.)
 
 3° Le signal de priorité B23 ne peut être utilisé qu'à condition que les cyclistes ne doivent pas couper de flux de circulation.
-
-(1)
-
-(2)
-
-(3)
-
-(4)
 
 ## Art. 68 — Signaux d'interdiction
 
@@ -1377,16 +1311,6 @@ Lorsque l'interdiction n'est également pas applicable aux conducteurs de cyclom
 Le signal routier C3 ou C31 combiné au panneau additionnel du modèle M.11 visé à l'article 65.2, signifie que l'interdiction n'est pas non plus applicable aux conducteurs de speed pedelecs.
 
 Le signal routier C3 ou C31 combiné au panneau additionnel du modèle M.12 visé à l'article 65.2, signifie que l'interdiction n'est pas non plus applicable aux conducteurs de cyclomoteurs à deux roues classe A et speed pedelecs.
-
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
 
 ### Région wallonne
 
@@ -1630,16 +1554,6 @@ Le signal routier C3 ou C31 combiné au panneau additionnel du modèle M.11 vis�
 
 Le signal routier C3 ou C31 combiné au panneau additionnel du modèle M.12 visé à l'article 65.2, signifie que l'interdiction n'est pas non plus applicable aux conducteurs de cyclomoteurs à deux roues classe A et speed pedelecs.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
 ## Art. 69 — Signaux d'obligation
 
 ### Région de Bruxelles-Capitale et Région flamande
@@ -1734,10 +1648,6 @@ Le signal routier D1 combiné au panneau additionnel du modèle M.12 visé à l'
 
 7° Le signal routier D7 combiné au panneau additionnel du modèle M.16 visé à l'article 65.2, signifie que la piste cyclable ne peut pas être empruntée par les conducteurs de cyclomoteurs à deux roues classe B et speed pedelecs.
 
-(1)
-
-(2)
-
 ### Région wallonne
 
 69.1. ...
@@ -1829,12 +1739,6 @@ Le signal routier D1 combiné au panneau additionnel du modèle M.12 visé à l'
 6° Le signal routier D7 combiné au panneau additionnel du modèle M.15 visé à l'article 65.2, signifie que la piste cyclable ne peut pas être empruntée par les conducteurs de speed pedelecs.
 
 7° Le signal routier D7 combiné au panneau additionnel du modèle M.16 visé à l'article 65.2, signifie que la piste cyclable ne peut pas être empruntée par les conducteurs de cyclomoteurs à deux roues classe B et speed pedelecs.
-
-(1)
-
-(2)
-
-(3)
 
 ## Art. 70 — Signaux relatifs a l'arret et au stationnement
 
@@ -2085,28 +1989,6 @@ b) Le changement de côte doit se faire le dernier jour de chaque période entre
 70.4. (Abrogé)
 
 70.5. (Abrogé)
-
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(5)
-
-(6)
-
-(7)
-
-(8)
-
-(9)
-
-(10)
 
 ## Art. 71 — Signaux d'indication
 
@@ -2930,28 +2812,6 @@ Ces panneaux additionnels ne modifient pas la portée du signal.)
 
 Modifié par:
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
-(7)
-
-(8)
-
-(9)
-
-(10)
-
-(11)
-
 ### Région flamande et Région wallonne
 
 71.1. Les signaux d'indication sont placés aux endroits appropriés eu égard à la nature de l'indication qu'ils fournissent.
@@ -3770,28 +3630,6 @@ Ces panneaux additionnels ne modifient pas la portée du signal.)
 
 Modifié par:
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
-(7)
-
-(8)
-
-(9)
-
-(10)
-
-(11)
-
 ## Art. 72 — Marques longitudinales indiquant les bandes de circulation
 
 72.1. Ces marques routières sont de couleur blanche et peuvent consister en :
@@ -3829,20 +3667,6 @@ Les conducteurs qui ont franchi ces lignes pour effectuer un dépassement peuven
 (Image non reprise pour des raisons techniques, voir M.B. du 16 mars 2023, p. 31797)
 
 72.7. Une ligne discontinue constituée de traits plus rapprochés et plus longs que ceux prévus pour les marquages de bandes de circulation visées à l'article 72.3, délimite une bande réservée aux heures de pointe.
-
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
-(7)
 
 ## Art. 73 — Marques longitudinales provisoires indiquant les bandes de circulation
 
@@ -3903,10 +3727,6 @@ Le début et la fin de cette bande de stationnement peuvent être indiqués par 
 Deux lignes blanches parallèles discontinues de chaque côté de la chaussée, constituées à chaque fois de deux paires de traits courts, délimitent les bords fictifs de la chaussée à voie centrale.
 
 (Image non reprise pour des raisons techniques, voir M.B. du 15-09-2022, p. 67350)
-
-(1)
-
-(2)
 
 ## Art. 76 — Marques transversales
 
@@ -3979,12 +3799,6 @@ l'espace qui relie ces sites entre eux ou indiquent le début ou la fin de ce si
 un passage à niveau.
 
 L'arrêt et le stationnement sont interdits sur ces marques.
-
-(1)
-
-(2)
-
-(3)
 
 ## Art. 78 — Signalisation des chantiers et des obstacles
 

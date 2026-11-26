@@ -30,10 +30,6 @@ b) wanneer hij uit een aardeweg of een pad op een openbare weg met een rijbaan k
 
 12.5. De bestuurder die voorrang moet verlenen, mag slechts verder rijden indien hij zulks kan doen zonder gevaar voor ongevallen, gelet op de plaats van de andere weggebruikers, hun snelheid en de afstand waarop zij zich bevinden.
 
-(1)
-
-(2)
-
 ## Art. 12bis
 
 Ritsen.
@@ -41,8 +37,6 @@ Ritsen.
 De bestuurders die, bij sterk vertraagd verkeer, rijden op een rijstrook die ophoudt of waarop het verder rijden wordt verhinderd, mogen slechts vlak voor de versmalling invoegen in de aangrenzende vrije rijstrook.
 
 De bestuurders die rijden op die vrije rijstrook moeten vlak voor de versmalling beurtelings voorrang verlenen aan één invoegende bestuurder; in geval het rijden in zowel de linker als in de rechter rijstrook wordt verhinderd, moet eerst voorrang worden verleend aan één bestuurder op de rechter rijstrook en daarna aan één bestuurder op de linker rijstrook.
-
-(1)
 
 ## Art. 13 — Aankondiging van een maneuver
 

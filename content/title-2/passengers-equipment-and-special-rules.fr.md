@@ -164,12 +164,6 @@ Les feux jaune-orange clignotants des véhicules d'ouverture et de fermeture, vi
 
 32.3. Par dérogation à l'article 32.2, les dépanneuses et les véhicules des personnes ou des services requis par le ministère public, la police fédérale ou locale doivent, lorsqu'ils circulent sur la bande d'arrêt d'urgence pour se rendre sur le lieu d'un incident qui s'est produit le long de ou sur l'autoroute ou la route pour automobiles, ou lorsqu'ils circulent dans le couloir de secours, utiliser un ou deux feux jaune-orange clignotants.
 
-(1)
-
-(2)
-
-(3)
-
 ## Art. 32bis — Emploi simultane de tous les indicateurs de directions
 
 Le dispositif permettant de faire fonctionner simultanément tous les indicateurs de direction d'un véhicule ne peut être utilisé que dans les cas prévus (aux articles 39bis.2. et 51) ou pour signaler aux autres usagers de la route le risque d'un accident imminent.
@@ -193,8 +187,6 @@ Il est interdit d'utiliser d'autres dispositifs aérodynamiques que ceux qui son
 Ces dispositifs ne peuvent être utilisés que sur les autoroutes et les routes pour automobiles.
 
 En cas de risque pour la sécurité d'autres usagers de la route ou du conducteur, ils sont repliés, rétractés ou enlevés par le conducteur.
-
-(1)
 
 ## Art. 35 — (ceintures de securite et dispositifs de retenue pour enfants.)
 
@@ -244,16 +236,6 @@ Le Ministre compétant pour la sécurité routière détermine les modalités d'
 
 35.2.2. (La dérogation visée à l'article 35.2.1, 4°, doit être présentée à toute réquisition d'un agent qualifié.)
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
 ## Art. 36
 
 CASQUES DE PROTECTION - VETEMENTS DE PROTECTION (Les conducteurs et les passagers de tricycles et de quadricycles à moteur , à l'exception des véhicules agricoles dont la vitesse maximale, par construction, est limitée à 40 km à l'heure et qui ne sont pas équipés d'un guidon comme sur une motocyclette, , d'engins de déplacement motorisés dont la vitesse maximale dépasse, par construction, 20 km à l'heure et de cyclomoteurs (...), sans habitacle, doivent porter un casque de protection.)Les conducteurs et passagers de speed pedelecs et d'engins de déplacement motorisés dont la vitesse maximale dépasse, par construction, 20 km à l'heure ont le choix entre un casque de cyclomoteur ou un casque de vélo.
@@ -265,11 +247,3 @@ Le casque de protection porté par des conducteurs et des passagers domiciliés 
 Les conducteurs et les passagers des motocyclettes portent des gants, une veste à manches longues et un pantalon ou une combinaison ainsi que des bottes ou des bottillons qui protègent les chevilles.
 
 Les alinéas 1er et 3 ne sont pas applicables aux personnes à mobilité réduite qui utilisent des engins de déplacement motorisés qui leur sont exclusivement destinés.
-
-(1)
-
-(2)
-
-(3)
-
-(4)

@@ -164,12 +164,6 @@ De oranje-gele knipperlichten van het openings- en sluitingsvoertuig, zoals bepa
 
 32.3. In afwijking van artikel 32.2 moeten de takelvoertuigen en de voertuigen van de door het openbaar ministerie of door de federale of lokale politie opgeroepen personen of diensten, wanneer zij op de pechstrook rijden om zich naar de plaats van een incident op of langs de autosnelweg of autoweg te begeven, of die op de reddingsstrook rijden, één of twee oranjegele knipperlichten gebruiken.
 
-(1)
-
-(2)
-
-(3)
-
 ## Art. 32bis — Gelijktijdig gebruik van al de richtingsaanwijzers
 
 De inrichting die toelaat al de richtingsaanwijzers van een voertuig gelijktijdig te laten werken, mag slechts gebruikt worden in de gevallen voorzien in (artikelen 39bis.2. en 51) of om de andere weggebruikers te wijzen op een dreigend gevaar voor ongeval.
@@ -195,8 +189,6 @@ Het is verboden andere aerodynamische voorzieningen te gebruiken dan die welke i
 Deze voorzieningen mogen enkel op de autosnelwegen en de autowegen gebruikt worden.
 
 In omstandigheden waarin de veiligheid van andere weggebruikers of van de bestuurder in gevaar is, worden deze door de bestuurder ingeklapt, ingetrokken of verwijderd.
-
-(1)
 
 ## Art. 35
 
@@ -248,16 +240,6 @@ De Minister bevoegd voor verkeersveiligheid stelt de modaliteiten van afgifte , 
 
 35.2.2. (De vrijstelling bedoeld in artikel 35.2.1, 4°, moet worden vertoond op elk door een bevoegd persoon gedaan verzoek.)
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
 ## Art. 36
 
 Valhelm - beschermende kleding (De bestuurders en passagiers van drie- en vierwielers met motor , uitgezonderd landbouwvoertuigen met een door de constructie bepaalde maximumsnelheid van ten hoogste 40 km per uur die niet zijn uitgerust met een stuur als op een motorfiets, van gemotoriseerde voortbewegingstoestellen met een door constructie bepaalde maximumsnelheid van meer dan 20 km per uur en van bromfietsen (...), zonder passagiersruimte, moeten een valhelm dragen.)De bestuurders en passagiers van speed pedelecs en van gemotoriseerde voortbewegingstoestellen met een door constructie bepaalde maximumsnelheid van meer dan 20 km per uur hebben de keuze tussen een bromfietshelm of een fietshelm.
@@ -269,11 +251,3 @@ De valhelm, gedragen door bestuurders en passagiers die in België wonen, moet, 
 Bestuurders en passagiers van motorfietsen dragen handschoenen, een jas met lange mouwen en een lange broek of een overall, alsook laarzen of bottines die de enkels beschermen.
 
 Het eerste en het derde lid zijn niet van toepassing op personen met een verminderde mobiliteit die gemotoriseerde voortbewegingstoestellen gebruiken die uitsluitend voor hen zijn bestemd.
-
-(1)
-
-(2)
-
-(3)
-
-(4)

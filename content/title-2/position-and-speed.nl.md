@@ -82,20 +82,6 @@ De verplichting langs een enkele zijde voorbij te rijden kan evenwel opgelegd wo
 
 2° wanneer de openbare weg een rijbaan omvat die bestaat uit meer dan twee rijstroken begeven de bestuurders op de linkerrijstrook zich uiterst links en begeven de bestuurders op de andere rijstroken zich naar rechts zodat naast de linkerrijstrook een reddingsstrook ontstaat.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
-(7)
-
 ## Art. 10 — Snelheid
 
 (10.1.1° Elke bestuurder moet zijn snelheid regelen zoals vereist wegens de aanwezigheid van andere weggebruikers, in 't bijzonder de meest kwetsbaren, de weersomstandigheden, de plaatsgesteldheid, haar belemmering, de verkeersdichtheid, het zicht, de staat van de weg, de staat en de lading van zijn voertuig; zijn snelheid mag geen oorzaak zijn van ongevallen, noch het verkeer hinderen.)
@@ -156,12 +142,6 @@ De lagere of hogere snelheidsbeperkingen opgelegd of toegelaten door het verkeer
 
 5° tot 25 km per uur voor de bromfietsen klasse A.
 
-(1)
-
-(2)
-
-(3)
-
 ### Vlaams Gewest
 
 11.1. Binnen de bebouwde kommen is de snelheid beperkt tot 50 km per uur.
@@ -214,10 +194,6 @@ De lagere snelheidsbeperkingen voortvloeiend uit artikel 11.3 blijven van toepas
 
 5° tot 25 km per uur voor de bromfietsen klasse A.
 
-(1)
-
-(2)
-
 ### Waals Gewest
 
 11.1. Binnen de bebouwde kommen is de snelheid beperkt tot 50 km per uur.
@@ -265,9 +241,3 @@ De lagere snelheidsbeperkingen voortvloeiend uit artikel 11.3. blijven van toepa
 4° tot (45) km per uur voor de bromfietsen klasse B;
 
 5° tot 25 km per uur voor de bromfietsen klasse A.
-
-(1)
-
-(2)
-
-(3)

@@ -30,8 +30,6 @@ les marques routières.
 
 60.2. Le Ministre flamand ayant la politique de la mobilité, les travaux publics et les transports dans ses attributions fixe les dimensions minimales et les conditions particulières de placements de la signalisation routière qui ne sont pas prévues par le présent règlement, ainsi que la manière dont les chantiers et les obstacles doivent être signalés.
 
-(1)
-
 ## Art. 61 — Signaux du systeme tricolore
 
 ### Région de Bruxelles-Capitale
@@ -92,16 +90,6 @@ Ils peuvent être répétés a gauche de même qu'à gauche de l'autre côté du
 
 61.5. Un panneau des modèles B22 et B23, tels que prévus à l'article 67.3, peut modifier la signification des feux des signaux du système tricolore en faveur des cyclistes et des conducteurs de speed pedelecs.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
 ### Région flamande
 
 61.1. Les feux des signaux du système tricolore sont circulaires et ont la signification suivante :
@@ -160,18 +148,6 @@ Ils peuvent être répétés a gauche de même qu'à gauche de l'autre côté du
 
 61.5. Un panneau des modèles B22 et B23, tels que prévus à l'article 67.3, peut modifier la signification des feux des signaux du système tricolore en faveur des cyclistes et des conducteurs de speed pedelecs.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
 ### Région wallonne
 
 61.1. Les feux des signaux du système tricolore sont circulaires et ont la signification suivante :
@@ -224,18 +200,6 @@ Ils peuvent être répétés a gauche de même qu'à gauche de l'autre côté du
 
 61.5. Un panneau des modèles B22 et B23, tels que prévus à l'article 67.3, peut modifier la signification des feux des signaux du système tricolore en faveur des cyclistes et des conducteurs de speed pedelecs.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
 ## Art. 62 — Fleche d'evacuation d'un carrefour
 
 Une flèche verte orientée vers la gauche et placée seule à la sortie d'un carrefour, signifie que la circulation venant en sens inverse sur la chaussée que les conducteurs qui tournent à gauche s'apprêtent à quitter, est arrêtée par un feu rouge afin de faciliter l'évacuation du carrefour.
@@ -249,8 +213,6 @@ Les signaux lumineux de circulation qui sont placés au-dessus des bandes de cir
 2° le feu vert qui a la forme d'une flèche dont la pointe est dirigée vers le bas, signifie sens autorisé sur la bande de circulation ou la partie de la voie publique;
 
 3° Le feu orange, éventuellement clignotant, qui a la forme d'une flèche oblique dont la pointe est dirigée vers le bas, signifie sens interdit, sauf pour quitter la bande de circulation ou la partie de la voie publique dans le sens qui est indiqué par la flèche, et dans les cas visés à l'article 9.7.
-
-(1)
 
 ## Art. 62ter — Signaux lumineux speciaux destines a regler la circulation des vehicules des services reguliers de transport en commun
 
@@ -274,12 +236,6 @@ La signification de ces signaux lumineux spéciaux peut être modifiée en faveu
 
 La signification de ces signaux lumineux spéciaux peut être modifiée en faveur des cyclistes et des conducteurs de cyclomoteur à deux roues au moyen d'un feu clignotant jaune-orange supplémentaire présentant la silhouette d'une bicyclette et une flèche jaune-orange clignotante, tel que prévu à l'article 61.1, 9°.
 
-(1)
-
-(2)
-
-(3)
-
 ## Art. 63 — Signaux du systeme bicolore
 
 63.1. Signaux lumineux de circulation pour piétons.
@@ -301,12 +257,6 @@ La signification de ces signaux lumineux spéciaux peut être modifiée en faveu
 63.2. Signaux lumineux de circulation combinés pour piétons et cyclistes.
 
 Lorsque le feu représente la silhouette éclairée d'une bicyclette et d'un piéton, ce feu s'applique uniquement aux cyclistes, aux conducteurs de cyclomoteurs à deux roues s'ils sont autorisés à circuler sur la piste cyclable, et aux piétons. Ces feux ont la même signification que ceux visés à l'article 63.1, 2.
-
-(1)
-
-(2)
-
-(3)
 
 ## Art. 64 — Signaux a feux clignotants
 
@@ -341,5 +291,3 @@ Il peut s'agir :
 64.2. Deux feux rouges clignotant alternativement ... signifient pour tous les usagers interdiction de franchir la ligne d'arrêt, ou, s'il n'y a pas de ligne d'arrêt, le signal même.
 
 64.3. Un feu blanc lunaire clignotant placé aux passages à niveau signifie autorisation de franchir le signal.
-
-(1)

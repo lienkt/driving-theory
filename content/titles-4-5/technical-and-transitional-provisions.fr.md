@@ -168,14 +168,6 @@ Toutefois, les remorques utilisées dans le cadre de projets-pilotes pour le tra
 
 Toutefois, une remorque d'une masse de plus de 80 kg peut être utilisée lorsqu'elle dispose d'un système de freinage s'actionnant automatiquement lorsque le cycliste freine.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
 ## Art. 82bis — Largeur maximale des engins de deplacement
 
 La largeur maximale d'un engin de déplacement est d'1 mètre.
@@ -207,10 +199,6 @@ Les engins de déplacement motorisés doivent être pourvus d'un système de fre
 82bis.4. Dimensions.
 
 La largeur maximale d'un engin de déplacement est d'1 mètre.
-
-(1)
-
-(2)
 
 ## Art. 83 — Vehicules atteles
 
@@ -376,14 +364,6 @@ Jusqu'au 1er janvier 2035, les signaux F111 et F113 avec la mention " Rue cyclab
 
 85.33. Les véhicules utilisés pour le transport scolaire et les taxis peuvent circuler sur les bandes bus jusqu'au 31 mai 2027 même en l'absence du panneau ou du mot visé à l'article 72.5, a) et b).
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
 ### Région flamande
 
 85.1. (...) (N'était en vigueur que jusqu'au 01-01-1978)
@@ -513,16 +493,6 @@ Fin d'une zone de stationnement à durée limitée.
 Jusqu'au 1er janvier 2035, les signaux F111 et F113 avec la mention " Rue cyclable " peuvent être maintenus pour signaler respectivement le début et la fin d'une zone cyclable. ".
 
 85.33. Les véhicules utilisés pour le transport scolaire et les taxis peuvent circuler sur les bandes bus jusqu'au 1er janvier 2027 même en l'absence du panneau ou du mot visé à l'article 72.5, a) et b).
-
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
 
 ## Art. 86 — Mise en vigueur
 

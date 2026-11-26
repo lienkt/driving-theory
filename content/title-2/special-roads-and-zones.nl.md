@@ -70,23 +70,11 @@ De tot het verkeer op de autosnelwegen toegelaten voertuigen mogen die wegen sle
 
 21.8. De Minister tot wiens bevoegdheid het beheer van de autosnelwegen behoort (of zijn gemachtigde) kan, onder de door hem vastgestelde voorwaarden, de in konvooi rijdende legervoertuigen en het uitzonderlijk vervoer toelaten de autosnelwegen te volgen en er te rijden met een lagere snelheid dan 70 km per uur.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
 ## Art. 22 — Verkeer op autowegen
 
 22.1. Alleen de motorvoertuigen en hun aanhangwagens, met uitzondering van de bromfietsen, de landbouwvoertuigen en de slepen van kermisvoertuigen, (alsook ... de vierwielers zonder passagiersruimte) worden tot het verkeer op autowegen toegelaten.
 
 22.2. De bepalingen van artikel 21.4. en 21.6. gelden op de autowegen.
-
-(1)
 
 ## Art. 22bis — Verkeer in woonerven (en in de erven)
 
@@ -117,8 +105,6 @@ b) mogen de stilstaande of geparkeerde voertuigen rechts of links ten opzichte v
 3° ...
 
 2. De in 22ter.1. bedoelde (verhoogde inrichtingen) moeten voldoen aan de vereisten inzake aanleg en aan de technische voorschriften die door Ons worden bepaald.
-
-(1)
 
 ## Art. 22quater — Zones met een snelheidsbeperking van 30 km per uur
 
@@ -155,10 +141,6 @@ Het spelen is toegestaan.
 3. Wanneer verkeersborden F99b en F101b aangebracht zijn, moeten de gebruikers het deel van de weg volgen dat hun aangewezen is. Zij mogen evenwel het andere deel van de weg volgen op voorwaarde dat ze de doorgang vrij laten voor de gebruikers die er zich op regelmatige wijze op bevinden.
 
 4. De snelheid is beperkt tot 30 km per uur.
-
-(1)
-
-(2)
 
 ## Art. 22sexies
 
@@ -210,10 +192,6 @@ Het spelen is toegelaten.
 
 Het is verboden te parkeren in die zones.
 
-(1)
-
-(2)
-
 ## Art. 22septies
 
 Verkeer in de speelstraten.
@@ -248,10 +226,6 @@ De gebruikers van deze wegen mogen elkaar niet in gevaar brengen en niet hindere
 
 22octies3. De snelheid is beperkt tot 30 km per uur.
 
-(1)
-
-(2)
-
 ## Art. 22novies
 
 Verkeer in fietszones.
@@ -261,12 +235,6 @@ In fietszones mogen de fietsers de ganse breedte van de rijbaan gebruiken voor z
 Motorvoertuigen hebben toegang tot fietszones. Zij mogen de fietsers evenwel niet inhalen. De snelheid mag in een fietszone nooit hoger liggen dan 30 kilometer per uur.
 
 Worden voor de toepassing van dit artikel met fietsers gelijkgesteld: de bestuurders van rijwielen of speed pedelecs.
-
-(1)
-
-(2)
-
-(3)
 
 ## Art. 22decies
 
@@ -282,10 +250,6 @@ Indien noch de signalisatie bedoeld in artikel 65.4 noch de verkeerslichten in w
 
 3° om van richting te veranderen.
 
-(1)
-
-(2)
-
 ## Art. 22undecies
 
 Verkeer in schoolstraten
@@ -295,9 +259,3 @@ In de schoolstraten is de openbare weg voorbehouden voor voetgangers , rijwielen
 Alleen ... prioritaire voertuigen als bedoeld in artikel 37, wanneer de aard van hun opdracht het rechtvaardigt, alsook voertuigen in het bezit van een vergunning afgegeven door de wegbeheerder, hebben toegang tot de schoolstraat.
 
 Bestuurders die in de schoolstraat rijden, doen dit stapvoets; ze laten de doorgang vrij voor de voetgangers en fietsers, verlenen hen voorrang en stoppen er zo nodig voor. De bestuurders ... brengen de voetgangers en fietsers niet in gevaar en hinderen hen niet.
-
-(1)
-
-(2)
-
-(3)

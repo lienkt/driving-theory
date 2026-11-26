@@ -282,64 +282,6 @@ Deze zone omvat één of meer openbare wegen of gedeelten ervan, die afgebakend 
 
 Motorvoertuigen die geheel worden aangedreven door elektriciteit of waterstof, zoals bedoeld in de lijst van alternatieve brandstoffen gedefinieerd in artikel 2, a) en b) van Richtlijn 96/53/EG, en die zijn goedgekeurd overeenkomstig Verordening (EU) 2018/858, met een maximale toegelaten massa van meer dan 3 500 kg maar niet meer dan 4 250 kg worden gelijkgesteld met een bestelwagen, behalve voor de toepassing van het bord C21.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
-(7)
-
-(8)
-
-(9)
-
-(10)
-
-(11)
-
-(12)
-
-(13)
-
-(14)
-
-(15)
-
-(16)
-
-(17)
-
-(18)
-
-(19)
-
-(20)
-
-(21)
-
-(22)
-
-(23)
-
-(24)
-
-(25)
-
-(26)
-
-(27)
-
-(28)
-
-(29)
-
 ### Vlaams Gewest
 
 Voor de toepassing van de bepalingen van dit reglement wordt verstaan onder :
@@ -608,60 +550,6 @@ Deze zone omvat één of meer openbare wegen of gedeelten ervan, die afgebakend 
 
 2.74. "Verhoogde inrichting": een verhoogde aanleg die dwars op de openbare weg is aangebracht en die bestemd is om de snelheid te matigen.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
-(6)
-
-(7)
-
-(8)
-
-(9)
-
-(10)
-
-(11)
-
-(12)
-
-(13)
-
-(14)
-
-(15)
-
-(16)
-
-(17)
-
-(18)
-
-(19)
-
-(20)
-
-(21)
-
-(22)
-
-(23)
-
-(24)
-
-(25)
-
-(26)
-
-(27)
-
 ## Art. 3 — Bevoegde personen
 
 ### Brussels Hoofdstedelijk Gewest
@@ -702,16 +590,6 @@ De personen bevoegd om toezicht uit te oefenen op de naleving van de wetten betr
 
 15° de havenkapiteins en adjunct-havenkapiteins en de haveninspecteurs, als bedoeld in de wet van 5 mei 1936 tot vaststelling van het statuut der havenkapiteins, evenals de leidend ambtenaar, de adjunct-leidend ambtenaar of de ambtenaar van niveau A die daartoe is aangesteld door de raad van bestuur van de publiekrechtelijke Gewestelijke Vennootschap van de Haven van Brussel als bedoeld in de ordonnantie van de Brusselse Hoofdstedelijke Regering van 3 december 1992 betreffende de exploitatie en de ontwikkeling van het kanaal, de haven, de voorhaven, en de aanhorigheden ervan in het Brusselse Hoofdstedelijk Gewest, en dit in het exclusieve kader van de controles die worden verricht op de openbare weg van het havendomein, als afgebakend door de bijlagen 2 en 3 bedoeld in artikel 1, tweede lid, van het besluit van de Brusselse Hoofdstedelijke Executieve van 27 mei 1993 houdende bepaling van het bestek waaraan de Haven van Brussel is onderworpen.
 
-(1)
-
-(2)
-
-(3)
-
-(4)
-
-(5)
-
 ### Vlaams Gewest
 
 De personen bevoegd om toezicht uit te oefenen op de naleving van de wetten betreffende de politie over het wegverkeer en de ter uitvoering daarvan genomen reglementen, zijn :
@@ -746,10 +624,6 @@ De personen bevoegd om toezicht uit te oefenen op de naleving van de wetten betr
 
 (13° de interveniërende leden van de openbare brandweerdiensten en van de diensten van de civiele bescherming op de plaats van de interventie, uitsluitend inzake de toepassing van artikel 4 en voor zover het in punt 1° bedoelde personeel niet op de plaats van de interventie aanwezig is.)
 
-(1)
-
-(2)
-
 ### Waals Gewest
 
 De personen bevoegd om toezicht uit te oefenen op de naleving van de wetten betreffende de politie over het wegverkeer en de ter uitvoering daarvan genomen reglementen, zijn :
@@ -783,12 +657,6 @@ De personen bevoegd om toezicht uit te oefenen op de naleving van de wetten betr
 ((12°) Het personeel van de maatschappijen voor gemeenschappelijk vervoer bij de uitoefening van zijn dienst, belast met een mandaat van gerechtelijke politie (en uitsluitend inzake de toepassing van de artikelen 5 en de verkeersborden C5 met onderbord " Uitgezonderd 2+ " of " 3+ ", F17 en F18, 72.5 en 72.6, 25.1, 2° en 6°, 62ter alsook 77.8).)
 
 (13° de interveniërende leden van de openbare brandweerdiensten en van de diensten van de civiele bescherming op de plaats van de interventie, uitsluitend inzake de toepassing van artikel 4 en voor zover het in punt 1° bedoelde personeel niet op de plaats van de interventie aanwezig is.)
-
-(1)
-
-(2)
-
-(3)
 
 ## Art. 4 — Bindende kracht van de bevelen van de bevoegde personen
 
@@ -825,5 +693,3 @@ De weggebruikers moeten de verkeerslichten, verkeersborden en wegmarkeringen in 
 6.3. Als de verkeerslichten op een bepaalde plaats werken gelden hier de verkeersborden betreffende de voorrang niet die op dezelfde weg geplaatst zijn.
 
 Deze bepaling geldt noch voor het oranjegeel knipperlicht, noch voor de lichten boven de rijstroken, noch voor de voorrangsborden B22 en B23 .
-
-(1)
