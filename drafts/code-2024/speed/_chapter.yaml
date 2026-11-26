@@ -1,0 +1,30 @@
+# Chapter "speed". The folder name is the slug and appears in URLs: never rename it
+# once published. Lessons are listed in sidebar order; each has <slug>.<lang>.md files.
+# Written from the Royal Decree of 3 June 2024 (Justel FR/NL, updated to 31 August 2026,
+# read on 2026-11-25). Default limits inside and outside built-up areas are regional
+# (open question 12) and are not covered yet.
+position: 3
+title:
+  en: Speed
+  fr: La vitesse
+  nl: De snelheid
+description:
+  en: Choosing a safe speed, keeping your distance, speed limit signs and motorway speeds.
+  fr: Choisir une vitesse sûre, garder ses distances, les signaux de limitation de vitesse et la vitesse sur autoroute.
+  nl: Een veilige snelheid kiezen, afstand houden, snelheidsborden en de snelheid op autosnelwegen.
+lessons:
+  - slug: choose-a-safe-speed
+    provisions:
+      - code-2024:art-10.p-1
+      - code-2024:art-7
+      - code-2024:art-10.p-2
+      - code-2024:art-10.p-4
+      - code-2024:art-10.p-5
+      - code-2024:art-10.p-6
+      - code-2024:art-10.p-7
+  - slug: keep-a-safe-distance
+    provisions: [code-2024:art-10.p-3, code-2024:art-17]
+  - slug: speed-limit-signs
+    provisions: [code-2024:art-66, code-2024:art-71.p-6, code-2024:art-70]
+  - slug: speed-on-motorways
+    provisions: [code-2024:art-24.p-1, code-2024:art-24.p-2, code-2024:art-80, code-2024:art-53]

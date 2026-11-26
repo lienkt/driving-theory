@@ -122,7 +122,7 @@ phases:
       63 draft drawings of A–E signs (own SVG, CC0) stored in the database (migration
       `aeecc40bd79c`) and copied into the build; 106 sign names in en, fr and nl from Justel.
       To be checked against the Moniteur belge.
-    commits: []
+    commits: [45437a0]
 
 decisions:
   - when: Planning

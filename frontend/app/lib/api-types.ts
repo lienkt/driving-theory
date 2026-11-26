@@ -8,6 +8,7 @@ export type ChapterDetail = Schemas["ChapterDetail"];
 export type LessonSummary = Schemas["LessonSummary"];
 export type LessonDetail = Schemas["LessonDetail"];
 export type QuizResponse = Schemas["QuizResponse"];
+export type QuizQuestion = Schemas["QuizQuestion"];
 export type PageEntry = Schemas["PageEntry"];
 export type SignCatalogue = Schemas["SignCatalogue"];
 export type SignCategoryDetail = Schemas["SignCategoryDetail"];

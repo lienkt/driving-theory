@@ -48,6 +48,19 @@
 
 - kind: yours
   area: Content
+  title: 1975 lessons are English only, with no quiz yet
+  body:
+    - >-
+      Since D8 changed on 2026-11-27, the site follows the Titles of the 1975 decree: 13 lessons in 4
+      chapters, from the module added outside the phases. They exist in English only, focus on
+      Flanders, and have no questions, so the quiz page is switched off until the first questions
+      exist (routes.ts).
+    - >-
+      Next: check them against the Justel text, translate them into French and Dutch, and write the
+      questions. The topic chapters and the 2024 Speed chapter wait in drafts/code-2024/.
+
+- kind: yours
+  area: Content
   title: Regional codes in v1 (open question 12)
   body:
     - >-

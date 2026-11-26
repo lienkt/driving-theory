@@ -13,6 +13,9 @@ export default [
     route("signs/:category", "routes/sign-category.tsx"),
     route("signs/:category/:sign", "routes/sign.tsx"),
     route(":chapter", "routes/chapter.tsx"),
+    // The quiz page (routes/quiz.tsx) comes back with the first questions: with ssr:false,
+    // a route with a loader needs at least one pre-rendered page.
+    // route(":chapter/quiz", "routes/quiz.tsx"),
     route(":chapter/:lesson", "routes/lesson.tsx"),
   ]),
 ] satisfies RouteConfig;

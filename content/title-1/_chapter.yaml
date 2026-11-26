@@ -1,0 +1,26 @@
+# Chapter "title-1": the 1975 Royal Decree's structure (D8, changed 2026-11-27).
+# The folder name is the slug and appears in URLs: never rename it once published.
+position: 1
+title:
+  en: Title I — Preliminary provisions
+  fr: Titre I — Dispositions préliminaires
+  nl: Titel I — Voorafgaande bepalingen
+description:
+  en: 'Articles 1 to 6: scope, definitions, and the order of precedence between officers, signs and rules.'
+  fr: 'Articles 1 à 6 : champ d''application, définitions et ordre de priorité entre agents, signaux et
+    règles.'
+  nl: 'Artikelen 1 tot 6: toepassingsgebied, definities en de voorrangsorde tussen agenten, verkeerstekens
+    en regels.'
+lessons:
+- slug: preliminary-provisions
+  regions:
+  - flanders
+  provisions:
+  - code-1975:art-1
+  - code-1975:art-2
+  - code-1975:art-2-region-flamande
+  - code-1975:art-3
+  - code-1975:art-3-region-flamande
+  - code-1975:art-4
+  - code-1975:art-5
+  - code-1975:art-6

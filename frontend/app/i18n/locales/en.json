@@ -10,7 +10,12 @@
     "overview": "Overview",
     "questions": "Questions",
     "language": "Language",
-    "signs": "Road signs"
+    "signs": "Road signs",
+    "contents": "Contents",
+    "readingProgress": "Reading progress",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "sections": "Sections of this lesson"
   },
   "languageNames": {
     "en": "English",
@@ -47,8 +52,15 @@
     "quizLink": "Practise with the chapter questions ({{count}})",
     "quizHint": "One question at a time, with the explanation and the article it comes from."
   },
+  "lesson": {
+    "contents": "On this page",
+    "fullLawTitle": "Full official text of the 1975 road code",
+    "fullLawDescription": "Read the complete consolidated Justel text, including its table of contents, articles, amendments and regional provisions. The official text is available in French and Dutch; the English lesson is a study guide, not an official translation. Brussels' regional code takes effect on 1 June 2027.",
+    "fullLawLanguageLabel": "Official text language",
+    "fullLawFrameTitle": "Complete official legal text in {{language}}"
+  },
   "footer": {
-    "source": "Lessons are written from the Royal Decree of 3 June 2024 (the Highway Code, in force from 1 June 2027).",
+    "source": "Lessons follow the Royal Decree of 1 December 1975 (the Highway Code), in force until 31 May 2027.",
     "independent": "Independent site, not affiliated with the Belgian authorities."
   },
   "fallback": {
@@ -110,5 +122,21 @@
       "unknownAuthor": "unknown author"
     },
     "variant": "{{sign}}, showing {{value}}"
+  },
+  "quiz": {
+    "title": "Questions: {{chapter}}",
+    "eyebrow": "Practice questions",
+    "metaDescription": "Practice questions on {{chapter}} for the Belgian category B theory exam, with explanations and the official text.",
+    "progress": "Question {{current}} of {{total}}",
+    "correct": "Correct!",
+    "wrong": "Not quite.",
+    "next": "Next question",
+    "finish": "See my score",
+    "score": "You answered {{correct}} of {{total}} questions correctly.",
+    "scoreTitle": "Your score",
+    "restart": "Start again",
+    "lesson": "Read the lesson: {{title}}",
+    "seriousFault": "Serious fault",
+    "lawText": "In the law"
   }
 }

@@ -9,15 +9,12 @@ from app.models import Language
 
 CONTENT_DIR = Path(__file__).resolve().parents[2] / "content"
 
-# CONTEXT.md §1, Scope: the sidebar order is fixed.
+# D8 (changed 2026-11-27): the chapters follow the Titles of the 1975 Royal Decree.
 CHAPTERS = [
-    ("public-roads", "Public roads"),
-    ("road-users", "Road users"),
-    ("speed", "Speed"),
-    ("crossing-passing-and-overtaking", "Crossing, passing and overtaking"),
-    ("priority", "Priority \u2013 right of way"),
-    ("positioning-and-parking", "Positioning and parking"),
-    ("miscellanea", "Miscellanea"),
+    ("title-1", "Title I \u2014 Preliminary provisions"),
+    ("title-2", "Title II \u2014 Rules for using the public road"),
+    ("title-3", "Title III \u2014 Road signs"),
+    ("titles-4-5", "Titles IV and V \u2014 Technical and final provisions"),
 ]
 
 

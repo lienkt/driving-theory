@@ -1,9 +1,17 @@
+import { type ReactNode, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useLocation, useParams } from "react-router";
+import { Link, useLocation, useParams, useRouteLoaderData } from "react-router";
 
 import type { Language } from "~/i18n/languages";
 import type { ChapterSummary } from "~/lib/api-types";
+import { numberedLessonTitle } from "~/lib/lesson-number";
+import { markdownHeadings } from "~/lib/markdown";
 import { chapterPath, lessonPath, normalizePath, quizPath, signsPath } from "~/lib/paths";
+import type { loader as lessonLoader } from "~/routes/lesson";
+
+import { useReadingPosition } from "./useReadingPosition";
+
+const LESSON_ROUTE_ID = "routes/lesson";
 
 interface SidebarProps {
   lang: Language;
@@ -16,7 +24,7 @@ interface SidebarLinkProps {
   to: string;
   current: string;
   onNavigate?: () => void;
-  children: string;
+  children: ReactNode;
 }
 
 /**
@@ -42,21 +50,99 @@ function SidebarLink({ to, current, onNavigate, children }: SidebarLinkProps) {
 }
 
 /**
- * Chapters in their fixed order, each collapsible (native <details>, so it works
- * before hydration and without JavaScript). The current chapter starts open. The
- * numbers come from a CSS counter (app.css), so each <summary> is the title alone.
+ * The contents of the site, tied to the page being read (trafficrules-style, design B):
+ * - chapters in their fixed order, each collapsible (native <details>, so it works before
+ *   hydration); the current chapter starts open, and all can be opened or closed at once;
+ * - on a lesson page, the lesson's sections under it: a link scrolls to the section, and
+ *   the section being read is highlighted while scrolling;
+ * - a reading progress bar for the page.
+ * The chapter numbers come from a CSS counter (app.css), so each <summary> is the title alone.
  */
 export function Sidebar({ lang, chapters, onNavigate }: SidebarProps) {
   const { t } = useTranslation();
-  const { chapter: currentChapter } = useParams();
+  const { chapter: currentChapter, lesson: currentLesson } = useParams();
   const current = normalizePath(useLocation().pathname);
+  const lessonData = useRouteLoaderData<typeof lessonLoader>(LESSON_ROUTE_ID);
+  const headings = useMemo(
+    () =>
+      lessonData
+        ? markdownHeadings(lessonData.lesson.bodyMd).filter((heading) => heading.level <= 3)
+        : [],
+    [lessonData],
+  );
+  const { progress, activeId } = useReadingPosition(headings.map((heading) => heading.id));
+
+  const [open, setOpen] = useState<ReadonlySet<string>>(
+    () => new Set(currentChapter ? [currentChapter] : []),
+  );
+  // Following a link to another chapter opens it, and keeps the others as they were
+  // (state adjusted while rendering, not in an effect).
+  const [seenChapter, setSeenChapter] = useState(currentChapter);
+  if (currentChapter !== seenChapter) {
+    setSeenChapter(currentChapter);
+    if (currentChapter) setOpen((before) => new Set(before).add(currentChapter));
+  }
+  const toggle = (slug: string, isOpen: boolean) => {
+    setOpen((before) => {
+      if (before.has(slug) === isOpen) return before;
+      const next = new Set(before);
+      if (isOpen) next.add(slug);
+      else next.delete(slug);
+      return next;
+    });
+  };
 
   return (
-    <nav aria-label={t("nav.chapters")}>
+    <nav aria-label={t("nav.chapters")} className="flex flex-col gap-3">
+      <div className="flex flex-col gap-2.5 rounded-xl bg-ground px-3 py-3">
+        <p className="font-display text-sm font-extrabold tracking-[0.12em] text-ink uppercase">
+          {t("nav.contents")}
+        </p>
+        <div className="flex items-center gap-2.5">
+          <div
+            role="progressbar"
+            aria-label={t("nav.readingProgress")}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={progress}
+            className="h-2 flex-1 overflow-hidden rounded-full bg-line"
+          >
+            <div
+              className="h-full rounded-full bg-sign-blue transition-[width] duration-150"
+              style={{ width: `${String(progress)}%` }}
+            />
+          </div>
+          <span className="min-w-[3.25rem] rounded-full bg-sign-blue-tint px-2 py-0.5 text-center font-display text-xs font-extrabold text-sign-blue tabular-nums">
+            {progress}%
+          </span>
+        </div>
+        <div className="flex flex-wrap gap-x-4 gap-y-1">
+          <OpenAllButton
+            label={t("nav.expandAll")}
+            sign="+"
+            onClick={() => {
+              setOpen(new Set(chapters.map((chapter) => chapter.slug)));
+            }}
+          />
+          <OpenAllButton
+            label={t("nav.collapseAll")}
+            sign="−"
+            onClick={() => {
+              setOpen(new Set());
+            }}
+          />
+        </div>
+      </div>
+
       <ol className="chapter-list space-y-0.5">
         {chapters.map((chapter) => (
           <li key={chapter.slug}>
-            <details open={chapter.slug === currentChapter}>
+            <details
+              open={open.has(chapter.slug)}
+              onToggle={(event) => {
+                toggle(chapter.slug, event.currentTarget.open);
+              }}
+            >
               <summary className="chapter-summary flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 leading-snug font-medium text-ink hover:bg-ground">
                 {chapter.title}
               </summary>
@@ -70,17 +156,49 @@ export function Sidebar({ lang, chapters, onNavigate }: SidebarProps) {
                     {t("nav.overview")}
                   </SidebarLink>
                 </li>
-                {chapter.lessons.map((lesson) => (
-                  <li key={lesson.slug}>
-                    <SidebarLink
-                      to={lessonPath(lang, chapter.slug, lesson.slug)}
-                      current={current}
-                      onNavigate={onNavigate}
-                    >
-                      {lesson.title}
-                    </SidebarLink>
-                  </li>
-                ))}
+                {chapter.lessons.map((lesson) => {
+                  const reading =
+                    chapter.slug === currentChapter &&
+                    lesson.slug === currentLesson &&
+                    headings.length > 0;
+                  return (
+                    <li key={lesson.slug}>
+                      <SidebarLink
+                        to={lessonPath(lang, chapter.slug, lesson.slug)}
+                        current={current}
+                        onNavigate={onNavigate}
+                      >
+                        <LessonLabel title={lesson.title} />
+                      </SidebarLink>
+                      {reading && (
+                        <ol
+                          aria-label={t("nav.sections")}
+                          className="my-1 ml-2.5 border-l-2 border-line"
+                        >
+                          {headings.map((heading) => {
+                            const active = heading.id === activeId;
+                            return (
+                              <li key={heading.id}>
+                                <a
+                                  href={`#${heading.id}`}
+                                  aria-current={active ? "location" : undefined}
+                                  onClick={onNavigate}
+                                  className={`-ml-0.5 flex min-h-9 items-center border-l-[3px] py-1 pr-2 text-sm ${heading.level === 3 ? "pl-6" : "pl-3"} leading-snug no-underline transition-colors ${
+                                    active
+                                      ? "border-sign-blue font-semibold text-sign-blue"
+                                      : "border-transparent text-muted hover:border-line-strong hover:text-ink"
+                                  }`}
+                                >
+                                  {heading.text}
+                                </a>
+                              </li>
+                            );
+                          })}
+                        </ol>
+                      )}
+                    </li>
+                  );
+                })}
                 {chapter.questionCount > 0 && (
                   <li>
                     <SidebarLink
@@ -97,11 +215,53 @@ export function Sidebar({ lang, chapters, onNavigate }: SidebarProps) {
           </li>
         ))}
       </ol>
-      <div className="mt-2 border-t border-line pt-2">
+      <div className="border-t border-line pt-2">
         <SidebarLink to={signsPath(lang)} current={current} onNavigate={onNavigate}>
           {t("nav.signs")}
         </SidebarLink>
       </div>
     </nav>
+  );
+}
+
+function OpenAllButton({
+  label,
+  sign,
+  onClick,
+}: {
+  label: string;
+  sign: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="inline-flex min-h-8 items-center gap-1.5 text-sm font-semibold text-sign-blue hover:text-sign-blue-dark"
+    >
+      <span
+        aria-hidden="true"
+        className="flex size-[1.125rem] items-center justify-center rounded bg-sign-blue font-display text-xs leading-none font-extrabold text-white"
+      >
+        {sign}
+      </span>
+      {label}
+    </button>
+  );
+}
+
+/** "Title II · Articles 9–11 — Position and speed": the articles in a small tag, then the
+ * topic. Titles without that pattern are shown as they are. */
+function LessonLabel({ title }: { title: string }) {
+  const numbered = numberedLessonTitle(title);
+  if (!numbered) return <>{title}</>;
+  const articles = numbered.reference.split(" · ").pop() ?? numbered.reference;
+  return (
+    <span className="flex min-w-0 flex-col">
+      <span className="font-display text-[0.6875rem] font-extrabold tracking-[0.06em] text-muted uppercase">
+        {articles}
+      </span>
+      <span>{numbered.title}</span>
+    </span>
   );
 }

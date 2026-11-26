@@ -143,17 +143,18 @@ class ContentImportRepository(RowWriter):
     ) -> None:
         links = {link.provision_id: link for link in lesson.provisions}
         wanted = {provisions[ref].id: position for position, ref in enumerate(refs, start=1)}
-        for provision_id, link in list(links.items()):
-            if provision_id not in wanted:
-                lesson.provisions.remove(link)
-                self.report.deleted["lesson provisions"] += 1
-        # (lesson_id, position) is unique: move reordered links out of the way first.
+        removed = [link for pid, link in links.items() if pid not in wanted]
+        for link in removed:
+            lesson.provisions.remove(link)
+            self.report.deleted["lesson provisions"] += 1
+        # (lesson_id, position) is unique: delete the links that go and move reordered
+        # ones out of the way before any new link takes a position.
         moving = [
             link for pid, link in links.items() if pid in wanted and link.position != wanted[pid]
         ]
         for index, link in enumerate(moving, start=1):
             link.position = -index
-        if moving:
+        if removed or moving:
             self.session.flush()
         for provision_id, position in wanted.items():
             current = links.get(provision_id)

@@ -241,6 +241,21 @@ def test_removed_translation_and_provision_link_are_deleted(
     assert [(link.provision.key, link.position) for link in first.provisions] == [("art-2", 1)]
 
 
+def test_a_provision_can_replace_another_at_the_same_position(
+    db_session: Session, tmp_path: Path
+) -> None:
+    files = sample_files()
+    files["alpha/_chapter.yaml"]["lessons"][0]["provisions"] = ["code-test:art-1"]
+    run_import(db_session, tmp_path, files)
+    files["alpha/_chapter.yaml"]["lessons"][0]["provisions"] = ["code-test:art-2"]
+
+    report = run_import(db_session, tmp_path, files)
+
+    assert (report.created["lesson provisions"], report.deleted["lesson provisions"]) == (1, 1)
+    first = lesson(db_session, "first")
+    assert [(link.provision.key, link.position) for link in first.provisions] == [("art-2", 1)]
+
+
 @pytest.mark.parametrize(
     ("change", "removed"),
     [

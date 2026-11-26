@@ -1,0 +1,43 @@
+# Chapter "title-3": the 1975 Royal Decree's structure (D8, changed 2026-11-27).
+# The folder name is the slug and appears in URLs: never rename it once published.
+position: 3
+title:
+  en: Title III — Road signs
+  fr: Titre III — Signalisation routière
+  nl: Titel III — Verkeerssignalisatie
+description:
+  en: 'Articles 60 to 80: traffic lights, road signs and road markings.'
+  fr: 'Articles 60 à 80 : signaux lumineux, signaux routiers et marques routières.'
+  nl: 'Artikelen 60 tot 80: verkeerslichten, verkeersborden en wegmarkeringen.'
+lessons:
+- slug: traffic-signals
+  regions:
+  - flanders
+  provisions:
+  - code-1975:art-60
+  - code-1975:art-61
+  - code-1975:art-62
+  - code-1975:art-62bis
+  - code-1975:art-62ter
+  - code-1975:art-63
+  - code-1975:art-64
+- slug: road-signs-and-markings
+  regions:
+  - flanders
+  provisions:
+  - code-1975:art-65
+  - code-1975:art-66
+  - code-1975:art-67
+  - code-1975:art-68
+  - code-1975:art-69
+  - code-1975:art-70
+  - code-1975:art-71
+  - code-1975:art-72
+  - code-1975:art-73
+  - code-1975:art-74
+  - code-1975:art-75
+  - code-1975:art-76
+  - code-1975:art-77
+  - code-1975:art-78
+  - code-1975:art-79
+  - code-1975:art-80

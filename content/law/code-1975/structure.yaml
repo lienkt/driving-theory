@@ -1,0 +1,216 @@
+# Article outline of the 1975 decree, organized by its five Titles. The act is superseded
+# in Brussels and Wallonia; this outline is kept for regional and historical study.
+- kind: chapter
+  number: 1
+  heading:
+    en: Title I — Preliminary provisions
+    fr: Titre I — Dispositions préliminaires
+    nl: Titel I — Voorafgaande bepalingen
+  children:
+    - {kind: article, number: "1"}
+    - {kind: article, number: "2"}
+    - {kind: article, number: "2_REGION_FLAMANDE"}
+    - {kind: article, number: "3"}
+    - {kind: article, number: "3_REGION_DE_BRUXELLES-CAPITALE"}
+    - {kind: article, number: "3_REGION_FLAMANDE"}
+    - {kind: article, number: "4"}
+    - {kind: article, number: "5"}
+    - {kind: article, number: "6"}
+- kind: chapter
+  number: 2
+  heading:
+    en: Title II — Rules for using the public road
+    fr: Titre II — Règles d'usage de la voie publique
+    nl: Titel II — Regels voor het gebruik van de openbare weg
+  children:
+    - {kind: article, number: "7"}
+    - {kind: article, number: "7bis"}
+    - {kind: article, number: "7ter"}
+    - {kind: article, number: "8"}
+    - {kind: article, number: "9"}
+    - {kind: article, number: "10"}
+    - {kind: article, number: "11"}
+    - {kind: article, number: "11_REGION_WALLONNE"}
+    - {kind: article, number: "11_REGION_DE_BRUXELLES-CAPITALE"}
+    - {kind: article, number: "11_REGION_FLAMANDE"}
+    - {kind: article, number: "12"}
+    - {kind: article, number: "12bis"}
+    - {kind: article, number: "13"}
+    - {kind: article, number: "14"}
+    - {kind: article, number: "15"}
+    - {kind: article, number: "16"}
+    - {kind: article, number: "17"}
+    - {kind: article, number: "18"}
+    - {kind: article, number: "19"}
+    - {kind: article, number: "20"}
+    - {kind: article, number: "21"}
+    - {kind: article, number: "22"}
+    - {kind: article, number: "22bis"}
+    - {kind: article, number: "22ter"}
+    - {kind: article, number: "22quater"}
+    - {kind: article, number: "22quinquies"}
+    - {kind: article, number: "22sexies"}
+    - {kind: article, number: "22septies"}
+    - {kind: article, number: "22octies"}
+    - {kind: article, number: "22novies"}
+    - {kind: article, number: "22decies"}
+    - {kind: article, number: "22undecies"}
+    - {kind: article, number: "23"}
+    - {kind: article, number: "24"}
+    - {kind: article, number: "25"}
+    - {kind: article, number: "26"}
+    - {kind: article, number: "27"}
+    - {kind: article, number: "27bis"}
+    - {kind: article, number: "27ter"}
+    - {kind: article, number: "27quater"}
+    - {kind: article, number: "27quinquies"}
+    - {kind: article, number: "28"}
+    - {kind: article, number: "29"}
+    - {kind: article, number: "30"}
+    - {kind: article, number: "30bis"}
+    - {kind: article, number: "31"}
+    - {kind: article, number: "32"}
+    - {kind: article, number: "32bis"}
+    - {kind: article, number: "33"}
+    - {kind: article, number: "34"}
+    - {kind: article, number: "34bis"}
+    - {kind: article, number: "35"}
+    - {kind: article, number: "36"}
+    - {kind: article, number: "37"}
+    - {kind: article, number: "38"}
+    - {kind: article, number: "39"}
+    - {kind: article, number: "39bis"}
+    - {kind: article, number: "40"}
+    - {kind: article, number: "40bis"}
+    - {kind: article, number: "40ter"}
+    - {kind: article, number: "40quater"}
+    - {kind: article, number: "41"}
+    - {kind: article, number: "42"}
+    - {kind: article, number: "43"}
+    - {kind: article, number: "43bis"}
+    - {kind: article, number: "43ter"}
+    - {kind: article, number: "44"}
+    - {kind: article, number: "45"}
+    - {kind: article, number: "45_REGION_WALLONNE"}
+    - {kind: article, number: "45_REGION_FLAMANDE"}
+    - {kind: article, number: "45bis"}
+    - {kind: article, number: "45bis_REGION_DE_BRUXELLES-CAPITALE"}
+    - {kind: article, number: "45bis_REGION_WALLONNE"}
+    - {kind: article, number: "45bis_REGION_FLAMANDE"}
+    - {kind: article, number: "46"}
+    - {kind: article, number: "46_REGION_WALLONNE"}
+    - {kind: article, number: "46_REGION_FLAMANDE"}
+    - {kind: article, number: "47"}
+    - {kind: article, number: "47bis"}
+    - {kind: article, number: "48"}
+    - {kind: article, number: "48_REGION_WALLONNE"}
+    - {kind: article, number: "48_REGION_FLAMANDE"}
+    - {kind: article, number: "48bis"}
+    - {kind: article, number: "49"}
+    - {kind: article, number: "50"}
+    - {kind: article, number: "51"}
+    - {kind: article, number: "52"}
+    - {kind: article, number: "53"}
+    - {kind: article, number: "54"}
+    - {kind: article, number: "55"}
+    - {kind: article, number: "55bis"}
+    - {kind: article, number: "56"}
+    - {kind: article, number: "56bis"}
+    - {kind: article, number: "57"}
+    - {kind: article, number: "57_REGION_WALLONNE"}
+    - {kind: article, number: "58"}
+    - {kind: article, number: "59"}
+    - {kind: article, number: "59/1"}
+- kind: chapter
+  number: 3
+  heading:
+    en: Title III — Road signs
+    fr: Titre III — Signalisation routière
+    nl: Titel III — Verkeerssignalisatie
+  children:
+    - {kind: article, number: "60"}
+    - {kind: article, number: "60_REGION_FLAMANDE"}
+    - kind: section
+      number: I
+      heading:
+        en: Chapter I — Traffic lights
+        fr: Chapitre I — Signaux lumineux de circulation
+        nl: Hoofdstuk I — Verkeerslichten
+      children:
+        - {kind: article, number: "61"}
+        - {kind: article, number: "61_REGION_WALLONNE"}
+        - {kind: article, number: "61_REGION_FLAMANDE"}
+        - {kind: article, number: "62"}
+        - {kind: article, number: "62bis"}
+        - {kind: article, number: "62ter"}
+        - {kind: article, number: "63"}
+        - {kind: article, number: "64"}
+        - {kind: article, number: "64_REGION_WALLONNE"}
+    - kind: section
+      number: II
+      heading:
+        en: Chapter II — Road signs
+        fr: Chapitre II — Signaux routiers
+        nl: Hoofdstuk II — Verkeersborden
+      children:
+        - {kind: article, number: "65"}
+        - {kind: article, number: "65_REGION_WALLONNE"}
+        - {kind: article, number: "65_REGION_FLAMANDE"}
+        - {kind: article, number: "66"}
+        - {kind: article, number: "66_REGION_WALLONNE"}
+        - {kind: article, number: "67"}
+        - {kind: article, number: "67_REGION_WALLONNE"}
+        - {kind: article, number: "68"}
+        - {kind: article, number: "68_REGION_WALLONNE"}
+        - {kind: article, number: "69"}
+        - {kind: article, number: "69_REGION_WALLONNE"}
+        - {kind: article, number: "70"}
+        - {kind: article, number: "71"}
+        - {kind: article, number: "71_REGION_DE_BRUXELLES-CAPITALE"}
+    - kind: section
+      number: III
+      heading:
+        en: Chapter III — Road markings
+        fr: Chapitre III — Marques routières
+        nl: Hoofdstuk III — Wegmarkeringen
+      children:
+        - {kind: article, number: "72"}
+        - {kind: article, number: "73"}
+        - {kind: article, number: "74"}
+        - {kind: article, number: "75"}
+        - {kind: article, number: "76"}
+        - {kind: article, number: "77"}
+    - kind: section
+      number: IV
+      heading:
+        en: Chapter IV — Miscellaneous provisions
+        fr: Chapitre IV — Dispositions diverses
+        nl: Hoofdstuk IV — Diverse bepalingen
+      children:
+        - {kind: article, number: "78"}
+        - {kind: article, number: "78_REGION_WALLONNE"}
+        - {kind: article, number: "79"}
+        - {kind: article, number: "80"}
+- kind: chapter
+  number: 4
+  heading:
+    en: Title IV — Technical requirements
+    fr: Titre IV — Prescriptions techniques
+    nl: Titel IV — Technische voorschriften
+  children:
+    - {kind: article, number: "81"}
+    - {kind: article, number: "82"}
+    - {kind: article, number: "82bis"}
+    - {kind: article, number: "83"}
+- kind: chapter
+  number: 5
+  heading:
+    en: Title V — Repeal, transitional provisions and entry into force
+    fr: Titre V — Dispositions abrogatoires et transitoires, et mise en vigueur
+    nl: Titel V — Opheffings- en overgangsbepalingen en inwerkingtreding
+  children:
+    - {kind: article, number: "84"}
+    - {kind: article, number: "85"}
+    - {kind: article, number: "85_REGION_FLAMANDE"}
+    - {kind: article, number: "86"}
+    - {kind: article, number: "87"}

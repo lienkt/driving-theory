@@ -2,11 +2,14 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { FallbackNotice } from "~/components/FallbackNotice";
+import { FullLawText } from "~/components/FullLawText";
 import { LawLinkList } from "~/components/LawLinkList";
+import { LessonOutline } from "~/components/LessonOutline";
 import { MarkdownBody } from "~/components/MarkdownBody";
 import { getI18n } from "~/i18n";
 import { createApiClient } from "~/lib/api";
 import { pageTitle, requireLanguage, unwrap } from "~/lib/loaders";
+import { markdownHeadings } from "~/lib/markdown";
 import { chapterPath, lessonPath } from "~/lib/paths";
 import { seoLinks } from "~/lib/seo";
 import { SITE_URL } from "~/lib/site-url";
@@ -40,6 +43,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
 export default function LessonPage({ loaderData }: Route.ComponentProps) {
   const { t } = useTranslation();
   const { lang, lesson } = loaderData;
+  const headings = markdownHeadings(lesson.bodyMd);
 
   return (
     <article className="flex flex-col gap-6 rounded-2xl border border-line bg-white px-5 py-7 sm:px-10 sm:py-10">
@@ -58,7 +62,11 @@ export default function LessonPage({ loaderData }: Route.ComponentProps) {
           {lesson.title}
         </h1>
       </header>
+      <LessonOutline headings={headings} label={t("lesson.contents")} />
       <MarkdownBody markdown={lesson.bodyMd} />
+      {lesson.lawReferences.some((reference) => reference.key.startsWith("code-1975:")) && (
+        <FullLawText appLanguage={lang} />
+      )}
       {lesson.lawReferences.length > 0 && (
         <section aria-labelledby="law-references" className="border-t border-line pt-5">
           <h2 id="law-references" className="mb-3 font-display text-xl font-extrabold">

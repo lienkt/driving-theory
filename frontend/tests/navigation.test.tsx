@@ -202,3 +202,62 @@ describe("language switcher (T4.5)", () => {
     expect(await screen.findByText("page content")).toBeInTheDocument();
   });
 });
+
+describe("contents tied to the lesson (sidebar)", () => {
+  function renderLesson() {
+    const Stub = createRoutesStub([
+      {
+        path: "/:lang/:chapter/:lesson",
+        id: "routes/lesson",
+        loader: () => ({
+          lang: "en",
+          lesson: { bodyMd: "## Adapt\n\nText.\n\n### Rain\n\nMore.\n\n## Stop\n\nEnd." },
+        }),
+        Component: () => (
+          <AppShell lang="en" chapters={chapters}>
+            <p>page content</p>
+          </AppShell>
+        ),
+      },
+    ]);
+    render(
+      <I18nextProvider i18n={getI18n("en")}>
+        <Stub initialEntries={["/en/speed/limits"]} />
+      </I18nextProvider>,
+    );
+  }
+
+  it("lists the lesson's sections under it, linked to their headings", async () => {
+    renderLesson();
+    await screen.findByText("page content");
+    const sections = await within(sidebar()).findByRole("list", {
+      name: "Sections of this lesson",
+    });
+    expect(
+      within(sections)
+        .getAllByRole("link")
+        .map((link) => [link.textContent, link.getAttribute("href")]),
+    ).toEqual([
+      ["Adapt", "#adapt"],
+      ["Rain", "#rain"],
+      ["Stop", "#stop"],
+    ]);
+    expect(
+      within(sidebar()).getByRole("progressbar", { name: "Reading progress" }),
+    ).toBeInTheDocument();
+  });
+
+  it("opens and closes every chapter at once", async () => {
+    const user = userEvent.setup();
+    renderLesson();
+    await screen.findByText("page content");
+
+    await user.click(within(sidebar()).getByRole("button", { name: "Expand all" }));
+    expect(chapterGroup("Public roads")).toHaveAttribute("open");
+    expect(chapterGroup("Speed")).toHaveAttribute("open");
+
+    await user.click(within(sidebar()).getByRole("button", { name: "Collapse all" }));
+    expect(chapterGroup("Public roads")).not.toHaveAttribute("open");
+    expect(chapterGroup("Speed")).not.toHaveAttribute("open");
+  });
+});

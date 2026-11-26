@@ -10,7 +10,12 @@
     "overview": "Overzicht",
     "questions": "Vragen",
     "language": "Taal",
-    "signs": "Verkeerstekens"
+    "signs": "Verkeerstekens",
+    "contents": "Inhoud",
+    "readingProgress": "Leesvoortgang",
+    "expandAll": "Alles openen",
+    "collapseAll": "Alles sluiten",
+    "sections": "Onderdelen van deze les"
   },
   "languageNames": {
     "en": "English",
@@ -47,8 +52,15 @@
     "quizLink": "Oefen met de vragen van dit hoofdstuk ({{count}})",
     "quizHint": "Eén vraag tegelijk, met de uitleg en het artikel waarop ze gebaseerd is."
   },
+  "lesson": {
+    "contents": "Op deze pagina",
+    "fullLawTitle": "Volledige officiële tekst van de wegcode van 1975",
+    "fullLawDescription": "Lees de volledige gecoördineerde Justel-tekst, met inhoudstafel, artikelen, wijzigingen en regionale bepalingen. De officiële tekst is beschikbaar in het Frans en Nederlands. De Brusselse gewestelijke code treedt op 1 juni 2027 in werking.",
+    "fullLawLanguageLabel": "Taal van de officiële tekst",
+    "fullLawFrameTitle": "Volledige officiële wettekst in het {{language}}"
+  },
   "footer": {
-    "source": "De lessen zijn geschreven op basis van het koninklijk besluit van 3 juni 2024 (Code van de openbare weg, van kracht op 1 juni 2027).",
+    "source": "De lessen volgen het koninklijk besluit van 1 december 1975 (wegcode), van kracht tot 31 mei 2027.",
     "independent": "Onafhankelijke site, niet verbonden aan de Belgische overheid."
   },
   "fallback": {
@@ -110,5 +122,21 @@
       "unknownAuthor": "onbekende auteur"
     },
     "variant": "{{sign}}, met {{value}}"
+  },
+  "quiz": {
+    "title": "Vragen: {{chapter}}",
+    "eyebrow": "Oefenvragen",
+    "metaDescription": "Oefenvragen over {{chapter}} voor het Belgische theorie-examen rijbewijs B, met uitleg en de officiële tekst.",
+    "progress": "Vraag {{current}} van {{total}}",
+    "correct": "Juist!",
+    "wrong": "Niet helemaal.",
+    "next": "Volgende vraag",
+    "finish": "Mijn score bekijken",
+    "score": "Je hebt {{correct}} van de {{total}} vragen juist beantwoord.",
+    "scoreTitle": "Je score",
+    "restart": "Opnieuw beginnen",
+    "lesson": "Lees de les: {{title}}",
+    "seriousFault": "Zware fout",
+    "lawText": "In de wet"
   }
 }

@@ -44,6 +44,10 @@
   --color-chip: #eceee9;
   --color-note: #fff4d6;
   --color-note-ink: #7a4f00;
+  /* Quiz feedback: traffic-light green for right, sign red for wrong. */
+  --color-go: #1d7a3e;
+  --color-go-tint: #e6f4eb;
+  --color-sign-red-tint: #fbe8eb;
 }
 
 /* The white dashed centre line on asphalt under the header. */
@@ -131,5 +135,12 @@ details[open] > .chapter-summary::after {
 @media (prefers-reduced-motion: reduce) {
   .chapter-summary::after {
     transition: none;
+  }
+}
+
+/* Sidebar section links scroll smoothly, unless the reader asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }

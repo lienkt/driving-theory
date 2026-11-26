@@ -5,6 +5,7 @@ import { FallbackNotice } from "~/components/FallbackNotice";
 import { getI18n } from "~/i18n";
 import { createApiClient } from "~/lib/api";
 import { pageTitle, requireLanguage, unwrap } from "~/lib/loaders";
+import { numberedLessonTitle } from "~/lib/lesson-number";
 import { chapterPath, lessonPath, quizPath } from "~/lib/paths";
 import { seoLinks } from "~/lib/seo";
 import { SITE_URL } from "~/lib/site-url";
@@ -74,22 +75,25 @@ export default function ChapterPage({ loaderData }: Route.ComponentProps) {
             </p>
           ) : (
             <ol className="flex flex-col gap-2">
-              {chapter.lessons.map((lesson, index) => (
-                <li key={lesson.slug}>
-                  <Link
-                    to={lessonPath(lang, chapter.slug, lesson.slug)}
-                    className="flex min-h-11 items-center gap-3.5 rounded-xl border border-line px-4 py-3 font-medium text-ink no-underline transition-colors hover:border-sign-blue"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="flex size-7 flex-none items-center justify-center rounded-md bg-sign-blue-tint font-display text-sm font-extrabold text-sign-blue"
+              {chapter.lessons.map((lesson, index) => {
+                const numberedTitle = numberedLessonTitle(lesson.title);
+                return (
+                  <li key={lesson.slug}>
+                    <Link
+                      to={lessonPath(lang, chapter.slug, lesson.slug)}
+                      className="flex min-h-11 items-center gap-3.5 rounded-xl border border-line px-4 py-3 font-medium text-ink no-underline transition-colors hover:border-sign-blue"
                     >
-                      {index + 1}
-                    </span>
-                    <span className="min-w-0 flex-1">{lesson.title}</span>
-                  </Link>
-                </li>
-              ))}
+                      <span
+                        aria-hidden="true"
+                        className="flex min-h-7 min-w-7 flex-none items-center justify-center rounded-md bg-sign-blue-tint px-1.5 font-display text-xs font-extrabold text-sign-blue"
+                      >
+                        {numberedTitle?.reference ?? index + 1}
+                      </span>
+                      <span className="min-w-0 flex-1">{numberedTitle?.title ?? lesson.title}</span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ol>
           )}
         </section>

@@ -109,6 +109,14 @@
         - kind: article
           number: 10
           heading: {en: Adapted speed, fr: Vitesse adaptée, nl: Aangepaste snelheid}
+          children:  # paragraphs read on Justel on 2026-11-25, to verify (D9)
+            - {kind: paragraph, number: 1}
+            - {kind: paragraph, number: 2}
+            - {kind: paragraph, number: 3}
+            - {kind: paragraph, number: 4}
+            - {kind: paragraph, number: 5}
+            - {kind: paragraph, number: 6}
+            - {kind: paragraph, number: 7}
         - kind: article
           number: 11
           heading: {en: Priority, fr: Priorité, nl: Voorrang}
@@ -177,6 +185,12 @@
         - kind: article
           number: 24
           heading: {en: Motorways, fr: Autoroutes, nl: Autosnelwegen}
+          children:  # paragraphs read on Justel on 2026-11-25, to verify (D9)
+            - {kind: paragraph, number: 1}
+            - {kind: paragraph, number: 2}
+            - {kind: paragraph, number: 3}
+            - {kind: paragraph, number: 4}
+            - {kind: paragraph, number: 5}
         - kind: article
           number: 25
           heading: {en: Roads for motor vehicles, fr: Routes pour automobiles, nl: Autowegen}
@@ -461,6 +475,13 @@
             en: Zonal signs
             fr: Signaux à validité zonale
             nl: Verkeersborden met zonale geldigheid
+          children:  # paragraphs read on Justel on 2026-11-25, to verify (D9)
+            - {kind: paragraph, number: 1}
+            - {kind: paragraph, number: 2}
+            - {kind: paragraph, number: 3}
+            - {kind: paragraph, number: 4}
+            - {kind: paragraph, number: 5}
+            - {kind: paragraph, number: 6}
         - kind: article
           number: 72
           heading: {en: Supplementary panels, fr: Panneaux additionnels, nl: Onderborden}

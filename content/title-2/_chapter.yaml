@@ -1,0 +1,135 @@
+# Chapter "title-2": the 1975 Royal Decree's structure (D8, changed 2026-11-27).
+# The folder name is the slug and appears in URLs: never rename it once published.
+position: 2
+title:
+  en: Title II — Rules for using the public road
+  fr: Titre II — Règles d'usage de la voie publique
+  nl: Titel II — Regels voor het gebruik van de openbare weg
+description:
+  en: 'Articles 7 to 59: how to behave on the road, speed, priority, overtaking, parking and the other
+    road users.'
+  fr: 'Articles 7 à 59 : comportement sur la route, vitesse, priorité, dépassement, stationnement et autres
+    usagers.'
+  nl: 'Artikelen 7 tot 59: gedrag op de weg, snelheid, voorrang, inhalen, parkeren en de andere weggebruikers.'
+lessons:
+- slug: general-conduct-and-drivers
+  regions:
+  - flanders
+  provisions:
+  - code-1975:art-7
+  - code-1975:art-7bis
+  - code-1975:art-7ter
+  - code-1975:art-8
+- slug: position-and-speed
+  regions:
+  - flanders
+  provisions:
+  - code-1975:art-9
+  - code-1975:art-10
+  - code-1975:art-11-region-flamande
+- slug: priority-and-manoeuvres
+  regions:
+  - flanders
+  provisions:
+  - code-1975:art-12
+  - code-1975:art-12bis
+  - code-1975:art-13
+  - code-1975:art-14
+- slug: meeting-overtaking-and-turning
+  regions:
+  - flanders
+  provisions:
+  - code-1975:art-15
+  - code-1975:art-16
+  - code-1975:art-17
+  - code-1975:art-18
+  - code-1975:art-19
+- slug: special-roads-and-zones
+  regions:
+  - flanders
+  provisions:
+  - code-1975:art-20
+  - code-1975:art-21
+  - code-1975:art-22
+  - code-1975:art-22bis
+  - code-1975:art-22ter
+  - code-1975:art-22quater
+  - code-1975:art-22quinquies
+  - code-1975:art-22sexies
+  - code-1975:art-22septies
+  - code-1975:art-22octies
+  - code-1975:art-22novies
+  - code-1975:art-22decies
+  - code-1975:art-22undecies
+- slug: stopping-and-parking
+  regions:
+  - flanders
+  provisions:
+  - code-1975:art-23
+  - code-1975:art-24
+  - code-1975:art-25
+  - code-1975:art-26
+  - code-1975:art-27
+  - code-1975:art-27bis
+  - code-1975:art-27ter
+  - code-1975:art-27quater
+  - code-1975:art-27quinquies
+- slug: passengers-equipment-and-special-rules
+  regions:
+  - flanders
+  provisions:
+  - code-1975:art-28
+  - code-1975:art-29
+  - code-1975:art-30
+  - code-1975:art-30bis
+  - code-1975:art-31
+  - code-1975:art-32
+  - code-1975:art-32bis
+  - code-1975:art-33
+  - code-1975:art-34
+  - code-1975:art-34bis
+  - code-1975:art-35
+  - code-1975:art-36
+- slug: road-users-and-priority-vehicles
+  regions:
+  - flanders
+  provisions:
+  - code-1975:art-37
+  - code-1975:art-38
+  - code-1975:art-39
+  - code-1975:art-39bis
+  - code-1975:art-40
+  - code-1975:art-40bis
+  - code-1975:art-40ter
+  - code-1975:art-40quater
+  - code-1975:art-41
+  - code-1975:art-42
+  - code-1975:art-43
+  - code-1975:art-43bis
+  - code-1975:art-43ter
+- slug: passengers-loads-and-special-rules
+  regions:
+  - flanders
+  provisions:
+  - code-1975:art-44
+  - code-1975:art-45
+  - code-1975:art-45bis
+  - code-1975:art-46
+  - code-1975:art-47
+  - code-1975:art-47bis
+  - code-1975:art-48
+  - code-1975:art-48bis
+  - code-1975:art-49
+  - code-1975:art-50
+  - code-1975:art-51
+  - code-1975:art-52
+  - code-1975:art-53
+  - code-1975:art-54
+  - code-1975:art-55
+  - code-1975:art-55bis
+  - code-1975:art-56
+  - code-1975:art-56bis
+  - code-1975:art-57
+  - code-1975:art-58
+  - code-1975:art-59
+  - code-1975:art-59-1

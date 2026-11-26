@@ -1,0 +1,395 @@
+# Speed quiz, written from the Royal Decree of 3 June 2024 (Justel FR/NL, updated to
+# 31 August 2026, read on 2026-11-25). Options are in display order.
+
+- key: speed-adapt-maximum
+  lesson: choose-a-safe-speed
+  provision: "code-2024:art-10.p-1"
+  prompt:
+    en: "The sign shows 90 km/h, but it is raining heavily and you can only see a short distance ahead. What speed do you choose?"
+    fr: "Le signal indique 90 km/h, mais il pleut fort et vous ne voyez pas loin. Quelle vitesse choisissez-vous ?"
+    nl: "Het bord toont 90 km/u, maar het regent hard en je ziet niet ver vooruit. Welke snelheid kies je?"
+  explanation:
+    en: "The limit is a maximum. You must adapt your speed to the weather, the visibility and the traffic (Art. 10 §1 with Art. 7 §1)."
+    fr: "La limitation est un maximum. Vous devez adapter votre vitesse à la météo, à la visibilité et à la circulation (art. 10, § 1er, et art. 7, § 1er)."
+    nl: "De beperking is een maximum. Je moet je snelheid aanpassen aan het weer, het zicht en het verkeer (art. 10, § 1, en art. 7, § 1)."
+  options:
+  - key: a
+    text:
+      en: "90 km/h, because that is the limit on this road"
+      fr: "90 km/h, puisque c'est la limitation sur cette route"
+      nl: "90 km/u, want dat is de beperking op deze weg"
+  - key: b
+    correct: true
+    text:
+      en: "A speed suited to the rain and the short view, which can be well below 90 km/h"
+      fr: "Une vitesse adaptée à la pluie et à la faible visibilité, qui peut être bien inférieure à 90 km/h"
+      nl: "Een snelheid aangepast aan de regen en het beperkte zicht, die ruim onder 90 km/u kan liggen"
+  - key: c
+    text:
+      en: "80 km/h: always 10 km/h below the limit in rain"
+      fr: "80 km/h : toujours 10 km/h sous la limitation par temps de pluie"
+      nl: "80 km/u: bij regen altijd 10 km/u onder de beperking"
+- key: speed-stop-foreseeable
+  lesson: choose-a-safe-speed
+  provision: "code-2024:art-10.p-2"
+  prompt:
+    en: "What must your speed always allow you to do?"
+    fr: "Que doit toujours vous permettre votre vitesse ?"
+    nl: "Wat moet je snelheid je altijd toelaten?"
+  explanation:
+    en: "In all circumstances you must be able to stop before a foreseeable obstacle (Art. 10 §2)."
+    fr: "En toute circonstance, vous devez pouvoir vous arrêter devant un obstacle prévisible (art. 10, § 2)."
+    nl: "In alle omstandigheden moet je kunnen stoppen voor een hindernis die kan worden voorzien (art. 10, § 2)."
+  options:
+  - key: a
+    correct: true
+    text:
+      en: "Stop before an obstacle you can foresee"
+      fr: "Vous arrêter devant un obstacle prévisible"
+      nl: "Stoppen voor een hindernis die kan worden voorzien"
+  - key: b
+    text:
+      en: "Stop within 50 metres"
+      fr: "Vous arrêter en moins de 50 mètres"
+      nl: "Stoppen binnen 50 meter"
+  - key: c
+    text:
+      en: "Avoid any obstacle by swerving"
+      fr: "Éviter tout obstacle en faisant un écart"
+      nl: "Elke hindernis ontwijken door uit te wijken"
+- key: speed-blind-bend
+  lesson: choose-a-safe-speed
+  provision: "code-2024:art-10.p-2"
+  prompt:
+    en: "You approach a sharp bend where you cannot see the road beyond. What do you do?"
+    fr: "Vous approchez d'un virage serré sans voir la route au-delà. Que faites-vous ?"
+    nl: "Je nadert een scherpe bocht en ziet de weg erachter niet. Wat doe je?"
+  explanation:
+    en: "You must be able to stop before any obstacle you can foresee, so your speed must fit the distance you can see (Art. 10 §2)."
+    fr: "Vous devez pouvoir vous arrêter devant tout obstacle prévisible : votre vitesse doit donc correspondre à la distance que vous voyez (art. 10, § 2)."
+    nl: "Je moet kunnen stoppen voor elke hindernis die kan worden voorzien, dus je snelheid moet passen bij de afstand die je ziet (art. 10, § 2)."
+  options:
+  - key: a
+    text:
+      en: "I keep my speed if I am below the limit"
+      fr: "Je garde ma vitesse si je suis sous la limitation"
+      nl: "Ik houd mijn snelheid als ik onder de beperking blijf"
+  - key: b
+    text:
+      en: "I sound my horn and keep my speed"
+      fr: "Je klaxonne et je garde ma vitesse"
+      nl: "Ik claxonneer en houd mijn snelheid"
+  - key: c
+    correct: true
+    text:
+      en: "I slow down so that I could stop within the distance I can see"
+      fr: "Je ralentis pour pouvoir m'arrêter sur la distance que je vois"
+      nl: "Ik vertraag zodat ik kan stoppen binnen de afstand die ik zie"
+- key: speed-too-slow
+  lesson: choose-a-safe-speed
+  provision: "code-2024:art-10.p-4"
+  prompt:
+    en: "May you drive very slowly without any reason, holding up the traffic behind you?"
+    fr: "Pouvez-vous rouler très lentement sans raison, en retenant la circulation derrière vous ?"
+    nl: "Mag je zonder reden heel traag rijden en zo het verkeer achter je ophouden?"
+  explanation:
+    en: "Art. 10 §4 forbids hindering other road users by driving at an abnormally low speed without a valid reason."
+    fr: "L'art. 10, § 4, interdit de gêner les autres usagers en roulant à une vitesse anormalement réduite sans raison valable."
+    nl: "Art. 10, § 4, verbiedt andere weggebruikers te hinderen door zonder geldige reden abnormaal traag te rijden."
+  options:
+  - key: a
+    text:
+      en: "Yes: driving slowly is always safer"
+      fr: "Oui : rouler lentement est toujours plus sûr"
+      nl: "Ja: traag rijden is altijd veiliger"
+  - key: b
+    correct: true
+    text:
+      en: "No: you may not hinder others with an abnormally low speed without a good reason"
+      fr: "Non : vous ne pouvez pas gêner les autres par une vitesse anormalement réduite sans raison valable"
+      nl: "Nee: je mag anderen niet hinderen door zonder geldige reden abnormaal traag te rijden"
+  - key: c
+    text:
+      en: "Yes, as long as you stay below the speed limit"
+      fr: "Oui, tant que vous restez sous la limitation"
+      nl: "Ja, zolang je onder de maximumsnelheid blijft"
+- key: speed-sudden-braking
+  lesson: choose-a-safe-speed
+  provision: "code-2024:art-10.p-5"
+  prompt:
+    en: "When may you brake suddenly?"
+    fr: "Quand pouvez-vous freiner brusquement ?"
+    nl: "Wanneer mag je plots remmen?"
+  explanation:
+    en: "Sudden braking that hinders others is forbidden, unless it is needed for safety (Art. 10 §5)."
+    fr: "Un freinage soudain qui gêne les autres est interdit, sauf s'il est exigé par des raisons de sécurité (art. 10, § 5)."
+    nl: "Plots remmen en zo anderen hinderen is verboden, tenzij het om veiligheidsredenen nodig is (art. 10, § 5)."
+  options:
+  - key: a
+    text:
+      en: "Whenever the driver behind is too close"
+      fr: "Chaque fois que le conducteur derrière vous est trop près"
+      nl: "Telkens als de bestuurder achter je te dicht rijdt"
+  - key: b
+    text:
+      en: Never
+      fr: Jamais
+      nl: Nooit
+  - key: c
+    correct: true
+    text:
+      en: "Only when safety requires it"
+      fr: "Uniquement si la sécurité l'exige"
+      nl: "Alleen als de veiligheid het vereist"
+- key: speed-provoke
+  lesson: choose-a-safe-speed
+  provision: "code-2024:art-10.p-6"
+  prompt:
+    en: "Your passenger dares the driver of another car to race you at the traffic lights. What does the law say?"
+    fr: "Votre passager défie le conducteur d'une autre voiture de faire la course au feu. Que dit la loi ?"
+    nl: "Je passagier daagt de bestuurder van een andere auto uit om aan het verkeerslicht een race te houden. Wat zegt de wet?"
+  explanation:
+    en: "Art. 10 §6 forbids encouraging or provoking a driver to drive at an excessive speed."
+    fr: "L'art. 10, § 6, interdit d'inciter ou de provoquer un conducteur à circuler à une vitesse excessive."
+    nl: "Art. 10, § 6, verbiedt een bestuurder aan te zetten of uit te dagen om met een overdreven snelheid te rijden."
+  options:
+  - key: a
+    correct: true
+    text:
+      en: "It is forbidden to encourage or provoke a driver to drive too fast"
+      fr: "Il est interdit d'inciter ou de provoquer un conducteur à rouler trop vite"
+      nl: "Het is verboden een bestuurder aan te zetten of uit te dagen om te snel te rijden"
+  - key: b
+    text:
+      en: "It is allowed if nobody exceeds the speed limit"
+      fr: "C'est permis si personne ne dépasse la limitation"
+      nl: "Het mag als niemand de maximumsnelheid overschrijdt"
+  - key: c
+    text:
+      en: "Only the driver who speeds commits an offence"
+      fr: "Seul le conducteur qui roule trop vite commet une infraction"
+      nl: "Alleen de bestuurder die te snel rijdt, begaat een overtreding"
+- key: speed-frightened-horses
+  lesson: choose-a-safe-speed
+  provision: "code-2024:art-10.p-7"
+  prompt:
+    en: "You approach horses on the road and they show signs of fear. What must you do?"
+    fr: "Vous approchez de chevaux sur la route et ils montrent des signes de frayeur. Que devez-vous faire ?"
+    nl: "Je nadert paarden op de weg en ze tonen tekenen van schrik. Wat moet je doen?"
+  explanation:
+    en: "You must slow down near draught, pack or saddle animals and livestock, and stop when they show signs of fear (Art. 10 §7)."
+    fr: "Vous devez ralentir à l'approche d'animaux de trait, de charge, de monture ou de bestiaux, et vous arrêter s'ils montrent des signes de frayeur (art. 10, § 7)."
+    nl: "Je moet vertragen bij trek-, last- of rijdieren en vee, en stoppen als ze tekenen van schrik tonen (art. 10, § 7)."
+  options:
+  - key: a
+    text:
+      en: "Slow down and pass them quickly"
+      fr: "Ralentir puis les dépasser rapidement"
+      nl: "Vertragen en ze dan snel voorbijrijden"
+  - key: b
+    correct: true
+    text:
+      en: Stop
+      fr: M'arrêter
+      nl: Stoppen
+  - key: c
+    text:
+      en: "Sound my horn so that the rider notices me"
+      fr: "Klaxonner pour que le cavalier me remarque"
+      nl: "Claxonneren zodat de ruiter me opmerkt"
+- key: speed-two-seconds
+  lesson: keep-a-safe-distance
+  provision: "code-2024:art-10.p-3"
+  prompt:
+    en: "On a road where the speed limit is higher than 50 km/h, what is the minimum distance to the vehicle ahead?"
+    fr: "Sur une route où la limitation de vitesse est supérieure à 50 km/h, quelle est la distance minimale avec le véhicule qui précède ?"
+    nl: "Op een weg waar de maximumsnelheid hoger is dan 50 km/u, wat is de minimale afstand tot het voertuig voor je?"
+  explanation:
+    en: "Where the limit is above 50 km/h, the safety distance must be at least the distance covered in two seconds (Art. 10 §3)."
+    fr: "Là où la limitation dépasse 50 km/h, la distance de sécurité doit être au moins la distance parcourue en deux secondes (art. 10, § 3)."
+    nl: "Waar de maximumsnelheid hoger is dan 50 km/u, moet de veiligheidsafstand minstens de afstand zijn die je in twee seconden aflegt (art. 10, § 3)."
+  options:
+  - key: a
+    text:
+      en: "The distance covered in one second"
+      fr: "La distance parcourue en une seconde"
+      nl: "De afstand die je in één seconde aflegt"
+  - key: b
+    text:
+      en: "50 metres"
+      fr: "50 mètres"
+      nl: "50 meter"
+  - key: c
+    correct: true
+    text:
+      en: "The distance covered in at least two seconds"
+      fr: "La distance parcourue en au moins deux secondes"
+      nl: "De afstand die je in minstens twee seconden aflegt"
+- key: speed-being-overtaken
+  lesson: keep-a-safe-distance
+  provision: "code-2024:art-17"
+  prompt:
+    en: "A car starts to overtake you on the left. What must you do?"
+    fr: "Une voiture commence à vous dépasser par la gauche. Que devez-vous faire ?"
+    nl: "Een auto begint je links in te halen. Wat moet je doen?"
+  explanation:
+    en: "A driver who is about to be overtaken on the left must keep as far right as possible and may not accelerate (Art. 17)."
+    fr: "Le conducteur qui va être dépassé par la gauche doit serrer à droite le plus possible et ne peut pas accélérer (art. 17)."
+    nl: "Een bestuurder die links zal worden ingehaald, moet zo ver mogelijk rechts houden en mag niet versnellen (art. 17)."
+  options:
+  - key: a
+    correct: true
+    text:
+      en: "Keep as far right as I can and not speed up"
+      fr: "Serrer à droite le plus possible et ne pas accélérer"
+      nl: "Zo ver mogelijk rechts houden en niet versnellen"
+  - key: b
+    text:
+      en: "Speed up so that the overtaking is over sooner"
+      fr: "Accélérer pour que le dépassement se termine plus vite"
+      nl: "Versnellen zodat het inhalen sneller voorbij is"
+  - key: c
+    text:
+      en: "Brake hard to let it pass"
+      fr: "Freiner fort pour la laisser passer"
+      nl: "Hard remmen om hem te laten passeren"
+- key: speed-c43-extent
+  lesson: speed-limit-signs
+  provision: "code-2024:art-66"
+  prompt:
+    en: "You pass a C43 sign showing 70. How far does this limit apply, if no other sign follows?"
+    fr: "Vous passez un signal C43 indiquant 70. Jusqu'où cette limitation s'applique-t-elle si aucun autre signal ne suit ?"
+    nl: "Je passeert een bord C43 met 70. Hoe ver geldt die beperking als er geen ander bord volgt?"
+  explanation:
+    en: "The C43 limit applies from the sign up to and including the next junction (Art. 66)."
+    fr: "La limitation C43 s'applique à partir du signal jusqu'au prochain carrefour inclus (art. 66)."
+    nl: "De beperking van C43 geldt vanaf het bord tot en met het volgende kruispunt (art. 66)."
+  options:
+  - key: a
+    text:
+      en: "For 1 kilometre"
+      fr: "Sur 1 kilomètre"
+      nl: "Over 1 kilometer"
+  - key: b
+    correct: true
+    text:
+      en: "Up to and including the next junction"
+      fr: "Jusqu'au prochain carrefour inclus"
+      nl: "Tot en met het volgende kruispunt"
+  - key: c
+    text:
+      en: "Until a C45 sign, however far away"
+      fr: "Jusqu'à un signal C45, aussi loin soit-il"
+      nl: "Tot aan een bord C45, hoe ver ook"
+- key: speed-c43-ends-built-up
+  lesson: speed-limit-signs
+  provision: "code-2024:art-66"
+  prompt:
+    en: "Where else does a C43 limit end before the next junction?"
+    fr: "Où une limitation C43 prend-elle encore fin avant le prochain carrefour ?"
+    nl: "Waar eindigt een beperking van C43 nog vóór het volgende kruispunt?"
+  explanation:
+    en: "The C43 prohibition ends where another speed limit sign applies, or where a sign shows the end of a built-up area (Art. 66)."
+    fr: "L'interdiction C43 prend fin là où une autre limitation de vitesse est imposée par un signal, ou là où un signal indique la fin d'une agglomération (art. 66)."
+    nl: "Het verbod van C43 vervalt waar een ander bord een snelheidsbeperking oplegt, of waar een bord het einde van een bebouwde kom aanduidt (art. 66)."
+  options:
+  - key: a
+    text:
+      en: "Where the road becomes wider"
+      fr: "Là où la route s'élargit"
+      nl: "Waar de weg breder wordt"
+  - key: b
+    text:
+      en: "Where a speed is painted on the road"
+      fr: "Là où une vitesse est peinte sur la chaussée"
+      nl: "Waar een snelheid op het wegdek is geschilderd"
+  - key: c
+    correct: true
+    text:
+      en: "Where another sign sets a speed limit, or where a sign marks the end of a built-up area"
+      fr: "Là où un autre signal impose une limitation de vitesse, ou là où un signal indique la fin d'une agglomération"
+      nl: "Waar een ander bord een snelheidsbeperking oplegt, of waar een bord het einde van een bebouwde kom aanduidt"
+- key: speed-zone
+  lesson: speed-limit-signs
+  provision: "code-2024:art-71.p-6"
+  prompt:
+    en: "You enter a speed zone (Z1-C43). Where does the zone limit stop applying?"
+    fr: "Vous entrez dans une zone de vitesse (Z1-C43). Où la limitation de la zone cesse-t-elle de s'appliquer ?"
+    nl: "Je rijdt een snelheidszone binnen (Z1-C43). Waar houdt de beperking van de zone op te gelden?"
+  explanation:
+    en: "A zonal rule applies in the whole zone; inside a speed zone, a sign showing another speed limit ends the zone (Art. 71 §6)."
+    fr: "Une réglementation zonale vaut dans toute la zone ; dans une zone de vitesse, un signal indiquant une autre limitation de vitesse met fin à la zone (art. 71, § 6)."
+    nl: "Een zonale regeling geldt in de hele zone; in een snelheidszone maakt een bord met een andere snelheidsbeperking een einde aan de zone (art. 71, § 6)."
+  options:
+  - key: a
+    correct: true
+    text:
+      en: "At the end-of-zone sign, or where a sign inside the zone sets another speed limit"
+      fr: "Au signal de fin de zone, ou là où un signal dans la zone impose une autre limitation de vitesse"
+      nl: "Aan het bord einde zone, of waar een bord in de zone een andere snelheidsbeperking oplegt"
+  - key: b
+    text:
+      en: "At the next junction"
+      fr: "Au prochain carrefour"
+      nl: "Aan het volgende kruispunt"
+  - key: c
+    text:
+      en: "After 1 kilometre"
+      fr: "Après 1 kilomètre"
+      nl: "Na 1 kilometer"
+- key: speed-motorway-120
+  lesson: speed-on-motorways
+  provision: "code-2024:art-24.p-2"
+  prompt:
+    en: "What is the maximum speed for a car on a motorway, unless a sign says otherwise?"
+    fr: "Quelle est la vitesse maximale d'une voiture sur autoroute, sauf signal contraire ?"
+    nl: "Wat is de maximumsnelheid voor een auto op de autosnelweg, tenzij een bord iets anders aangeeft?"
+  explanation:
+    en: "On a motorway the maximum speed is 120 km/h (Art. 24 §2)."
+    fr: "Sur autoroute, la vitesse maximale autorisée est de 120 km/h (art. 24, § 2)."
+    nl: "Op de autosnelweg is de maximumsnelheid 120 km/u (art. 24, § 2)."
+  options:
+  - key: a
+    text:
+      en: "130 km/h"
+      fr: "130 km/h"
+      nl: "130 km/u"
+  - key: b
+    correct: true
+    text:
+      en: "120 km/h"
+      fr: "120 km/h"
+      nl: "120 km/u"
+  - key: c
+    text:
+      en: "100 km/h"
+      fr: "100 km/h"
+      nl: "100 km/u"
+- key: speed-motorway-70
+  lesson: speed-on-motorways
+  provision: "code-2024:art-24.p-1"
+  prompt:
+    en: "Which vehicles may not use a motorway?"
+    fr: "Quels véhicules ne peuvent pas emprunter l'autoroute ?"
+    nl: "Welke voertuigen mogen de autosnelweg niet op?"
+  explanation:
+    en: "Drivers of vehicles that cannot reach 70 km/h may not use a motorway (Art. 24 §1)."
+    fr: "L'accès à l'autoroute est interdit aux conducteurs de véhicules qui ne peuvent atteindre 70 km/h (art. 24, § 1er)."
+    nl: "Bestuurders van voertuigen die geen 70 km/u kunnen halen, mogen de autosnelweg niet op (art. 24, § 1)."
+  options:
+  - key: a
+    text:
+      en: "Vehicles that cannot reach 120 km/h"
+      fr: "Les véhicules qui ne peuvent pas atteindre 120 km/h"
+      nl: "Voertuigen die geen 120 km/u kunnen halen"
+  - key: b
+    text:
+      en: "Vehicles towing a trailer"
+      fr: "Les véhicules qui tirent une remorque"
+      nl: "Voertuigen met een aanhangwagen"
+  - key: c
+    correct: true
+    text:
+      en: "Vehicles that cannot reach 70 km/h"
+      fr: "Les véhicules qui ne peuvent pas atteindre 70 km/h"
+      nl: "Voertuigen die geen 70 km/u kunnen halen"

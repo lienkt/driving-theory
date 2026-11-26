@@ -10,7 +10,12 @@
     "overview": "Aperçu",
     "questions": "Questions",
     "language": "Langue",
-    "signs": "Signaux routiers"
+    "signs": "Signaux routiers",
+    "contents": "Sommaire",
+    "readingProgress": "Progression de la lecture",
+    "expandAll": "Tout ouvrir",
+    "collapseAll": "Tout fermer",
+    "sections": "Sections de cette leçon"
   },
   "languageNames": {
     "en": "English",
@@ -47,8 +52,15 @@
     "quizLink": "S'entraîner avec les questions du chapitre ({{count}})",
     "quizHint": "Une question à la fois, avec l'explication et l'article dont elle provient."
   },
+  "lesson": {
+    "contents": "Sur cette page",
+    "fullLawTitle": "Texte officiel intégral du code de la route de 1975",
+    "fullLawDescription": "Consultez le texte coordonné complet de Justel, avec la table des matières, les articles, les modifications et les dispositions régionales. Le texte officiel est disponible en français et en néerlandais. Le code régional bruxellois entrera en vigueur le 1er juin 2027.",
+    "fullLawLanguageLabel": "Langue du texte officiel",
+    "fullLawFrameTitle": "Texte juridique officiel intégral en {{language}}"
+  },
   "footer": {
-    "source": "Les leçons sont rédigées à partir de l'arrêté royal du 3 juin 2024 (Code de la voie publique, en vigueur le 1er juin 2027).",
+    "source": "Les leçons suivent l'arrêté royal du 1er décembre 1975 (code de la route), en vigueur jusqu'au 31 mai 2027.",
     "independent": "Site indépendant, sans lien avec les autorités belges."
   },
   "fallback": {
@@ -110,5 +122,21 @@
       "unknownAuthor": "auteur inconnu"
     },
     "variant": "{{sign}}, avec {{value}}"
+  },
+  "quiz": {
+    "title": "Questions : {{chapter}}",
+    "eyebrow": "Questions d'entraînement",
+    "metaDescription": "Questions d'entraînement sur « {{chapter}} » pour l'examen théorique belge du permis B, avec explications et texte officiel.",
+    "progress": "Question {{current}} sur {{total}}",
+    "correct": "Bonne réponse !",
+    "wrong": "Pas tout à fait.",
+    "next": "Question suivante",
+    "finish": "Voir mon score",
+    "score": "Vous avez bien répondu à {{correct}} questions sur {{total}}.",
+    "scoreTitle": "Votre score",
+    "restart": "Recommencer",
+    "lesson": "Lire la leçon : {{title}}",
+    "seriousFault": "Faute grave",
+    "lawText": "Dans la loi"
   }
 }

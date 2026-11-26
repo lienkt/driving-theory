@@ -1,0 +1,24 @@
+# Chapter "titles-4-5": the 1975 Royal Decree's structure (D8, changed 2026-11-27).
+# The folder name is the slug and appears in URLs: never rename it once published.
+position: 4
+title:
+  en: Titles IV and V — Technical and final provisions
+  fr: Titres IV et V — Prescriptions techniques et dispositions finales
+  nl: Titels IV en V — Technische voorschriften en slotbepalingen
+description:
+  en: 'Articles 81 to 87: technical requirements, repeal, transitional provisions and entry into force.'
+  fr: 'Articles 81 à 87 : prescriptions techniques, abrogation, dispositions transitoires et mise en vigueur.'
+  nl: 'Artikelen 81 tot 87: technische voorschriften, opheffing, overgangsbepalingen en inwerkingtreding.'
+lessons:
+- slug: technical-and-transitional-provisions
+  regions:
+  - flanders
+  provisions:
+  - code-1975:art-81
+  - code-1975:art-82
+  - code-1975:art-82bis
+  - code-1975:art-83
+  - code-1975:art-84
+  - code-1975:art-85
+  - code-1975:art-86
+  - code-1975:art-87

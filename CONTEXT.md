@@ -2,7 +2,7 @@
 
 What this app is and how it is built. This is the source of truth for scope, architecture and data model. Coding rules and what needs approval: [SPEC_BOUNDARIES.md](SPEC_BOUNDARIES.md). Decisions with their reasons: [docs/adr/](docs/adr/).
 
-Last updated: 2026-11-25 (Phase 8e: sign images in the database, copied into the static build; sign names).
+Last updated: 2026-11-27 (D8: lessons follow the 1975 decree, organised by its Titles; the sidebar follows the lesson being read).
 
 ## 1. Problem statement
 
@@ -74,7 +74,7 @@ The future exam mode, accounts and admin must not be blocked by today's design.
 | D5 | `region` is a **list**. An empty list means "applies everywhere" (see §3). | 2026-11-25 |
 | D6 | `SITE_URL=http://localhost:5173` is the placeholder in `.env.example` until hosting is chosen. | 2026-11-25 |
 | D7 | Road signs are our own SVGs or Wikimedia Commons files, with license and source recorded, and are never copied from other driving sites. Traffic-situation images are out of scope for v1. No analytics for now. | 2026-11-25 |
-| D8 | **Legal basis.** Content follows the new federal code: the Royal Decree of 3 June 2024 on the Code of the public road. It is in force from 1 June 2027 and replaces the Royal Decree of 1 December 1975. The 1975 decree is kept only as a reference for the transition, for example for sign equivalences until 2045. See ADR-004. | 2026-11-25 |
+| D8 | **Legal basis (changed 2026-11-27).** The lessons follow the Royal Decree of 1 December 1975, which is in force until 31 May 2027, and the site is organised by its Titles: chapters `title-1`, `title-2`, `title-3`, `titles-4-5`, with lessons in article order. The new federal code (Royal Decree of 3 June 2024, in force from 1 June 2027) comes later. The earlier topic chapters and the 2024 Speed chapter are kept in `drafts/code-2024/` for that update. The road-sign catalogue still uses the 2024 codes (ADR-004). | 2026-11-27 (first set 2026-11-25) |
 | D9 | **Law sources.** The outline (chapters, articles, headings, sign codes) is taken from trafficrules.be, wegcode.be and codedelaroute.be (Vias institute). The wording comes from the Moniteur belge, which also completes and corrects the outline. A provision is `verified` only after that check. Text, explanations, images and links are never copied from the Vias site. See ADR-004. | 2026-11-25 |
 
 ### Stack
