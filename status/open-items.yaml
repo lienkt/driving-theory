@@ -209,6 +209,15 @@
 
 - kind: later
   area: Hosting
+  title: Cache headers for pages and .data files
+  body:
+    - >-
+      Switching language loads the page's .data file. If the host lets browsers cache HTML and
+      .data files, a new build only shows after a reload. Serve them with Cache-Control: no-cache,
+      and only the hashed files in /assets/ as immutable (as the local preview on port 4173 now does).
+
+- kind: later
+  area: Hosting
   title: Site domain (open question 10)
   body:
     - >-
