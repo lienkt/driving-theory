@@ -4,20 +4,20 @@ type Kind = SignCatalogue["categories"][number]["kind"];
 
 /** Each category's colours: the card's soft background and its accent edge. */
 export const KIND_STYLE: Record<Kind, { tint: string; edge: string }> = {
-  danger: { tint: "bg-[#fff0f1]", edge: "border-t-[#e53950]" },
-  priority: { tint: "bg-[#fff8e0]", edge: "border-t-[#f2b600]" },
-  prohibition: { tint: "bg-[#fff0f1]", edge: "border-t-[#e53950]" },
-  mandatory: { tint: "bg-sign-blue-tint", edge: "border-t-sign-blue" },
-  stopping_parking: { tint: "bg-sign-blue-tint", edge: "border-t-[#e53950]" },
-  information: { tint: "bg-sign-blue-tint", edge: "border-t-sign-blue" },
-  special_rules: { tint: "bg-sign-blue-tint", edge: "border-t-sign-blue" },
-  zonal: { tint: "bg-chip", edge: "border-t-ink" },
-  supplementary_panel: { tint: "bg-chip", edge: "border-t-ink" },
-  panel_symbol: { tint: "bg-chip", edge: "border-t-ink" },
-  information_symbol: { tint: "bg-sign-blue-tint", edge: "border-t-sign-blue" },
-  vehicle_sign: { tint: "bg-accent-tint", edge: "border-t-accent" },
-  traffic_light: { tint: "bg-[#eaf7ef]", edge: "border-t-go" },
-  road_marking: { tint: "bg-chip", edge: "border-t-ink" },
+  danger: { tint: "bg-[#fff0f1]", edge: "border-l-[#e53950]" },
+  priority: { tint: "bg-[#fff8e0]", edge: "border-l-[#f2b600]" },
+  prohibition: { tint: "bg-[#fff0f1]", edge: "border-l-[#e53950]" },
+  mandatory: { tint: "bg-sign-blue-tint", edge: "border-l-sign-blue" },
+  stopping_parking: { tint: "bg-sign-blue-tint", edge: "border-l-[#e53950]" },
+  information: { tint: "bg-sign-blue-tint", edge: "border-l-sign-blue" },
+  special_rules: { tint: "bg-sign-blue-tint", edge: "border-l-sign-blue" },
+  zonal: { tint: "bg-chip", edge: "border-l-ink" },
+  supplementary_panel: { tint: "bg-chip", edge: "border-l-ink" },
+  panel_symbol: { tint: "bg-chip", edge: "border-l-ink" },
+  information_symbol: { tint: "bg-sign-blue-tint", edge: "border-l-sign-blue" },
+  vehicle_sign: { tint: "bg-accent-tint", edge: "border-l-accent" },
+  traffic_light: { tint: "bg-[#eaf7ef]", edge: "border-l-go" },
+  road_marking: { tint: "bg-chip", edge: "border-l-ink" },
 };
 
 /**

@@ -49,60 +49,53 @@ export default function SignsPage({ loaderData }: Route.ComponentProps) {
   const total = catalogue.categories.reduce((sum, category) => sum + category.signCount, 0);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5">
       <FallbackNotice lang={lang} contentLang={catalogue.contentLang} />
-      <header className="relative overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-[#3459e6] to-sign-blue-dark px-6 py-9 text-white shadow-[0_20px_44px_-24px_rgb(37_70_212/0.9)] sm:px-10 sm:py-12">
+      <header className="relative overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-[#3459e6] to-sign-blue-dark px-6 py-6 text-white shadow-[0_16px_36px_-24px_rgb(37_70_212/0.9)] sm:px-8 sm:py-7">
         <div aria-hidden="true">
-          <FloatingSign kind="warning" className="top-[14%] right-[8%] w-14 opacity-95 sm:w-16" />
+          <FloatingSign kind="warning" className="top-[18%] right-[5%] hidden w-11 sm:block" />
           <FloatingSign
             kind="no-entry"
-            className="right-[24%] bottom-[14%] hidden w-11 opacity-95 [animation-delay:-1.4s] sm:block"
+            className="right-[14%] bottom-[16%] hidden w-8 [animation-delay:-1.4s] md:block"
           />
         </div>
-        <div className="relative flex max-w-[34rem] flex-col items-start gap-3">
-          <span className="rounded-full bg-white/15 px-3 py-1 font-display text-sm font-extrabold tracking-wide">
-            {t("signs.signCount", { count: total })}
-          </span>
-          <h1 className="font-display text-4xl leading-tight font-black tracking-tight sm:text-5xl">
-            {t("nav.signs")}
-          </h1>
-          <p className="text-lg text-white/85">{t("signs.intro")}</p>
+        <div className="relative flex max-w-[40rem] flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="font-display text-3xl leading-tight font-black tracking-tight sm:text-4xl">
+              {t("nav.signs")}
+            </h1>
+            <span className="rounded-full bg-white/15 px-2.5 py-0.5 font-display text-sm font-extrabold">
+              {t("signs.signCount", { count: total })}
+            </span>
+          </div>
+          <p className="text-[0.9375rem] leading-relaxed text-white/85">{t("signs.intro")}</p>
         </div>
       </header>
 
-      <ol className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <ol className="grid gap-2.5 sm:grid-cols-2">
         {catalogue.categories.map((category) => {
           const style = KIND_STYLE[category.kind];
           return (
             <li key={category.slug}>
               <Link
                 to={signCategoryPath(lang, category.slug)}
-                className={`tile group flex h-full min-h-11 items-center gap-4 overflow-hidden border-t-4 p-4 text-ink no-underline sm:flex-col sm:items-stretch sm:p-5 ${style.edge}`}
+                className={`tile group flex h-full min-h-11 items-center gap-3 border-l-4 py-2.5 pr-3 pl-2.5 text-ink no-underline ${style.edge}`}
               >
-                <span className="flex items-start justify-between gap-3">
-                  <span
-                    className={`flex size-14 flex-none items-center justify-center rounded-2xl p-2 sm:size-[4.5rem] sm:p-2.5 transition-transform group-hover:-rotate-3 group-hover:scale-105 ${style.tint}`}
-                  >
-                    <SignCategoryEmblem kind={category.kind} code={category.code} />
-                  </span>
-                  <span className="hidden rounded-lg bg-chip px-2.5 py-1 font-display text-sm font-black text-ink-soft sm:inline">
-                    {category.code}
-                  </span>
+                <span
+                  className={`flex size-12 flex-none items-center justify-center rounded-xl p-1.5 transition-transform group-hover:-rotate-3 group-hover:scale-105 ${style.tint}`}
+                >
+                  <SignCategoryEmblem kind={category.kind} code={category.code} />
                 </span>
-                <span className="flex flex-1 flex-col gap-1">
-                  <span className="font-display text-lg leading-tight font-extrabold">
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="font-display text-[0.9375rem] leading-snug font-extrabold">
                     {category.name}
                   </span>
-                  <span className="text-sm text-muted">
+                  <span className="text-xs text-muted">
                     {t("signs.signCount", { count: category.signCount })}
                   </span>
                 </span>
-                <span
-                  aria-hidden="true"
-                  className="hidden items-center gap-1.5 font-display text-sm font-extrabold text-sign-blue sm:flex"
-                >
-                  <span className="h-1 w-8 rounded-full bg-sign-blue-line transition-all group-hover:w-12 group-hover:bg-accent" />
-                  →
+                <span className="flex-none rounded-md bg-chip px-2 py-0.5 font-display text-xs font-black text-ink-soft transition-colors group-hover:bg-accent group-hover:text-white">
+                  {category.code}
                 </span>
               </Link>
             </li>
