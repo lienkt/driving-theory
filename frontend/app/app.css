@@ -256,3 +256,38 @@ details[open] > .chapter-summary::after {
     animation: none;
   }
 }
+
+/* Home illustration: road signs bob gently, Vroomie rocks as if driving. */
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes drive {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotate(0);
+  }
+  25% {
+    transform: translate(-50%, calc(-50% - 3px)) rotate(-2deg);
+  }
+  75% {
+    transform: translate(-50%, calc(-50% + 1px)) rotate(1.5deg);
+  }
+}
+@utility animate-bob {
+  animation: bob 3.6s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+@utility animate-drive {
+  animation: drive 2.8s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}

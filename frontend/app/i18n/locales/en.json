@@ -43,6 +43,10 @@
     "step3Title": "Practise the chapter questions",
     "step3Text": "See right away why an answer is right.",
     "chaptersHint": "Follow them in order, or go straight to the one you need.",
+    "greeting": "Hi, I'm Vroomie! Let's get you road-ready.",
+    "start": "Start the first lesson",
+    "routeTitle": "Your route to the licence",
+    "finish": "Ready for the theory exam!",
     "signsText": "Every sign of the new Highway Code, by category, with the article that defines it."
   },
   "chapter": {

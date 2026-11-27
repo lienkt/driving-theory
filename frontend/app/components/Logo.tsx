@@ -3,10 +3,10 @@
  * cheeks, a smile, yellow headlights and a tiny Belgian flag on its antenna, on a soft
  * blue disc. Decorative: the site name sits beside it (or is given to screen readers).
  */
-export function Logo({ size = 48 }: { size?: number }) {
+export function Logo({ size = 48, disc = true }: { size?: number; disc?: boolean }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="flex-none">
-      <circle cx="32" cy="32" r="31" fill="#ebf0ff" />
+      {disc && <circle cx="32" cy="32" r="31" fill="#ebf0ff" />}
       {/* Antenna and flag. */}
       <path d="M43.5 16 46.5 6.5" stroke="#141a33" strokeWidth="1.5" strokeLinecap="round" />
       <rect x="46.2" y="5" width="2.6" height="5" rx="0.6" fill="#1c1c1c" />

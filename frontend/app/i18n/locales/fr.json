@@ -43,6 +43,10 @@
     "step3Title": "Entraînez-vous avec les questions du chapitre",
     "step3Text": "Voyez tout de suite pourquoi une réponse est correcte.",
     "chaptersHint": "Suivez-les dans l'ordre ou allez directement à celui qu'il vous faut.",
+    "greeting": "Bonjour, moi c'est Vroomie ! On prépare votre permis ?",
+    "start": "Commencer la première leçon",
+    "routeTitle": "Votre parcours vers le permis",
+    "finish": "Prêt pour l'examen théorique !",
     "signsText": "Tous les signaux du nouveau Code de la voie publique, par catégorie, avec l'article qui les définit."
   },
   "chapter": {
