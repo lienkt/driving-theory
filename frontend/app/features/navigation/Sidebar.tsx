@@ -6,6 +6,7 @@ import type { Language } from "~/i18n/languages";
 import type { ChapterSummary } from "~/lib/api-types";
 import { numberedLessonTitle } from "~/lib/lesson-number";
 import { markdownHeadings } from "~/lib/markdown";
+import { SignsButton } from "~/components/SignsCallToAction";
 import { chapterPath, lessonPath, normalizePath, quizPath, signsPath } from "~/lib/paths";
 import type { loader as lessonLoader } from "~/routes/lesson";
 
@@ -223,10 +224,13 @@ export function Sidebar({ lang, chapters, onNavigate }: SidebarProps) {
           </li>
         ))}
       </ol>
-      <div className="border-t border-line pt-2">
-        <SidebarLink to={signsPath(lang)} current={current} onNavigate={onNavigate}>
-          {t("nav.signs")}
-        </SidebarLink>
+      <div className="border-t border-line px-1 pt-3 pb-1">
+        <SignsButton
+          lang={lang}
+          current={current.startsWith(signsPath(lang))}
+          onNavigate={onNavigate}
+          className="w-full"
+        />
       </div>
     </nav>
   );

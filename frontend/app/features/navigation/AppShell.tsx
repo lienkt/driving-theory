@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
 
 import { Logo } from "~/components/Logo";
+import { SignsButton } from "~/components/SignsCallToAction";
 import type { Language } from "~/i18n/languages";
 import type { ChapterSummary } from "~/lib/api-types";
 import { homePath, normalizePath } from "~/lib/paths";
@@ -69,6 +70,7 @@ export function AppShell({ lang, chapters, children }: AppShellProps) {
               {t("app.name")}
             </span>
           </Link>
+          <SignsButton lang={lang} className="hidden md:inline-flex" />
           <LanguageSwitcher lang={lang} />
         </header>
       </div>

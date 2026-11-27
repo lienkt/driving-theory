@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
+import { WarningSignIcon } from "~/components/SignsCallToAction";
 import { getI18n } from "~/i18n";
 import { LANGUAGES } from "~/i18n/languages";
 import { requireLanguage } from "~/lib/loaders";
@@ -133,15 +134,23 @@ export default function LangHome() {
 
       <Link
         to={signsPath(lang)}
-        className="flex min-h-11 flex-wrap items-center justify-between gap-x-6 gap-y-2 tile px-6 py-5 text-ink no-underline"
+        className="group relative flex min-h-11 flex-wrap items-center justify-between gap-x-6 gap-y-3 overflow-hidden rounded-[1.25rem] bg-gradient-to-br from-[#f5862f] to-accent-dark px-6 py-6 text-white no-underline shadow-[0_18px_40px_-20px_rgb(242_113_28/0.8)] sm:px-8"
       >
-        <span className="flex min-w-0 flex-col gap-1">
-          <span className="font-display text-2xl font-extrabold tracking-tight">
-            {t("nav.signs")}
+        <span className="flex min-w-0 items-center gap-4">
+          <span className="animate-attention flex size-14 flex-none items-center justify-center rounded-2xl bg-white/20">
+            <WarningSignIcon size={32} />
           </span>
-          <span className="text-ink-soft">{t("home.signsText")}</span>
+          <span className="flex min-w-0 flex-col gap-1">
+            <span className="font-display text-2xl font-extrabold tracking-tight">
+              {t("nav.signs")}
+            </span>
+            <span className="text-white/90">{t("home.signsText")}</span>
+          </span>
         </span>
-        <span aria-hidden="true" className="font-display text-2xl font-extrabold text-sign-blue">
+        <span
+          aria-hidden="true"
+          className="flex size-11 flex-none items-center justify-center rounded-full bg-white font-display text-xl font-extrabold text-accent-dark transition-transform group-hover:translate-x-1"
+        >
           →
         </span>
       </Link>

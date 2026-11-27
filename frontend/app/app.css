@@ -204,3 +204,55 @@ details[open] > .chapter-summary::after {
     background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
   }
 }
+
+/* Attention for the road-sign button: an orange glow that swells and fades, and a
+   warning-sign icon that sways now and then. Both stop for reduced motion. */
+@keyframes attention-glow {
+  0% {
+    box-shadow:
+      0 8px 20px -10px rgb(242 113 28 / 0.7),
+      0 0 0 0 rgb(242 113 28 / 0.45);
+  }
+  70% {
+    box-shadow:
+      0 8px 20px -10px rgb(242 113 28 / 0.7),
+      0 0 0 10px rgb(242 113 28 / 0);
+  }
+  100% {
+    box-shadow:
+      0 8px 20px -10px rgb(242 113 28 / 0.7),
+      0 0 0 0 rgb(242 113 28 / 0);
+  }
+}
+@keyframes sign-sway {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0);
+  }
+  76% {
+    transform: rotate(-12deg);
+  }
+  82% {
+    transform: rotate(10deg);
+  }
+  88% {
+    transform: rotate(-6deg);
+  }
+  94% {
+    transform: rotate(3deg);
+  }
+}
+@utility animate-attention {
+  animation: attention-glow 2.4s ease-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+@utility animate-sign-sway {
+  transform-origin: 50% 90%;
+  animation: sign-sway 3.2s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
