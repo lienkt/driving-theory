@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Flammable or explosive goods vehicle prohibited">
+  <circle cx="50" cy="50" r="43" fill="#fff" stroke="#c8102e" stroke-width="8"/>
+  <g fill="#111" stroke="#111" stroke-linejoin="round">
+    <path d="M32 53h36l5 8v13H27V61z"/><path d="M38 48h24l6 7H32z"/>
+    <circle cx="36" cy="72" r="4" fill="#fff"/><circle cx="64" cy="72" r="4" fill="#fff"/>
+  </g>
+  <path d="M50 23c-8 8-8 13-2 17-1-6 4-7 4-13 7 7 12 12 7 19 8-3 10-10 5-17-3-5-8-7-7-12-4 3-6 5-7 6z" fill="#f58220" stroke="#111" stroke-width="1.8"/>
+</svg>

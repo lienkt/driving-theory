@@ -1,18 +1,388 @@
-# Symbols on supplementary panels (Annex 1). In Justel the annex is an image, so only the codes
-# that the articles name are listed (P.1, P.2, P.8, P.21, P.23, P.30). The full list of 38
-# symbols needs the Moniteur belge.
-# Codes as printed in Justel (FR, consolidated to 31 August 2026), read on 2026-11-25.
-# Names, meanings and images come later; verified stays false (D9).
+# Symbols in Annex 1 to the Royal Decree of 3 June 2024. Names and artwork are recorded
+# from the Official Gazette, pages 108931–108942. Original app drawings are CC0.
+# Legal verification remains false until owner review.
 
 - code: P.1
+  name:
+    en: Pedestrians
+    fr: Piétons
+    nl: Voetgangers
+  images:
+  - file: P.1.svg
+    source: own
+    license: CC0-1.0
   defined_in: annex-1
 - code: P.2
+  name:
+    en: Bicycles
+    fr: Bicyclettes
+    nl: Fietsen
+  images:
+  - file: P.2.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.3
+  name:
+    en: Cargo bicycles
+    fr: Vélos cargo
+    nl: Bakfietsen
+  images:
+  - file: P.3.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.4
+  name:
+    en: Shared bicycles
+    fr: Bicyclettes en libre-partage
+    nl: Deelfietsen
+  images:
+  - file: P.4.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.5
+  name:
+    en: Personal mobility devices
+    fr: Engins de déplacement
+    nl: Voortbewegingstoestellen
+  images:
+  - file: P.5.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.6
+  name:
+    en: Shared mobility devices
+    fr: Engins de déplacement en libre-partage
+    nl: Deel-voortbewegingstoestellen
+  images:
+  - file: P.6.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.7
+  name:
+    en: Shared two-wheeled mopeds
+    fr: Cyclomoteurs à deux roues en libre-partage
+    nl: Twee-wielige deel-bromfietsen
+  images:
+  - file: P.7.svg
+    source: own
+    license: CC0-1.0
   defined_in: annex-1
 - code: P.8
+  name:
+    en: Mopeds
+    fr: Cyclomoteurs
+    nl: Bromfietsen
+  images:
+  - file: P.8.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.9
+  name:
+    en: Cars, motorhomes and minibuses
+    fr: Voitures, voitures mixtes et minibus
+    nl: Personenauto’s, auto’s voor dubbel gebruik en minibussen
+  images:
+  - file: P.9.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.10
+  name:
+    en: Vans and trucks
+    fr: Camionnettes et camions
+    nl: Bestelwagens en vrachtwagens
+  images:
+  - file: P.10.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.11
+  name:
+    en: Trailers and semi-trailers
+    fr: Remorques et semi-remorques
+    nl: Aanhangwagens en opleggers
+  images:
+  - file: P.11.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.12a
+  name:
+    en: Coaches
+    fr: Autocars
+    nl: Autocars
+  images:
+  - file: P.12a.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.12b
+  name:
+    en: Buses
+    fr: Autobus
+    nl: Autobussen
+  images:
+  - file: P.12b.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.13
+  name:
+    en: Motorcycles
+    fr: Motocyclettes
+    nl: Motorfietsen
+  images:
+  - file: P.13.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.14
+  name:
+    en: Four-wheeled motor vehicles for rough terrain
+    fr: Véhicules à moteur à quatre roues tout-terrain
+    nl: Motorvoertuigen met vier wielen voor onverhard terrein
+  images:
+  - file: P.14.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.15
+  name:
+    en: Motorhomes
+    fr: Autocaravanes
+    nl: Kampeerwagens
+  images:
+  - file: P.15.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.16
+  name:
+    en: Agricultural or forestry tractors
+    fr: Tracteurs agricoles ou forestiers
+    nl: Landbouw- of bosbouwtrekkers
+  images:
+  - file: P.16.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.17
+  name:
+    en: Caravans
+    fr: Remorques de camping
+    nl: Kampeeraanhangwagens
+  images:
+  - file: P.17.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.18
+  name:
+    en: Cars with caravans
+    fr: Voitures avec remorque de camping
+    nl: Auto’s met kampeeraanhangwagen
+  images:
+  - file: P.18.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.19
+  name:
+    en: Animal-drawn vehicles
+    fr: Véhicules attelés
+    nl: Gespannen
+  images:
+  - file: P.19.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.20
+  name:
+    en: Taxis
+    fr: Taxis
+    nl: Taxi’s
+  images:
+  - file: P.20.svg
+    source: own
+    license: CC0-1.0
   defined_in: annex-1
 - code: P.21
+  name:
+    en: Maximum mass limit
+    fr: Masse maximale
+    nl: Maximummassa
+  images:
+  - file: P.21.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.22
+  name:
+    en: Maximum laden mass at or below the indicated mass
+    fr: Masse en charge inférieure ou égale à la masse indiquée
+    nl: Maximale massa in beladen toestand tot en met de aangeduide massa
+  images:
+  - file: P.22.svg
+    source: own
+    license: CC0-1.0
   defined_in: annex-1
 - code: P.23
+  name:
+    en: Minimum mass limit
+    fr: Masse minimale
+    nl: Minimummassa
+  images:
+  - file: P.23.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.24
+  name:
+    en: Maximum laden mass above the indicated mass
+    fr: Masse en charge supérieure à la masse indiquée
+    nl: Maximale massa in beladen toestand hoger dan de aangeduide massa
+  images:
+  - file: P.24.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.25
+  name:
+    en: Mass per axle
+    fr: Masse par essieu
+    nl: Massa per as
+  images:
+  - file: P.25.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.26
+  name:
+    en: Length limit
+    fr: Longueur maximale
+    nl: Maximale lengte
+  images:
+  - file: P.26.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.27
+  name:
+    en: Width limit
+    fr: Largeur maximale
+    nl: Maximale breedte
+  images:
+  - file: P.27.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.28
+  name:
+    en: Height limit
+    fr: Hauteur maximale
+    nl: Maximale hoogte
+  images:
+  - file: P.28.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.29
+  name:
+    en: Minimum vehicle occupancy
+    fr: Nombre minimal d’occupants
+    nl: Minimaal aantal inzittenden
+  images:
+  - file: P.29.svg
+    source: own
+    license: CC0-1.0
   defined_in: annex-1
 - code: P.30
+  name:
+    en: Loading and unloading
+    fr: Chargement et déchargement
+    nl: Laden en lossen
+  images:
+  - file: P.30.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.31
+  name:
+    en: Passenger pick-up and drop-off
+    fr: Embarquement et débarquement de personnes
+    nl: In- en uitstappen van personen
+  images:
+  - file: P.31.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.32
+  name:
+    en: Time periods for bicycle and motorcycle use
+    fr: Périodes réservées aux bicyclettes et aux motocyclettes
+    nl: Tijdsvensters voor fietsers en motorfietsen
+  images:
+  - file: P.32.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.33
+  name:
+    en: Park and ride
+    fr: Parc relais
+    nl: Parkeer en rijd
+  images:
+  - file: P.33.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.34
+  name:
+    en: Residents and local access
+    fr: Riverains et accès aux propriétés riveraines
+    nl: Bewoners en aanpalende percelen
+  images:
+  - file: P.34.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.35
+  name:
+    en: Parking permit holders, including disabled people, shared vehicles and residents
+    fr: Titulaires d’une carte de stationnement, notamment personnes handicapées,
+      véhicules partagés et riverains
+    nl: Houders van een parkeerkaart, zoals personen met een handicap, deelvoertuigen
+      en bewoners
+  images:
+  - file: P.35.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.36
+  name:
+    en: Electric or hybrid vehicles connected to a public charging point
+    fr: Véhicules électriques ou hybrides connectés à une infrastructure publique
+      de recharge
+    nl: Elektrische of hybride voertuigen verbonden met publieke laadinfrastructuur
+  images:
+  - file: P.36.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+- code: P.37
+  name:
+    en: Hydrogen, CNG, LNG, LPG and electric fuels
+    fr: Hydrogène, gaz comprimé, gaz liquéfié, gaz de pétrole liquéfié, électricité
+    nl: Waterstof, gecomprimeerd aardgas, vloeibaar aardgas, vloeibaar petroleumgas,
+      elektriciteit
+  images:
+  - file: P.37.svg
+    source: own
+    license: CC0-1.0
   defined_in: annex-1

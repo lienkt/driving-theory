@@ -2,8 +2,10 @@
 # Codes as printed in Justel (FR, consolidated to 31 August 2026), read on 2026-11-25.
 # Names (Phase 8e): FR and NL as printed in Justel (FR and NL, consolidated to 31 August
 # 2026), read on 2026-11-25, unless marked as our short wording; EN names are ours.
-# Images: our own drafts (CC0), drawn from the text; Justel shows no pictures, so each
-# must be checked against the Moniteur belge. Meanings come later; verified stays false (D9).
+# Images: original CC0 vector drawings. The signs revised in 2026 and listed danger signs
+# were visually cross-checked against the Moniteur belge figures; this catalogue still has
+# many unillustrated signs and is not a complete visual audit. Article references remain
+# unverified (D9).
 
 - code: A1a
   name:
@@ -60,18 +62,24 @@
     en: "Road narrows"
     fr: "Rétrécissement de la chaussée"
     nl: "Rijbaanversmalling"
+  images:
+    - {file: "A7a.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A7b
   name:
     en: "Road narrows"
     fr: "Rétrécissement de la chaussée"
     nl: "Rijbaanversmalling"
+  images:
+    - {file: "A7b.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A7c
   name:
     en: "Road narrows"
     fr: "Rétrécissement de la chaussée"
     nl: "Rijbaanversmalling"
+  images:
+    - {file: "A7c.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 # TODO: verify. From the Vias outline (German text, before the 2026 amendment); Justel shows an unreadable code between A9 and A11.
 - code: A8
@@ -81,6 +89,8 @@
     en: "Soft verge"
     fr: "Accotement non stabilisé"
     nl: "Zachte berm"
+  images:
+    - {file: "A9.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A11
   name:
@@ -103,6 +113,8 @@
     en: "Raised road feature"
     fr: "Dispositif surélevé"
     nl: "Verhoogde inrichting"
+  images:
+    - {file: "A14.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A15
   name:
@@ -133,6 +145,8 @@
     en: "Fog"
     fr: "Brouillard"
     nl: "Mist"
+  images:
+    - {file: "A18.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A19
   name:
@@ -163,6 +177,8 @@
     en: "Place often used by horse riders"
     fr: "Endroit spécialement fréquenté par des cavaliers"
     nl: "Plaats waar speciaal veel ruiters komen"
+  images:
+    - {file: "A24.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A25
   name:  # FR/NL: our short wording of the official text
@@ -177,6 +193,8 @@
     en: "Animals crossing"
     fr: "Traversée d'animaux"
     nl: "Doortocht van dieren"
+  images:
+    - {file: "A27.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A31
   name:
@@ -191,6 +209,8 @@
     en: "Traffic queue"
     fr: "File"
     nl: "File"
+  images:
+    - {file: "A32.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A33
   name:
@@ -205,6 +225,8 @@
     en: "Accident"
     fr: "Accident"
     nl: "Ongeval"
+  images:
+    - {file: "A34.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A35
   name:
@@ -283,10 +305,14 @@
     en: "Ruts"
     fr: "Ornières"
     nl: "Spoorvorming"
+  images:
+    - {file: "A52.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A53
   name:
     en: "Retractable bollards"
     fr: "Bornes rétractables"
     nl: "Verzinkbare paaltjes"
+  images:
+    - {file: "A53.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64

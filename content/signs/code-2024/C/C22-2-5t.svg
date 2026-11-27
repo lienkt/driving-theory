@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="2.5 tonnes maximum per axle">
+  <circle cx="50" cy="50" r="43" fill="#fff" stroke="#c8102e" stroke-width="8"/>
+  <text x="50" y="46" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#111">2,5<tspan font-size="16">t</tspan></text>
+  <path d="M27 65h10l4-5h18l4 5h10v8H27zM47 62h6v10h-6z" fill="#111"/>
+</svg>

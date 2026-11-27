@@ -7,106 +7,221 @@
 # Names, meanings and images come later; verified stays false (D9).
 
 - code: M1
+  name: {en: "Distance to the sign indicated", fr: "Distance approximative jusqu’au signal", nl: "Afstand tot het verkeersbord"}
+  images: [{file: "M1.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-72
 - code: M3
+  name: {en: "Advance notice of the sign at the indicated distance", fr: "Signal annoncé à la distance approximative indiquée", nl: "Aankondiging van het verkeersbord op de aangegeven afstand"}
+  images: [{file: "M3.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-72
 - code: M5
+  name: {en: "Distance over which the sign applies", fr: "Distance sur laquelle le signal s’applique", nl: "Afstand waarover het verkeersbord geldt"}
+  images: [{file: "M5.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-72
 - code: M7
+  name: {en: "Beginning of the regulation", fr: "Début de la réglementation", nl: "Begin van de reglementering"}
+  images: [{file: "M7.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-72
 - code: M8
+  name: {en: "End of the regulation", fr: "Fin de la réglementation", nl: "Einde van de reglementering"}
+  images: [{file: "M8.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-72
 - code: M9
+  name: {en: "Beginning of the regulation and distance", fr: "Début de la réglementation et distance", nl: "Begin van de reglementering en afstand"}
+  images: [{file: "M9.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-72
 - code: M11
+  name: {en: "Reminder of the regulation", fr: "Rappel de la réglementation", nl: "Herhaling van de reglementering"}
+  images: [{file: "M11.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-72
 - code: M13
+  name: {en: "Reminder of the regulation; number of parking spaces may be shown", fr: "Rappel de la réglementation; le nombre de places peut être indiqué", nl: "Herhaling van de reglementering; het aantal plaatsen kan aangeduid zijn"}
+  images: [{file: "M13.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-72
 - code: M15
+  name: {en: "Direction to which the regulation applies", fr: "Direction dans laquelle la réglementation s’applique", nl: "Richting waarin de reglementering geldt"}
+  images:
+    - {variant: "right", file: "M15-right.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "left", file: "M15-left.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "outward", file: "M15-outward.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "three-way", file: "M15-three-way.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
 - code: M17
+  name: {en: "Parking on the verge or pavement", fr: "Stationnement sur l’accotement ou le trottoir", nl: "Parkeren op de berm of het trottoir"}
+  images: [{file: "M17.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-72
 - code: M18
+  name: {en: "Parking partly on the verge or pavement", fr: "Stationnement en partie sur l’accotement ou le trottoir", nl: "Parkeren deels op de berm of op het trottoir"}
+  images: [{file: "M18.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-72
 - code: M19
+  name: {en: "Parking on the roadway", fr: "Stationnement sur la chaussée", nl: "Parkeren op de rijbaan"}
+  images: [{file: "M19.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-72
 - code: M20
+  name: {en: "Roadway parking for the vehicle type shown", fr: "Stationnement sur la chaussée selon le type de véhicule illustré", nl: "Parkeren op de rijbaan voor het afgebeelde voertuigtype"}
+  images: [{file: "M20.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-72
 - code: M21
+  name: {en: "Parking lane included", fr: "Bande de stationnement comprise", nl: "Parkeerstrook inbegrepen"}
+  images:
+    - {variant: "fr", value: "French", file: "M21.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "nl", value: "Dutch", file: "M21-nl.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
 - code: M23
+  name: {en: "Paid parking", fr: "Stationnement payant", nl: "Betalend parkeren"}
+  images: [{file: "M23.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-72
 - code: M25
+  name: {en: "Parking disc required", fr: "Usage du disque obligatoire", nl: "Verplicht gebruik van de parkeerschijf"}
+  images: [{file: "M25.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-72
 - code: M27
+  name: {en: "Period during which the restriction or permission applies", fr: "Période pendant laquelle l’autorisation ou l’interdiction s’applique", nl: "Periode waarin het verbod of de toelating geldt"}
+  images: [{file: "M27.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-72
 - code: M29
+  name: {en: "Period during which stopping is permitted", fr: "Période pendant laquelle l’arrêt est autorisé", nl: "Periode waarin het stilstaan is toegelaten"}
+  images: [{file: "M29.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-72
 - code: M31
+  name: {en: "Period excluded from the restriction or permission", fr: "Période pendant laquelle l’interdiction ou l’autorisation ne s’applique pas", nl: "Periode waarin het verbod of de toelating niet van toepassing is"}
+  images: [{file: "M31.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-72
 - code: M33-P.2
+  name: {en: "Bicycle", fr: "Bicyclette", nl: "Fiets"}
+  images:
+    - {file: "M33-P.2.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
   composed_of: [P.2]
 - code: M33-P.21
+  name: {en: "Maximum authorised mass", fr: "Masse maximale autorisée", nl: "Maximaal toegelaten massa"}
+  images:
+    - {file: "M33-P.21.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
   composed_of: [P.21]
 - code: M33-P.23
+  name: {en: "Minimum mass", fr: "Masse minimale", nl: "Minimummassa"}
+  images:
+    - {file: "M33-P.23.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
   composed_of: [P.23]
 - code: M33-P.30
+  name: {en: "Loading and unloading", fr: "Chargement et déchargement", nl: "Laden en lossen"}
+  images:
+    - {file: "M33-P.30.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
   composed_of: [P.30]
 - code: M41a-P.1
+  name: {en: "Except pedestrians", fr: "Excepté piétons", nl: "Uitgezonderd voetgangers"}
+  images:
+    - {file: "M41a-P.1.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
   composed_of: [M41a, P.1]
 - code: M41a-P.2
+  name: {en: "Except cyclists", fr: "Excepté cyclistes", nl: "Uitgezonderd fietsers"}
+  images:
+    - {file: "M41a-P.2.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
   composed_of: [M41a, P.2]
 - code: M41b-P.2
+  name: {en: "Cyclists authorised", fr: "Cyclistes autorisés", nl: "Fietsers toegelaten"}
+  images:
+    - {file: "M41b-P.2.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
   composed_of: [P.2]
 - code: M41a-P.30
+  name: {en: "Except loading and unloading", fr: "Excepté chargement et déchargement", nl: "Uitgezonderd laden en lossen"}
+  images:
+    - {file: "M41a-P.30.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
   composed_of: [M41a, P.30]
 - code: M41a
+  name: {en: "Except local traffic", fr: "Excepté circulation locale", nl: "Uitgezonderd plaatselijk verkeer"}
+  images:
+    - {file: "M41a.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
 - code: M49
+  name: {en: "Time period", fr: "Période horaire", nl: "Tijdsperiode"}
+  images:
+    - {file: "M49.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
 - code: M51
+  name: {en: "Snow or ice", fr: "Neige ou verglas", nl: "Sneeuw of ijzel"}
+  images:
+    - {file: "M51.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
 - code: M53
+  name: {en: "Two-way cycling", fr: "Cyclistes dans les deux sens", nl: "Fietsers in twee richtingen"}
+  images:
+    - {file: "M53-bike-down-up.svg", variant: "bike-down-up", value: "bike down up", source: "own", license: "CC0-1.0"}
+    - {file: "M53-bike-moped-down-up.svg", variant: "bike-moped-down-up", value: "bike moped down up", source: "own", license: "CC0-1.0"}
+    - {file: "M53-bike-left-right.svg", variant: "bike-left-right", value: "bike left right", source: "own", license: "CC0-1.0"}
+    - {file: "M53-bike-moped-left-right.svg", variant: "bike-moped-left-right", value: "bike moped left right", source: "own", license: "CC0-1.0"}
   defined_in: art-72
 - code: M55a-P.8
+  name: {en: "Mopeds required", fr: "Cyclomoteurs obligatoires", nl: "Bromfietsen verplicht"}
+  images: [{file: "M55a-P.8.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-72
   composed_of: [P.8]
 - code: M55b-P.8
+  name: {en: "Class B mopeds prohibited", fr: "Cyclomoteurs classe B interdits", nl: "Bromfietsen klasse B verboden"}
+  images: [{file: "M55b-P.8.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-72
   composed_of: [P.8]
 - code: M57
+  name: {en: "Exit direction", fr: "Direction de la sortie", nl: "Richting van de uitrit"}
+  images:
+    - {variant: "right", file: "M57.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "left", file: "M57-left.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
 - code: M59
+  name: {en: "Priority route at the next junction", fr: "Tracé prioritaire au prochain carrefour", nl: "Voorrangstraject aan het volgende kruispunt"}
+  images:
+    - {file: "M59.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
 - code: M61
+  name: {en: "Reminder", fr: "Rappel", nl: "Herhaling"}
+  images:
+    - {file: "M61.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
 - code: M63
+  name: {en: "Play street", fr: "Rue réservée au jeu", nl: "Speelstraat"}
+  images:
+    - {file: "M63.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
   panel_for:
     - {sign: C3, effect: label}
 - code: M65
+  name: {en: "School street", fr: "Rue scolaire", nl: "Schoolstraat"}
+  images:
+    - {file: "M65.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
   panel_for:
     - {sign: C3, effect: label}
 - code: M67
+  name: {en: "Emergency telephone and extinguisher", fr: "Téléphone d’urgence et extincteur", nl: "Noodtelefoon en brandblusser"}
+  images:
+    - {file: "M67.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
   panel_for:
     - {sign: F98, effect: label}
 - code: M69
+  name: {en: "Dangerous goods categories", fr: "Catégories de marchandises dangereuses", nl: "Categorieën gevaarlijke goederen"}
+  images:
+    - {file: "M69.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
 - code: M71
+  name: {en: "Tunnel name", fr: "Nom du tunnel", nl: "Naam van de tunnel"}
+  images:
+    - {file: "M71.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
   panel_for:
     - {sign: F8, effect: label}
 - code: M73
+  name: {en: "Fire brigade exit", fr: "Sortie pompiers", nl: "Uitrit brandweer"}
+  images:
+    - {file: "M73.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
   panel_for:
     - {sign: A51, effect: label}

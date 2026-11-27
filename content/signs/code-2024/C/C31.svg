@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Motorhome prohibited">
+  <circle cx="50" cy="50" r="43" fill="#fff" stroke="#c8102e" stroke-width="8"/>
+  <g fill="#111" stroke="#111" stroke-linejoin="round">
+    <path d="M18 48 28 40h39l12 8h5v23H16V54z"/>
+    <path d="M29 44h14v10H24zM47 44h18v10H47z" fill="#fff" stroke-width="1.5"/>
+    <path d="M18 56h60v8H18z" fill="#111"/>
+    <circle cx="31" cy="71" r="6"/><circle cx="69" cy="71" r="6"/>
+    <circle cx="31" cy="71" r="2" fill="#fff"/><circle cx="69" cy="71" r="2" fill="#fff"/>
+  </g>
+</svg>

@@ -63,6 +63,10 @@
     "fullLawLanguageLabel": "Official text language",
     "fullLawFrameTitle": "Complete official legal text in {{language}}"
   },
+  "lawUpdate": {
+    "badge": "Law up to date · Justel {{date}}",
+    "title": "Official text of the 1975 Highway Code: Justel's coordinated version of {{date}}, checked on {{checked}}."
+  },
   "footer": {
     "source": "Lessons follow the Royal Decree of 1 December 1975 (the Highway Code), in force until 31 May 2027.",
     "independent": "Independent site, not affiliated with the Belgian authorities."
@@ -92,6 +96,7 @@
     "signTitle": "Sign {{code}}",
     "signMetaDescription": "{{code}} ({{category}}) in the Belgian Highway Code: the article that defines it and the related signs.",
     "noName": "The name and explanation of this sign haven't been written yet. Until then, see the official text below.",
+    "illustrationMissing": "Illustration missing",
     "ownCode": "Our own code: the law gives this signal no code.",
     "unnamed": "Name not written yet",
     "law": "In the law",

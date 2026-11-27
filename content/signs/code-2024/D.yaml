@@ -1,53 +1,67 @@
 # Mandatory signs (Art. 67). Justel writes D1 (a, b, c), D1 (d, e), D1 (f, g): written as D1a ... D1g.
 # Justel has no D14; the Vias outline (German text, before the 2026 amendment) does.
-# D8, D10, D12, D13 and D18 are end signs that don't name the sign they end: no relation yet.
+# D13 is the end of the pedestrian-only path; its illustration is shown in the Moniteur belge.
 # Codes as printed in Justel (FR, consolidated to 31 August 2026), read on 2026-11-25.
 # Names (Phase 8e): FR and NL as printed in Justel (FR and NL, consolidated to 31 August
 # 2026), read on 2026-11-25, unless marked as our short wording; EN names are ours.
-# Images: our own drafts (CC0), drawn from the text; Justel shows no pictures, so each
-# must be checked against the Moniteur belge. Meanings come later; verified stays false (D9).
+# Images: original CC0 vector drawings traced from the corresponding Moniteur belge figures.
+# The D1 and D8–D18 signs were visually checked against the Gazette illustrations.
 
 - code: D1a
   name:  # FR/NL: our short wording of the official text
     en: "Compulsory direction at the junction"
     fr: "Direction obligatoire au carrefour"
     nl: "Verplichte richting op het kruispunt"
+  images:
+    - {file: "D1a.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
 - code: D1b
   name:  # FR/NL: our short wording of the official text
     en: "Compulsory direction at the junction"
     fr: "Direction obligatoire au carrefour"
     nl: "Verplichte richting op het kruispunt"
+  images:
+    - {file: "D1b.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
 - code: D1c
   name:  # FR/NL: our short wording of the official text
     en: "Compulsory direction at the junction"
     fr: "Direction obligatoire au carrefour"
     nl: "Verplichte richting op het kruispunt"
+  images:
+    - {file: "D1c.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
 - code: D1d
   name:  # FR/NL: our short wording of the official text
     en: "Pass the obstacle on the side shown"
     fr: "Contournement obligatoire de l'obstacle du côté indiqué"
     nl: "Hindernis verplicht voorbijrijden langs de aangeduide kant"
+  images:
+    - {file: "D1d.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
 - code: D1e
   name:  # FR/NL: our short wording of the official text
     en: "Pass the obstacle on the side shown"
     fr: "Contournement obligatoire de l'obstacle du côté indiqué"
     nl: "Hindernis verplicht voorbijrijden langs de aangeduide kant"
+  images:
+    - {file: "D1e.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
 - code: D1f
   name:  # FR/NL: our short wording of the official text
     en: "Compulsory direction"
     fr: "Direction obligatoire"
     nl: "Verplichte richting"
+  images:
+    - {file: "D1f.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
 - code: D1g
   name:  # FR/NL: our short wording of the official text
     en: "Compulsory direction"
     fr: "Direction obligatoire"
     nl: "Verplichte richting"
+  images:
+    - {file: "D1g.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
 # Justel prints D3 without letters; the Vias outline (German text) has D3a, D3b, D3c.
 - code: D3
@@ -55,12 +69,16 @@
     en: "Compulsory directions (choose one)"
     fr: "Une des directions obligatoires"
     nl: "Een van de verplichte richtingen"
+  images:
+    - {file: "D3.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
 - code: D4
   name:  # FR/NL: our short wording of the official text
     en: "Compulsory direction for dangerous goods"
     fr: "Direction obligatoire pour les marchandises dangereuses"
     nl: "Verplichte richting voor gevaarlijke goederen"
+  images:
+    - {file: "D4.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
 - code: D5
   name:
@@ -83,55 +101,78 @@
     en: "End of cycle path"
     fr: "Fin de piste cyclable"
     nl: "Einde fietspad"
+  images:
+    - {file: "D8.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
 - code: D9
   name:
     en: "Path for pedestrians, cyclists and class A mopeds"
     fr: "Partie de la voie publique obligatoire pour les piétons, les cyclistes et les conducteurs de cyclomoteurs classe A"
     nl: "Deel van de openbare weg verplicht voor voetgangers, fietsers en bestuurders van tweewielige bromfietsen klasse A"
+  images:
+    - {file: "D9.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
 - code: D10
   name:
     en: "End of path for pedestrians, cyclists and class A mopeds"
     fr: "Fin de la partie de la voie publique obligatoire pour les piétons, les cyclistes et les conducteurs de cyclomoteurs classe A"
     nl: "Einde van het deel van de openbare weg verplicht voor voetgangers, fietsers en bestuurders van tweewielige bromfietsen klasse A"
+  images:
+    - {file: "D10.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
 - code: D11
   name:
     en: "Path for pedestrians and cyclists"
     fr: "Partie de la voie publique obligatoire pour les piétons et les cyclistes"
     nl: "Deel van de openbare weg verplicht voor voetgangers en fietsers"
+  images:
+    - {file: "D11.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
 - code: D12
   name:
     en: "End of path for pedestrians and cyclists"
     fr: "Fin de la partie de la voie publique obligatoire pour les piétons et les cyclistes"
     nl: "Einde van het deel van de openbare weg verplicht voor voetgangers en fietsers"
+  images:
+    - {file: "D12.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
 - code: D13
+  name:
+    en: "End of compulsory pedestrian path"
+    fr: "Fin de la partie de la voie publique obligatoire pour les piétons"
+    nl: "Einde van het deel van de openbare weg verplicht voor voetgangers"
+  images:
+    - {file: "D13.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
 - code: D15
   name:
     en: "Bridleway"
     fr: "Partie de la voie publique obligatoire pour les cavaliers"
     nl: "Deel van de openbare weg verplicht voor ruiters"
+  images:
+    - {file: "D15.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
-# TODO: verify. Not read in Justel (a short unread gap between D15 and D17).
 - code: D16
   name:
     en: "End of bridleway"
     fr: "Fin de la partie de la voie publique obligatoire pour les cavaliers"
     nl: "Einde van het deel van de openbare weg verplicht voor ruiters"
+  images:
+    - {file: "D16.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
 - code: D17
   name:
     en: "Dipped headlights compulsory"
     fr: "Usage obligatoire des feux de croisement"
     nl: "Verplicht gebruik van de dimlichten"
+  images:
+    - {file: "D17.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
 - code: D18
   name:  # FR/NL: our short wording of the official text
     en: "End of compulsory dipped headlights"
     fr: "Fin de l'usage obligatoire des feux de croisement"
     nl: "Einde van het verplicht gebruik van de dimlichten"
+  images:
+    - {file: "D18.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67

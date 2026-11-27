@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Goods vehicle marked 10 tonnes">
+  <circle cx="50" cy="50" r="43" fill="#fff" stroke="#c8102e" stroke-width="8"/>
+  <g fill="#111">
+    <path d="M20 45h9V39h37v24H29v-8h-9zM66 47h9l7 8v8H66z"/>
+    <circle cx="36" cy="65" r="5"/><circle cx="70" cy="65" r="5"/>
+  </g>
+  <text x="49" y="55" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff">10 t</text>
+</svg>

@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { HomeIllustration } from "~/components/HomeIllustration";
+import { LawUpdateBadge } from "~/components/LawUpdateBadge";
 import { Logo } from "~/components/Logo";
 import { WarningSignIcon } from "~/components/SignsCallToAction";
 import { getI18n } from "~/i18n";
@@ -109,6 +110,7 @@ export default function LangHome() {
               {t("nav.signs")}
             </Link>
           </div>
+          <LawUpdateBadge lang={lang} />
           <ul className="flex flex-wrap gap-2">
             <li className={chip}>{t("home.eyebrow")}</li>
             <li className={chip}>{t("home.chapterCount", { count: chapters.length })}</li>

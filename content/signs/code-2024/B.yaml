@@ -74,4 +74,6 @@
     en: "Cyclists and speed pedelecs may pass the traffic light"
     fr: "Autorisation pour les cyclistes et les speedpedelecs de franchir le signal lumineux"
     nl: "Toelating voor fietsers en speedpedelecs om door het verkeerslicht te rijden"
+  images:
+    - {file: "B22.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-65

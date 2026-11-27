@@ -63,6 +63,10 @@
     "fullLawLanguageLabel": "Langue du texte officiel",
     "fullLawFrameTitle": "Texte juridique officiel intégral en {{language}}"
   },
+  "lawUpdate": {
+    "badge": "Loi à jour · Justel {{date}}",
+    "title": "Texte officiel du code de la route de 1975 : version coordonnée Justel du {{date}}, vérifiée le {{checked}}."
+  },
   "footer": {
     "source": "Les leçons suivent l'arrêté royal du 1er décembre 1975 (code de la route), en vigueur jusqu'au 31 mai 2027.",
     "independent": "Site indépendant, sans lien avec les autorités belges."
@@ -92,6 +96,7 @@
     "signTitle": "Signal {{code}}",
     "signMetaDescription": "{{code}} ({{category}}) dans le Code de la voie publique belge : l'article qui le définit et les signaux liés.",
     "noName": "Le nom et l'explication de ce signal ne sont pas encore rédigés. En attendant, consultez le texte officiel ci-dessous.",
+    "illustrationMissing": "Illustration manquante",
     "ownCode": "Code propre à ce site : la loi ne donne pas de code à ce signal.",
     "unnamed": "Nom pas encore rédigé",
     "law": "Dans la loi",

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 58" role="img" aria-label="Motorway route direction sign">
+  <path d="M4 4h143l25 25-25 25H4z" fill="#009640" stroke="#fff" stroke-width="3"/><path d="M8 8h135l21 21-21 21H8z" fill="none" stroke="#fff" stroke-width="1.5"/>
+  <rect x="12" y="13" width="27" height="32" fill="none" stroke="#fff" stroke-width="2"/><path d="M16 38V25h5v-7h4v7h5v13m-16 0h18" fill="none" stroke="#fff" stroke-width="2"/>
+  <text x="46" y="38" fill="#fff" font-family="Arial,sans-serif" font-size="20" font-weight="700">Charleroi</text>
+</svg>

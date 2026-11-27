@@ -63,6 +63,10 @@
     "fullLawLanguageLabel": "Taal van de officiële tekst",
     "fullLawFrameTitle": "Volledige officiële wettekst in het {{language}}"
   },
+  "lawUpdate": {
+    "badge": "Wet up-to-date · Justel {{date}}",
+    "title": "Officiële tekst van de wegcode van 1975: gecoördineerde versie van Justel van {{date}}, gecontroleerd op {{checked}}."
+  },
   "footer": {
     "source": "De lessen volgen het koninklijk besluit van 1 december 1975 (wegcode), van kracht tot 31 mei 2027.",
     "independent": "Onafhankelijke site, niet verbonden aan de Belgische overheid."
@@ -92,6 +96,7 @@
     "signTitle": "Verkeersteken {{code}}",
     "signMetaDescription": "{{code}} ({{category}}) in de Belgische Code van de openbare weg: het artikel dat het vastlegt en de verwante verkeerstekens.",
     "noName": "De naam en de uitleg van dit verkeersteken zijn nog niet geschreven. Raadpleeg intussen de officiële tekst hieronder.",
+    "illustrationMissing": "Illustratie ontbreekt",
     "ownCode": "Eigen code van deze site: de wet geeft dit verkeersteken geen code.",
     "unnamed": "Naam nog niet geschreven",
     "law": "In de wet",

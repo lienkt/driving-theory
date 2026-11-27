@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90" role="img" aria-label="Horse and rider">
+  <path d="M50 5 96 84H4Z" fill="#fff" stroke="#c8102e" stroke-width="8" stroke-linejoin="round"/>
+  <g fill="#111" stroke="#111" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 50 30 43 40 42 49 45 60 44 68 48 72 54 67 59 31 59 25 56Z"/>
+    <path d="m31 48-7-10-8-2-2-4 10-2 7 5 7 11z"/>
+    <path d="m35 58-2 11m10-10 1 10m14-10 3 10m6-12 6 9" fill="none" stroke-width="3.5"/>
+    <path d="M43 42 40 34 45 27 53 27 58 34 55 44Z"/>
+    <circle cx="48" cy="23" r="4"/>
+    <path d="m44 23-3-4-1-4m1 4-5-1m17 5 4-4 1-4m-1 4 5-1M45 31l-7 9m13-7 8 9" fill="none" stroke-width="3"/>
+  </g>
+</svg>

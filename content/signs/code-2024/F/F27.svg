@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="Advance direction sign with separate panels">
+  <rect x="3" y="3" width="154" height="114" rx="3" fill="#0871b9" stroke="#fff" stroke-width="3"/><rect x="7" y="7" width="146" height="106" fill="none" stroke="#fff" stroke-width="1"/>
+  <path d="M7 42h146M7 77h146" stroke="#fff" stroke-width="2"/>
+  <path d="M27 31V14m0 0-7 9m7-9 7 9" stroke="#fff" stroke-width="4"/><path d="M27 65 15 53m0 0v14m0-14h14" stroke="#fff" stroke-width="4"/><path d="M132 100h-19m19 0-9-8m9 8-9 8" stroke="#fff" stroke-width="4"/>
+  <text x="83" y="24" fill="#fff" font-family="Arial,sans-serif" font-size="11">Charleroi</text><text x="83" y="36" fill="#fff" font-family="Arial,sans-serif" font-size="11">Fleurus</text>
+  <text x="57" y="58" fill="#fff" font-family="Arial,sans-serif" font-size="11">Namur</text><text x="57" y="70" fill="#fff" font-family="Arial,sans-serif" font-size="11">Lonzée</text>
+  <text x="48" y="94" fill="#fff" font-family="Arial,sans-serif" font-size="11">Bruxelles</text><text x="48" y="106" fill="#fff" font-family="Arial,sans-serif" font-size="11">Wavre</text>
+</svg>

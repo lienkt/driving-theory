@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Static production-readiness and safety review of Driving Theory Belgium for a target audience of about 1,000 users."
+    />
+    <title>Production readiness review — Driving Theory Belgium</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17212b;
+        --muted: #536273;
+        --line: #d8e0e8;
+        --paper: #ffffff;
+        --ground: #f3f6f8;
+        --blue: #0a4fa3;
+        --red: #a82232;
+        --red-bg: #fff0f0;
+        --amber: #815000;
+        --amber-bg: #fff7e5;
+        --green: #23653b;
+        --green-bg: #edf8f0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--ground); color: var(--ink); line-height: 1.6; }
+      a { color: var(--blue); }
+      a:focus-visible { outline: 3px solid #f0ad24; outline-offset: 3px; }
+      .wrap { width: min(1100px, calc(100% - 32px)); margin: 0 auto; }
+      header { color: white; background: #123b67; border-bottom: 7px dashed #fff; }
+      header .wrap { padding: 42px 0 34px; }
+      .eyebrow { margin: 0 0 8px; color: #c8ddf5; font-size: .82rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+      h1, h2, h3 { line-height: 1.2; }
+      h1 { max-width: 850px; margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); }
+      header p { max-width: 760px; margin: 14px 0 0; color: #e3edf8; }
+      main { padding: 28px 0 60px; }
+      section { margin: 22px 0; }
+      h2 { margin: 0 0 14px; font-size: clamp(1.35rem, 3vw, 1.8rem); }
+      h3 { margin: 0 0 8px; font-size: 1.12rem; }
+      p { margin: 8px 0; }
+      .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+      .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px; box-shadow: 0 3px 12px #1028400b; }
+      .metric { font-size: 1.9rem; font-weight: 800; letter-spacing: -.04em; }
+      .label { color: var(--muted); font-size: .93rem; }
+      .callout { border-left: 5px solid var(--amber); background: var(--amber-bg); padding: 14px 18px; border-radius: 8px; }
+      .callout.danger { border-color: var(--red); background: var(--red-bg); }
+      .callout.good { border-color: var(--green); background: var(--green-bg); }
+      .finding { margin: 12px 0; padding: 20px; background: var(--paper); border: 1px solid var(--line); border-left: 6px solid var(--amber); border-radius: 12px; }
+      .finding.high { border-left-color: var(--red); }
+      .finding.medium { border-left-color: #d18a00; }
+      .finding.low { border-left-color: #568169; }
+      .tag { display: inline-block; margin: 0 6px 5px 0; border-radius: 99px; padding: 2px 9px; background: #eaf0f6; color: #34485d; font-size: .77rem; font-weight: 750; }
+      .tag.high { color: #8f1928; background: #ffe1e4; }
+      .tag.medium { color: #704700; background: #fff0c8; }
+      .tag.low { color: #205c37; background: #dff2e5; }
+      .evidence { margin-top: 10px; color: var(--muted); font-size: .9rem; }
+      .evidence a { white-space: normal; }
+      ul, ol { padding-left: 1.3rem; }
+      li { margin: 5px 0; }
+      table { width: 100%; border-collapse: collapse; background: var(--paper); border-radius: 10px; overflow: hidden; }
+      th, td { padding: 11px 13px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+      th { background: #e9eff5; }
+      code { overflow-wrap: anywhere; padding: .08em .35em; background: #edf1f5; border-radius: 4px; font-size: .92em; }
+      .small { color: var(--muted); font-size: .9rem; }
+      footer { padding: 22px 0 38px; color: var(--muted); border-top: 1px solid var(--line); font-size: .88rem; }
+      @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } th, td { padding: 9px; } }
+      @media print { body { background: white; } .card, .finding { box-shadow: none; break-inside: avoid; } a { color: inherit; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <p class="eyebrow">Production readiness · static review</p>
+        <h1>Can this app safely serve about 1,000 users?</h1>
+        <p>
+          Review of the repository as it stood on 25 November 2026. The app has a good
+          static-site foundation, but it is not ready for a public launch yet. The most
+          important blockers are legal-content accuracy, production hosting and operational
+          controls, and a safe boundary around the build-time API and database.
+        </p>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section aria-labelledby="summary">
+        <h2 id="summary">Executive summary</h2>
+        <div class="grid">
+          <article class="card"><div class="metric">Good</div><div class="label">Static HTML is generated ahead of time; normal visitors need not hit Postgres or FastAPI.</div></article>
+          <article class="card"><div class="metric">Not ready</div><div class="label">There is no selected production host, domain, TLS/CDN configuration, or deployment/rollback plan.</div></article>
+          <article class="card"><div class="metric">Content risk</div><div class="label">The current content set is a small English-only draft, with no quiz questions and unverified law references.</div></article>
+        </div>
+        <p class="callout danger">
+          <strong>Launch decision:</strong> do not present this as complete or current legal
+          exam preparation yet. Content, translations, regional coverage, and the law references
+          need owner review before public use.
+        </p>
+        <p class="callout good">
+          <strong>Scale note:</strong> “1,000 users” is very different from “1,000 simultaneous
+          requests.” A CDN serving pre-rendered pages should handle 1,000 total users with little
+          application-server load. If 1,000 concurrent users or a public runtime API is intended,
+          use load testing and explicit resource limits before launch.
+        </p>
+      </section>
+
+      <section aria-labelledby="architecture">
+        <h2 id="architecture">What is already working in the design</h2>
+        <div class="card">
+          <ul>
+            <li>The frontend is configured as static output and pre-renders pages from the API at build time (<code>frontend/react-router.config.ts</code>).</li>
+            <li>Content is read-only through the API; the repository has no user accounts, progress storage, or analytics in the stated v1 scope.</li>
+            <li>Content is file-authored, validated, imported idempotently, and destructive removals are refused.</li>
+            <li>CI covers backend lint/tests, frontend lint/tests, generated API client drift, static build, sitemap and pre-render checks.</li>
+            <li>GitHub Actions workflow permissions are read-only and actions are pinned to commit SHAs.</li>
+            <li>Fonts are self-hosted, which avoids a third-party font request for every visitor.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="blockers">
+        <h2 id="blockers">Prioritized findings</h2>
+
+        <article class="finding high">
+          <span class="tag high">HIGH · launch blocker</span><span class="tag">legal accuracy</span>
+          <h3>Content is not ready to teach all three languages or support quizzes</h3>
+          <p>
+            The repository has seven starter lessons, English lesson files only, no question
+            sets, and law references marked <code>TODO: verify</code>. French and Dutch lesson
+            pages fall back to English. The lesson bodies identify themselves as drafts for the
+            new Code of the Public Road, which enters into force on 1 June 2027; region-specific
+            rules need their regional legal texts. Publishing without prominent status/date and
+            owner verification could teach incomplete or not-yet-applicable rules.
+          </p>
+          <p><strong>Improve:</strong> maintain an owner-reviewed content register with source act, article, region, effective date, reviewer and last-checked date. Separate “in force now” from “future rules”; verify every reference and prepare translations/questions before advertising those features.</p>
+          <p class="evidence">Evidence: <a href="../content/law-references.yaml">law references</a>, <a href="../content/public-roads/parts-of-the-public-road.en.md">sample lesson</a>, <a href="../content/priority/priority-at-intersections.en.md">priority lesson</a>, <a href="https://www.ejustice.just.fgov.be/eli/arrete/2024/06/03/2024005817/justel">Justel text and effective date</a>.</p>
+        </article>
+
+        <article class="finding high">
+          <span class="tag high">HIGH · launch blocker</span><span class="tag">hosting</span>
+          <h3>Production hosting and domain are still undecided</h3>
+          <p>
+            <code>SITE_URL</code> defaults to localhost, and the repo has no production deployment
+            target or documented release/rollback process. That means canonical URLs and sitemap
+            URLs are placeholders until configuration is set correctly. TLS, security headers,
+            cache policy, uptime checks and a restore path are host responsibilities that are not
+            specified here.
+          </p>
+          <p><strong>Improve:</strong> choose static hosting/CDN, set the real canonical domain at build time, enforce HTTPS, configure security headers and immutable asset caching, and document preview, promotion and rollback steps.</p>
+          <p class="evidence">Evidence: <a href="../Makefile">Makefile defaults</a>, <a href="../CONTEXT.md">hosting/domain open item</a>, <a href="../frontend/react-router.config.ts">static prerender configuration</a>.</p>
+        </article>
+
+        <article class="finding high">
+          <span class="tag high">HIGH · deployment boundary</span><span class="tag">database/API</span>
+          <h3>Do not deploy the development compose stack as production</h3>
+          <p>
+            The compose file uses known local credentials, publishes Postgres and FastAPI ports,
+            and starts FastAPI in development/reload mode. This is fine for local development;
+            it is not a hardened public deployment. The intended static architecture does not
+            need the database or API exposed to site visitors at runtime.
+          </p>
+          <p><strong>Improve:</strong> keep the database on a private network, use managed secrets and least-privilege credentials, run a production ASGI command only for build/administration needs, and avoid publishing the build API. If the API must be public, put it behind TLS, a WAF/rate limits and resource limits.</p>
+          <p class="evidence">Evidence: <a href="../docker-compose.yml">docker-compose.yml</a>, <a href="../backend/app/core/config.py">local database default</a>, <a href="../backend/app/main.py">API docs endpoints</a>.</p>
+        </article>
+
+        <article class="finding medium">
+          <span class="tag medium">MEDIUM</span><span class="tag">availability</span>
+          <h3>Define abuse and traffic controls before exposing the API</h3>
+          <p>
+            The API has public GET endpoints and no auth or rate limiting in the application.
+            For a read-only content service, authentication may be unnecessary, but unbounded
+            automated traffic can still consume bandwidth, CPU and database connections. A public
+            API is avoidable if the static site remains the runtime product.
+          </p>
+          <p><strong>Improve:</strong> prefer CDN-hosted static pages and disable public access to the build API. If exposed, apply edge rate limits, response caching, request-size/time limits, connection/pool limits and alerts for traffic spikes.</p>
+          <p class="evidence">Evidence: <a href="../backend/app/api/content.py">GET API routes</a>, <a href="../backend/app/db/session.py">database engine</a>. OWASP flags unrestricted resource consumption as an API risk: <a href="https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/">OWASP API4:2023</a>.</p>
+        </article>
+
+        <article class="finding medium">
+          <span class="tag medium">MEDIUM</span><span class="tag">operations</span>
+          <h3>No production observability or recovery procedure is documented</h3>
+          <p>
+            The repo includes local health checks and build validation, but no production uptime
+            monitoring, alert ownership, incident contact, content rollback procedure, database
+            restore test or published runbook. A successful build alone does not show that users
+            can reach the site or that a bad content release can be reversed quickly.
+          </p>
+          <p><strong>Improve:</strong> add an external synthetic check for home, lesson and sitemap pages; error/latency monitoring at the host; release identifiers; an owner/contact path; and a tested rollback. Keep a reproducible backup of content files and verify restore/build from a clean checkout.</p>
+          <p class="evidence">Evidence: <a href="../Makefile">build and check targets</a>, <a href="../.github/workflows/ci.yml">CI workflow</a>.</p>
+        </article>
+
+        <article class="finding medium">
+          <span class="tag medium">MEDIUM</span><span class="tag">legal links</span>
+          <h3>Dutch lesson links currently resolve to a French Justel URL</h3>
+          <p>
+            The new law reference uses the same French-path Justel URL for both <code>url_fr</code>
+            and <code>url_nl</code>. The API intentionally sends Dutch pages to <code>url_nl</code>,
+            so Dutch readers are sent to the French record. Verify the official Dutch Justel URL
+            and check that each lesson links to its precise provision once the article is confirmed.
+          </p>
+          <p><strong>Improve:</strong> confirm the Dutch official URL, add article anchors where supported, and validate rendered links for EN, FR and NL in the build check.</p>
+          <p class="evidence">Evidence: <a href="../content/law-references.yaml">future-public-road-code entry</a>, <a href="../backend/app/services/law_links.py">language-to-law URL selection</a>.</p>
+        </article>
+
+        <article class="finding low">
+          <span class="tag low">LOW · quality</span><span class="tag">frontend</span>
+          <h3>Lesson Markdown rendering is intentionally minimal</h3>
+          <p>
+            The lesson page currently renders headings, paragraphs and bold text with a small
+            custom parser. Lists, blockquotes, links and richer Markdown are not rendered as
+            Markdown; future lesson drafts contain a blockquote-style future-rule notice. The
+            project notes also flag an unresolved frontend lint issue in this route.
+          </p>
+          <p><strong>Improve:</strong> decide the supported Markdown subset and test it with actual lesson content; use a maintained renderer only after dependency approval. Show region and effective-date badges consistently.</p>
+          <p class="evidence">Evidence: <a href="../frontend/app/routes/lesson.tsx">lesson route</a>, <a href="../status/open-items.yaml">open-item notes</a>.</p>
+        </article>
+
+        <article class="finding low">
+          <span class="tag low">LOW · product integrity</span><span class="tag">quiz</span>
+          <h3>Quiz answers are delivered to the browser</h3>
+          <p>
+            The quiz response includes the correct option key. That is suitable for a client-side
+            practice quiz with immediate feedback and no stored score, but it cannot protect answer
+            secrecy. Do not use this API response for a scored exam or assessment where answers
+            must remain hidden.
+          </p>
+          <p><strong>Improve:</strong> keep this distinction visible in product scope. If formal exam simulation is added, design a separate answer-check flow and threat model before changing the API.</p>
+          <p class="evidence">Evidence: <a href="../backend/app/schemas/content.py">QuizResponse schema</a>, <a href="../CONTEXT.md">quiz scope</a>.</p>
+        </article>
+      </section>
+
+      <section aria-labelledby="roadmap">
+        <h2 id="roadmap">Recommended launch order</h2>
+        <div class="card">
+          <ol>
+            <li><strong>Content gate:</strong> verify the applicable law and every cited provision; mark future/regional rules clearly; complete the intended language coverage and quiz content.</li>
+            <li><strong>Deployment gate:</strong> select a static host/CDN and domain; set canonical URL; confirm HTTPS, headers, cache rules, rollback and external health checks.</li>
+            <li><strong>Data boundary:</strong> ensure Postgres and the build API are private and not needed by page visitors after deployment; rotate local defaults out of production configuration.</li>
+            <li><strong>Abuse controls:</strong> if any API remains public, add edge rate limits, caching and resource ceilings; decide how to react to spikes.</li>
+            <li><strong>Verification:</strong> run CI on the release commit, test keyboard/screen-reader/mobile basics, then load-test the actual host at the expected peak concurrency.</li>
+            <li><strong>Operations:</strong> publish a support/contact route, content correction process, incident owner and rollback/restore runbook.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section aria-labelledby="scale">
+        <h2 id="scale">Capacity plan for around 1,000 users</h2>
+        <table>
+          <thead><tr><th>Traffic pattern</th><th>Recommended approach</th><th>What to measure</th></tr></thead>
+          <tbody>
+            <tr><td>1,000 users over a day or week</td><td>Static files behind a CDN; cache HTML/data assets; no runtime DB/API dependency.</td><td>CDN availability, cache hit ratio, page load and origin errors.</td></tr>
+            <tr><td>1,000 simultaneous page loads</td><td>Still prefer CDN static delivery; exercise the real host and its cache behavior.</td><td>Concurrent requests, p95/p99 latency, 4xx/5xx rate, origin bandwidth.</td></tr>
+            <tr><td>Public API receives direct traffic</td><td>Keep DB private; add edge rate controls, bounded connection pools and caching.</td><td>Request rate by route, DB connections, CPU/memory, timeout and queue saturation.</td></tr>
+          </tbody>
+        </table>
+        <p class="small">No numerical capacity claim is made here: there is no production host or load-test result in the repository.</p>
+      </section>
+
+      <section aria-labelledby="scope">
+        <h2 id="scope">Review scope and references</h2>
+        <div class="card">
+          <p>This is a static repository review of source, configuration, project notes and workflow files. It does not include a live deployment review, dependency vulnerability scan, penetration test, accessibility audit, or load test.</p>
+          <ul>
+            <li><a href="https://asvs.owasp.org/">OWASP ASVS 5.0</a> — a verifiable baseline for application security controls.</li>
+            <li><a href="https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/">OWASP API4:2023</a> — API resource consumption risk.</li>
+            <li><a href="https://fastapi.tiangolo.com/deployment/concepts/">FastAPI deployment concepts</a> — HTTPS, startup, restarts, replication and memory.</li>
+            <li><a href="https://www.ejustice.just.fgov.be/eli/arrete/2024/06/03/2024005817/justel">Official Justel text</a> — source act and effective date used by the draft lessons.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer><div class="wrap">Prepared from repository evidence on 25 November 2026. Recommendations are engineering guidance, not a certification or legal opinion.</div></footer>
+  </body>
+</html>

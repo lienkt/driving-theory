@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Road reserved for indicated road users">
+<rect x="3" y="3" width="114" height="114" rx="5" fill="#0871b9" stroke="#fff" stroke-width="3"/><rect x="7" y="7" width="106" height="106" rx="4" fill="none" stroke="#fff" stroke-width="1.5"/>
+<g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="4" fill="#fff"/><path d="M20 25v15m-7-9h14m-7 9-5 9m5-9 6 9"/><circle cx="54" cy="30" r="7"/><circle cx="76" cy="30" r="7"/><path d="m54 30 9-14h8l5 14M63 16l6 14H54m-2-19h6"/><circle cx="101" cy="30" r="7"/><circle cx="112" cy="30" r="7"/><path d="m101 30 5-14h5l2 14m-11-18h5"/>
+<path d="M12 66h22l-2 12H16zM13 66l5-10h11l5 10"/><circle cx="15" cy="80" r="4"/><circle cx="31" cy="80" r="4"/><circle cx="51" cy="69" r="4" fill="#fff"/><path d="M51 74v13m-8-7h16m-8 7-5 8m5-8 7 8"/><path d="m82 69 12-12 14 12v16H82zM88 74h5v6h-5zm8 0h5v6h-5z"/>
+<circle cx="25" cy="103" r="7"/><circle cx="54" cy="103" r="7"/><path d="M25 103 37 88h8l9 15M37 88l7 15H25m-2-20h7"/><path d="M71 98h29l5 8H68zM77 88h13v10H77"/><circle cx="75" cy="108" r="4" fill="#0871b9"/><circle cx="98" cy="108" r="4" fill="#0871b9"/></g>
+</svg>

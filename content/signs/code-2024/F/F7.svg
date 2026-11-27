@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80" role="img" aria-label="Interchange pictogram">
+  <path d="M8 20 24 5 91 62 77 77zM92 20 76 5 9 62l14 15z" fill="#111"/>
+  <path d="M15 27 25 17 84 67 78 73zM85 27 75 17 16 67l6 6z" fill="#fff"/>
+  <path d="M29 13c12 9 29 9 42 0M29 69c12-9 29-9 42 0M14 27c10 12 10 29 0 41M91 27c-10 12-10 29 0 41" fill="none" stroke="#111" stroke-width="6"/>
+</svg>

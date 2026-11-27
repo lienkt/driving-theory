@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 52" role="img" aria-label="Watercourse sign">
+ <rect x="3" y="4" width="174" height="44" rx="4" fill="#fff" stroke="#888" stroke-width="1.5"/>
+ <path d="M15 17q8-6 16 0t16 0t16 0M15 26q8-6 16 0t16 0t16 0" fill="none" stroke="#0871b9" stroke-width="3"/>
+ <text x="76" y="33" fill="#0871b9" font-family="Arial,sans-serif" font-size="22" font-style="italic" font-weight="700">La Meuse</text>
+</svg>

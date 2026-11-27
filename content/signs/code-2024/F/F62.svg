@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" role="img" aria-label="Secure parking sign">
+ <rect x="4" y="4" width="92" height="132" rx="6" fill="#0871b9" stroke="#fff" stroke-width="3"/><rect x="8" y="8" width="84" height="124" rx="4" fill="none" stroke="#fff" stroke-width="1.5"/>
+ <text x="12" y="65" fill="#fff" font-family="Arial" font-size="51" font-weight="bold">P</text><path d="M65 21v8m-8-2v-6a8 8 0 0 1 16 0v6m-18 0h20v15H55z" fill="none" stroke="#fff" stroke-width="3"/><text x="80" y="32" fill="#fff" font-family="Arial" font-size="17">4</text>
+ <path d="m64 53 4 7 8 1-6 5 2 8-8-4-7 4 2-8-6-5 8-1z" fill="#fff"/><text x="80" y="68" fill="#fff" font-family="Arial" font-size="17">3</text>
+ <path d="M18 96V82h23V70h36v26zM41 82h36M27 82V75h9v7" fill="none" stroke="#fff" stroke-width="3"/><circle cx="31" cy="99" r="6" fill="#0871b9" stroke="#fff" stroke-width="3"/><circle cx="66" cy="99" r="6" fill="#0871b9" stroke="#fff" stroke-width="3"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90" role="img" aria-label="Animals crossing">
+  <path d="M50 5 96 84H4Z" fill="#fff" stroke="#c8102e" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M20 48 29 42 38 42 43 35 51 35 56 41 65 41 72 45 77 45 81 49 75 54 67 52 60 58 50 55 42 60 34 56 28 60 24 56 31 50Z" fill="#111"/>
+  <path d="m42 38-6-7-9-2-5 3-5-1 2-4 9-4 10 3 8 8m-11-7-3-7m3 7 5-5m10 16 5 13 8 6 3 7-4 1-8-6-9-7m-5-3-2 12-5 7-4-1 3-9 1-13m25-10 9 8 11 1 5 5-3 3-12-3-11-6" fill="#111"/>
+</svg>

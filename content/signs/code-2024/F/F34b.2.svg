@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 120" role="img" aria-label="Recommended cycling route direction sign">
+ <rect x="3" y="3" width="84" height="114" rx="10" fill="#0871b9"/>
+ <rect x="19" y="13" width="52" height="31" fill="#fff"/>
+ <g transform="translate(22 13) scale(.48)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="55" r="15"/><circle cx="76" cy="55" r="15"/><path d="M22 55 40 28h20l16 27M40 28l12 27h24M22 55h30M37 21h12m16-2 4 9"/></g>
+ <text x="45" y="65" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="13" font-weight="700">Tervuren</text><path d="M68 91H22m0 0 12-9m-12 9 12 9" fill="none" stroke="#fff" stroke-width="6"/>
+</svg>

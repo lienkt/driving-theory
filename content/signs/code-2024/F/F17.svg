@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" role="img" aria-label="Bus lane traffic sign">
+  <rect x="3" y="3" width="154" height="94" rx="5" fill="#0871b9" stroke="#fff" stroke-width="3"/>
+  <path d="M38 18v64m48-64v64m34-64v64" fill="none" stroke="#fff" stroke-width="4"/>
+  <path d="m38 82-8-12h16zm48-64-8 12h16zm34-64-8 12h16z" fill="#fff"/>
+  <rect x="107" y="51" width="43" height="24" rx="2" fill="#fff" stroke="#111" stroke-width="1.5"/>
+  <path d="M112 57h25q4 0 6 5v8h-31z" fill="#111"/><path d="M116 59h8v5h-8zm12 0h8v5h-8z" fill="#fff"/>
+  <circle cx="118" cy="70" r="2" fill="#111"/><circle cx="139" cy="70" r="2" fill="#111"/>
+</svg>

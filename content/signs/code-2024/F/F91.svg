@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Lane-specific regulation sign">
+<rect x="4" y="4" width="112" height="112" rx="7" fill="#0871b9" stroke="#fff" stroke-width="3"/><rect x="8" y="8" width="104" height="104" rx="5" fill="none" stroke="#fff" stroke-width="1.5"/>
+<path d="M30 88V28m0 0-9 14m9-14 9 14M61 88V28m0 0-9 14m9-14 9 14M91 88V28m0 0-9 14m9-14 9 14" stroke="#fff" stroke-width="7" fill="none"/>
+<circle cx="61" cy="53" r="13" fill="#fff" stroke="#df2028" stroke-width="4"/><text x="61" y="58" text-anchor="middle" fill="#111" font-family="Arial" font-size="13" font-weight="bold">90</text><circle cx="91" cy="53" r="13" fill="#fff" stroke="#df2028" stroke-width="4"/><text x="91" y="58" text-anchor="middle" fill="#111" font-family="Arial" font-size="13" font-weight="bold">70</text></svg>

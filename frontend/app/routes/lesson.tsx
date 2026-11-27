@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { FallbackNotice } from "~/components/FallbackNotice";
 import { FullLawText } from "~/components/FullLawText";
 import { LawLinkList } from "~/components/LawLinkList";
+import { LawUpdateBadge } from "~/components/LawUpdateBadge";
 import { LessonOutline } from "~/components/LessonOutline";
 import { MarkdownBody } from "~/components/MarkdownBody";
 import { getI18n } from "~/i18n";
@@ -54,12 +55,15 @@ export default function LessonPage({ loaderData }: Route.ComponentProps) {
   return (
     <article className="flex flex-col gap-6 surface px-5 py-7 sm:px-10 sm:py-10">
       <FallbackNotice lang={lang} contentLang={lesson.contentLang} />
-      <Link
-        to={chapterPath(lang, lesson.chapter.slug)}
-        className="w-fit font-medium text-sign-blue underline underline-offset-4"
-      >
-        {lesson.chapter.title}
-      </Link>
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <Link
+          to={chapterPath(lang, lesson.chapter.slug)}
+          className="w-fit font-medium text-sign-blue underline underline-offset-4"
+        >
+          {lesson.chapter.title}
+        </Link>
+        <LawUpdateBadge lang={lang} />
+      </div>
       <header>
         <p className="font-display text-sm font-bold tracking-[0.14em] text-sign-blue uppercase">
           {numbered ? lesson.title.split(" — ")[0] : t("chapter.lessons")}

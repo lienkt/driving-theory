@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Maximum height 2.5 metres">
+  <circle cx="50" cy="50" r="43" fill="#fff" stroke="#c8102e" stroke-width="8"/>
+  <path d="m50 19-7 10h14zm0 62 7-10H43z" fill="#111"/>
+  <text x="50" y="59" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#111">2,5<tspan font-size="15">m</tspan></text>
+</svg>

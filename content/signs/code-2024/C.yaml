@@ -4,8 +4,9 @@
 # Codes as printed in Justel (FR, consolidated to 31 August 2026), read on 2026-11-25.
 # Names (Phase 8e): FR and NL as printed in Justel (FR and NL, consolidated to 31 August
 # 2026), read on 2026-11-25, unless marked as our short wording; EN names are ours.
-# Images: our own drafts (CC0), drawn from the text; Justel shows no pictures, so each
-# must be checked against the Moniteur belge. Meanings come later; verified stays false (D9).
+# Images: original CC0 vector drawings. The signs revised in 2026 and listed prohibition
+# signs were visually cross-checked against the Moniteur belge figures; many signs remain
+# unillustrated. Article references remain unverified (D9).
 
 - code: C1
   name:
@@ -36,6 +37,8 @@
     en: "No quads"
     fr: "Accès interdit aux véhicules à moteur à quatre roues construits pour terrain non praticable"
     nl: "Verboden toegang voor motorvoertuigen met vier wielen, geconstrueerd voor onverhard terrein"
+  images:
+    - {file: "C6.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C7
   name:
@@ -50,6 +53,8 @@
     en: "No agricultural vehicles"
     fr: "Accès interdit aux véhicules agricoles"
     nl: "Verboden toegang voor landbouwvoertuigen"
+  images:
+    - {file: "C8.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C9
   name:
@@ -105,13 +110,17 @@
     fr: "Accès interdit aux véhicules dont la masse en charge dépasse la masse indiquée"
     nl: "Verboden toegang voor voertuigen waarvan de massa in beladen toestand hoger is dan de aangeduide massa"
   images:
-    - {variant: "3-5t", value: "3,5 t", file: "C21-3-5t.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "5t", value: "5 t", file: "C21-5t.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "5-5t", value: "5,5 t", file: "C21-5-5t.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C22
   name:  # FR/NL: our short wording of the official text
     en: "No vehicles over the axle load shown"
     fr: "Accès interdit aux véhicules dont la masse en charge par essieu dépasse la masse indiquée"
     nl: "Verboden toegang voor voertuigen waarvan de massa in beladen toestand per as hoger is dan de aangeduide massa"
+  images:
+    - {variant: "2t", value: "2 t", file: "C22-2t.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "2-5t", value: "2,5 t", file: "C22-2-5t.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C23
   name:
@@ -128,24 +137,31 @@
     nl: "Verboden toegang voor voertuigen ontworpen voor het vervoer van goederen"
   images:
     - {file: "C24.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "10t", value: "10 t", file: "C24-10t.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C25a
   name:  # FR/NL: our short wording of the official text
     en: "No vehicles carrying dangerous goods"
     fr: "Accès interdit aux véhicules transportant des marchandises dangereuses"
     nl: "Verboden toegang voor voertuigen die gevaarlijke goederen vervoeren"
+  images:
+    - {file: "C25a.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C25b
   name:  # FR/NL: our short wording of the official text
     en: "No vehicles carrying flammable or explosive goods"
     fr: "Accès interdit aux véhicules transportant des marchandises inflammables ou explosives"
     nl: "Verboden toegang voor voertuigen die ontvlambare of ontplofbare stoffen vervoeren"
+  images:
+    - {file: "C25b.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C25c
   name:  # FR/NL: our short wording of the official text
     en: "No vehicles carrying goods that pollute water"
     fr: "Accès interdit aux véhicules transportant des marchandises de nature à polluer les eaux"
     nl: "Verboden toegang voor voertuigen die waterverontreinigende stoffen vervoeren"
+  images:
+    - {file: "C25c.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C26
   name:  # FR/NL: our short wording of the official text
@@ -161,7 +177,8 @@
     fr: "Accès interdit aux véhicules dont la largeur dépasse celle indiquée"
     nl: "Verboden toegang voor voertuigen waarvan de breedte groter is dan de aangeduide"
   images:
-    - {variant: "2-3m", value: "2,3 m", file: "C27-2-3m.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "2m", value: "2 m", file: "C27-2m.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "2-5m", value: "2,5 m", file: "C27-2-5m.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C29
   name:  # FR/NL: our short wording of the official text
@@ -169,31 +186,40 @@
     fr: "Accès interdit aux véhicules dont la hauteur dépasse celle indiquée"
     nl: "Verboden toegang voor voertuigen waarvan de hoogte groter is dan de aangeduide"
   images:
-    - {variant: "3-5m", value: "3,5 m", file: "C29-3-5m.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "2m", value: "2 m", file: "C29-2m.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "2-5m", value: "2,5 m", file: "C29-2-5m.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C30
   name:
     en: "No vehicles towing a caravan"
     fr: "Accès interdit aux véhicules qui tirent une remorque de camping"
     nl: "Verboden toegang voor voertuigen die een kampeeraanhangwagen trekken"
+  images:
+    - {file: "C30.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C31
   name:
     en: "No motorhomes"
     fr: "Accès interdit aux autocaravanes"
     nl: "Verboden toegang voor kampeerwagens"
+  images:
+    - {file: "C31.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C32a
   name:  # FR/NL: our short wording of the official text
     en: "No turning at the next junction"
     fr: "Interdiction de tourner au prochain carrefour"
     nl: "Verbod af te slaan aan het volgend kruispunt"
+  images:
+    - {file: "C32a.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C32b
   name:  # FR/NL: our short wording of the official text
     en: "No turning at the next junction"
     fr: "Interdiction de tourner au prochain carrefour"
     nl: "Verbod af te slaan aan het volgend kruispunt"
+  images:
+    - {file: "C32b.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C33
   name:  # FR/NL: our short wording of the official text
@@ -268,10 +294,16 @@
     en: "No passing without paying"
     fr: "Interdiction de passer sans payer"
     nl: "Verbod voorbij te rijden zonder te betalen"
+  images:
+    - {variant: "tol", value: "TOL", file: "C47-TOL.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "peage", value: "PEAGE", file: "C47-PEAGE.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "zoll", value: "ZOLL", file: "C47-ZOLL.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C49
   name:  # FR/NL: our short wording of the official text
     en: "No entry under a selective access policy"
     fr: "Accès interdit selon une politique d'accès sélective"
     nl: "Verboden toegang volgens een selectief toegangsbeleid"
+  images:
+    - {file: "C49.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66

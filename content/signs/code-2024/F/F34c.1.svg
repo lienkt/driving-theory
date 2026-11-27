@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 52" role="img" aria-label="Recommended tourist route direction sign">
+ <rect x="3" y="5" width="174" height="42" rx="3" fill="#854b31" stroke="#fff" stroke-width="2"/><rect x="6" y="8" width="40" height="36" fill="#fff"/>
+ <g transform="translate(7 10) scale(.39)" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="55" r="15"/><circle cx="76" cy="55" r="15"/><path d="M22 55 40 28h20l16 27M40 28l12 27h24M22 55h30M37 21h12m16-2 4 9"/></g>
+ <text x="54" y="34" fill="#fff" font-family="Arial,sans-serif" font-size="16" font-weight="700">Zoniënbos</text><path d="M150 26h14m-7-8 9 8-9 8" fill="none" stroke="#fff" stroke-width="4"/>
+</svg>

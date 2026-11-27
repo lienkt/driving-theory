@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90" role="img" aria-label="Uneven road ahead">
+  <path d="M50 5 96 84H4Z" fill="#fff" stroke="#c8102e" stroke-width="8" stroke-linejoin="round"/>
+  <g fill="#111" stroke="#111" stroke-linejoin="round">
+    <path d="M29 60h42l-4 7H33z"/>
+    <path d="M34 39q0-6 6-6h20q6 0 6 6l4 15H30z"/>
+    <path d="M39 37h22l3 8H36z" fill="#fff" stroke-width="2"/>
+    <path d="M33 54h34" fill="none" stroke-width="3"/>
+    <circle cx="39" cy="55" r="3"/><circle cx="61" cy="55" r="3"/>
+  </g>
+</svg>

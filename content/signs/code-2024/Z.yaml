@@ -5,21 +5,33 @@
 # Names, meanings and images come later; verified stays false (D9).
 
 - code: Z1
+  name: {en: "Zone begins", fr: "Début de zone", nl: "Begin van een zone"}
+  images: [{file: "Z1.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-71
 - code: Z3
+  name: {en: "Zone ends", fr: "Fin de zone", nl: "Einde van een zone"}
+  images: [{file: "Z3.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-71
 - code: Z1-E9
+  name: {en: "Parking zone begins", fr: "Début de zone de stationnement", nl: "Begin van een parkeerzone"}
+  images: [{file: "Z1-E9.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-71
   composed_of: [Z1, E9]
 - code: Z3-E9
+  name: {en: "Parking zone ends", fr: "Fin de zone de stationnement", nl: "Einde van een parkeerzone"}
+  images: [{file: "Z3-E9.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-71
   ends: [Z1-E9]
   composed_of: [Z3, E9]
 - code: Z1-C43
+  name: {en: "Speed zone begins", fr: "Début de zone de vitesse", nl: "Begin van een snelheidszone"}
+  images: [{file: "Z1-C43.svg", source: "own", license: "CC0-1.0"}]
   value_kind: speed
   defined_in: art-71
   composed_of: [Z1, C43]
 - code: Z3-C43
+  name: {en: "Speed zone ends", fr: "Fin de zone de vitesse", nl: "Einde van een snelheidszone"}
+  images: [{file: "Z3-C43.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-71
   ends: [Z1-C43]
   composed_of: [Z3, C43]

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="End of shared pedestrian and cycle path">
+  <circle cx="50" cy="50" r="48" fill="#0a4fa3"/><circle cx="50" cy="50" r="44.5" fill="none" stroke="#fff" stroke-width="2"/>
+  <g fill="#fff"><circle cx="42" cy="28" r="5"/><path d="M39 34q-5 0-5 6v20h6V47l4 6 4 10h6l-5-16-3-10q-2-3-7-3z"/><circle cx="62" cy="39" r="4"/><path d="M59 44q-4 0-4 5v13h5V52l4 5 4 8h5l-5-12-3-7q-1-2-6-2z"/></g>
+  <g fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="25" cy="78" r="9"/><circle cx="60" cy="78" r="9"/><path d="m25 78 13-20h14l8 20M38 58l8 20h14M25 78h21M37 53h7m9 0 3 5"/></g>
+  <path d="m21 77 56-55" stroke="#fff" stroke-width="10"/><path d="m21 77 56-55" stroke="#ed1c24" stroke-width="6"/>
+</svg>

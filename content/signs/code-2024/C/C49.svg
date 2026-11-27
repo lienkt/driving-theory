@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Selective access restriction for polluting motor vehicles">
+  <circle cx="50" cy="50" r="43" fill="#fff" stroke="#c8102e" stroke-width="8"/>
+  <g fill="#111">
+    <path d="M46 45h26q4 0 6 5l4 9v8H42v-8l3-10q1-4 1-4z"/>
+    <path d="M51 48h17l4 8H48z" fill="#fff"/>
+    <circle cx="51" cy="67" r="3" fill="#fff"/><circle cx="71" cy="67" r="3" fill="#fff"/>
+    <circle cx="32" cy="47" r="5"/><circle cx="24" cy="58" r="4"/><circle cx="33" cy="66" r="3"/>
+  </g>
+</svg>

@@ -1,1 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90"><polygon points="50,6 95,84 5,84" fill="#fff" stroke="#c8102e" stroke-width="9" stroke-linejoin="round"/><g transform="translate(26 33) scale(.48)"><rect x="40" y="0" width="20" height="98" fill="#111"/><rect x="8" y="42" width="84" height="12" fill="#111"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90" role="img" aria-label="Priority at the next junction">
+  <path d="M50 6 95 84H5Z" fill="#fff" stroke="#c8102e" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M44 25h12v19h15v12H56v12l-6 7-6-7V56H29V44h15z" fill="#111"/>
+</svg>

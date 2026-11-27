@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" role="img" aria-label="Tunnel information sign">
+  <rect x="4" y="4" width="92" height="112" rx="6" fill="#0871b9" stroke="#fff" stroke-width="3"/>
+  <path d="M17 82V77a33 33 0 0 1 66 0v5z" fill="#262626" stroke="#fff" stroke-width="3"/>
+  <path d="M28 56 38 49v28H25V63zM47 45l10-4v36H44V49zM66 49l10 7v21H63V48z" fill="#fff"/>
+  <path d="M17 84h66" stroke="#fff" stroke-width="3"/>
+</svg>

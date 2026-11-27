@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 80" role="img" aria-label="Direction choice sign">
+  <rect x="3" y="3" width="154" height="74" rx="3" fill="#0871b9" stroke="#fff" stroke-width="3"/>
+  <rect x="7" y="7" width="146" height="66" rx="2" fill="none" stroke="#fff" stroke-width="1.5"/>
+  <path d="M21 60V17m118 43V17" stroke="#fff" stroke-width="3"/>
+  <path d="M21 17 15 28h12zm118 0-6 11h12z" fill="#fff"/>
+  <path d="M80 61V50m0 0-8 8m8-8 8 8" fill="none" stroke="#fff" stroke-width="3"/>
+  <path d="M47 17h66M52 30h56" stroke="#fff" stroke-width="3"/>
+  <rect x="43" y="56" width="16" height="10" rx="1" fill="#169447" stroke="#fff" stroke-width="1"/>
+  <rect x="101" y="56" width="16" height="10" rx="1" fill="#169447" stroke="#fff" stroke-width="1"/>
+</svg>

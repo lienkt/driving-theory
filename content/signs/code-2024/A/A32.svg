@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90" role="img" aria-label="Traffic queue">
+  <path d="M50 5 96 84H4Z" fill="#fff" stroke="#c8102e" stroke-width="8" stroke-linejoin="round"/>
+  <g stroke="#111" stroke-width="2" stroke-linejoin="round">
+    <g fill="#fff">
+      <path d="M27 31h15l4 5v8H24v-8z"/><path d="M50 42h18l5 6v10H46V48z"/><path d="M36 55h22l5 7v11H31V62z"/>
+    </g>
+    <path d="M29 33h10l3 4H27z" fill="#fff"/>
+    <path d="M53 44h12l4 4H50z" fill="#fff"/>
+    <path d="M40 57h14l4 5H35z" fill="#fff"/>
+    <path d="M25 39h3m14 11h3m-12 13h4" stroke="#111" stroke-width="2.5"/>
+    <path d="M40 39h3m29 12h3m-14 13h4" stroke="#111" stroke-width="2.5"/>
+  </g>
+</svg>

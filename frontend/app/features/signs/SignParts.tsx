@@ -18,7 +18,7 @@ export function SignCode({ code, large = false }: { code: string; large?: boolea
   );
 }
 
-/** The sign's picture, or its code on a white plate while it has none. */
+/** The sign's picture, or a clearly marked placeholder until its drawing is verified. */
 export function SignPicture({
   code,
   imagePath,
@@ -30,7 +30,27 @@ export function SignPicture({
   large?: boolean;
   alt?: string;
 }) {
-  if (!imagePath) return <SignCode code={code} large={large} />;
+  const { t } = useTranslation();
+  if (!imagePath) {
+    return (
+      <span
+        role="img"
+        aria-label={`${code}: ${t("signs.illustrationMissing")}`}
+        className={`flex flex-none flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-line-strong bg-surface text-center text-muted ${large ? "size-24 p-2 sm:size-32" : "size-12 p-1"}`}
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className={large ? "size-7" : "size-4"}
+          fill="none"
+        >
+          <path d="M6 3.75h8l4 4v12.5H6z" stroke="currentColor" strokeWidth="1.5" />
+          <path d="M14 3.75v4h4M9 12h6M9 15h6" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+        {large && <span className="text-xs leading-tight">{t("signs.illustrationMissing")}</span>}
+      </span>
+    );
+  }
   const size = large ? 128 : 48;
   return (
     <img
@@ -44,7 +64,7 @@ export function SignPicture({
   );
 }
 
-/** A link to a sign page: its picture or code, then its name or "name not written yet". */
+/** A link to a sign page: its picture or marked placeholder, then its name. */
 export function SignLink({ lang, sign }: { lang: Language; sign: SignRef }) {
   const { t } = useTranslation();
   return (

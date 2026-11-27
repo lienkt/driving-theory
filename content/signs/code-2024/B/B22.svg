@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Cyclists and speed pedelecs may pass traffic lights">
+  <path d="M5 8h90L50 92z" fill="#fff" stroke="#c8102e" stroke-width="8" stroke-linejoin="round"/>
+  <g fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="39" cy="33" r="8"/><circle cx="61" cy="33" r="8"/><path d="m39 33 8-12h10l4 12M47 21l5 12h9M39 33h13M46 17h5m5 0 2 4"/></g>
+  <g fill="#111">
+    <path d="M50 47 45 53h4v7h3v-7h4zM50 79 45 73h4v-7h3v7h4z"/>
+    <path d="m35 63 6-5v4h7v3h-7v4zM65 63l-6-5v4h-7v3h7v4z"/>
+  </g>
+</svg>

@@ -3,12 +3,22 @@
 # Names, meanings and images come later; verified stays false (D9).
 
 - code: V1
+  name: {en: "School transport vehicle", fr: "Véhicule de transport scolaire", nl: "Schoolvervoer"}
+  images: [{file: "V1.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-78
 - code: V2
+  name: {en: "Accessible passenger transport vehicle", fr: "Véhicule de transport de personnes handicapées", nl: "Vervoer van personen met een handicap"}
+  images: [{file: "V2.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-78
 - code: V3
+  name: {en: "Sustainable mobility vehicle", fr: "Véhicule de mobilité durable", nl: "Duurzame mobiliteit"}
+  images: [{file: "V3.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-78
 - code: V4
+  name: {en: "Commuter transport vehicle", fr: "Véhicule de navette domicile-travail", nl: "Woon-werkverkeer"}
+  images: [{file: "V4.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-78
 - code: V5
+  name: {en: "Cycling group escort sign", fr: "Panneau d’escorte de groupe cycliste", nl: "Begeleiding van een groep fietsers"}
+  images: [{file: "V5.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-79

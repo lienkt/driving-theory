@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Water-polluting goods vehicle prohibited">
+  <circle cx="50" cy="50" r="43" fill="#fff" stroke="#c8102e" stroke-width="8"/>
+  <ellipse cx="50" cy="35" rx="17" ry="11" fill="#f58220" stroke="#111" stroke-width="2.5"/>
+  <path d="M31 49h38v5H31zm4 5h7v8h-7zm23 0h7v8h-7zm-23 4h36" fill="#111"/>
+  <circle cx="50" cy="56" r="3" fill="#111"/>
+  <path d="M31 68q5-4 10 0t10 0t10 0t10 0M31 75q5-4 10 0t10 0t10 0t10 0" fill="none" stroke="#1874b8" stroke-width="3"/>
+</svg>
