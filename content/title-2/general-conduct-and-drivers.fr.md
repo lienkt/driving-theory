@@ -2,7 +2,7 @@
 title: "Titre II · Articles 7–8 — Comportement des usagers et conducteurs"
 meta_description: "Texte officiel des articles 7–8 de l'arrêté royal du 1er décembre 1975 (code de la route), avec les versions des trois régions."
 ---
-**Texte officiel** de l'arrêté royal du 1er décembre 1975 (Justel, version coordonnée mise à jour le 16-10-2026), applicable en Région de Bruxelles-Capitale, en Région flamande et en Région wallonne jusqu'au 31 mai 2027. Lorsqu'un article a une version régionale, chaque région est reprise. Les notes de modification sont omises ; le texte complet figure en bas de page.
+> **Texte officiel** de l'arrêté royal du 1er décembre 1975 (Justel, version coordonnée mise à jour le 16-10-2026), applicable en Région de Bruxelles-Capitale, en Région flamande et en Région wallonne jusqu'au 31 mai 2027. Lorsqu'un article a une version régionale, chaque région est reprise. Les notes de modification sont omises ; le texte complet figure en bas de page.
 
 ## Art. 7 — Regles generales de comportement dans le chef des usagers
 

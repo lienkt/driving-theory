@@ -5,23 +5,21 @@ meta_description: "Study how road signs, supplementary panels and road markings 
 
 > **All three regions:** the 1975 decree applies in Flanders, Brussels and Wallonia until 31 May 2027. Some articles in this lesson have a version for each region; the differences are set out under "By region".
 
-## Title III — Road signs
+## Chapter II — Road signs
 
-### Chapter II — Road signs
-
-#### Articles 65–71 — Categories and meanings
+### Articles 65–71 — Categories and meanings
 
 Articles 65–71 organize road signs into categories such as warning, priority, prohibition, mandatory, stopping and parking, and information signs. The sign's shape, colour, symbol, supplementary panel and placement together determine its meaning. Do not read a symbol in isolation from a panel that narrows the rule by distance, time, vehicle type or direction.
 
-### Chapter III — Road markings
+## Chapter III — Road markings
 
-#### Articles 72–77 — Road markings
+### Articles 72–77 — Road markings
 
 Articles 72–77 define road markings, including longitudinal lines, lane divisions, cycle-path markings, transverse lines and other markings. A marking can indicate an edge, divide traffic streams, regulate lane use or identify a stopping place. Observe whether a line is continuous or broken and check the article for the exact effect; do not assume that all painted lines have the same legal force.
 
-### Chapter IV — Miscellaneous provisions
+## Chapter IV — Miscellaneous provisions
 
-#### Articles 78–80 — Roadworks, beacons and placement
+### Articles 78–80 — Roadworks, beacons and placement
 
 Article 78 covers the signs for roadworks and obstacles, Article 79 the beacons along the public road, and Article 80 how road signs must be placed. Signs at roadworks apply like any other sign, and instructions from qualified officers still take precedence (Article 6).
 

@@ -5,17 +5,15 @@ meta_description: "Review passenger, load, towing, incident and exceptional tran
 
 > **All three regions:** the 1975 decree applies in Flanders, Brussels and Wallonia until 31 May 2027. Some articles in this lesson have a version for each region; the differences are set out under "By region".
 
-## Title II — Rules for using the public road
-
-### Article 44 — Passengers
+## Article 44 — Passengers
 
 Article 44 regulates passenger transport and the seats available in a vehicle. The permitted number and seating conditions depend on the vehicle; check the article before carrying passengers.
 
-### Articles 45–48bis — Loads, dimensions and dangerous goods
+## Articles 45–48bis — Loads, dimensions and dangerous goods
 
 Articles 45–48bis cover loads, load securing, vehicle dimensions, vehicle trains and dangerous goods. A load must be positioned and secured so that it does not endanger traffic. The rules set maximum dimensions and special requirements for some goods. Check the applicable regional version and the exact conditions in each linked article.
 
-### Articles 49–59/1 — Towing, breakdowns, accidents and special situations
+## Articles 49–59/1 — Towing, breakdowns, accidents and special situations
 
 Article 49 covers trains of vehicles (towing). Article 50 forbids speed contests and sports events on the public road without special permission from the competent authority.
 

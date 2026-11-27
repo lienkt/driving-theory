@@ -5,17 +5,15 @@ meta_description: "Study road position, adapted speed and regional speed limits 
 
 > **All three regions:** the 1975 decree applies in Flanders, Brussels and Wallonia until 31 May 2027. Some articles in this lesson have a version for each region; the differences are set out under "By region".
 
-## Title II — Rules for using the public road
-
-### Article 9 — Position on the road
+## Article 9 — Position on the road
 
 Article 9 sets out where different road users must travel. Where a public road has a carriageway, drivers generally use it. Separate requirements cover cycle paths, lanes, one-way roads, reserved lanes and the position of different vehicles. Follow the markings and signs that designate a lane or reserved part of the road; do not assume that every paved strip is part of the carriageway.
 
-### Article 10 — Adapted speed
+## Article 10 — Adapted speed
 
 Article 10 requires drivers to control speed and take account of the road, visibility, traffic, weather, vehicle and load. Drivers must be able to stop before a foreseeable obstacle. A posted maximum does not make that speed safe in every situation; reduce speed when visibility or stopping distance requires it.
 
-### Article 11 — Speed limits
+## Article 11 — Speed limits
 
 Article 11 sets the default speed limits. Each region has its own version, so the limit depends on where you drive. A C43 sign can set a lower or higher limit on a given road, and the lower limits for some vehicles always stay in force.
 

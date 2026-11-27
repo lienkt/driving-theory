@@ -62,7 +62,7 @@ export default function LessonPage({ loaderData }: Route.ComponentProps) {
       </Link>
       <header>
         <p className="font-display text-sm font-bold tracking-[0.14em] text-sign-blue uppercase">
-          {numbered?.reference ?? t("chapter.lessons")}
+          {numbered ? lesson.title.split(" — ")[0] : t("chapter.lessons")}
         </p>
         <h1 className="mt-2 font-display text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">
           {numbered?.title ?? lesson.title}

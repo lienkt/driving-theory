@@ -17,8 +17,9 @@
 }
 
 /*
- * Design B: Belgian road signs. Sign blue (information and mandatory signs) is the brand
- * colour and sign red marks a wrong answer. The header is frosted white glass.
+ * Design B, recoloured: vivid royal blue is the brand colour, warm orange the accent for
+ * progress, the current item and calls to action; sign red marks a wrong answer. The header
+ * is frosted white glass.
  * Overpass (an open-source take on highway-sign lettering) for headings, Inter for text,
  * both self-hosted; the system fonts are the fallback while they load.
  */
@@ -29,19 +30,23 @@
     "Overpass", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial,
     sans-serif;
 
-  --color-sign-blue: #0a4fa3;
-  --color-sign-blue-dark: #083b7a;
-  --color-sign-blue-tint: #e7eef8;
-  --color-sign-blue-line: #b9cbe6;
+  /* Vivid royal blue (brand) and warm orange (accent: progress, current item, calls to action). */
+  --color-sign-blue: #2546d4;
+  --color-sign-blue-dark: #1a32a6;
+  --color-sign-blue-tint: #ebf0ff;
+  --color-sign-blue-line: #c3d0fb;
+  --color-accent: #f2711c;
+  --color-accent-dark: #d65a08;
+  --color-accent-tint: #fff1e6;
   --color-sign-red: #c41e3a;
   --color-asphalt: #2a3036;
-  --color-ink: #1c2126;
-  --color-ink-soft: #3d454d;
-  --color-muted: #5b636b;
-  --color-ground: #f4f5f2;
-  --color-line: #daddd6;
-  --color-line-strong: #c9cdc5;
-  --color-chip: #eceee9;
+  --color-ink: #141a33;
+  --color-ink-soft: #3a4260;
+  --color-muted: #5d6580;
+  --color-ground: #f5f7fc;
+  --color-line: #dfe4f0;
+  --color-line-strong: #cbd2e3;
+  --color-chip: #eef1f8;
   --color-note: #fff4d6;
   --color-note-ink: #7a4f00;
   /* Quiz feedback: traffic-light green for right, sign red for wrong. */
@@ -178,5 +183,24 @@ details[open] > .chapter-summary::after {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+/* An orange call-to-action button with a soft glow. */
+@utility btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  border-radius: 0.875rem;
+  padding: 0.5rem 1.25rem;
+  background: linear-gradient(135deg, #f5862f, var(--color-accent));
+  box-shadow: 0 8px 20px -10px rgb(242 113 28 / 0.7);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-decoration: none;
+  &:hover {
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
   }
 }

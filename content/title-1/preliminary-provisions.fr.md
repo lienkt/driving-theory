@@ -2,7 +2,7 @@
 title: "Titre I · Articles 1–6 — Dispositions préliminaires"
 meta_description: "Texte officiel des articles 1–6 de l'arrêté royal du 1er décembre 1975 (code de la route), avec les versions des trois régions."
 ---
-**Texte officiel** de l'arrêté royal du 1er décembre 1975 (Justel, version coordonnée mise à jour le 16-10-2026), applicable en Région de Bruxelles-Capitale, en Région flamande et en Région wallonne jusqu'au 31 mai 2027. Lorsqu'un article a une version régionale, chaque région est reprise. Les notes de modification sont omises ; le texte complet figure en bas de page.
+> **Texte officiel** de l'arrêté royal du 1er décembre 1975 (Justel, version coordonnée mise à jour le 16-10-2026), applicable en Région de Bruxelles-Capitale, en Région flamande et en Région wallonne jusqu'au 31 mai 2027. Lorsqu'un article a une version régionale, chaque région est reprise. Les notes de modification sont omises ; le texte complet figure en bas de page.
 
 ## Art. 1 — Champ d'application
 

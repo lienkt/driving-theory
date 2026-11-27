@@ -108,11 +108,11 @@ export function Sidebar({ lang, chapters, onNavigate }: SidebarProps) {
             className="h-2 flex-1 overflow-hidden rounded-full bg-line"
           >
             <div
-              className="h-full rounded-full bg-sign-blue transition-[width] duration-150"
+              className="h-full rounded-full bg-gradient-to-r from-[#f5862f] to-accent transition-[width] duration-150"
               style={{ width: `${String(progress)}%` }}
             />
           </div>
-          <span className="min-w-[3.25rem] rounded-full bg-sign-blue-tint px-2 py-0.5 text-center font-display text-xs font-extrabold text-sign-blue tabular-nums">
+          <span className="min-w-[3.25rem] rounded-full bg-accent-tint px-2 py-0.5 text-center font-display text-xs font-extrabold text-accent-dark tabular-nums">
             {progress}%
           </span>
         </div>
@@ -156,24 +156,24 @@ export function Sidebar({ lang, chapters, onNavigate }: SidebarProps) {
                     {t("nav.overview")}
                   </SidebarLink>
                 </li>
-                {chapter.lessons.map((lesson) => {
+                {chapter.lessons.map((lesson, index) => {
                   const reading =
                     chapter.slug === currentChapter &&
                     lesson.slug === currentLesson &&
                     headings.length > 0;
                   return (
                     <li key={lesson.slug}>
-                      <SidebarLink
+                      <LessonLink
                         to={lessonPath(lang, chapter.slug, lesson.slug)}
                         current={current}
+                        number={`${String(chapter.position)}.${String(index + 1)}`}
+                        title={lesson.title}
                         onNavigate={onNavigate}
-                      >
-                        <LessonLabel title={lesson.title} />
-                      </SidebarLink>
+                      />
                       {reading && (
                         <ol
                           aria-label={t("nav.sections")}
-                          className="my-1 ml-2.5 border-l-2 border-line"
+                          className="my-1 ml-[1.35rem] border-l-2 border-dotted border-line-strong"
                         >
                           {headings.map((heading) => {
                             const active = heading.id === activeId;
@@ -183,12 +183,20 @@ export function Sidebar({ lang, chapters, onNavigate }: SidebarProps) {
                                   href={`#${heading.id}`}
                                   aria-current={active ? "location" : undefined}
                                   onClick={onNavigate}
-                                  className={`-ml-0.5 flex min-h-9 items-center border-l-[3px] py-1 pr-2 text-sm ${heading.level === 3 ? "pl-6" : "pl-3"} leading-snug no-underline transition-colors ${
+                                  className={`flex min-h-9 items-center gap-2 py-1 pr-2 text-sm ${heading.level === 3 ? "pl-7" : "pl-3"} leading-snug no-underline transition-colors ${
                                     active
-                                      ? "border-sign-blue font-semibold text-sign-blue"
-                                      : "border-transparent text-muted hover:border-line-strong hover:text-ink"
+                                      ? "font-semibold text-sign-blue"
+                                      : "text-muted hover:text-ink"
                                   }`}
                                 >
+                                  <span
+                                    aria-hidden="true"
+                                    className={`-ml-[1.15rem] size-2.5 flex-none rounded-full border-2 ${
+                                      active
+                                        ? "border-accent bg-accent"
+                                        : "border-line-strong bg-white"
+                                    }`}
+                                  />
                                   {heading.text}
                                 </a>
                               </li>
@@ -263,5 +271,47 @@ function LessonLabel({ title }: { title: string }) {
       </span>
       <span>{numbered.title}</span>
     </span>
+  );
+}
+
+/** A lesson in the sidebar: its number (2.3) in a ring, the articles, then the topic. The
+ * lesson being read gets an orange edge and a filled ring, so the reader's place stands out. */
+function LessonLink({
+  to,
+  current,
+  number,
+  title,
+  onNavigate,
+}: {
+  to: string;
+  current: string;
+  number: string;
+  title: string;
+  onNavigate?: () => void;
+}) {
+  const active = to === current;
+  return (
+    <Link
+      to={to}
+      aria-current={active ? "page" : undefined}
+      onClick={onNavigate}
+      className={`group flex min-h-11 items-start gap-2.5 rounded-lg border-l-[3px] py-2 pr-2 pl-2 text-[0.9375rem] no-underline transition-colors ${
+        active
+          ? "border-accent bg-sign-blue-tint font-semibold text-sign-blue"
+          : "border-transparent text-ink-soft hover:bg-ground hover:text-ink"
+      }`}
+    >
+      <span
+        aria-hidden="true"
+        className={`mt-0.5 flex size-7 flex-none items-center justify-center rounded-full border-2 font-display text-[0.6875rem] font-extrabold tabular-nums ${
+          active
+            ? "border-accent bg-accent text-white"
+            : "border-line-strong bg-white text-muted group-hover:border-sign-blue group-hover:text-sign-blue"
+        }`}
+      >
+        {number}
+      </span>
+      <LessonLabel title={title} />
+    </Link>
   );
 }

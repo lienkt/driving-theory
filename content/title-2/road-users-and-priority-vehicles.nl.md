@@ -2,7 +2,7 @@
 title: "Titel II · Artikelen 37–43ter — Weggebruikers en prioritaire voertuigen"
 meta_description: "Officiële tekst van de artikelen 37–43ter van het koninklijk besluit van 1 december 1975 (wegcode), met de versies van de drie gewesten."
 ---
-**Officiële tekst** van het koninklijk besluit van 1 december 1975 (Justel, gecoördineerde versie bijgewerkt op 16-10-2026), van toepassing in het Brussels Hoofdstedelijk Gewest, het Vlaams Gewest en het Waals Gewest tot 31 mei 2027. Heeft een artikel een gewestelijke versie, dan wordt elk gewest vermeld. De wijzigingsnota's zijn weggelaten; de volledige tekst staat onderaan de pagina.
+> **Officiële tekst** van het koninklijk besluit van 1 december 1975 (Justel, gecoördineerde versie bijgewerkt op 16-10-2026), van toepassing in het Brussels Hoofdstedelijk Gewest, het Vlaams Gewest en het Waals Gewest tot 31 mei 2027. Heeft een artikel een gewestelijke versie, dan wordt elk gewest vermeld. De wijzigingsnota's zijn weggelaten; de volledige tekst staat onderaan de pagina.
 
 ## Art. 37 — Prioritaire voertuigen
 
