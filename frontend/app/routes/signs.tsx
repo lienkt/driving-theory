@@ -44,7 +44,7 @@ export default function SignsPage({ loaderData }: Route.ComponentProps) {
   const { lang, catalogue } = loaderData;
 
   return (
-    <article className="flex flex-col gap-6 rounded-2xl border border-line bg-white px-5 py-7 sm:px-10 sm:py-10">
+    <article className="flex flex-col gap-6 surface px-5 py-7 sm:px-10 sm:py-10">
       <FallbackNotice lang={lang} contentLang={catalogue.contentLang} />
       <header className="flex flex-col gap-3">
         <h1 className="font-display text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">
@@ -57,7 +57,7 @@ export default function SignsPage({ loaderData }: Route.ComponentProps) {
           <li key={category.slug}>
             <Link
               to={signCategoryPath(lang, category.slug)}
-              className="flex h-full min-h-11 items-center gap-4 rounded-xl border border-line bg-white px-4 py-3.5 text-ink no-underline transition-colors hover:border-sign-blue"
+              className="flex h-full min-h-11 items-center gap-4 tile px-4 py-3.5 text-ink no-underline"
             >
               <SignCode code={category.code} large />
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">

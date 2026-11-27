@@ -14,6 +14,7 @@ import fr from "~/i18n/locales/fr.json";
 import nl from "~/i18n/locales/nl.json";
 import { createApiClient } from "~/lib/api";
 import type { ChapterSummary, PageEntry, SignCategoryDetail } from "~/lib/api-types";
+import { numberedLessonTitle } from "~/lib/lesson-number";
 import { pagePath, SIGN_IMAGES_DIR, signImageUrl } from "~/lib/paths";
 import { alternateUrls, canonicalUrl, isFallback } from "~/lib/seo";
 import { DEFAULT_SITE_URL } from "~/lib/site-url";
@@ -55,8 +56,11 @@ function expectedHeading(lang: Language, page: PageEntry): string | null {
       return UI[lang].home.heading;
     case "chapter":
       return chapter?.title ?? null;
-    case "lesson":
-      return chapter?.lessons.find((l) => l.slug === page.lessonSlug)?.title ?? null;
+    case "lesson": {
+      // A "Title II · Articles 9–11 — Topic" lesson shows the topic as its heading.
+      const title = chapter?.lessons.find((l) => l.slug === page.lessonSlug)?.title;
+      return title === undefined ? null : (numberedLessonTitle(title)?.title ?? title);
+    }
     case "quiz":
       return null; // Phase 6 decides the quiz heading; only "not empty" is checked.
     case "signs":

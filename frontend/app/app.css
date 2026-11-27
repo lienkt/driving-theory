@@ -18,7 +18,7 @@
 
 /*
  * Design B: Belgian road signs. Sign blue (information and mandatory signs) is the brand
- * colour, sign red marks a wrong answer, asphalt grey carries the lane-marking stripe.
+ * colour and sign red marks a wrong answer. The header is frosted white glass.
  * Overpass (an open-source take on highway-sign lettering) for headings, Inter for text,
  * both self-hosted; the system fonts are the fallback while they load.
  */
@@ -50,12 +50,39 @@
   --color-sign-red-tint: #fbe8eb;
 }
 
-/* The white dashed centre line on asphalt under the header. */
-@utility lane-stripe {
-  height: 8px;
-  background:
-    repeating-linear-gradient(90deg, #fff 0 26px, transparent 26px 52px) center / 100% 2px no-repeat,
-    var(--color-asphalt);
+/* A page block: white, softly rounded, with a light shadow that lifts it off the ground. */
+@utility surface {
+  border-radius: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent);
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(16 24 40 / 0.04),
+    0 12px 32px -16px rgb(16 24 40 / 0.14);
+}
+
+/* A clickable card: rises a little and takes a blue edge on hover or focus. */
+@utility tile {
+  border-radius: 0.875rem;
+  border: 1px solid var(--color-line);
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.04);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--color-sign-blue-line);
+    box-shadow: 0 10px 24px -12px rgb(10 79 163 / 0.35);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover,
+    &:focus-visible {
+      transform: none;
+    }
+  }
 }
 
 /* A number on a blue square with a white inner border, like an information sign. */
@@ -75,6 +102,15 @@
 }
 
 @layer base {
+  /* A faint blue glow at the top of every page, over the off-white ground. */
+  body {
+    background-image: radial-gradient(
+      70rem 26rem at 50% -8rem,
+      var(--color-sign-blue-tint),
+      transparent 70%
+    );
+    background-repeat: no-repeat;
+  }
   h1,
   h2,
   h3 {

@@ -32,7 +32,6 @@ export default function RootRedirect() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <div aria-hidden="true" className="lane-stripe" />
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 px-4 py-10">
         <div className="flex items-center gap-3">
           <Logo size={44} />
@@ -48,7 +47,7 @@ export default function RootRedirect() {
                 <a
                   href={homePath(lang)}
                   hrefLang={lang}
-                  className="flex min-h-14 items-center justify-between gap-4 rounded-xl border border-line bg-white px-5 py-3 text-ink no-underline transition-colors hover:border-sign-blue"
+                  className="flex min-h-14 items-center justify-between gap-4 tile px-5 py-3 text-ink no-underline"
                 >
                   <span className="font-display text-lg font-bold">
                     {t(`languageNames.${lang}`)}

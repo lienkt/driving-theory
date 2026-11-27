@@ -58,7 +58,7 @@ export default function LangHome() {
 
         <aside
           aria-labelledby="how-it-works"
-          className="flex min-w-0 flex-[1_1_20rem] flex-col gap-4 rounded-2xl border border-line bg-white p-6"
+          className="flex min-w-0 flex-[1_1_20rem] flex-col gap-4 surface p-6"
         >
           <h2
             id="how-it-works"
@@ -94,7 +94,7 @@ export default function LangHome() {
             <li key={chapter.slug}>
               <Link
                 to={chapterPath(lang, chapter.slug)}
-                className="flex h-full min-h-11 items-center gap-4 rounded-xl border border-line bg-white px-5 py-4 text-ink no-underline transition-colors hover:border-sign-blue"
+                className="flex h-full min-h-11 items-center gap-4 tile px-5 py-4 text-ink no-underline"
               >
                 <span aria-hidden="true" className="sign-tile size-12 text-xl">
                   {index + 1}
@@ -133,7 +133,7 @@ export default function LangHome() {
 
       <Link
         to={signsPath(lang)}
-        className="flex min-h-11 flex-wrap items-center justify-between gap-x-6 gap-y-2 rounded-2xl border border-line bg-white px-6 py-5 text-ink no-underline transition-colors hover:border-sign-blue"
+        className="flex min-h-11 flex-wrap items-center justify-between gap-x-6 gap-y-2 tile px-6 py-5 text-ink no-underline"
       >
         <span className="flex min-w-0 flex-col gap-1">
           <span className="font-display text-2xl font-extrabold tracking-tight">

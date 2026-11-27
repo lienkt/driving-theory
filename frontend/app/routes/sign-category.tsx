@@ -50,7 +50,7 @@ export default function SignCategoryPage({ loaderData }: Route.ComponentProps) {
   const { lang, category } = loaderData;
 
   return (
-    <article className="flex flex-col gap-6 rounded-2xl border border-line bg-white px-5 py-7 sm:px-10 sm:py-10">
+    <article className="flex flex-col gap-6 surface px-5 py-7 sm:px-10 sm:py-10">
       <FallbackNotice lang={lang} contentLang={category.contentLang} />
       <Link
         to={signsPath(lang)}

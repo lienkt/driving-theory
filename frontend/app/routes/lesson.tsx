@@ -8,6 +8,7 @@ import { LessonOutline } from "~/components/LessonOutline";
 import { MarkdownBody } from "~/components/MarkdownBody";
 import { getI18n } from "~/i18n";
 import { createApiClient } from "~/lib/api";
+import { numberedLessonTitle } from "~/lib/lesson-number";
 import { pageTitle, requireLanguage, revalidateOnLanguageChange, unwrap } from "~/lib/loaders";
 import { markdownHeadings } from "~/lib/markdown";
 import { chapterPath, lessonPath } from "~/lib/paths";
@@ -47,9 +48,11 @@ export default function LessonPage({ loaderData }: Route.ComponentProps) {
   const { t } = useTranslation();
   const { lang, lesson } = loaderData;
   const headings = markdownHeadings(lesson.bodyMd);
+  // "Titre II · Articles 9–11 — Place et vitesse": the articles above, the topic as heading.
+  const numbered = numberedLessonTitle(lesson.title);
 
   return (
-    <article className="flex flex-col gap-6 rounded-2xl border border-line bg-white px-5 py-7 sm:px-10 sm:py-10">
+    <article className="flex flex-col gap-6 surface px-5 py-7 sm:px-10 sm:py-10">
       <FallbackNotice lang={lang} contentLang={lesson.contentLang} />
       <Link
         to={chapterPath(lang, lesson.chapter.slug)}
@@ -59,10 +62,10 @@ export default function LessonPage({ loaderData }: Route.ComponentProps) {
       </Link>
       <header>
         <p className="font-display text-sm font-bold tracking-[0.14em] text-sign-blue uppercase">
-          {t("chapter.lessons")}
+          {numbered?.reference ?? t("chapter.lessons")}
         </p>
         <h1 className="mt-2 font-display text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">
-          {lesson.title}
+          {numbered?.title ?? lesson.title}
         </h1>
       </header>
       <LessonOutline headings={headings} label={t("lesson.contents")} />

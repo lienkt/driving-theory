@@ -18,7 +18,7 @@ interface AppShellProps {
 }
 
 /**
- * Header (menu button, site name, language switcher) over the lane-marking stripe,
+ * Frosted-glass header (menu button, site name, language switcher),
  * then the sidebar and the page, then the footer. The home page lists the chapters
  * itself, so it has no sidebar on wide screens.
  */
@@ -39,8 +39,8 @@ export function AppShell({ lang, chapters, children }: AppShellProps) {
         {t("nav.skipToContent")}
       </a>
 
-      <div className="sticky top-0 z-20">
-        <header className="flex items-center gap-2 bg-white px-3 py-2 sm:gap-4 sm:px-8 sm:py-3">
+      <div className="sticky top-0 z-20 border-b border-line/70 bg-white/75 shadow-[0_1px_12px_-6px_rgb(16_24_40/0.15)] backdrop-blur-md backdrop-saturate-150">
+        <header className="mx-auto flex w-full max-w-[1240px] items-center gap-2 px-3 py-2.5 sm:gap-4 sm:px-8">
           <button
             type="button"
             onClick={() => {
@@ -49,7 +49,7 @@ export function AppShell({ lang, chapters, children }: AppShellProps) {
             aria-label={t("nav.openMenu")}
             aria-expanded={menuOpen}
             aria-controls="navigation-drawer"
-            className="flex size-11 flex-none items-center justify-center rounded-lg bg-chip text-ink hover:bg-line lg:hidden"
+            className="flex size-11 flex-none items-center justify-center rounded-full text-ink hover:bg-chip lg:hidden"
           >
             <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
               <path
@@ -71,12 +71,11 @@ export function AppShell({ lang, chapters, children }: AppShellProps) {
           </Link>
           <LanguageSwitcher lang={lang} />
         </header>
-        <div aria-hidden="true" className="lane-stripe" />
       </div>
 
       <div className="mx-auto flex w-full max-w-[1240px] flex-1 gap-8 px-4 py-6 sm:px-8 sm:py-8">
         {!isHome && (
-          <aside className="sticky top-[88px] hidden max-h-[calc(100vh-104px)] w-72 flex-none self-start overflow-y-auto rounded-2xl border border-line bg-white p-3 lg:block">
+          <aside className="surface sticky top-[84px] hidden max-h-[calc(100vh-100px)] w-72 flex-none self-start overflow-y-auto p-3 lg:block">
             <Sidebar lang={lang} chapters={chapters} />
           </aside>
         )}

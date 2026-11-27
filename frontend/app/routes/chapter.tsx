@@ -49,7 +49,7 @@ export default function ChapterPage({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <article className="flex flex-col gap-6 rounded-2xl border border-line bg-white px-5 py-7 sm:px-10 sm:py-10">
+      <article className="flex flex-col gap-6 surface px-5 py-7 sm:px-10 sm:py-10">
         <FallbackNotice lang={lang} contentLang={chapter.contentLang} />
         <header className="flex items-center gap-4 sm:gap-5">
           <span aria-hidden="true" className="sign-tile size-14 text-2xl sm:size-16 sm:text-3xl">
@@ -84,7 +84,7 @@ export default function ChapterPage({ loaderData }: Route.ComponentProps) {
                   <li key={lesson.slug}>
                     <Link
                       to={lessonPath(lang, chapter.slug, lesson.slug)}
-                      className="flex min-h-11 items-center gap-3.5 rounded-xl border border-line px-4 py-3 font-medium text-ink no-underline transition-colors hover:border-sign-blue"
+                      className="flex min-h-11 items-center gap-3.5 tile px-4 py-3 font-medium text-ink no-underline"
                     >
                       <span
                         aria-hidden="true"

@@ -66,7 +66,7 @@ export default function SignPage({ loaderData }: Route.ComponentProps) {
   const relations = RELATIONS.filter((key) => sign[key].length > 0);
 
   return (
-    <article className="flex flex-col gap-6 rounded-2xl border border-line bg-white px-5 py-7 sm:px-10 sm:py-10">
+    <article className="flex flex-col gap-6 surface px-5 py-7 sm:px-10 sm:py-10">
       <FallbackNotice lang={lang} contentLang={sign.contentLang} />
       <nav className="flex flex-wrap items-center gap-x-2 text-sm">
         <Link
