@@ -1,7 +1,7 @@
 import { Logo } from "~/components/Logo";
 
 /** A small road sign floating beside the road: a warning triangle, a no-entry disc or "P". */
-function FloatingSign({
+export function FloatingSign({
   kind,
   className,
 }: {
