@@ -5,7 +5,7 @@ import { FallbackNotice } from "~/components/FallbackNotice";
 import { PanelRules, SignLink } from "~/features/signs/SignParts";
 import { getI18n } from "~/i18n";
 import { createApiClient } from "~/lib/api";
-import { pageTitle, requireLanguage, unwrap } from "~/lib/loaders";
+import { pageTitle, requireLanguage, revalidateOnLanguageChange, unwrap } from "~/lib/loaders";
 import { signCategoryPath, signsPath } from "~/lib/paths";
 import { seoLinks } from "~/lib/seo";
 import { SITE_URL } from "~/lib/site-url";
@@ -22,6 +22,9 @@ export async function loader({ params }: Route.LoaderArgs) {
   );
   return { lang, category };
 }
+
+/** Switching language reloads the content (lib/loaders.ts). */
+export const shouldRevalidate = revalidateOnLanguageChange;
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const { lang, category } = loaderData;

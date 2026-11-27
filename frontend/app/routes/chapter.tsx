@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import { FallbackNotice } from "~/components/FallbackNotice";
 import { getI18n } from "~/i18n";
 import { createApiClient } from "~/lib/api";
-import { pageTitle, requireLanguage, unwrap } from "~/lib/loaders";
+import { pageTitle, requireLanguage, revalidateOnLanguageChange, unwrap } from "~/lib/loaders";
 import { numberedLessonTitle } from "~/lib/lesson-number";
 import { chapterPath, lessonPath, quizPath } from "~/lib/paths";
 import { seoLinks } from "~/lib/seo";
@@ -22,6 +22,9 @@ export async function loader({ params }: Route.LoaderArgs) {
   );
   return { lang, chapter };
 }
+
+/** Switching language reloads the content (lib/loaders.ts). */
+export const shouldRevalidate = revalidateOnLanguageChange;
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const { lang, chapter } = loaderData;

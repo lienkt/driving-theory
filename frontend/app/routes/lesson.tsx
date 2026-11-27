@@ -8,7 +8,7 @@ import { LessonOutline } from "~/components/LessonOutline";
 import { MarkdownBody } from "~/components/MarkdownBody";
 import { getI18n } from "~/i18n";
 import { createApiClient } from "~/lib/api";
-import { pageTitle, requireLanguage, unwrap } from "~/lib/loaders";
+import { pageTitle, requireLanguage, revalidateOnLanguageChange, unwrap } from "~/lib/loaders";
 import { markdownHeadings } from "~/lib/markdown";
 import { chapterPath, lessonPath } from "~/lib/paths";
 import { seoLinks } from "~/lib/seo";
@@ -26,6 +26,9 @@ export async function loader({ params }: Route.LoaderArgs) {
   );
   return { lang, lesson };
 }
+
+/** Switching language reloads the content (lib/loaders.ts). */
+export const shouldRevalidate = revalidateOnLanguageChange;
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const { lang, lesson } = loaderData;

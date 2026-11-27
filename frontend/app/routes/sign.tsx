@@ -10,7 +10,7 @@ import { getI18n } from "~/i18n";
 import type { Language } from "~/i18n/languages";
 import type { SignDetail, SignRef } from "~/lib/api-types";
 import { createApiClient } from "~/lib/api";
-import { pageTitle, requireLanguage, unwrap } from "~/lib/loaders";
+import { pageTitle, requireLanguage, revalidateOnLanguageChange, unwrap } from "~/lib/loaders";
 import { signCategoryPath, signImageUrl, signPath, signsPath } from "~/lib/paths";
 import { seoLinks } from "~/lib/seo";
 import { SITE_URL } from "~/lib/site-url";
@@ -32,6 +32,9 @@ export async function loader({ params }: Route.LoaderArgs) {
 export function signHeading(lang: Language, sign: Pick<SignRef, "code" | "name">): string {
   return sign.name ?? getI18n(lang).t("signs.signTitle", { code: sign.code });
 }
+
+/** Switching language reloads the content (lib/loaders.ts). */
+export const shouldRevalidate = revalidateOnLanguageChange;
 
 export function meta({ loaderData }: Route.MetaArgs) {
   const { lang, sign } = loaderData;

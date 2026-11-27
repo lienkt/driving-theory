@@ -1,4 +1,4 @@
-import { data } from "react-router";
+import { data, type ShouldRevalidateFunctionArgs } from "react-router";
 
 import { getI18n } from "~/i18n";
 import { isLanguage, type Language } from "~/i18n/languages";
@@ -25,4 +25,17 @@ export function unwrap<T>(result: { data?: T; response: Response }, what: string
 /** "<page> – <site name>" in the page's language. */
 export function pageTitle(lang: Language, title: string): string {
   return `${title} – ${getI18n(lang).t("app.name")}`;
+}
+
+/**
+ * Reload a page's data when only the language changes (/en/x -> /fr/x). React Router
+ * otherwise keeps the old content: only the /{lang} layout changed its params, so the
+ * page route looked unchanged and showed English text under French menus.
+ */
+export function revalidateOnLanguageChange({
+  currentParams,
+  nextParams,
+  defaultShouldRevalidate,
+}: ShouldRevalidateFunctionArgs): boolean {
+  return currentParams.lang !== nextParams.lang || defaultShouldRevalidate;
 }
