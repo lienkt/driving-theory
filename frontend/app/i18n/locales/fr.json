@@ -67,10 +67,6 @@
     "badge": "Loi à jour · Justel {{date}}",
     "title": "Texte officiel du code de la route de 1975 : version coordonnée Justel du {{date}}, vérifiée le {{checked}}."
   },
-  "lawUpdate": {
-    "badge": "Loi à jour · Justel {{date}}",
-    "title": "Texte officiel du code de la route de 1975 : version coordonnée Justel du {{date}}, vérifiée le {{checked}}."
-  },
   "footer": {
     "source": "Les leçons suivent l'arrêté royal du 1er décembre 1975 (code de la route), en vigueur jusqu'au 31 mai 2027.",
     "independent": "Site indépendant, sans lien avec les autorités belges."
