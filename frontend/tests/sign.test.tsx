@@ -184,9 +184,9 @@ describe("sign page (Phase 8d)", () => {
   it("titles the page with the code and, once written, the name", () => {
     const tags = (sign: SignDetail) =>
       meta({ loaderData: { lang: "fr", sign } } as unknown as Parameters<typeof meta>[0]);
-    expect(tags(c45)).toContainEqual({ title: "Signal C45 – RoadReady Belgium" });
+    expect(tags(c45)).toContainEqual({ title: "Signal C45 – Vroomie" });
     expect(tags({ ...c45, name: "Fin" })).toContainEqual({
-      title: "C45 – Fin – RoadReady Belgium",
+      title: "C45 – Fin – Vroomie",
     });
   });
 });

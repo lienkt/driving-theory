@@ -65,7 +65,7 @@ describe("home page (T4.7)", () => {
   it("gives each language its own title and description", () => {
     const tags = meta({ params: { lang: "nl" } } as unknown as Parameters<typeof meta>[0]);
 
-    expect(tags).toContainEqual({ title: "RoadReady Belgium – Theorie-examen categorie B" });
+    expect(tags).toContainEqual({ title: "Vroomie – Theorie-examen categorie B" });
     expect(tags).toContainEqual(expect.objectContaining({ name: "description" }));
   });
 });

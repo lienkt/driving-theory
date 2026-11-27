@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "RoadReady Belgium"
+    "name": "Vroomie"
   },
   "nav": {
     "skipToContent": "Aller au contenu",
@@ -23,7 +23,7 @@
     "nl": "Nederlands"
   },
   "home": {
-    "metaTitle": "RoadReady Belgium – Examen théorique catégorie B",
+    "metaTitle": "Vroomie – Examen théorique catégorie B",
     "metaDescription": "Leçons et questions d'entraînement gratuites pour l'examen théorique belge du permis B, avec des liens vers le texte officiel de la loi.",
     "intro": "Leçons et questions d'entraînement gratuites pour l'examen théorique belge du permis B. Choisissez un chapitre pour commencer.",
     "chapterLessons_one": "{{count}} leçon",
