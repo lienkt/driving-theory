@@ -2,7 +2,7 @@ import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
 
-import { Logo } from "~/components/Logo";
+import { BrandLogo } from "~/components/Logo";
 import { SignsButton } from "~/components/SignsCallToAction";
 import type { Language } from "~/i18n/languages";
 import type { ChapterSummary } from "~/lib/api-types";
@@ -65,10 +65,7 @@ export function AppShell({ lang, chapters, children }: AppShellProps) {
             to={homePath(lang)}
             className="flex min-h-11 min-w-0 flex-1 items-center gap-3 text-ink no-underline"
           >
-            <Logo />
-            <span className="truncate font-display text-lg font-extrabold tracking-tight sm:text-xl">
-              {t("app.name")}
-            </span>
+            <BrandLogo name={t("app.name")} />
           </Link>
           <SignsButton lang={lang} className="hidden md:inline-flex" />
           <LanguageSwitcher lang={lang} />

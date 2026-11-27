@@ -92,7 +92,7 @@ describe("chapter overview (T4.7)", () => {
     const tags = meta({ loaderData: { lang: "fr", chapter: speed } } as unknown as Parameters<
       typeof meta
     >[0]);
-    expect(tags).toContainEqual({ title: "Speed – Théorie du permis Belgique" });
+    expect(tags).toContainEqual({ title: "Speed – RoadReady Belgium" });
     expect(tags).toContainEqual({ name: "description", content: "About speed" });
   });
 });

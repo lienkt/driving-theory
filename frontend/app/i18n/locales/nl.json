@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "Rijbewijstheorie België"
+    "name": "RoadReady Belgium"
   },
   "nav": {
     "skipToContent": "Naar de inhoud",
@@ -23,7 +23,7 @@
     "nl": "Nederlands"
   },
   "home": {
-    "metaTitle": "Rijbewijstheorie België – Theorie-examen categorie B",
+    "metaTitle": "RoadReady Belgium – Theorie-examen categorie B",
     "metaDescription": "Gratis lessen en oefenvragen voor het Belgische theorie-examen rijbewijs B, met links naar de officiële wettekst.",
     "intro": "Gratis lessen en oefenvragen voor het Belgische theorie-examen rijbewijs B. Kies een hoofdstuk om te beginnen.",
     "chapterLessons_one": "{{count}} les",

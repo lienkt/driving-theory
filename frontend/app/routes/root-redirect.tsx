@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router";
 
-import { Logo } from "~/components/Logo";
+import { BrandLogo } from "~/components/Logo";
 import { getI18n } from "~/i18n";
 import { DEFAULT_LANGUAGE, LANGUAGES } from "~/i18n/languages";
 import { pickLanguage } from "~/lib/browser-language";
@@ -33,12 +33,9 @@ export default function RootRedirect() {
   return (
     <div className="flex min-h-screen flex-col">
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 px-4 py-10">
-        <div className="flex items-center gap-3">
-          <Logo size={44} />
-          <h1 className="font-display text-2xl font-extrabold tracking-tight">
-            {getI18n(DEFAULT_LANGUAGE).t("app.name")}
-          </h1>
-        </div>
+        <h1>
+          <BrandLogo name={getI18n(DEFAULT_LANGUAGE).t("app.name")} />
+        </h1>
         <ul className="flex flex-col gap-3">
           {LANGUAGES.map((lang) => {
             const { t } = getI18n(lang);

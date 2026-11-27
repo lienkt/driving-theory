@@ -1,6 +1,6 @@
 {
   "app": {
-    "name": "Driving Theory Belgium"
+    "name": "RoadReady Belgium"
   },
   "nav": {
     "skipToContent": "Skip to content",
@@ -23,7 +23,7 @@
     "nl": "Nederlands"
   },
   "home": {
-    "metaTitle": "Driving Theory Belgium – Category B theory exam",
+    "metaTitle": "RoadReady Belgium – Category B theory exam",
     "metaDescription": "Free lessons and practice questions for the Belgian category B driving theory exam, linked to the official law text.",
     "intro": "Free lessons and practice questions for the Belgian category B theory exam. Choose a chapter to start.",
     "chapterLessons_one": "{{count}} lesson",
