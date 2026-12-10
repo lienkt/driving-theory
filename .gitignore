@@ -27,3 +27,7 @@ status/.index-*.html
 
 # OS / editors
 .DS_Store
+
+# Local sign tooling: Swift module cache and preview images
+.swift-cache/
+/.sign_*.png
