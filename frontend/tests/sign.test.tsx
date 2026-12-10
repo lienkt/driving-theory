@@ -88,13 +88,17 @@ describe("sign page (Phase 8d)", () => {
     );
     const related = screen.getByRole("region", { name: fr.signs.related });
     expect(within(related).getByText(fr.signs.ends)).toBeInTheDocument();
-    expect(within(related).getByRole("link", { name: "C43 Limite (test)" })).toHaveAttribute(
-      "href",
-      "/fr/signs/c/c43",
-    );
+    // Without a picture, the link starts with the placeholder's label (code + "missing").
+    expect(
+      within(related).getByRole("link", {
+        name: `C43: ${fr.signs.illustrationMissing} Limite (test)`,
+      }),
+    ).toHaveAttribute("href", "/fr/signs/c/c43");
     const panels = screen.getByRole("region", { name: fr.signs.panels });
     expect(
-      within(panels).getByRole("link", { name: `M33-P.2 ${fr.signs.unnamed}` }),
+      within(panels).getByRole("link", {
+        name: `M33-P.2: ${fr.signs.illustrationMissing} ${fr.signs.unnamed}`,
+      }),
     ).toHaveAttribute("href", "/fr/signs/m/m33-p-2");
     expect(within(panels).getByText(fr.signs.effect.vehicle_category)).toBeInTheDocument();
   });
@@ -210,10 +214,11 @@ describe("sign category page (Phase 8d)", () => {
     expect(
       await screen.findByRole("heading", { level: 1, name: "Signaux d'interdiction" }),
     ).toBeVisible();
-    expect(screen.getByRole("link", { name: `C45 ${fr.signs.unnamed}` })).toHaveAttribute(
-      "href",
-      "/fr/signs/c/c45",
-    );
+    expect(
+      screen.getByRole("link", {
+        name: `C45: ${fr.signs.illustrationMissing} ${fr.signs.unnamed}`,
+      }),
+    ).toHaveAttribute("href", "/fr/signs/c/c45");
     expect(screen.getByRole("region", { name: fr.signs.categoryPanels })).toBeInTheDocument();
   });
 });
