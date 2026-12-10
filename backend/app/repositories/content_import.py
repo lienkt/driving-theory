@@ -8,6 +8,8 @@
   deletes that translation (the site then falls back to English).
 - The law outline and the sign catalogue follow the same rules; they are written first,
   by ``law_sign_import.py``, so lessons and questions can cite their provisions.
+- The lesson section of each sign category (8f) is written last: it points at a lesson's
+  provision link, so that link must exist first. These rows follow lesson-links.yaml.
 
 The caller owns the transaction: on any exception, roll back.
 """
@@ -19,6 +21,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.importer.errors import RemovedContentError
+from app.importer.law_schemas import CategoryLessonEntry
 from app.importer.reader import ChapterContent, ContentTree, LessonContent
 from app.importer.schemas import QuestionEntry
 from app.models import (
@@ -32,6 +35,8 @@ from app.models import (
     OptionTranslation,
     Question,
     QuestionTranslation,
+    SignCategory,
+    SignCategoryLesson,
 )
 from app.repositories.import_base import ImportReport, RowWriter
 from app.repositories.law_sign_import import LawAndSignImport
@@ -54,6 +59,7 @@ class ContentImportRepository(RowWriter):
         for content in tree.chapters:
             lessons |= self._sync_lessons(chapters[content.slug], content.lessons, provisions)
         self._sync_questions(tree.chapters, chapters, lessons, provisions)
+        self._sync_category_lessons(tree.category_lessons, lessons, provisions)
         self.session.flush()
         return self.report
 
@@ -166,6 +172,36 @@ class ContentImportRepository(RowWriter):
                 self.report.updated["lesson provisions"] += 1
             else:
                 self._assign(current, {"position": position}, "lesson provisions")
+
+    # --- the lesson section of each sign category (8f) ---------------------------------
+
+    def _sync_category_lessons(
+        self,
+        entries: Sequence[CategoryLessonEntry],
+        lessons: Mapping[tuple[str, str], Lesson],
+        provisions: Provisions,
+    ) -> None:
+        self.session.flush()  # the lesson provision links they point at must exist
+        categories = {c.code: c for c in self.session.scalars(select(SignCategory))}
+        current = {row.category_id: row for row in self.session.scalars(select(SignCategoryLesson))}
+        wanted = {
+            categories[entry.category].id: {
+                "lesson_id": lessons[(entry.chapter, entry.lesson)].id,
+                "provision_id": provisions[entry.provision].id,
+            }
+            for entry in entries
+        }
+        for category_id, old in current.items():
+            if category_id not in wanted:
+                self.session.delete(old)
+                self.report.deleted["sign category lessons"] += 1
+        for category_id, values in wanted.items():
+            row = current.get(category_id)
+            if row is None:
+                new = SignCategoryLesson(category_id=category_id, **values)
+                self._create(new, "sign category lessons")
+            else:
+                self._assign(row, values, "sign category lessons")
 
     # --- questions and options ------------------------------------------------------
 

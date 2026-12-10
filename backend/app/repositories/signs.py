@@ -8,10 +8,12 @@ from sqlalchemy.orm import Session, selectinload
 from app.models import (
     LegalAct,
     LegalProvision,
+    Lesson,
     PanelUse,
     Sign,
     SignAsset,
     SignCategory,
+    SignCategoryLesson,
     SignProvision,
     SignProvisionRole,
     SignRelation,
@@ -87,6 +89,19 @@ class SignRepository:
         )
         rows = [(role, provision) for role, provision in self.session.execute(query)]
         return sorted(rows, key=lambda row: (_ROLE_ORDER.index(row[0]), row[1].position))
+
+    def category_lesson(self, category_id: int) -> tuple[Lesson, LegalProvision] | None:
+        """The lesson that explains the category, with its translations and chapter, and the
+        provision whose section covers it (8f)."""
+        query = (
+            select(Lesson, LegalProvision)
+            .join(SignCategoryLesson, SignCategoryLesson.lesson_id == Lesson.id)
+            .join(LegalProvision, LegalProvision.id == SignCategoryLesson.provision_id)
+            .options(selectinload(Lesson.translations), selectinload(Lesson.chapter))
+            .where(SignCategoryLesson.category_id == category_id)
+        )
+        row = self.session.execute(query).one_or_none()
+        return (row[0], row[1]) if row else None
 
     def image_files(self) -> Sequence[tuple[str, str, str]]:
         """(file path, media type, sha256) of every image, by path."""

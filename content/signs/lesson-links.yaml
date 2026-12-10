@@ -1,0 +1,36 @@
+# The lesson section that explains each sign category (8f). The sign pages link to it.
+#
+# The catalogue follows the Royal Decree of 3 June 2024, while the lessons still follow the
+# Royal Decree of 1 December 1975 (D8). So each category points at the 1975 article whose
+# section in the lesson covers it: danger signs are Art. 64 in 2024 but Art. 66 in 1975.
+# The lesson must cite that article (title-3/_chapter.yaml) and have an "## Art. NN — …"
+# heading for it in every language; the importer checks both.
+#
+# Only categories with a clear matching section are listed; the others (M, P, R, S, V, Z,
+# traffic lights, road markings) keep linking to the official text.
+# TODO: verify (owner): each pairing below.
+
+- category: A  # danger signs: 2024 Art. 64
+  chapter: title-3
+  lesson: road-signs-and-markings
+  provision: code-1975:art-66
+- category: B  # priority signs: 2024 Art. 65
+  chapter: title-3
+  lesson: road-signs-and-markings
+  provision: code-1975:art-67
+- category: C  # prohibitory signs: 2024 Art. 66
+  chapter: title-3
+  lesson: road-signs-and-markings
+  provision: code-1975:art-68
+- category: D  # mandatory signs: 2024 Art. 67
+  chapter: title-3
+  lesson: road-signs-and-markings
+  provision: code-1975:art-69
+- category: E  # stopping and parking signs: 2024 Art. 68
+  chapter: title-3
+  lesson: road-signs-and-markings
+  provision: code-1975:art-70
+- category: F  # information signs: 2024 Art. 69
+  chapter: title-3
+  lesson: road-signs-and-markings
+  provision: code-1975:art-71

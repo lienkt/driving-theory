@@ -152,12 +152,21 @@
       "repetition": "repetition"
     },
     "credit": {
-      "own": "Drawing: this site, licence {{license}}.",
       "external": "Image: {{author}}, licence {{license}}",
       "source": "source",
       "unknownAuthor": "unknown author"
     },
-    "variant": "{{sign}}, showing {{value}}"
+    "variant": "{{sign}}, showing {{value}}",
+    "pager": {
+      "categories": "Other categories",
+      "previousCategory": "Previous category",
+      "nextCategory": "Next category",
+      "signs": "Other signs in this category",
+      "previousSign": "Previous sign",
+      "nextSign": "Next sign",
+      "position": "{{index}} of {{total}}",
+      "close": "Close"
+    }
   },
   "quiz": {
     "title": "Questions: {{chapter}}",

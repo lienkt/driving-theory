@@ -11,6 +11,7 @@ from datetime import datetime
 from itertools import chain
 from typing import Protocol
 
+from app.core.lesson_sections import article_section
 from app.models import (
     Language,
     PanelEffect,
@@ -34,6 +35,7 @@ from app.schemas.signs import (
     SignImageFile,
     SignImageList,
     SignLawLink,
+    SignLessonLink,
     SignRef,
 )
 from app.services.errors import NotFoundError
@@ -166,6 +168,7 @@ class SignService:
                 SignLawLink(role=role, link=law_link(provision, lang))
                 for role, provision in self.repository.provisions(sign.id)
             ],
+            lesson=self._lesson_link(sign.category_id, lang),
             ends=related[SignRelationKind.ENDS, True],
             ended_by=related[SignRelationKind.ENDS, False],
             composed_of=related[SignRelationKind.COMPOSED_OF, True],
@@ -252,6 +255,20 @@ class SignService:
         used = {sign.category_id for sign in signs}
         categories = {c.id: c for c in self.repository.categories() if c.id in used}
         return _Catalogue(categories, signs, {sign.id: sign for sign in signs})
+
+    def _lesson_link(self, category_id: int, lang: Language) -> SignLessonLink | None:
+        found = self.repository.category_lesson(category_id)
+        if found is None:
+            return None
+        lesson, provision = found
+        translation, content_lang = pick(_by_lang(lesson.translations), lang)
+        return SignLessonLink(
+            chapter_slug=lesson.chapter.slug,
+            lesson_slug=lesson.slug,
+            title=translation.title,
+            section=article_section(translation.body_md, provision.number),
+            content_lang=content_lang,
+        )
 
     @staticmethod
     def _category_summary(

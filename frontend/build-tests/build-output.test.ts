@@ -82,6 +82,14 @@ function readPage(path: string): Document {
   return new DOMParser().parseFromString(readFileSync(file, "utf8"), "text/html");
 }
 
+/**
+ * Empty a parsed page once checked. jsdom keeps parsed documents alive long after the test,
+ * and with 1,000+ pages (a sign page holds its category page too) the run ran out of memory.
+ */
+function release(doc: Document): void {
+  doc.documentElement.replaceChildren();
+}
+
 const cases = pages.flatMap((page) =>
   LANGUAGES.map((lang) => ({ path: pagePath(lang, page), lang, page })),
 );
@@ -121,6 +129,7 @@ describe("pre-rendered pages", () => {
 
     // An English-fallback page says so (D4).
     expect(doc.querySelector('[role="note"]') !== null).toBe(isFallback(seo));
+    release(doc);
   });
 
   it("/ links to every language and is not indexed", () => {
@@ -154,13 +163,15 @@ describe("sign images (Phase 8e)", () => {
   it("every image a page shows is in the build", () => {
     const shown = new Set<string>();
     for (const { path } of cases.filter((c) => c.page.kind.startsWith("sign"))) {
-      for (const img of readPage(path).querySelectorAll(`img[src^="/${SIGN_IMAGES_DIR}/"]`)) {
+      const doc = readPage(path);
+      for (const img of doc.querySelectorAll(`img[src^="/${SIGN_IMAGES_DIR}/"]`)) {
         shown.add(img.getAttribute("src") ?? "");
       }
+      release(doc);
     }
     const copied = new Set(images.map((image) => signImageUrl(image.path)));
     expect([...shown].filter((src) => !copied.has(src))).toEqual([]);
-  });
+  }, 60_000); // reads every sign page (about 1,000)
 });
 
 describe("sitemap.xml and robots.txt", () => {

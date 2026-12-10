@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
+import { Link, useParams } from "react-router";
 
 import type { Language } from "~/i18n/languages";
 import type { PanelRule, SignRef } from "~/lib/api-types";
@@ -64,12 +64,17 @@ export function SignPicture({
   );
 }
 
-/** A link to a sign page: its picture or marked placeholder, then its name. */
+/**
+ * A link to a sign page: its picture or marked placeholder, then its name. A sign of the
+ * category page already shown opens as a popup over it, so that page keeps its scroll.
+ */
 export function SignLink({ lang, sign }: { lang: Language; sign: SignRef }) {
   const { t } = useTranslation();
+  const { category } = useParams();
   return (
     <Link
       to={signPath(lang, sign.categorySlug, sign.slug)}
+      preventScrollReset={category === sign.categorySlug}
       className="flex h-full min-h-11 items-center gap-3 rounded-xl border border-line bg-white px-3 py-2.5 text-ink no-underline transition-colors hover:border-sign-blue"
     >
       <SignPicture code={sign.code} imagePath={sign.imagePath} />{" "}

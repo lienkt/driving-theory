@@ -1,13 +1,13 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { I18nextProvider } from "react-i18next";
 import { createRoutesStub } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { getI18n } from "~/i18n";
 import fr from "~/i18n/locales/fr.json";
-import type { SignCategoryDetail, SignDetail } from "~/lib/api-types";
+import type { SignCatalogue, SignCategoryDetail, SignDetail } from "~/lib/api-types";
 import SignPage, { loader, meta } from "~/routes/sign";
-import SignCategoryPage from "~/routes/sign-category";
+import SignCategoryPage, { loader as categoryLoader } from "~/routes/sign-category";
 
 // Placeholder test data shaped like the API responses; not real sign content.
 const law = {
@@ -39,6 +39,7 @@ const c45: SignDetail = {
   category,
   images: [],
   lawReferences: [{ role: "defines", link: law }],
+  lesson: null,
   ends: [ref("C43", "c", "Limite (test)")],
   endedBy: [],
   composedOf: [],
@@ -103,6 +104,33 @@ describe("sign page (Phase 8d)", () => {
     expect(within(panels).getByText(fr.signs.effect.vehicle_category)).toBeInTheDocument();
   });
 
+  it('opens our lesson section from "Defined in" when the category has one', async () => {
+    renderSign({
+      ...c45,
+      lawReferences: [
+        { role: "defines", link: law },
+        { role: "cited", link: { ...law, key: "code-test:art-70", article: "Art. 70" } },
+      ],
+      lesson: {
+        chapterSlug: "title-test",
+        lessonSlug: "signaux",
+        title: "Signaux (test)",
+        section: "Art. 68 — Signaux d'interdiction",
+        contentLang: "fr",
+      },
+    });
+
+    // On our site, same tab, at the section's anchor (the lesson page's heading id).
+    const defined = await screen.findByRole("link", { name: "Art. 66 – Interdictions" });
+    expect(defined).toHaveAttribute("href", "/fr/title-test/signaux#art-68-signaux-d-interdiction");
+    expect(defined).not.toHaveAttribute("target");
+    // Other provisions still link to the official text.
+    expect(screen.getByRole("link", { name: "Art. 70 – Interdictions" })).toHaveAttribute(
+      "href",
+      "https://example.invalid/fr",
+    );
+  });
+
   it("shows the name, the meaning and the fallback notice", async () => {
     renderSign({
       ...c45,
@@ -157,7 +185,8 @@ describe("sign page (Phase 8d)", () => {
       "src",
       "/sign-images/code-test/C/C43-70.svg",
     );
-    expect(screen.getByText("Dessin : ce site, licence CC0-1.0.")).toBeInTheDocument();
+    // Our own drawing gets no credit line; the outside image does.
+    expect(screen.queryByText(/licence CC0-1.0/)).not.toBeInTheDocument();
     expect(screen.getByText(/Image : Someone, licence CC-BY-SA-4.0/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "source" })).toHaveAttribute(
       "href",
@@ -195,20 +224,40 @@ describe("sign page (Phase 8d)", () => {
   });
 });
 
+const detail: SignCategoryDetail = {
+  ...category,
+  kind: "prohibition",
+  description: null,
+  contentLang: "fr",
+  availableLangs: ["en", "fr", "nl"],
+  signs: [ref("C43", "c", "Limite (test)"), ref("C45", "c"), ref("C46", "c", "Fin (test)")],
+  panels: c45.panels,
+};
+const summary = (code: string, name: string): SignCatalogue["categories"][number] => ({
+  slug: code.toLowerCase(),
+  code,
+  kind: "prohibition",
+  name,
+  signCount: 1,
+  position: 0,
+  contentLang: "fr",
+});
+const categories = [
+  summary("B", "Priorité (test)"),
+  summary("C", category.name),
+  summary("D", "Obligation (test)"),
+];
+
 describe("sign category page (Phase 8d)", () => {
+  beforeEach(() => {
+    api.GET.mockReset();
+  });
+
   it("lists the signs and the panels allowed under all of them", async () => {
-    const detail: SignCategoryDetail = {
-      ...category,
-      kind: "prohibition",
-      description: null,
-      contentLang: "fr",
-      availableLangs: ["en", "fr", "nl"],
-      signs: [ref("C43", "c", "Limite (test)"), ref("C45", "c")],
-      panels: c45.panels,
-    };
     renderAt("/fr/signs/c", "/:lang/signs/:category", SignCategoryPage as never, {
       lang: "fr",
       category: detail,
+      categories,
     });
 
     expect(
@@ -220,5 +269,162 @@ describe("sign category page (Phase 8d)", () => {
       }),
     ).toHaveAttribute("href", "/fr/signs/c/c45");
     expect(screen.getByRole("region", { name: fr.signs.categoryPanels })).toBeInTheDocument();
+  });
+
+  it("links to the previous and next category, at the top and at the bottom", async () => {
+    renderAt("/fr/signs/c", "/:lang/signs/:category", SignCategoryPage as never, {
+      lang: "fr",
+      category: detail,
+      categories,
+    });
+
+    const pagers = await screen.findAllByRole("navigation", { name: fr.signs.pager.categories });
+    expect(pagers).toHaveLength(2);
+    for (const pager of pagers) {
+      // Plain arrow buttons: named for screen readers, without the categories' names.
+      expect(
+        within(pager).getByRole("link", { name: fr.signs.pager.previousCategory }),
+      ).toHaveAttribute("href", "/fr/signs/b");
+      expect(
+        within(pager).getByRole("link", { name: fr.signs.pager.nextCategory }),
+      ).toHaveAttribute("href", "/fr/signs/d");
+      expect(pager).not.toHaveTextContent("Priorité (test)");
+    }
+  });
+
+  it("greys out the previous arrow on the first category", async () => {
+    renderAt("/fr/signs/b", "/:lang/signs/:category", SignCategoryPage as never, {
+      lang: "fr",
+      category: { ...detail, slug: "b", code: "B" },
+      categories,
+    });
+
+    for (const pager of await screen.findAllByRole("navigation", {
+      name: fr.signs.pager.categories,
+    })) {
+      // The previous arrow is greyed out, not a link; the next one goes to C.
+      const previous = within(pager).getByRole("link", { name: fr.signs.pager.previousCategory });
+      expect(previous).toHaveAttribute("aria-disabled", "true");
+      expect(previous).not.toHaveAttribute("href");
+      expect(
+        within(pager).getByRole("link", { name: fr.signs.pager.nextCategory }),
+      ).toHaveAttribute("href", "/fr/signs/c");
+    }
+  });
+
+  it("loads the category and the order of all categories", async () => {
+    const catalogue = { contentLang: "nl", availableLangs: ["nl"], categories };
+    api.GET.mockImplementation((path: string) =>
+      Promise.resolve({
+        data: path === "/api/v1/signs" ? catalogue : detail,
+        response: new Response(null, { status: 200 }),
+      }),
+    );
+
+    await expect(
+      categoryLoader({ params: { lang: "nl", category: "c" } } as never),
+    ).resolves.toEqual({ lang: "nl", category: detail, categories });
+    expect(api.GET).toHaveBeenCalledWith("/api/v1/signs", { params: { query: { lang: "nl" } } });
+  });
+});
+
+describe("sign popup over its category page", () => {
+  const signs: Record<string, SignDetail> = Object.fromEntries(
+    detail.signs.map((s) => [s.slug, { ...c45, code: s.code, slug: s.slug, name: s.name }]),
+  );
+
+  function renderPopup(path: string) {
+    const Stub = createRoutesStub([
+      {
+        id: "routes/sign-category",
+        path: "/:lang/signs/:category",
+        Component: SignCategoryPage as never,
+        loader: () => ({ lang: "fr", category: detail, categories }),
+        children: [
+          {
+            path: ":sign",
+            Component: SignPage as never,
+            loader: ({ params }) => ({ lang: "fr", sign: signs[params.sign ?? ""] }),
+          },
+        ],
+      },
+    ]);
+    render(
+      <I18nextProvider i18n={getI18n("fr")}>
+        <Stub initialEntries={[path]} />
+      </I18nextProvider>,
+    );
+  }
+
+  it("shows the sign over the category page, with its neighbours in the category", async () => {
+    renderPopup("/fr/signs/c/c45");
+
+    const dialog = await screen.findByRole("dialog", { name: "Signal C45" });
+    // One <h1> per page: the sign's. The category page behind keeps its title as an <h2>.
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 2, name: "Signaux d'interdiction" })).toBeVisible();
+    const pagers = within(dialog).getAllByRole("navigation", { name: fr.signs.pager.signs });
+    // Only at the top: the popup has no previous/next bar at the bottom.
+    expect(pagers).toHaveLength(1);
+    expect(within(dialog).getByText("2 sur 3")).toBeInTheDocument();
+    // The sign's code sits on the arrows' row; the "Catégorie C" label is gone.
+    expect(within(dialog).getByText("C45")).toBeInTheDocument();
+    expect(within(dialog).queryByText("Catégorie C")).not.toBeInTheDocument();
+    for (const pager of pagers) {
+      // Plain arrow buttons: named for screen readers, without the neighbours' names.
+      expect(
+        within(pager).getByRole("link", { name: fr.signs.pager.previousSign }),
+      ).toHaveAttribute("href", "/fr/signs/c/c43");
+      expect(within(pager).getByRole("link", { name: fr.signs.pager.nextSign })).toHaveAttribute(
+        "href",
+        "/fr/signs/c/c46",
+      );
+      expect(pager).not.toHaveTextContent("Limite (test)");
+    }
+    expect(within(dialog).getByRole("link", { name: fr.signs.pager.close })).toHaveAttribute(
+      "href",
+      "/fr/signs/c",
+    );
+  });
+
+  it("moves to the next and previous sign with the arrow keys", async () => {
+    renderPopup("/fr/signs/c/c45");
+
+    fireEvent.keyDown(await screen.findByRole("dialog", { name: "Signal C45" }), {
+      key: "ArrowRight",
+    });
+    expect(await screen.findByRole("dialog", { name: "Fin (test)" })).toBeInTheDocument();
+
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "ArrowLeft" });
+    expect(await screen.findByRole("dialog", { name: "Signal C45" })).toBeInTheDocument();
+  });
+
+  it("stays on the first sign when there is no previous one", async () => {
+    renderPopup("/fr/signs/c/c43");
+
+    const dialog = await screen.findByRole("dialog", { name: "Limite (test)" });
+    fireEvent.keyDown(dialog, { key: "ArrowLeft" });
+    expect(screen.getByRole("dialog", { name: "Limite (test)" })).toBeInTheDocument();
+    // At the start of the list the previous arrow is greyed out, not a link.
+    expect(within(dialog).getByRole("link", { name: fr.signs.pager.previousSign })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
+    expect(
+      within(dialog).getByRole("link", { name: fr.signs.pager.previousSign }),
+    ).not.toHaveAttribute("href");
+  });
+
+  it("goes back to the category page when the popup is closed (Esc)", async () => {
+    renderPopup("/fr/signs/c/c45");
+
+    const dialog = await screen.findByRole("dialog", { name: "Signal C45" });
+    (dialog as HTMLDialogElement).close();
+
+    // Back on the category page: its title is the <h1> again and the popup is gone.
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Signaux d'interdiction" }),
+    ).toBeVisible();
+    expect(screen.queryByRole("dialog", { hidden: true })).not.toBeInTheDocument();
   });
 });

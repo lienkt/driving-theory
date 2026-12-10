@@ -239,6 +239,31 @@ class SignProvision(TimestampMixin, Base):
     role: Mapped[SignProvisionRole] = mapped_column(sign_provision_role_type, primary_key=True)
 
 
+class SignCategoryLesson(TimestampMixin, Base):
+    """The lesson section that explains a sign category (8f).
+
+    The catalogue follows the 2024 code while the lessons still follow the 1975 code (D8),
+    so a category points at the lesson and at the article it explains (code-1975:art-66 for
+    danger signs). The lesson must cite that article: the key goes through lesson_provision.
+    """
+
+    __tablename__ = "sign_category_lesson"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["lesson_id", "provision_id"],
+            ["lesson_provision.lesson_id", "lesson_provision.provision_id"],
+            ondelete="CASCADE",
+        ),
+        Index("ix_sign_category_lesson_lesson_provision", "lesson_id", "provision_id"),
+    )
+
+    category_id: Mapped[int] = mapped_column(
+        ForeignKey("sign_category.id", ondelete="CASCADE"), primary_key=True
+    )
+    lesson_id: Mapped[int]
+    provision_id: Mapped[int]
+
+
 class LessonSign(TimestampMixin, Base):
     """A sign a lesson teaches (its gallery, in order) or only mentions."""
 

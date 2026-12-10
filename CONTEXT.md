@@ -215,7 +215,7 @@ Implemented in Phase 3. The exact shapes are in the OpenAPI schema (`/api/v1/doc
 | `/api/v1/chapters/{chapter}/quiz?lang=` | `getQuiz` | Questions with options, `correctOptionKey`, explanation, related lesson, law link, `isSeriousFault`, regions |
 | `/api/v1/signs?lang=` | `getSignCatalogue` | Sign categories that have signs: code, name, `signCount` |
 | `/api/v1/signs/{category}?lang=` | `getSignCategory` | One category: name, description, its signs (code, slug, name or null), the panels allowed under all of them |
-| `/api/v1/signs/{category}/{sign}?lang=` | `getSign` | One sign: name and meaning (null until written), category, images with source and licence, law links by role, related signs (ends, ended by, made of, part of, similar to), panel rules |
+| `/api/v1/signs/{category}/{sign}?lang=` | `getSign` | One sign: name and meaning (null until written), category, images with source and licence, law links by role, related signs (ends, ended by, made of, part of, similar to), panel rules, and `lesson`: the lesson section that explains its category (chapter, lesson, title, `Art. NN — …` heading; null if none) |
 | `/api/v1/sign-images` | `listSignImages` | Every sign image file (`path`, `mediaType`, `sha256`), for the build to copy |
 | `/api/v1/sign-images/{path}` | `getSignImage` | One image file, such as `code-2024/C/C43-50.svg` (raw SVG or PNG) |
 | `/api/v1/pages` | `listPages` | Every page (`kind`: home, chapter, lesson, quiz, signs, sign_category, sign; slugs; `availableLangs`; `updatedAt`), for the pre-render list and the sitemap |
@@ -335,6 +335,7 @@ Every table has `created_at` and `updated_at`.
 | `sign_provision` | `sign_id`, `provision_id`, `role` | PK (all three) |
 | `lesson_provision` | `lesson_id`, `provision_id`, `position` | unique (`lesson_id`, `position`); a cited provision can't be deleted |
 | `lesson_sign`, `lesson_term` | `lesson_id`, `sign_id`, `role` (defaults to `teaches`), `position`; `lesson_id`, `term_id` | a sign or term in use can't be deleted |
+| `sign_category_lesson` | `category_id`, `lesson_id`, `provision_id` | PK `category_id` (one lesson section per category); (`lesson_id`, `provision_id`) → `lesson_provision`, so the lesson must cite that article; both keys `CASCADE`. From `content/signs/lesson-links.yaml`: the lesson section that explains the category, e.g. A → 1975 Art. 66 in `title-3/road-signs-and-markings` (added in Phase 8f, migration `548fabbaf7fb`) |
 | `question_sign` | `question_id`, `sign_id`, `asset_id`, `position` | the image must be one of that sign's images: (`sign_id`, `asset_id`) → `sign_asset`; a sign in use can't be deleted |
 | `question.provision_id`, `option.sign_asset_id` | new columns | nothing they point to can be deleted; `question.provision_id` has been required since Phase 8b |
 | `tutor_document` | source key/chunk, title/content, language/country, legal article plus verification state, navigation metadata, content hash, embedding, generated full-text vector | unique (`source_key`, `chunk_index`); language restricted to `en/fr/nl`; country is `BE`; GIN index for full-text search |

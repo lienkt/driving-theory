@@ -896,6 +896,16 @@
             "title": "Lawreferences",
             "type": "array"
           },
+          "lesson": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SignLessonLink"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "meaningMd": {
             "anyOf": [
               {
@@ -967,6 +977,7 @@
           "category",
           "images",
           "lawReferences",
+          "lesson",
           "ends",
           "endedBy",
           "composedOf",
@@ -1128,6 +1139,46 @@
           "link"
         ],
         "title": "SignLawLink",
+        "type": "object"
+      },
+      "SignLessonLink": {
+        "description": "The section of our lesson that explains the sign's category (8f).",
+        "properties": {
+          "chapterSlug": {
+            "title": "Chapterslug",
+            "type": "string"
+          },
+          "contentLang": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "lessonSlug": {
+            "title": "Lessonslug",
+            "type": "string"
+          },
+          "section": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Section"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chapterSlug",
+          "lessonSlug",
+          "title",
+          "section",
+          "contentLang"
+        ],
+        "title": "SignLessonLink",
         "type": "object"
       },
       "SignProvisionRole": {

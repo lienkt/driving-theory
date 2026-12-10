@@ -14,7 +14,9 @@ from app.importer.schemas import (
     Key,
     NonEmpty,
     OptionalTranslated,
+    ProvisionRef,
     Regions,
+    Slug,
     Translated,
 )
 from app.models.enums import (
@@ -111,6 +113,19 @@ class SignCategoryEntry(LawContentModel):
     kind: SignKind
     name: Translated
     description: OptionalTranslated = {}
+
+
+# --- content/signs/lesson-links.yaml (8f) ---------------------------------------------------
+
+
+class CategoryLessonEntry(LawContentModel):
+    """Where our lessons explain a sign category: the lesson, and the article of its outline
+    whose section covers the category ("code-1975:art-66" for danger signs)."""
+
+    category: CategoryCode
+    chapter: Slug
+    lesson: Slug
+    provision: ProvisionRef
 
 
 # --- content/signs/<act>/<category>.yaml ------------------------------------------------

@@ -16,6 +16,7 @@ from app.models import (
     PanelUse,
     Sign,
     SignCategory,
+    SignCategoryLesson,
     SignProvision,
     SignProvisionRole,
     SignRelation,
@@ -25,7 +26,7 @@ from app.models import (
 )
 from app.repositories.content_import import ContentImportRepository, ImportReport
 from tests.content_samples import Files, sample_files, write_content
-from tests.law_sign_samples import ACT, act_file, law_sign_files
+from tests.law_sign_samples import ACT, act_file, law_sign_files, lesson_link_files
 
 
 def run_import(session: Session, root: Path, files: Files) -> ImportReport:
@@ -190,3 +191,22 @@ def test_an_act_can_point_to_the_act_that_replaces_it(db_session: Session, tmp_p
     old = db_session.scalars(select(LegalAct).where(LegalAct.key == "kb-test")).one()
     new = db_session.scalars(select(LegalAct).where(LegalAct.key == ACT)).one()
     assert old.replaced_by_id == new.id
+
+
+# --- signs/lesson-links.yaml (8f) ---------------------------------------------------------
+
+
+def test_lesson_links_follow_the_file(db_session: Session, tmp_path: Path) -> None:
+    files = all_files() | lesson_link_files()
+    report = run_import(db_session, tmp_path, files)
+    assert report.created["sign category lessons"] == 1
+    row = db_session.scalars(select(SignCategoryLesson)).one()
+    category = db_session.scalars(select(SignCategory).where(SignCategory.code == "C")).one()
+    assert (row.category_id, row.provision_id) == (category.id, provision(db_session, "art-66").id)
+
+    assert not run_import(db_session, tmp_path, files).changed
+
+    del files["signs/lesson-links.yaml"]
+    report = run_import(db_session, tmp_path, files)
+    assert report.deleted["sign category lessons"] == 1
+    assert count(db_session, SignCategoryLesson) == 0

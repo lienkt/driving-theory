@@ -14,13 +14,13 @@ from app.main import create_app
 from app.repositories.content_import import ContentImportRepository
 from tests.content_samples import write_content
 from tests.importer.test_sign_images import SVG
-from tests.law_sign_samples import act_file, law_sign_files
+from tests.law_sign_samples import act_file, law_sign_files, lesson_link_files
 
 
 @pytest.fixture
 def api(db_session: Session, tmp_path: Path) -> Iterator[TestClient]:
     """The app on the test database, with the sample act, categories and signs."""
-    files = law_sign_files()
+    files = law_sign_files() | lesson_link_files()
     files["signs/code-test/C.yaml"][1] |= {
         "name": {"en": "Speed limit (test)", "fr": "Limite (test)"},
         "meaning": {"en": "Placeholder **meaning**."},
@@ -189,6 +189,28 @@ def test_sign_with_a_name_and_its_links(api: TestClient) -> None:
     assert [(p["panel"]["code"], p["category"]["code"]) for p in body["panels"]] == [
         ("M33-P.2", "C")
     ]
+
+
+def test_sign_links_the_lesson_section_of_its_category(api: TestClient) -> None:
+    assert get(api, "/signs/c/c43?lang=fr")["lesson"] == {
+        "chapterSlug": "gamma",
+        "lessonSlug": "road-signs",
+        "title": "Signaux (test)",
+        "section": "Art. 66 — Interdiction (test)",
+        "contentLang": "fr",
+    }
+    # Not translated into Dutch yet: the English lesson and its section.
+    assert get(api, "/signs/c/c43?lang=nl")["lesson"] == {
+        "chapterSlug": "gamma",
+        "lessonSlug": "road-signs",
+        "title": "Signs (test)",
+        "section": "Art. 66 — Prohibition (test)",
+        "contentLang": "en",
+    }
+
+
+def test_sign_of_a_category_without_a_lesson_section(api: TestClient) -> None:
+    assert get(api, "/signs/m/m63?lang=en")["lesson"] is None
 
 
 def test_sign_images_with_their_source_default_first(api: TestClient) -> None:

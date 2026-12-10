@@ -56,6 +56,18 @@ class SignLawLink(ApiModel):
     link: LawLink
 
 
+class SignLessonLink(ApiModel):
+    """The section of our lesson that explains the sign's category (8f)."""
+
+    chapter_slug: str
+    lesson_slug: str
+    title: str  # the lesson's title
+    # Its "Art. 66 — Danger signs" heading; the page makes the heading's anchor from it.
+    # None if the lesson lost the heading since the import checked it.
+    section: str | None
+    content_lang: Language  # the lesson's language: English until it is translated
+
+
 # --- GET /signs -----------------------------------------------------------------------
 
 
@@ -106,6 +118,7 @@ class SignDetail(ApiModel):
     category: SignCategoryRef
     images: list[SignImage]  # the default image first
     law_references: list[SignLawLink]
+    lesson: SignLessonLink | None  # None when no lesson explains the category yet
     ends: list[SignRef]  # C45 ends C43
     ended_by: list[SignRef]
     composed_of: list[SignRef]  # Z1-C43 is made of Z1 and C43

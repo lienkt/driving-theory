@@ -6,7 +6,7 @@ Placeholder data: codes and keys look like the real ones; nothing else is legal 
 from datetime import date
 from typing import Any
 
-from tests.content_samples import Files
+from tests.content_samples import Files, lesson_page
 
 ACT = "code-test"
 
@@ -109,5 +109,31 @@ def law_sign_files() -> Files:
         f"signs/{ACT}/P.yaml": [{"code": "P.2", "defined_in": "annex-1"}],
         f"signs/{ACT}/traffic-light.yaml": [
             {"code": "traffic-light-red", "name": {"en": "Red light"}},
+        ],
+    }
+
+
+def lesson_link_files() -> Files:
+    """A lesson that explains art-66 (category C), and lesson-links.yaml pointing at it (8f).
+    Its pages have an "## Art. 66 — …" section in en and fr; nl is not translated."""
+    return {
+        "gamma/_chapter.yaml": {
+            "position": 3,
+            "title": {"en": "Gamma"},
+            "lessons": [{"slug": "road-signs", "provisions": [f"{ACT}:art-1", f"{ACT}:art-66"]}],
+        },
+        "gamma/road-signs.en.md": lesson_page(
+            "Signs (test)", "## Art. 1 — Scope\n\nText.\n\n## Art. 66 — Prohibition (test)\n\nText."
+        ),
+        "gamma/road-signs.fr.md": lesson_page(
+            "Signaux (test)", "## Art. 66 — Interdiction (test)\n\nTexte."
+        ),
+        "signs/lesson-links.yaml": [
+            {
+                "category": "C",
+                "chapter": "gamma",
+                "lesson": "road-signs",
+                "provision": f"{ACT}:art-66",
+            }
         ],
     }

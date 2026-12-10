@@ -8,8 +8,8 @@ import pytest
 from app.importer import ContentValidationError, load_content
 from app.models import Language, ProvisionKind
 from scripts import import_content
-from tests.content_samples import Files, sample_files, write_content
-from tests.law_sign_samples import ACT, act_file, law_sign_files, structure
+from tests.content_samples import Files, lesson_page, sample_files, write_content
+from tests.law_sign_samples import ACT, act_file, law_sign_files, lesson_link_files, structure
 
 
 def files_with(**changes: Any) -> Files:
@@ -162,3 +162,43 @@ def test_check_prints_law_and_sign_counts(
     assert (
         "Not yet verified against the Moniteur belge (D9): 1 acts, 11 provisions, 7 signs." in out
     )
+
+
+# --- signs/lesson-links.yaml (8f) ---------------------------------------------------------
+
+
+def test_reads_the_lesson_section_of_each_category(tmp_path: Path) -> None:
+    tree = load_content(write_content(tmp_path, files_with(**lesson_link_files())))
+    assert [(e.category, e.chapter, e.lesson, e.provision) for e in tree.category_lessons] == [
+        ("C", "gamma", "road-signs", f"{ACT}:art-66")
+    ]
+
+
+def test_lesson_links_are_optional(tmp_path: Path) -> None:
+    assert load_content(write_content(tmp_path, files_with())).category_lessons == []
+
+
+def test_a_lesson_link_must_point_at_a_section_of_a_lesson_that_cites_it(
+    tmp_path: Path,
+) -> None:
+    files = files_with(**lesson_link_files())
+    link = files["signs/lesson-links.yaml"][0]
+    files["signs/lesson-links.yaml"] = [
+        link,
+        link,  # listed twice
+        link | {"category": "X"},
+        link | {"category": "M", "lesson": "nowhere"},
+        link | {"category": "P", "provision": f"{ACT}:art-72"},  # not cited by the lesson
+    ]
+    files["gamma/road-signs.fr.md"] = lesson_page("Signaux (test)", "Pas de section.")
+
+    errors = errors_for(tmp_path, files)
+    path = "content/signs/lesson-links.yaml"
+    assert f'{path}: category "C" is listed twice' in errors
+    assert f'{path}: category "X" is not in signs/categories.yaml' in errors
+    assert f'{path}: category "M": lesson "gamma/nowhere" does not exist' in errors
+    assert (
+        f'{path}: category "P": lesson "road-signs" does not cite "{ACT}:art-72" in its '
+        "_chapter.yaml"
+    ) in errors
+    assert f'{path}: category "C": road-signs.fr.md has no "## Art. 66 …" heading' in errors

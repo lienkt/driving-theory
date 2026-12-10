@@ -5,6 +5,7 @@ from collections import Counter
 from collections.abc import Mapping
 from typing import TYPE_CHECKING
 
+from app.core.lesson_sections import article_section
 from app.importer.errors import ContentError
 from app.models.enums import SignKind
 
@@ -12,6 +13,7 @@ if TYPE_CHECKING:
     from app.importer.reader import ContentTree, SignContent
 
 CATEGORIES_FILE = "signs/categories.yaml"
+LESSON_LINKS_FILE = "signs/lesson-links.yaml"
 # An official category is one capital letter ("C"); its codes start with it ("C43").
 OFFICIAL_CATEGORY = re.compile(r"^[A-Z]$")
 
@@ -125,6 +127,59 @@ def check_law_and_signs(tree: ContentTree) -> list[ContentError]:
 
     for sign in tree.signs:
         errors += _check_sign_references(sign, tree, codes.get(sign.act_key, {}), categories)
+    errors += _check_lesson_links(tree)
+    return errors
+
+
+def _check_lesson_links(tree: ContentTree) -> list[ContentError]:
+    """Each category once; the lesson exists, cites the provision and, in every language,
+    has a "## Art. <number> …" section for it (8f)."""
+    errors: list[ContentError] = []
+    categories = {category.code for category in tree.sign_categories}
+    provisions = {f"{act.key}:{p.key}": p.number for act in tree.acts for p in act.provisions}
+    lessons = {
+        (chapter.slug, lesson.slug): lesson
+        for chapter in tree.chapters
+        for lesson in chapter.lessons
+    }
+    seen: set[str] = set()
+    for link in tree.category_lessons:
+        where = f'category "{link.category}"'
+        if link.category in seen:
+            errors.append(ContentError(LESSON_LINKS_FILE, f"{where} is listed twice"))
+        seen.add(link.category)
+        if link.category not in categories:
+            errors.append(ContentError(LESSON_LINKS_FILE, f"{where} is not in {CATEGORIES_FILE}"))
+        lesson = lessons.get((link.chapter, link.lesson))
+        if lesson is None:
+            errors.append(
+                ContentError(
+                    LESSON_LINKS_FILE,
+                    f'{where}: lesson "{link.chapter}/{link.lesson}" does not exist',
+                )
+            )
+            continue
+        problem = _provision_problem(link.provision, set(provisions))
+        if problem:
+            errors.append(ContentError(LESSON_LINKS_FILE, f"{where}: {problem}"))
+            continue
+        if link.provision not in lesson.provisions:
+            errors.append(
+                ContentError(
+                    LESSON_LINKS_FILE,
+                    f'{where}: lesson "{link.lesson}" does not cite "{link.provision}" '
+                    "in its _chapter.yaml",
+                )
+            )
+        number = provisions[link.provision]
+        for lang, page in sorted(lesson.pages.items()):
+            if article_section(page.body_md, number) is None:
+                errors.append(
+                    ContentError(
+                        LESSON_LINKS_FILE,
+                        f'{where}: {link.lesson}.{lang}.md has no "## Art. {number} …" heading',
+                    )
+                )
     return errors
 
 

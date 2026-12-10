@@ -152,12 +152,21 @@
       "repetition": "herhaling"
     },
     "credit": {
-      "own": "Tekening: deze site, licentie {{license}}.",
       "external": "Afbeelding: {{author}}, licentie {{license}}",
       "source": "bron",
       "unknownAuthor": "onbekende auteur"
     },
-    "variant": "{{sign}}, met {{value}}"
+    "variant": "{{sign}}, met {{value}}",
+    "pager": {
+      "categories": "Andere categorieën",
+      "previousCategory": "Vorige categorie",
+      "nextCategory": "Volgende categorie",
+      "signs": "Andere verkeerstekens in deze categorie",
+      "previousSign": "Vorig verkeersteken",
+      "nextSign": "Volgend verkeersteken",
+      "position": "{{index}} van {{total}}",
+      "close": "Sluiten"
+    }
   },
   "quiz": {
     "title": "Vragen: {{chapter}}",

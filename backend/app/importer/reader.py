@@ -6,6 +6,7 @@ Layout::
       law/<act>/act.yaml          one legal act: identity, dates, titles, URLs
       law/<act>/structure.yaml     its outline: chapters, sections, articles, ... (nested)
       signs/categories.yaml        sign categories, in display order
+      signs/lesson-links.yaml      the lesson section that explains each category (optional)
       signs/<act>/<category>.yaml  the act's signs of that category, in the act's order
       <chapter>/                   folder name = chapter slug ("law" and "signs" are taken)
         _chapter.yaml              position, title, description, lessons (sidebar order),
@@ -34,6 +35,7 @@ from app.importer.errors import ContentError, ContentValidationError, from_valid
 from app.importer.images import MEDIA_TYPES, image_problem
 from app.importer.law_schemas import (
     ActFile,
+    CategoryLessonEntry,
     ProvisionEntry,
     SignCategoryEntry,
     SignEntry,
@@ -51,6 +53,7 @@ SIGNS_DIR = "signs"
 ACT_FILE = "act.yaml"
 STRUCTURE_FILE = "structure.yaml"
 CATEGORIES_FILE = "categories.yaml"
+LESSON_LINKS_FILE = "lesson-links.yaml"
 IGNORED_ROOT_ENTRIES = frozenset({"README.md"})
 LESSON_FILE = re.compile(r"^(?P<slug>[^.]+)\.(?P<lang>[a-z]+)\.md$")
 
@@ -58,6 +61,7 @@ _questions = TypeAdapter(list[QuestionEntry])
 _act = TypeAdapter(ActFile)
 _structure = TypeAdapter(list[ProvisionEntry])
 _categories = TypeAdapter(list[SignCategoryEntry])
+_lesson_links = TypeAdapter(list[CategoryLessonEntry])
 _signs = TypeAdapter(list[SignEntry])
 
 # Which kind of outline node may sit inside which (None: the top of the outline).
@@ -165,6 +169,7 @@ class ContentTree:
     acts: list[ActContent] = field(default_factory=list)
     sign_categories: list[SignCategoryEntry] = field(default_factory=list)
     signs: list[SignContent] = field(default_factory=list)
+    category_lessons: list[CategoryLessonEntry] = field(default_factory=list)
 
 
 def load_content(root: Path) -> ContentTree:
@@ -196,6 +201,7 @@ class _Reader:
         acts: list[ActContent] = []
         categories: list[SignCategoryEntry] = []
         signs: list[SignContent] = []
+        lesson_links: list[CategoryLessonEntry] = []
         for entry in sorted(self.root.iterdir()):
             if entry.name.startswith(".") or entry.name in IGNORED_ROOT_ENTRIES:
                 continue
@@ -203,6 +209,7 @@ class _Reader:
                 acts = self._read_law(entry)
             elif entry.name == SIGNS_DIR and entry.is_dir():
                 categories, signs = self._read_signs(entry)
+                lesson_links = self._read_lesson_links(entry)
             elif entry.is_dir():
                 chapter = self._read_chapter(entry)
                 if chapter is not None:
@@ -215,6 +222,7 @@ class _Reader:
             acts,
             categories,
             signs,
+            lesson_links,
         )
 
     # --- chapters and lessons -------------------------------------------------------------
@@ -357,15 +365,24 @@ class _Reader:
 
         signs: list[SignContent] = []
         for entry in sorted(folder.iterdir()):
-            if entry.name.startswith(".") or entry.name == CATEGORIES_FILE:
+            if entry.name.startswith(".") or entry.name in (CATEGORIES_FILE, LESSON_LINKS_FILE):
                 continue
             if not entry.is_dir() or not re.fullmatch(SLUG_PATTERN, entry.name):
                 self.error(
-                    entry, f"expected {CATEGORIES_FILE} or a folder named after an act's key"
+                    entry,
+                    f"expected {CATEGORIES_FILE}, {LESSON_LINKS_FILE} or a folder named after "
+                    "an act's key",
                 )
                 continue
             signs += self._read_act_signs(entry, order)
         return categories, signs
+
+    def _read_lesson_links(self, folder: Path) -> list[CategoryLessonEntry]:
+        """The optional lesson-links.yaml: which lesson section explains each category (8f)."""
+        path = folder / LESSON_LINKS_FILE
+        if not path.exists():
+            return []
+        return self._parse(path, _lesson_links) or []
 
     def _read_act_signs(self, folder: Path, order: dict[str, int]) -> list[SignContent]:
         files: list[tuple[int, str, list[SignEntry]]] = []

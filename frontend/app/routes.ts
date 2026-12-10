@@ -10,8 +10,8 @@ export default [
     index("routes/lang-home.tsx"),
     // Road signs (Phase 8d). "signs" is never a chapter slug (content/signs/ is the catalogue).
     route("signs", "routes/signs.tsx"),
-    route("signs/:category", "routes/sign-category.tsx"),
-    route("signs/:category/:sign", "routes/sign.tsx"),
+    // A sign opens as a popup over its category page: same URL, nested route.
+    route("signs/:category", "routes/sign-category.tsx", [route(":sign", "routes/sign.tsx")]),
     route(":chapter", "routes/chapter.tsx"),
     // The quiz page (routes/quiz.tsx) comes back with the first questions: with ssr:false,
     // a route with a loader needs at least one pre-rendered page.

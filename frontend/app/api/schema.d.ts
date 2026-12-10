@@ -555,6 +555,7 @@ export interface components {
             isOfficialCode: boolean;
             /** Lawreferences */
             lawReferences: components["schemas"]["SignLawLink"][];
+            lesson: components["schemas"]["SignLessonLink"] | null;
             /** Meaningmd */
             meaningMd: string | null;
             /** Name */
@@ -617,6 +618,21 @@ export interface components {
         SignLawLink: {
             link: components["schemas"]["LawLink"];
             role: components["schemas"]["SignProvisionRole"];
+        };
+        /**
+         * SignLessonLink
+         * @description The section of our lesson that explains the sign's category (8f).
+         */
+        SignLessonLink: {
+            /** Chapterslug */
+            chapterSlug: string;
+            contentLang: components["schemas"]["Language"];
+            /** Lessonslug */
+            lessonSlug: string;
+            /** Section */
+            section: string | null;
+            /** Title */
+            title: string;
         };
         /**
          * SignProvisionRole
