@@ -77,7 +77,9 @@
   defined_in: art-72
 - code: M27
   name: {en: "Period during which the restriction or permission applies", fr: "Période pendant laquelle l’autorisation ou l’interdiction s’applique", nl: "Periode waarin het verbod of de toelating geldt"}
-  images: [{file: "M27.svg", source: "own", license: "CC0-1.0"}]
+  images:
+    - {file: "M27.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "2", file: "M27_2.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
 - code: M29
   name: {en: "Period during which stopping is permitted", fr: "Période pendant laquelle l’arrêt est autorisé", nl: "Periode waarin het stilstaan is toegelaten"}
@@ -203,6 +205,9 @@
   name: {en: "Dangerous goods categories", fr: "Catégories de marchandises dangereuses", nl: "Categorieën gevaarlijke goederen"}
   images:
     - {file: "M69.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "2", file: "M69_2.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "3", file: "M69_3.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "4", file: "M69_4.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
 - code: M71
   name: {en: "Tunnel name", fr: "Nom du tunnel", nl: "Naam van de tunnel"}

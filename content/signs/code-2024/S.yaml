@@ -1,0 +1,106 @@
+# Symbols on information signs (Annex 2 to the Royal Decree of 3 June 2024).
+# Codes and pictures from the trafficrules.be source images (sources/sign_images/S.*.png),
+# traced with sources/vectorize_signs.py. Names and meanings still to take from Annex 2 in
+# the Moniteur belge: TODO: verify. verified stays false (D9).
+
+- code: S.1
+  images:
+    - {file: "S.1.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.2
+  images:
+    - {file: "S.2.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.3
+  images:
+    - {file: "S.3.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.4
+  images:
+    - {file: "S.4.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.5
+  images:
+    - {file: "S.5.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "2", file: "S.5_2.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.6
+  images:
+    - {file: "S.6.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.7
+  images:
+    - {file: "S.7.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.10
+  images:
+    - {file: "S.10.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.11
+  images:
+    - {file: "S.11.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.12
+  images:
+    - {file: "S.12.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.13
+  images:
+    - {file: "S.13.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.14
+  images:
+    - {file: "S.14.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.15
+  images:
+    - {file: "S.15.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.16
+  images:
+    - {file: "S.16.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.17
+  images:
+    - {file: "S.17.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.18
+  images:
+    - {file: "S.18.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.19
+  images:
+    - {file: "S.19.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.21
+  images:
+    - {file: "S.21.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.30
+  images:
+    - {file: "S.30.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.31
+  images:
+    - {file: "S.31.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.32
+  images:
+    - {file: "S.32.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.33
+  images:
+    - {file: "S.33.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.34
+  images:
+    - {file: "S.34.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.35
+  images:
+    - {file: "S.35.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2
+- code: S.36
+  images:
+    - {file: "S.36.svg", source: "own", license: "CC0-1.0"}
+  defined_in: annex-2

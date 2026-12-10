@@ -15,7 +15,9 @@
   ends: [R1]
 - code: R5
   name: {en: "Beginning of a residential zone", fr: "Début d’une zone de rencontre", nl: "Begin van een erf"}
-  images: [{file: "R5.svg", source: "own", license: "CC0-1.0"}]
+  images:
+    - {file: "R5.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "2", file: "R5_2.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-70
 - code: R7
   name: {en: "End of a residential zone", fr: "Fin d’une zone de rencontre", nl: "Einde van een erf"}
@@ -24,11 +26,17 @@
   ends: [R5]
 - code: R9
   name: {en: "Beginning of a road reserved for indicated road users", fr: "Début d’un chemin réservé aux usagers indiqués", nl: "Begin van een weg voorbehouden voor aangeduide weggebruikers"}
-  images: [{file: "R9.svg", source: "own", license: "CC0-1.0"}]
+  images:
+    - {file: "R9.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "2", file: "R9_2.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "3", file: "R9_3.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-70
 - code: R11
   name: {en: "End of a road reserved for indicated road users", fr: "Fin d’un chemin réservé aux usagers indiqués", nl: "Einde van een weg voorbehouden voor aangeduide weggebruikers"}
-  images: [{file: "R11.svg", source: "own", license: "CC0-1.0"}]
+  images:
+    - {file: "R11.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "2", file: "R11_2.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "3", file: "R11_3.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-70
   ends: [R9]
 - code: R12
@@ -42,7 +50,9 @@
   ends: [R12]
 - code: R14
   name: {en: "Beginning of a pedestrian zone", fr: "Début d’une zone piétonne", nl: "Begin van een voetgangerszone"}
-  images: [{file: "R14.svg", source: "own", license: "CC0-1.0"}]
+  images:
+    - {file: "R14.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "2", file: "R14_2.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-70
 - code: R15
   name: {en: "End of a pedestrian zone", fr: "Fin d’une zone piétonne", nl: "Einde van een voetgangerszone"}
@@ -60,7 +70,9 @@
   ends: [R17]
 - code: R21
   name: {en: "Beginning of an airport zone", fr: "Début d’une zone aéroportuaire", nl: "Begin van een luchthavengebied"}
-  images: [{file: "R21.svg", source: "own", license: "CC0-1.0"}]
+  images:
+    - {file: "R21.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "2", file: "R21_2.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-70
 - code: R23
   name: {en: "End of an airport zone", fr: "Fin d’une zone aéroportuaire", nl: "Einde van een luchthavengebied"}
@@ -69,11 +81,19 @@
   ends: [R21]
 - code: R25
   name: {en: "Beginning of a built-up area", fr: "Début d’une agglomération", nl: "Begin van een bebouwde kom"}
-  images: [{file: "R25.svg", source: "own", license: "CC0-1.0"}]
+  images:
+    - {file: "R25.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "2", file: "R25_2.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "3", file: "R25_3.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "4", file: "R25_4.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-70
 - code: R27
   name: {en: "End of a built-up area", fr: "Fin d’une agglomération", nl: "Einde van een bebouwde kom"}
-  images: [{file: "R27.svg", source: "own", license: "CC0-1.0"}]
+  images:
+    - {file: "R27.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "2", file: "R27_2.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "3", file: "R27_3.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "4", file: "R27_4.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-70
   ends: [R25]
 - code: R29

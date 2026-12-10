@@ -162,7 +162,10 @@
   defined_in: art-69
 - code: F41
   name: {en: "Diversion direction sign", fr: "Signal de direction pour une déviation", nl: "Wegwijzer voor een omleiding"}
-  images: [{file: "F41.svg", source: "own", license: "CC0-1.0"}]
+  images:
+    - {file: "F41.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "5", file: "F41_5.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "6", file: "F41_6.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69
 - code: F42
   name: {en: "End of diversion", fr: "Fin de déviation", nl: "Einde van omleiding"}
@@ -197,7 +200,11 @@
   defined_in: art-69
 - code: F51
   name: {en: "Pedestrian access by stairs", fr: "Accès pour piétons, souterrain ou en hauteur", nl: "Ondergrondse of bovengrondse toegang voor voetgangers"}
-  images: [{file: "F51.svg", source: "own", license: "CC0-1.0"}]
+  images:
+    - {file: "F51.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "2", file: "F51_2.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "3", file: "F51_3.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "4", file: "F51_4.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69
 - code: F52a
   name: {en: "Emergency exit", fr: "Indication d’une issue de secours", nl: "Aankondiging van een nooduitgang"}
@@ -301,15 +308,21 @@
   defined_in: art-69
 - code: F80
   name: {en: "Temporary works: lane reduction advance sign", fr: "Signal temporaire de préavis annonçant la réduction du nombre de bandes", nl: "Tijdelijke aanwijzingen bij werken: vermindering van het aantal rijstroken"}
-  images: [{file: "F80.svg", source: "own", license: "CC0-1.0"}]
+  images:
+    - {file: "F80.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "2", file: "F80_2.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69
 - code: F81
   name: {en: "Temporary works: diversion advance sign", fr: "Signal temporaire de préavis annonçant un évitement", nl: "Tijdelijke aanwijzingen bij werken: aankondiging van een uitwijking"}
-  images: [{file: "F81.svg", source: "own", license: "CC0-1.0"}]
+  images:
+    - {file: "F81.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "2", file: "F81_2.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69
 - code: F83
   name: {en: "Temporary works: central reservation crossing", fr: "Signal temporaire de préavis annonçant une traversée du terre-plein central", nl: "Tijdelijke aanwijzingen bij werken: aankondiging van een doorgang door de middenberm"}
-  images: [{file: "F83.svg", source: "own", license: "CC0-1.0"}]
+  images:
+    - {file: "F83.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "2", file: "F83_2.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69
 - code: F85
   name: {en: "Temporary works: two-way traffic on one-way carriageway", fr: "Signal temporaire indiquant une circulation dans les deux sens sur une partie de chaussée à sens unique", nl: "Tijdelijke aanwijzingen bij werken: verkeer in beide richtingen op een deel van een eenrichtingsrijbaan"}
@@ -333,7 +346,9 @@
   defined_in: art-69
 - code: F96
   name: {en: "Advance warning of lane diversion at roadworks", fr: "Signal de préavis annonçant un évitement", nl: "Voorwegwijzer die een uitwijking aankondigt"}
-  images: [{file: "F96.svg", source: "own", license: "CC0-1.0"}]
+  images:
+    - {file: "F96.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "2", file: "F96_2.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69
 - code: F97
   name: {en: "Reduction of a traffic lane", fr: "Signal indiquant la réduction d’une bande de circulation", nl: "Verkeersbord dat de vermindering van een rijstrook aanduidt"}

@@ -79,6 +79,8 @@
     nl: "Verplichte richting voor gevaarlijke goederen"
   images:
     - {file: "D4.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "2", file: "D4_2.svg", source: "own", license: "CC0-1.0"}
+    - {variant: "3", file: "D4_3.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
 - code: D5
   name:
@@ -143,6 +145,12 @@
     nl: "Einde van het deel van de openbare weg verplicht voor voetgangers"
   images:
     - {file: "D13.svg", source: "own", license: "CC0-1.0"}
+  defined_in: art-67
+# TODO: verify. D14 is not yet in our Justel reading; picture traced from sources/sign_images/D14.png.
+# Name, meaning and article still to take from the Moniteur belge.
+- code: D14
+  images:
+    - {file: "D14.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
 - code: D15
   name:

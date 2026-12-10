@@ -81,6 +81,18 @@
   - file: P.8.svg
     source: own
     license: CC0-1.0
+  - variant: '2'
+    file: P.8_2.svg
+    source: own
+    license: CC0-1.0
+  - variant: '3'
+    file: P.8_3.svg
+    source: own
+    license: CC0-1.0
+  - variant: '4'
+    file: P.8_4.svg
+    source: own
+    license: CC0-1.0
   defined_in: annex-1
 - code: P.9
   name:
@@ -379,6 +391,29 @@
       elektriciteit
   images:
   - file: P.37.svg
+    source: own
+    license: CC0-1.0
+  - variant: '2'
+    file: P.37_2.svg
+    source: own
+    license: CC0-1.0
+  - variant: '3'
+    file: P.37_3.svg
+    source: own
+    license: CC0-1.0
+  - variant: '4'
+    file: P.37_4.svg
+    source: own
+    license: CC0-1.0
+  - variant: '5'
+    file: P.37_5.svg
+    source: own
+    license: CC0-1.0
+  defined_in: annex-1
+# TODO: verify. P.38 traced from sources/sign_images/P.38.png; name still to take from the Moniteur belge.
+- code: P.38
+  images:
+  - file: P.38.svg
     source: own
     license: CC0-1.0
   defined_in: annex-1

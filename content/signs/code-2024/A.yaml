@@ -83,6 +83,8 @@
   defined_in: art-64
 # TODO: verify. From the Vias outline (German text, before the 2026 amendment); Justel shows an unreadable code between A9 and A11.
 - code: A8
+  images:
+    - {file: "A8.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
 - code: A9
   name:
