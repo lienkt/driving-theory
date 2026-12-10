@@ -295,8 +295,6 @@
     fr: "Interdiction de passer sans payer"
     nl: "Verbod voorbij te rijden zonder te betalen"
   images:
-    - {variant: "tol", value: "TOL", file: "C47-TOL.svg", source: "own", license: "CC0-1.0"}
-    - {variant: "peage", value: "PEAGE", file: "C47-PEAGE.svg", source: "own", license: "CC0-1.0"}
     - {variant: "zoll", value: "ZOLL", file: "C47-ZOLL.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-66
 - code: C49

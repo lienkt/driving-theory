@@ -359,10 +359,6 @@
       véhicules partagés et riverains
     nl: Houders van een parkeerkaart, zoals personen met een handicap, deelvoertuigen
       en bewoners
-  images:
-  - file: P.35.svg
-    source: own
-    license: CC0-1.0
   defined_in: annex-1
 - code: P.36
   name:

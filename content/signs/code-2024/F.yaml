@@ -166,9 +166,6 @@
   defined_in: art-69
 - code: F42
   name: {en: "End of diversion", fr: "Fin de déviation", nl: "Einde van omleiding"}
-  images:
-    - {variant: "nl", value: "Dutch", file: "F42-nl.svg", source: "own", license: "CC0-1.0"}
-    - {variant: "fr", value: "French", file: "F42-fr.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69
 - code: F43
   name: {en: "Locality sign", fr: "Signal de localité", nl: "Plaatsnaambord"}
@@ -352,9 +349,4 @@
   defined_in: art-69
 - code: F100
   name: {en: "Belgian border sign", fr: "Signal de frontière", nl: "Grenssignaal"}
-  images:
-    - {variant: "nl", value: "Dutch", file: "F100-nl.svg", source: "own", license: "CC0-1.0"}
-    - {variant: "nl-fr", value: "Dutch and French", file: "F100-nl-fr.svg", source: "own", license: "CC0-1.0"}
-    - {variant: "de-fr", value: "German and French", file: "F100-de-fr.svg", source: "own", license: "CC0-1.0"}
-    - {variant: "fr", value: "French", file: "F100-fr.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69

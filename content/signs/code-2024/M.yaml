@@ -66,7 +66,6 @@
   name: {en: "Parking lane included", fr: "Bande de stationnement comprise", nl: "Parkeerstrook inbegrepen"}
   images:
     - {variant: "fr", value: "French", file: "M21.svg", source: "own", license: "CC0-1.0"}
-    - {variant: "nl", value: "Dutch", file: "M21-nl.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
 - code: M23
   name: {en: "Paid parking", fr: "Stationnement payant", nl: "Betalend parkeren"}
@@ -153,11 +152,6 @@
   defined_in: art-72
 - code: M53
   name: {en: "Two-way cycling", fr: "Cyclistes dans les deux sens", nl: "Fietsers in twee richtingen"}
-  images:
-    - {file: "M53-bike-down-up.svg", variant: "bike-down-up", value: "bike down up", source: "own", license: "CC0-1.0"}
-    - {file: "M53-bike-moped-down-up.svg", variant: "bike-moped-down-up", value: "bike moped down up", source: "own", license: "CC0-1.0"}
-    - {file: "M53-bike-left-right.svg", variant: "bike-left-right", value: "bike left right", source: "own", license: "CC0-1.0"}
-    - {file: "M53-bike-moped-left-right.svg", variant: "bike-moped-left-right", value: "bike moped left right", source: "own", license: "CC0-1.0"}
   defined_in: art-72
 - code: M55a-P.8
   name: {en: "Mopeds required", fr: "Cyclomoteurs obligatoires", nl: "Bromfietsen verplicht"}
@@ -173,7 +167,6 @@
   name: {en: "Exit direction", fr: "Direction de la sortie", nl: "Richting van de uitrit"}
   images:
     - {variant: "right", file: "M57.svg", source: "own", license: "CC0-1.0"}
-    - {variant: "left", file: "M57-left.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-72
 - code: M59
   name: {en: "Priority route at the next junction", fr: "Tracé prioritaire au prochain carrefour", nl: "Voorrangstraject aan het volgende kruispunt"}

@@ -1,0 +1,5469 @@
+{
+  "task": "Task 2 in sources/doc.md: vectorize sources/sign_images into content/signs/code-2024",
+  "updated": "2026-12-10",
+  "pipeline": "sources/vectorize_signs.py (Potrace per colour layer)",
+  "progress": "319/319",
+  "statusMeaning": {
+    "created": "SVG written; validation passed (>= 99.5 % pixel agreement, no raster).",
+    "created_flagged_quality": "SVG written; validation found something to check by eye (see qualityWarnings).",
+    "created_flagged_ambiguous_source": "SVG written from a source chosen among several candidates; check the note.",
+    "skipped_source_mismatch": "Not written: no source image shows what the file name says (see note). Removed from the catalogue on 2026-12-10; an earlier tracing is kept at keptSvg.",
+    "cannot_find_source": "No source image; nothing written.",
+    "not_created_no_choice": "Ambiguous entry with no source choice recorded; nothing written.",
+    "failed": "Pipeline error; nothing written (see error)."
+  },
+  "summary": {
+    "created": 191,
+    "created_flagged_quality": 84,
+    "created_flagged_ambiguous_source": 26,
+    "skipped_source_mismatch": 15,
+    "cannot_find_source": 3
+  },
+  "groups": {
+    "A": {
+      "created": [
+        {
+          "svg": "A11.svg",
+          "code": "A11",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A11.png"
+          ],
+          "source": "sources/sign_images/A11.png",
+          "pixelAgreement": 0.99839,
+          "colors": [
+            "#ed1d24",
+            "#ffffff",
+            "#100f0d"
+          ],
+          "bytes": 6633
+        },
+        {
+          "svg": "A13.svg",
+          "code": "A13",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A13.png"
+          ],
+          "source": "sources/sign_images/A13.png",
+          "pixelAgreement": 0.99894,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 1463
+        },
+        {
+          "svg": "A14.svg",
+          "code": "A14",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A14.png"
+          ],
+          "source": "sources/sign_images/A14.png",
+          "pixelAgreement": 0.99897,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 1254
+        },
+        {
+          "svg": "A15.svg",
+          "code": "A15",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A15.png"
+          ],
+          "source": "sources/sign_images/A15.png",
+          "pixelAgreement": 0.99857,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 4035
+        },
+        {
+          "svg": "A16.svg",
+          "code": "A16",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A16.png"
+          ],
+          "source": "sources/sign_images/A16.png",
+          "pixelAgreement": 0.99887,
+          "colors": [
+            "#ed1d24",
+            "#ffffff",
+            "#100f0d"
+          ],
+          "bytes": 4353
+        },
+        {
+          "svg": "A17.svg",
+          "code": "A17",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A17.png"
+          ],
+          "source": "sources/sign_images/A17.png",
+          "pixelAgreement": 0.99857,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 4686
+        },
+        {
+          "svg": "A18.svg",
+          "code": "A18",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A18.png"
+          ],
+          "source": "sources/sign_images/A18.png",
+          "pixelAgreement": 0.99836,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 5038
+        },
+        {
+          "svg": "A19.svg",
+          "code": "A19",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A19.png"
+          ],
+          "source": "sources/sign_images/A19.png",
+          "pixelAgreement": 0.99877,
+          "colors": [
+            "#ed1d24",
+            "#ffffff",
+            "#100f0d"
+          ],
+          "bytes": 3621
+        },
+        {
+          "svg": "A1a.svg",
+          "code": "A1a",
+          "matchStatus": "fixed",
+          "candidates": [
+            "sources/sign_images/A1a.png"
+          ],
+          "source": "sources/sign_images/A1a.png",
+          "pixelAgreement": 0.99887,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 1575
+        },
+        {
+          "svg": "A1b.svg",
+          "code": "A1b",
+          "matchStatus": "fixed",
+          "candidates": [
+            "sources/sign_images/A1b.png"
+          ],
+          "source": "sources/sign_images/A1b.png",
+          "pixelAgreement": 0.99889,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 1609
+        },
+        {
+          "svg": "A1c.svg",
+          "code": "A1c",
+          "matchStatus": "fixed",
+          "candidates": [
+            "sources/sign_images/A1c.png"
+          ],
+          "source": "sources/sign_images/A1c.png",
+          "pixelAgreement": 0.99888,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#000000"
+          ],
+          "bytes": 1839
+        },
+        {
+          "svg": "A1d.svg",
+          "code": "A1d",
+          "matchStatus": "fixed",
+          "candidates": [
+            "sources/sign_images/A1d.png"
+          ],
+          "source": "sources/sign_images/A1d.png",
+          "pixelAgreement": 0.99888,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#000000"
+          ],
+          "bytes": 1899
+        },
+        {
+          "svg": "A21.svg",
+          "code": "A21",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A21.png"
+          ],
+          "source": "sources/sign_images/A21.png",
+          "pixelAgreement": 0.99876,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 3335
+        },
+        {
+          "svg": "A23.svg",
+          "code": "A23",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A23.png"
+          ],
+          "source": "sources/sign_images/A23.png",
+          "pixelAgreement": 0.99868,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 3773
+        },
+        {
+          "svg": "A24.svg",
+          "code": "A24",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A24.png"
+          ],
+          "source": "sources/sign_images/A24.png",
+          "pixelAgreement": 0.99879,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#000000"
+          ],
+          "bytes": 3830
+        },
+        {
+          "svg": "A25.svg",
+          "code": "A25",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A25.png"
+          ],
+          "source": "sources/sign_images/A25.png",
+          "pixelAgreement": 0.99856,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 4291
+        },
+        {
+          "svg": "A27.svg",
+          "code": "A27",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A27.png"
+          ],
+          "source": "sources/sign_images/A27.png",
+          "pixelAgreement": 0.99877,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 3355
+        },
+        {
+          "svg": "A31.svg",
+          "code": "A31",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A31.png"
+          ],
+          "source": "sources/sign_images/A31.png",
+          "pixelAgreement": 0.9986,
+          "colors": [
+            "#ed1d24",
+            "#ffffff",
+            "#100f0d"
+          ],
+          "bytes": 3894
+        },
+        {
+          "svg": "A32.svg",
+          "code": "A32",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A32.png"
+          ],
+          "source": "sources/sign_images/A32.png",
+          "pixelAgreement": 0.9988,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 3571
+        },
+        {
+          "svg": "A34.svg",
+          "code": "A34",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A34.png"
+          ],
+          "source": "sources/sign_images/A34.png",
+          "pixelAgreement": 0.99884,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 2345
+        },
+        {
+          "svg": "A35.svg",
+          "code": "A35",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A35.png"
+          ],
+          "source": "sources/sign_images/A35.png",
+          "pixelAgreement": 0.9989,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 2343
+        },
+        {
+          "svg": "A37.svg",
+          "code": "A37",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A37.png"
+          ],
+          "source": "sources/sign_images/A37.png",
+          "pixelAgreement": 0.99864,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 3516
+        },
+        {
+          "svg": "A39.svg",
+          "code": "A39",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A39.png"
+          ],
+          "source": "sources/sign_images/A39.png",
+          "pixelAgreement": 0.99896,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 1528
+        },
+        {
+          "svg": "A41.svg",
+          "code": "A41",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A41.png"
+          ],
+          "source": "sources/sign_images/A41.png",
+          "pixelAgreement": 0.99881,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 6160
+        },
+        {
+          "svg": "A43.svg",
+          "code": "A43",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A43.png"
+          ],
+          "source": "sources/sign_images/A43.png",
+          "pixelAgreement": 0.99882,
+          "colors": [
+            "#ed1d24",
+            "#ffffff",
+            "#100f0d"
+          ],
+          "bytes": 3726
+        },
+        {
+          "svg": "A45.svg",
+          "code": "A45",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A45.png"
+          ],
+          "source": "sources/sign_images/A45.png",
+          "pixelAgreement": 0.99989,
+          "colors": [
+            "#ed1d24",
+            "#ffffff"
+          ],
+          "bytes": 1103
+        },
+        {
+          "svg": "A47.svg",
+          "code": "A47",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A47.png"
+          ],
+          "source": "sources/sign_images/A47.png",
+          "pixelAgreement": 0.99981,
+          "colors": [
+            "#ed1d24",
+            "#ffffff"
+          ],
+          "bytes": 1703
+        },
+        {
+          "svg": "A49.svg",
+          "code": "A49",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A49.png"
+          ],
+          "source": "sources/sign_images/A49.png",
+          "pixelAgreement": 0.99873,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#010101"
+          ],
+          "bytes": 5064
+        },
+        {
+          "svg": "A51.svg",
+          "code": "A51",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A51.png"
+          ],
+          "source": "sources/sign_images/A51.png",
+          "pixelAgreement": 0.99894,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 1659
+        },
+        {
+          "svg": "A52.svg",
+          "code": "A52",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A52.png"
+          ],
+          "source": "sources/sign_images/A52.png",
+          "pixelAgreement": 0.99869,
+          "colors": [
+            "#ed1d24",
+            "#ffffff",
+            "#100f0d"
+          ],
+          "bytes": 2848
+        },
+        {
+          "svg": "A53.svg",
+          "code": "A53",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A53.png"
+          ],
+          "source": "sources/sign_images/A53.png",
+          "pixelAgreement": 0.99873,
+          "colors": [
+            "#ed1d24",
+            "#ffffff",
+            "#100f0d"
+          ],
+          "bytes": 3573
+        },
+        {
+          "svg": "A7a.svg",
+          "code": "A7a",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A7a.png"
+          ],
+          "source": "sources/sign_images/A7a.png",
+          "pixelAgreement": 0.99903,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 1427
+        },
+        {
+          "svg": "A7b.svg",
+          "code": "A7b",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A7b.png"
+          ],
+          "source": "sources/sign_images/A7b.png",
+          "pixelAgreement": 0.99905,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 1339
+        },
+        {
+          "svg": "A7c.svg",
+          "code": "A7c",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A7c.png"
+          ],
+          "source": "sources/sign_images/A7c.png",
+          "pixelAgreement": 0.99899,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 1441
+        },
+        {
+          "svg": "A9.svg",
+          "code": "A9",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A9.png"
+          ],
+          "source": "sources/sign_images/A9.png",
+          "pixelAgreement": 0.9987,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 3484
+        }
+      ],
+      "created_flagged_quality": [
+        {
+          "svg": "A33.svg",
+          "code": "A33",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/A33.png"
+          ],
+          "source": "sources/sign_images/A33.png",
+          "pixelAgreement": 0.99856,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#efee0e",
+            "#25854f",
+            "#100f0d"
+          ],
+          "bytes": 3629,
+          "qualityWarnings": [
+            "colour layers below 0.97 IoU: {'#100f0d': 0.95477}"
+          ]
+        }
+      ],
+      "created_flagged_ambiguous_source": [
+        {
+          "svg": "A3-10.svg",
+          "code": "A3",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/A3.png"
+          ],
+          "source": "sources/sign_images/A3.png",
+          "note": "Source shows 10 %.",
+          "pixelAgreement": 0.99868,
+          "colors": [
+            "#ed1d24",
+            "#ffffff",
+            "#100f0d"
+          ],
+          "bytes": 3320
+        },
+        {
+          "svg": "A5-10.svg",
+          "code": "A5",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/A5.png"
+          ],
+          "source": "sources/sign_images/A5.png",
+          "note": "Source shows 10 %.",
+          "pixelAgreement": 0.99872,
+          "colors": [
+            "#ed1d24",
+            "#ffffff",
+            "#100f0d"
+          ],
+          "bytes": 3605
+        }
+      ]
+    },
+    "B": {
+      "created": [
+        {
+          "svg": "B1.svg",
+          "code": "B1",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/B1.png"
+          ],
+          "source": "sources/sign_images/B1.png",
+          "pixelAgreement": 0.99834,
+          "colors": [
+            "#ffffff",
+            "#ed1d24"
+          ],
+          "bytes": 1166
+        },
+        {
+          "svg": "B11.svg",
+          "code": "B11",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/B11.png"
+          ],
+          "source": "sources/sign_images/B11.png",
+          "pixelAgreement": 0.99869,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#fff200"
+          ],
+          "bytes": 2500
+        },
+        {
+          "svg": "B15.svg",
+          "code": "B15",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/B15.png"
+          ],
+          "source": "sources/sign_images/B15.png",
+          "pixelAgreement": 0.99897,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 1559
+        },
+        {
+          "svg": "B17.svg",
+          "code": "B17",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/B17.png"
+          ],
+          "source": "sources/sign_images/B17.png",
+          "pixelAgreement": 0.99901,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 1475
+        },
+        {
+          "svg": "B19.svg",
+          "code": "B19",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/B19.png"
+          ],
+          "source": "sources/sign_images/B19.png",
+          "pixelAgreement": 0.99891,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 2194
+        },
+        {
+          "svg": "B21.svg",
+          "code": "B21",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/B21.png"
+          ],
+          "source": "sources/sign_images/B21.png",
+          "pixelAgreement": 0.99771,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#ed1d24"
+          ],
+          "bytes": 2003
+        },
+        {
+          "svg": "B22.svg",
+          "code": "B22",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/B22.png"
+          ],
+          "source": "sources/sign_images/B22.png",
+          "pixelAgreement": 0.99782,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 4952
+        },
+        {
+          "svg": "B5.svg",
+          "code": "B5",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/B5.png"
+          ],
+          "source": "sources/sign_images/B5.png",
+          "pixelAgreement": 0.99861,
+          "colors": [
+            "#ed1d24",
+            "#ffffff"
+          ],
+          "bytes": 4005
+        },
+        {
+          "svg": "B9.svg",
+          "code": "B9",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/B9.png"
+          ],
+          "source": "sources/sign_images/B9.png",
+          "pixelAgreement": 0.99833,
+          "colors": [
+            "#ffffff",
+            "#fff200",
+            "#100f0d"
+          ],
+          "bytes": 2255
+        }
+      ]
+    },
+    "C": {
+      "created": [
+        {
+          "svg": "C1.svg",
+          "code": "C1",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C1.png"
+          ],
+          "source": "sources/sign_images/C1.png",
+          "pixelAgreement": 0.99894,
+          "colors": [
+            "#ed1d24",
+            "#ffffff"
+          ],
+          "bytes": 1552
+        },
+        {
+          "svg": "C11.svg",
+          "code": "C11",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C11.png"
+          ],
+          "source": "sources/sign_images/C11.png",
+          "pixelAgreement": 0.99837,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 4988
+        },
+        {
+          "svg": "C13.svg",
+          "code": "C13",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C13.png"
+          ],
+          "source": "sources/sign_images/C13.png",
+          "pixelAgreement": 0.99846,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 5823
+        },
+        {
+          "svg": "C15.svg",
+          "code": "C15",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C15.png"
+          ],
+          "source": "sources/sign_images/C15.png",
+          "pixelAgreement": 0.99865,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#000000"
+          ],
+          "bytes": 4077
+        },
+        {
+          "svg": "C17.svg",
+          "code": "C17",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C17.png"
+          ],
+          "source": "sources/sign_images/C17.png",
+          "pixelAgreement": 0.99862,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 3865
+        },
+        {
+          "svg": "C19.svg",
+          "code": "C19",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C19.png"
+          ],
+          "source": "sources/sign_images/C19.png",
+          "pixelAgreement": 0.99873,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 3318
+        },
+        {
+          "svg": "C23.svg",
+          "code": "C23",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C23.png"
+          ],
+          "source": "sources/sign_images/C23.png",
+          "pixelAgreement": 0.99811,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 5016
+        },
+        {
+          "svg": "C24.svg",
+          "code": "C24",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C24.png"
+          ],
+          "source": "sources/sign_images/C24.png",
+          "pixelAgreement": 0.99878,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 3201
+        },
+        {
+          "svg": "C25a.svg",
+          "code": "C25a",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C25a.png"
+          ],
+          "source": "sources/sign_images/C25a.png",
+          "pixelAgreement": 0.99873,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#ee8015",
+            "#100f0d"
+          ],
+          "bytes": 3254
+        },
+        {
+          "svg": "C25b.svg",
+          "code": "C25b",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C25b.png"
+          ],
+          "source": "sources/sign_images/C25b.png",
+          "pixelAgreement": 0.9981,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d",
+            "#ee8015"
+          ],
+          "bytes": 9234
+        },
+        {
+          "svg": "C25c.svg",
+          "code": "C25c",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C25c.png"
+          ],
+          "source": "sources/sign_images/C25c.png",
+          "pixelAgreement": 0.99831,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#ee8015",
+            "#100f0d",
+            "#2c5bb0"
+          ],
+          "bytes": 5861
+        },
+        {
+          "svg": "C3.svg",
+          "code": "C3",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C3.png"
+          ],
+          "source": "sources/sign_images/C3.png",
+          "pixelAgreement": 0.999,
+          "colors": [
+            "#ffffff",
+            "#ed1d24"
+          ],
+          "bytes": 1320
+        },
+        {
+          "svg": "C30.svg",
+          "code": "C30",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C30.png"
+          ],
+          "source": "sources/sign_images/C30.png",
+          "pixelAgreement": 0.99838,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 5348
+        },
+        {
+          "svg": "C31.svg",
+          "code": "C31",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C31.png"
+          ],
+          "source": "sources/sign_images/C31.png",
+          "pixelAgreement": 0.99862,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 3972
+        },
+        {
+          "svg": "C32a.svg",
+          "code": "C32a",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C32a.png"
+          ],
+          "source": "sources/sign_images/C32a.png",
+          "pixelAgreement": 0.99889,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 2800
+        },
+        {
+          "svg": "C32b.svg",
+          "code": "C32b",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C32b.png"
+          ],
+          "source": "sources/sign_images/C32b.png",
+          "pixelAgreement": 0.99878,
+          "colors": [
+            "#ed1d24",
+            "#ffffff",
+            "#100f0d"
+          ],
+          "bytes": 2619
+        },
+        {
+          "svg": "C33.svg",
+          "code": "C33",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C33.png"
+          ],
+          "source": "sources/sign_images/C33.png",
+          "pixelAgreement": 0.9988,
+          "colors": [
+            "#ed1d24",
+            "#ffffff",
+            "#100f0d"
+          ],
+          "bytes": 3110
+        },
+        {
+          "svg": "C35.svg",
+          "code": "C35",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C35.png"
+          ],
+          "source": "sources/sign_images/C35.png",
+          "pixelAgreement": 0.99878,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 3403
+        },
+        {
+          "svg": "C37.svg",
+          "code": "C37",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C37.png"
+          ],
+          "source": "sources/sign_images/C37.png",
+          "pixelAgreement": 0.99812,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#909090"
+          ],
+          "bytes": 4557
+        },
+        {
+          "svg": "C39.svg",
+          "code": "C39",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C39.png"
+          ],
+          "source": "sources/sign_images/C39.png",
+          "pixelAgreement": 0.99866,
+          "colors": [
+            "#ed1d24",
+            "#ffffff",
+            "#100f0d"
+          ],
+          "bytes": 3469
+        },
+        {
+          "svg": "C41.svg",
+          "code": "C41",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C41.png"
+          ],
+          "source": "sources/sign_images/C41.png",
+          "pixelAgreement": 0.99819,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#909090"
+          ],
+          "bytes": 4838
+        },
+        {
+          "svg": "C46.svg",
+          "code": "C46",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C46.png"
+          ],
+          "source": "sources/sign_images/C46.png",
+          "pixelAgreement": 0.99894,
+          "colors": [
+            "#ffffff",
+            "#100f0d"
+          ],
+          "bytes": 1787
+        },
+        {
+          "svg": "C49.svg",
+          "code": "C49",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C49.png"
+          ],
+          "source": "sources/sign_images/C49.png",
+          "pixelAgreement": 0.99853,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 5218
+        },
+        {
+          "svg": "C5.svg",
+          "code": "C5",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C5.png"
+          ],
+          "source": "sources/sign_images/C5.png",
+          "pixelAgreement": 0.99852,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 3183
+        },
+        {
+          "svg": "C6.svg",
+          "code": "C6",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C6.png"
+          ],
+          "source": "sources/sign_images/C6.png",
+          "pixelAgreement": 0.99856,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 3543
+        },
+        {
+          "svg": "C7.svg",
+          "code": "C7",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C7.png"
+          ],
+          "source": "sources/sign_images/C7.png",
+          "pixelAgreement": 0.99844,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 4888
+        },
+        {
+          "svg": "C8.svg",
+          "code": "C8",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C8.png"
+          ],
+          "source": "sources/sign_images/C8.png",
+          "pixelAgreement": 0.99841,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 4250
+        },
+        {
+          "svg": "C9.svg",
+          "code": "C9",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/C9.png"
+          ],
+          "source": "sources/sign_images/C9.png",
+          "pixelAgreement": 0.99847,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 4357
+        }
+      ],
+      "created_flagged_ambiguous_source": [
+        {
+          "svg": "C21-5-5t.svg",
+          "code": "C21",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/C21.png",
+            "sources/sign_images/C21_2.png"
+          ],
+          "source": "sources/sign_images/C21_2.png",
+          "note": "C21_2.png shows 5,5t; C21.png shows 5t.",
+          "pixelAgreement": 0.99874,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 3357
+        },
+        {
+          "svg": "C21-5t.svg",
+          "code": "C21",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/C21.png",
+            "sources/sign_images/C21_2.png"
+          ],
+          "source": "sources/sign_images/C21.png",
+          "note": "C21.png shows 5t; C21_2.png shows 5,5t.",
+          "pixelAgreement": 0.9988,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 2677
+        },
+        {
+          "svg": "C22-2-5t.svg",
+          "code": "C22",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/C22.png",
+            "sources/sign_images/C22_2.png"
+          ],
+          "source": "sources/sign_images/C22_2.png",
+          "note": "C22_2.png shows 2,5t; C22.png shows 2t.",
+          "pixelAgreement": 0.99863,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 4529
+        },
+        {
+          "svg": "C22-2t.svg",
+          "code": "C22",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/C22.png",
+            "sources/sign_images/C22_2.png"
+          ],
+          "source": "sources/sign_images/C22.png",
+          "note": "C22.png shows 2t; C22_2.png shows 2,5t.",
+          "pixelAgreement": 0.99874,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 3652
+        },
+        {
+          "svg": "C24-10t.svg",
+          "code": "C24",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/C24.png",
+            "sources/sign_images/C24_2.png"
+          ],
+          "source": "sources/sign_images/C24_2.png",
+          "note": "C24_2.png shows 10t; C24.png has no weight.",
+          "pixelAgreement": 0.99863,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 4421
+        },
+        {
+          "svg": "C26-10m.svg",
+          "code": "C26",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/C26.png"
+          ],
+          "source": "sources/sign_images/C26.png",
+          "note": "Source shows 10m.",
+          "pixelAgreement": 0.99853,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 4851
+        },
+        {
+          "svg": "C27-2-5m.svg",
+          "code": "C27",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/C27.png",
+            "sources/sign_images/C27_2.png"
+          ],
+          "source": "sources/sign_images/C27_2.png",
+          "note": "C27_2.png shows 2,5m; C27.png shows 2m.",
+          "pixelAgreement": 0.99865,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 3906
+        },
+        {
+          "svg": "C27-2m.svg",
+          "code": "C27",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/C27.png",
+            "sources/sign_images/C27_2.png"
+          ],
+          "source": "sources/sign_images/C27.png",
+          "note": "C27.png shows 2m; C27_2.png shows 2,5m.",
+          "pixelAgreement": 0.99871,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 3040
+        },
+        {
+          "svg": "C29-2-5m.svg",
+          "code": "C29",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/C29.png",
+            "sources/sign_images/C29_2.png"
+          ],
+          "source": "sources/sign_images/C29_2.png",
+          "note": "C29_2.png shows 2,5m; C29.png shows 2m.",
+          "pixelAgreement": 0.99861,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 4050
+        },
+        {
+          "svg": "C29-2m.svg",
+          "code": "C29",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/C29.png",
+            "sources/sign_images/C29_2.png"
+          ],
+          "source": "sources/sign_images/C29.png",
+          "note": "C29.png shows 2m; C29_2.png shows 2,5m.",
+          "pixelAgreement": 0.99865,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 3154
+        },
+        {
+          "svg": "C43-50.svg",
+          "code": "C43",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/C43.png"
+          ],
+          "source": "sources/sign_images/C43.png",
+          "note": "Source shows 50.",
+          "pixelAgreement": 0.99858,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 2955
+        },
+        {
+          "svg": "C45-50.svg",
+          "code": "C45",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/C45.png"
+          ],
+          "source": "sources/sign_images/C45.png",
+          "note": "Source shows 50.",
+          "pixelAgreement": 0.9983,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#909090"
+          ],
+          "bytes": 4260
+        },
+        {
+          "svg": "C47-ZOLL.svg",
+          "code": "C47",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/C47.png"
+          ],
+          "source": "sources/sign_images/C47.png",
+          "note": "Source shows ZOLL.",
+          "pixelAgreement": 0.99878,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 2633
+        }
+      ],
+      "skipped_source_mismatch": [
+        {
+          "svg": "C47-PEAGE.svg",
+          "code": "C47",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/C47.png"
+          ],
+          "source": "sources/sign_images/C47.png",
+          "note": "Source shows ZOLL, not PÉAGE.",
+          "keptSvg": "sources/mismatch_svgs/C47-PEAGE.svg"
+        },
+        {
+          "svg": "C47-TOL.svg",
+          "code": "C47",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/C47.png"
+          ],
+          "source": "sources/sign_images/C47.png",
+          "note": "Source shows ZOLL, not TOL.",
+          "keptSvg": "sources/mismatch_svgs/C47-TOL.svg"
+        }
+      ]
+    },
+    "D": {
+      "created": [
+        {
+          "svg": "D10.svg",
+          "code": "D10",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/D10.png"
+          ],
+          "source": "sources/sign_images/D10.png",
+          "pixelAgreement": 0.99832,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#ed1d24"
+          ],
+          "bytes": 6808
+        },
+        {
+          "svg": "D11.svg",
+          "code": "D11",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/D11.png"
+          ],
+          "source": "sources/sign_images/D11.png",
+          "pixelAgreement": 0.9981,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 7242
+        },
+        {
+          "svg": "D12.svg",
+          "code": "D12",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/D12.png"
+          ],
+          "source": "sources/sign_images/D12.png",
+          "pixelAgreement": 0.99823,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#ed1d24"
+          ],
+          "bytes": 7375
+        },
+        {
+          "svg": "D13.svg",
+          "code": "D13",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/D13.png"
+          ],
+          "source": "sources/sign_images/D13.png",
+          "pixelAgreement": 0.99827,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 4055
+        },
+        {
+          "svg": "D15.svg",
+          "code": "D15",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/D15.png"
+          ],
+          "source": "sources/sign_images/D15.png",
+          "pixelAgreement": 0.99851,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 4564
+        },
+        {
+          "svg": "D16.svg",
+          "code": "D16",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/D16.png"
+          ],
+          "source": "sources/sign_images/D16.png",
+          "pixelAgreement": 0.99852,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#ed1d24"
+          ],
+          "bytes": 4863
+        },
+        {
+          "svg": "D17.svg",
+          "code": "D17",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/D17.png"
+          ],
+          "source": "sources/sign_images/D17.png",
+          "pixelAgreement": 0.99857,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 2846
+        },
+        {
+          "svg": "D18.svg",
+          "code": "D18",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/D18.png"
+          ],
+          "source": "sources/sign_images/D18.png",
+          "pixelAgreement": 0.99862,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#ed1d24"
+          ],
+          "bytes": 3884
+        },
+        {
+          "svg": "D1a.svg",
+          "code": "D1a",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/D1a.png"
+          ],
+          "source": "sources/sign_images/D1a.png",
+          "pixelAgreement": 0.9988,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 1888
+        },
+        {
+          "svg": "D1b.svg",
+          "code": "D1b",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/D1b.png"
+          ],
+          "source": "sources/sign_images/D1b.png",
+          "pixelAgreement": 0.9987,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 2114
+        },
+        {
+          "svg": "D1c.svg",
+          "code": "D1c",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/D1c.png"
+          ],
+          "source": "sources/sign_images/D1c.png",
+          "pixelAgreement": 0.99865,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 2080
+        },
+        {
+          "svg": "D1d.svg",
+          "code": "D1d",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/D1d.png"
+          ],
+          "source": "sources/sign_images/D1d.png",
+          "pixelAgreement": 0.99885,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 1856
+        },
+        {
+          "svg": "D1e.svg",
+          "code": "D1e",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/D1e.png"
+          ],
+          "source": "sources/sign_images/D1e.png",
+          "pixelAgreement": 0.99885,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 1857
+        },
+        {
+          "svg": "D1f.svg",
+          "code": "D1f",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/D1f.png"
+          ],
+          "source": "sources/sign_images/D1f.png",
+          "pixelAgreement": 0.99877,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 1887
+        },
+        {
+          "svg": "D1g.svg",
+          "code": "D1g",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/D1g.png"
+          ],
+          "source": "sources/sign_images/D1g.png",
+          "pixelAgreement": 0.9988,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 1862
+        },
+        {
+          "svg": "D4.svg",
+          "code": "D4",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/D4.png"
+          ],
+          "source": "sources/sign_images/D4.png",
+          "pixelAgreement": 0.99716,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#0060aa",
+            "#ee8015"
+          ],
+          "bytes": 4979
+        },
+        {
+          "svg": "D5.svg",
+          "code": "D5",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/D5.png"
+          ],
+          "source": "sources/sign_images/D5.png",
+          "pixelAgreement": 0.99847,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 3398
+        },
+        {
+          "svg": "D7.svg",
+          "code": "D7",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/D7.png"
+          ],
+          "source": "sources/sign_images/D7.png",
+          "pixelAgreement": 0.99805,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 5168
+        },
+        {
+          "svg": "D8.svg",
+          "code": "D8",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/D8.png"
+          ],
+          "source": "sources/sign_images/D8.png",
+          "pixelAgreement": 0.99823,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#ed1d24"
+          ],
+          "bytes": 5637
+        },
+        {
+          "svg": "D9.svg",
+          "code": "D9",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/D9.png"
+          ],
+          "source": "sources/sign_images/D9.png",
+          "pixelAgreement": 0.99825,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 7013
+        }
+      ],
+      "created_flagged_ambiguous_source": [
+        {
+          "svg": "D3.svg",
+          "code": "D3",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/D3a.png",
+            "sources/sign_images/D3b.png",
+            "sources/sign_images/D3c.png"
+          ],
+          "source": "sources/sign_images/D3a.png",
+          "note": "Three variants exist: D3a (left + straight), D3b (straight + right), D3c (left + right). D3a used; D3b and D3c not converted.",
+          "pixelAgreement": 0.99871,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 2157
+        }
+      ]
+    },
+    "E": {
+      "created": [
+        {
+          "svg": "E1.svg",
+          "code": "E1",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/E1.png"
+          ],
+          "source": "sources/sign_images/E1.png",
+          "pixelAgreement": 0.99875,
+          "colors": [
+            "#ed1d24",
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 2287
+        },
+        {
+          "svg": "E3.svg",
+          "code": "E3",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/E3.png"
+          ],
+          "source": "sources/sign_images/E3.png",
+          "pixelAgreement": 0.99888,
+          "colors": [
+            "#ed1d24",
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 2828
+        },
+        {
+          "svg": "E9.svg",
+          "code": "E9",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/E9.png"
+          ],
+          "source": "sources/sign_images/E9.png",
+          "pixelAgreement": 0.99619,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 2121
+        }
+      ]
+    },
+    "F": {
+      "created": [
+        {
+          "svg": "F14.svg",
+          "code": "F14",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F14.png"
+          ],
+          "source": "sources/sign_images/F14.png",
+          "pixelAgreement": 0.99711,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 7327
+        },
+        {
+          "svg": "F19.svg",
+          "code": "F19",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F19.png"
+          ],
+          "source": "sources/sign_images/F19.png",
+          "pixelAgreement": 0.99819,
+          "colors": [
+            "#0060aa",
+            "#fefefe"
+          ],
+          "bytes": 7131
+        },
+        {
+          "svg": "F21.svg",
+          "code": "F21",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F21.png"
+          ],
+          "source": "sources/sign_images/F21.png",
+          "pixelAgreement": 0.99765,
+          "colors": [
+            "#006db0",
+            "#ffffff"
+          ],
+          "bytes": 6573
+        },
+        {
+          "svg": "F23a.svg",
+          "code": "F23a",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F23a.png"
+          ],
+          "source": "sources/sign_images/F23a.png",
+          "pixelAgreement": 0.99733,
+          "colors": [
+            "#006db0",
+            "#ffffff"
+          ],
+          "bytes": 7582
+        },
+        {
+          "svg": "F23b.svg",
+          "code": "F23b",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F23b.png"
+          ],
+          "source": "sources/sign_images/F23b.png",
+          "pixelAgreement": 0.99643,
+          "colors": [
+            "#009136",
+            "#ffffff"
+          ],
+          "bytes": 12762
+        },
+        {
+          "svg": "F23c.svg",
+          "code": "F23c",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F23c.png"
+          ],
+          "source": "sources/sign_images/F23c.png",
+          "pixelAgreement": 0.99659,
+          "colors": [
+            "#009036",
+            "#ffffff"
+          ],
+          "bytes": 5604
+        },
+        {
+          "svg": "F23d.svg",
+          "code": "F23d",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F23d.png"
+          ],
+          "source": "sources/sign_images/F23d.png",
+          "pixelAgreement": 0.99527,
+          "colors": [
+            "#ffffff",
+            "#000000"
+          ],
+          "bytes": 8519
+        },
+        {
+          "svg": "F25.svg",
+          "code": "F25",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F25.png"
+          ],
+          "source": "sources/sign_images/F25.png",
+          "pixelAgreement": 0.99903,
+          "colors": [
+            "#006db0",
+            "#ffffff"
+          ],
+          "bytes": 34648
+        },
+        {
+          "svg": "F27.svg",
+          "code": "F27",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F27.png"
+          ],
+          "source": "sources/sign_images/F27.png",
+          "pixelAgreement": 0.99907,
+          "colors": [
+            "#006db0",
+            "#ffffff"
+          ],
+          "bytes": 35860
+        },
+        {
+          "svg": "F34b.2.svg",
+          "code": "F34b.2",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F34b.2.png"
+          ],
+          "source": "sources/sign_images/F34b.2.png",
+          "pixelAgreement": 0.99789,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#100f0d"
+          ],
+          "bytes": 12009
+        },
+        {
+          "svg": "F34c.2.svg",
+          "code": "F34c.2",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F34c.2.png"
+          ],
+          "source": "sources/sign_images/F34c.2.png",
+          "pixelAgreement": 0.99768,
+          "colors": [
+            "#955436",
+            "#ffffff",
+            "#070604"
+          ],
+          "bytes": 13078
+        },
+        {
+          "svg": "F39.svg",
+          "code": "F39",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F39.png"
+          ],
+          "source": "sources/sign_images/F39.png",
+          "pixelAgreement": 0.99617,
+          "colors": [
+            "#ffed00",
+            "#000000",
+            "#009036",
+            "#ffffff"
+          ],
+          "bytes": 15238
+        },
+        {
+          "svg": "F45a.svg",
+          "code": "F45a",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F45a.png"
+          ],
+          "source": "sources/sign_images/F45a.png",
+          "pixelAgreement": 0.99845,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#ed1d24"
+          ],
+          "bytes": 1841
+        },
+        {
+          "svg": "F45b.svg",
+          "code": "F45b",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F45b.png"
+          ],
+          "source": "sources/sign_images/F45b.png",
+          "pixelAgreement": 0.99804,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#ed1d24"
+          ],
+          "bytes": 6005
+        },
+        {
+          "svg": "F48.svg",
+          "code": "F48",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F48.png"
+          ],
+          "source": "sources/sign_images/F48.png",
+          "pixelAgreement": 0.99615,
+          "colors": [
+            "#0060aa",
+            "#fdfefe",
+            "#100f0d"
+          ],
+          "bytes": 4236
+        },
+        {
+          "svg": "F49.svg",
+          "code": "F49",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F49.png"
+          ],
+          "source": "sources/sign_images/F49.png",
+          "pixelAgreement": 0.99585,
+          "colors": [
+            "#0060aa",
+            "#fdfefe",
+            "#100f0d"
+          ],
+          "bytes": 5153
+        },
+        {
+          "svg": "F51.svg",
+          "code": "F51",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F51.png"
+          ],
+          "source": "sources/sign_images/F51.png",
+          "pixelAgreement": 0.99701,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 6262
+        },
+        {
+          "svg": "F55.svg",
+          "code": "F55",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F55.png"
+          ],
+          "source": "sources/sign_images/F55.png",
+          "pixelAgreement": 0.99642,
+          "colors": [
+            "#fefefe",
+            "#0060aa",
+            "#e31e24"
+          ],
+          "bytes": 2844
+        },
+        {
+          "svg": "F56.svg",
+          "code": "F56",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F56.png"
+          ],
+          "source": "sources/sign_images/F56.png",
+          "pixelAgreement": 0.99652,
+          "colors": [
+            "#fefefe",
+            "#0060aa",
+            "#d52926"
+          ],
+          "bytes": 4756
+        },
+        {
+          "svg": "F57.svg",
+          "code": "F57",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F57.png"
+          ],
+          "source": "sources/sign_images/F57.png",
+          "pixelAgreement": 0.99802,
+          "colors": [
+            "#ffffff",
+            "#0060aa",
+            "#100f0d"
+          ],
+          "bytes": 3395
+        },
+        {
+          "svg": "F58.svg",
+          "code": "F58",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F58.png"
+          ],
+          "source": "sources/sign_images/F58.png",
+          "pixelAgreement": 0.99799,
+          "colors": [
+            "#ffffff",
+            "#0060aa",
+            "#100f0d"
+          ],
+          "bytes": 6219
+        },
+        {
+          "svg": "F63.svg",
+          "code": "F63",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F63.png"
+          ],
+          "source": "sources/sign_images/F63.png",
+          "pixelAgreement": 0.99544,
+          "colors": [
+            "#fefefe",
+            "#0060aa",
+            "#2b2a29",
+            "#0b0a09"
+          ],
+          "bytes": 33222
+        },
+        {
+          "svg": "F65a.svg",
+          "code": "F65a",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F65a.png"
+          ],
+          "source": "sources/sign_images/F65a.png",
+          "pixelAgreement": 0.99643,
+          "colors": [
+            "#fefefe",
+            "#0060aa",
+            "#2b2a29"
+          ],
+          "bytes": 8051
+        },
+        {
+          "svg": "F66.svg",
+          "code": "F66",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F66.png"
+          ],
+          "source": "sources/sign_images/F66.png",
+          "pixelAgreement": 0.99646,
+          "colors": [
+            "#fefefe",
+            "#0060aa",
+            "#272523"
+          ],
+          "bytes": 4749
+        },
+        {
+          "svg": "F69.svg",
+          "code": "F69",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F69.png"
+          ],
+          "source": "sources/sign_images/F69.png",
+          "pixelAgreement": 0.99617,
+          "colors": [
+            "#fefefe",
+            "#0060aa",
+            "#302f2d"
+          ],
+          "bytes": 5492
+        },
+        {
+          "svg": "F71.svg",
+          "code": "F71",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F71.png"
+          ],
+          "source": "sources/sign_images/F71.png",
+          "pixelAgreement": 0.99528,
+          "colors": [
+            "#fefefe",
+            "#0060aa",
+            "#2b2a29",
+            "#0a0807"
+          ],
+          "bytes": 34052
+        },
+        {
+          "svg": "F73.svg",
+          "code": "F73",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F73.png"
+          ],
+          "source": "sources/sign_images/F73.png",
+          "pixelAgreement": 0.99846,
+          "colors": [
+            "#ffffff",
+            "#0060aa",
+            "#100f0d"
+          ],
+          "bytes": 3953
+        },
+        {
+          "svg": "F74.svg",
+          "code": "F74",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F74.png"
+          ],
+          "source": "sources/sign_images/F74.png",
+          "pixelAgreement": 0.99847,
+          "colors": [
+            "#ffffff",
+            "#0060aa",
+            "#100f0d"
+          ],
+          "bytes": 4346
+        },
+        {
+          "svg": "F8.svg",
+          "code": "F8",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F8.png"
+          ],
+          "source": "sources/sign_images/F8.png",
+          "pixelAgreement": 0.99725,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#100f0d"
+          ],
+          "bytes": 5163
+        },
+        {
+          "svg": "F83.svg",
+          "code": "F83",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F83.png"
+          ],
+          "source": "sources/sign_images/F83.png",
+          "pixelAgreement": 0.99506,
+          "colors": [
+            "#ffed00",
+            "#1b1615"
+          ],
+          "bytes": 6129
+        },
+        {
+          "svg": "F85.svg",
+          "code": "F85",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F85.png"
+          ],
+          "source": "sources/sign_images/F85.png",
+          "pixelAgreement": 0.9975,
+          "colors": [
+            "#fbeb00",
+            "#000000"
+          ],
+          "bytes": 5081
+        },
+        {
+          "svg": "F87.svg",
+          "code": "F87",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F87.png"
+          ],
+          "source": "sources/sign_images/F87.png",
+          "pixelAgreement": 0.99637,
+          "colors": [
+            "#0060aa",
+            "#fdfefe",
+            "#100f0d"
+          ],
+          "bytes": 1988
+        },
+        {
+          "svg": "F95.svg",
+          "code": "F95",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F95.png"
+          ],
+          "source": "sources/sign_images/F95.png",
+          "pixelAgreement": 0.9964,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#ed1d24"
+          ],
+          "bytes": 2921
+        },
+        {
+          "svg": "F97.svg",
+          "code": "F97",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F97.png"
+          ],
+          "source": "sources/sign_images/F97.png",
+          "pixelAgreement": 0.99776,
+          "colors": [
+            "#006db0",
+            "#ffffff"
+          ],
+          "bytes": 6028
+        },
+        {
+          "svg": "F98.svg",
+          "code": "F98",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F98.png"
+          ],
+          "source": "sources/sign_images/F98.png",
+          "pixelAgreement": 0.99577,
+          "colors": [
+            "#006db0",
+            "#ffffff",
+            "#000000"
+          ],
+          "bytes": 7516
+        }
+      ],
+      "created_flagged_quality": [
+        {
+          "svg": "F15.svg",
+          "code": "F15",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F15.png"
+          ],
+          "source": "sources/sign_images/F15.png",
+          "pixelAgreement": 0.991,
+          "colors": [
+            "#006baf",
+            "#ffffff",
+            "#a8cee3",
+            "#58a0ca",
+            "#019541"
+          ],
+          "bytes": 13155,
+          "qualityWarnings": [
+            "pixel agreement 99.10% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#ffffff': 0.96505}"
+          ]
+        },
+        {
+          "svg": "F17.svg",
+          "code": "F17",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F17.png"
+          ],
+          "source": "sources/sign_images/F17.png",
+          "pixelAgreement": 0.99328,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#c9deed",
+            "#3681bc",
+            "#070604"
+          ],
+          "bytes": 9898,
+          "qualityWarnings": [
+            "pixel agreement 99.33% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "F29.svg",
+          "code": "F29",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F29.png"
+          ],
+          "source": "sources/sign_images/F29.png",
+          "pixelAgreement": 0.98418,
+          "colors": [
+            "#006db0",
+            "#ffffff",
+            "#98c4df",
+            "#4695c5"
+          ],
+          "bytes": 9623,
+          "qualityWarnings": [
+            "pixel agreement 98.42% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "F31.svg",
+          "code": "F31",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F31.png"
+          ],
+          "source": "sources/sign_images/F31.png",
+          "pixelAgreement": 0.98385,
+          "colors": [
+            "#009036",
+            "#ffffff",
+            "#c7e7d3",
+            "#93d0aa",
+            "#42ad6a"
+          ],
+          "bytes": 8801,
+          "qualityWarnings": [
+            "pixel agreement 98.39% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#ffffff': 0.96787, 'transparent': 0.95964}"
+          ]
+        },
+        {
+          "svg": "F33a.svg",
+          "code": "F33a",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F33a.png"
+          ],
+          "source": "sources/sign_images/F33a.png",
+          "pixelAgreement": 0.9862,
+          "colors": [
+            "#ffffff",
+            "#000000",
+            "#acacac",
+            "#595959"
+          ],
+          "bytes": 11608,
+          "qualityWarnings": [
+            "pixel agreement 98.62% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#000000': 0.95923}"
+          ]
+        },
+        {
+          "svg": "F33b.svg",
+          "code": "F33b",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F33b.png"
+          ],
+          "source": "sources/sign_images/F33b.png",
+          "pixelAgreement": 0.98422,
+          "colors": [
+            "#ffffff",
+            "#0071b3",
+            "#5fa6d0",
+            "#afd3e8"
+          ],
+          "bytes": 9668,
+          "qualityWarnings": [
+            "colours differ from the original PNG (mean error 8.67, 1.0% of pixels away from edges off by more than 64)",
+            "pixel agreement 98.42% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#0071b3': 0.95231, 'transparent': 0.96289}",
+            "silhouette bounding box changed"
+          ]
+        },
+        {
+          "svg": "F33c.svg",
+          "code": "F33c",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F33c.png"
+          ],
+          "source": "sources/sign_images/F33c.png",
+          "pixelAgreement": 0.98603,
+          "colors": [
+            "#955436",
+            "#ffffff",
+            "#000000",
+            "#ab7861",
+            "#e4d5ce"
+          ],
+          "bytes": 11897,
+          "qualityWarnings": [
+            "pixel agreement 98.60% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#ffffff': 0.96664}"
+          ]
+        },
+        {
+          "svg": "F34a.svg",
+          "code": "F34a",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F34a.png"
+          ],
+          "source": "sources/sign_images/F34a.png",
+          "pixelAgreement": 0.98938,
+          "colors": [
+            "#ffffff",
+            "#120c0e",
+            "#c5c4c4"
+          ],
+          "bytes": 7489,
+          "qualityWarnings": [
+            "pixel agreement 98.94% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#120c0e': 0.91761, 'transparent': 0.93945}"
+          ]
+        },
+        {
+          "svg": "F34b.1.svg",
+          "code": "F34b.1",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F34b.1.png"
+          ],
+          "source": "sources/sign_images/F34b.1.png",
+          "pixelAgreement": 0.99518,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#000000"
+          ],
+          "bytes": 7907,
+          "qualityWarnings": [
+            "colour layers below 0.97 IoU: {'#000000': 0.95669}"
+          ]
+        },
+        {
+          "svg": "F34c.1.svg",
+          "code": "F34c.1",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F34c.1.png"
+          ],
+          "source": "sources/sign_images/F34c.1.png",
+          "pixelAgreement": 0.99359,
+          "colors": [
+            "#955436",
+            "#ffffff",
+            "#000000"
+          ],
+          "bytes": 8960,
+          "qualityWarnings": [
+            "pixel agreement 99.36% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#000000': 0.95176}"
+          ]
+        },
+        {
+          "svg": "F35.svg",
+          "code": "F35",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F35.png"
+          ],
+          "source": "sources/sign_images/F35.png",
+          "pixelAgreement": 0.99592,
+          "colors": [
+            "#955436",
+            "#ffffff",
+            "#120c0e"
+          ],
+          "bytes": 7758,
+          "qualityWarnings": [
+            "colour layers below 0.97 IoU: {'transparent': 0.95215}"
+          ]
+        },
+        {
+          "svg": "F37.svg",
+          "code": "F37",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F37.png"
+          ],
+          "source": "sources/sign_images/F37.png",
+          "pixelAgreement": 0.99562,
+          "colors": [
+            "#ffed00",
+            "#ffffff",
+            "#934a24",
+            "#000000"
+          ],
+          "bytes": 7649,
+          "qualityWarnings": [
+            "colour layers below 0.97 IoU: {'#000000': 0.96897}"
+          ]
+        },
+        {
+          "svg": "F41.svg",
+          "code": "F41",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F41.png"
+          ],
+          "source": "sources/sign_images/F41.png",
+          "pixelAgreement": 0.98705,
+          "colors": [
+            "#ffed00",
+            "#100f0d",
+            "#b4a704",
+            "#696108"
+          ],
+          "bytes": 7464,
+          "qualityWarnings": [
+            "pixel agreement 98.70% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "F43.svg",
+          "code": "F43",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F43.png"
+          ],
+          "source": "sources/sign_images/F43.png",
+          "pixelAgreement": 0.98457,
+          "colors": [
+            "#ffed00",
+            "#e31d22",
+            "#000000",
+            "#ee7515"
+          ],
+          "bytes": 7718,
+          "qualityWarnings": [
+            "pixel agreement 98.46% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#e31d22': 0.96077, 'transparent': 0.6587}"
+          ]
+        },
+        {
+          "svg": "F44.svg",
+          "code": "F44",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F44.png"
+          ],
+          "source": "sources/sign_images/F44.png",
+          "pixelAgreement": 0.98641,
+          "colors": [
+            "#ffffff",
+            "#006db0",
+            "#000000",
+            "#3f3f3f",
+            "#bcbcbc"
+          ],
+          "bytes": 7932,
+          "qualityWarnings": [
+            "pixel agreement 98.64% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#000000': 0.67017}"
+          ]
+        },
+        {
+          "svg": "F50.svg",
+          "code": "F50",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F50.png"
+          ],
+          "source": "sources/sign_images/F50.png",
+          "pixelAgreement": 0.9926,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d",
+            "#ccdfee"
+          ],
+          "bytes": 6666,
+          "qualityWarnings": [
+            "pixel agreement 99.26% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "F52a.svg",
+          "code": "F52a",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F52a.png"
+          ],
+          "source": "sources/sign_images/F52a.png",
+          "pixelAgreement": 0.99033,
+          "colors": [
+            "#088351",
+            "#fefefe",
+            "#a1cfbc",
+            "#65b293"
+          ],
+          "bytes": 21577,
+          "qualityWarnings": [
+            "pixel agreement 99.03% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "F52b.svg",
+          "code": "F52b",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F52b.png"
+          ],
+          "source": "sources/sign_images/F52b.png",
+          "pixelAgreement": 0.97993,
+          "colors": [
+            "#088351",
+            "#fefefe",
+            "#52a885",
+            "#b4d9ca"
+          ],
+          "bytes": 18789,
+          "qualityWarnings": [
+            "pixel agreement 97.99% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#fefefe': 0.95999}"
+          ]
+        },
+        {
+          "svg": "F53.svg",
+          "code": "F53",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F53.png"
+          ],
+          "source": "sources/sign_images/F53.png",
+          "pixelAgreement": 0.98742,
+          "colors": [
+            "#0060aa",
+            "#fefefe",
+            "#9ec2de",
+            "#609cca"
+          ],
+          "bytes": 7779,
+          "qualityWarnings": [
+            "pixel agreement 98.74% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "F59.svg",
+          "code": "F59",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F59.png"
+          ],
+          "source": "sources/sign_images/F59.png",
+          "pixelAgreement": 0.99904,
+          "colors": [
+            "#ffffff",
+            "#0060aa",
+            "#100f0d"
+          ],
+          "bytes": 6684,
+          "qualityWarnings": [
+            "colour layers below 0.97 IoU: {'transparent': 0.95757}"
+          ]
+        },
+        {
+          "svg": "F61.svg",
+          "code": "F61",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F61.png"
+          ],
+          "source": "sources/sign_images/F61.png",
+          "pixelAgreement": 0.98843,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#3681bc",
+            "#c9deed"
+          ],
+          "bytes": 12394,
+          "qualityWarnings": [
+            "pixel agreement 98.84% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "F62.svg",
+          "code": "F62",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F62.png"
+          ],
+          "source": "sources/sign_images/F62.png",
+          "pixelAgreement": 0.9883,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#3681bc",
+            "#c9deed"
+          ],
+          "bytes": 10116,
+          "qualityWarnings": [
+            "pixel agreement 98.83% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "F64.svg",
+          "code": "F64",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F64.png"
+          ],
+          "source": "sources/sign_images/F64.png",
+          "pixelAgreement": 0.99432,
+          "colors": [
+            "#fefefe",
+            "#0060aa",
+            "#2b2a29",
+            "#0b0a09"
+          ],
+          "bytes": 60234,
+          "qualityWarnings": [
+            "pixel agreement 99.43% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#0b0a09': 0.88106}"
+          ]
+        },
+        {
+          "svg": "F65b.svg",
+          "code": "F65b",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F65b.png"
+          ],
+          "source": "sources/sign_images/F65b.png",
+          "pixelAgreement": 0.9993,
+          "colors": [
+            "#ffffff",
+            "#0060aa",
+            "#100f0d"
+          ],
+          "bytes": 2776,
+          "qualityWarnings": [
+            "colour layers below 0.97 IoU: {'transparent': 0.95757}"
+          ]
+        },
+        {
+          "svg": "F67.svg",
+          "code": "F67",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F67.png"
+          ],
+          "source": "sources/sign_images/F67.png",
+          "pixelAgreement": 0.99336,
+          "colors": [
+            "#fefefe",
+            "#0060aa",
+            "#2b2a29",
+            "#0c0b0a"
+          ],
+          "bytes": 66473,
+          "qualityWarnings": [
+            "pixel agreement 99.34% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#2b2a29': 0.96897, '#0c0b0a': 0.83935}"
+          ]
+        },
+        {
+          "svg": "F75.svg",
+          "code": "F75",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F75.png"
+          ],
+          "source": "sources/sign_images/F75.png",
+          "pixelAgreement": 0.99441,
+          "colors": [
+            "#fefefe",
+            "#0060aa",
+            "#2b2a29",
+            "#0b0a08"
+          ],
+          "bytes": 37428,
+          "qualityWarnings": [
+            "pixel agreement 99.44% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#0b0a08': 0.88299}"
+          ]
+        },
+        {
+          "svg": "F76.svg",
+          "code": "F76",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F76.png"
+          ],
+          "source": "sources/sign_images/F76.png",
+          "pixelAgreement": 0.99381,
+          "colors": [
+            "#fefefe",
+            "#0060aa",
+            "#2b2a29",
+            "#0b0a08"
+          ],
+          "bytes": 41402,
+          "qualityWarnings": [
+            "pixel agreement 99.38% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#2b2a29': 0.94248, '#0b0a08': 0.94163}"
+          ]
+        },
+        {
+          "svg": "F77.svg",
+          "code": "F77",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F77.png"
+          ],
+          "source": "sources/sign_images/F77.png",
+          "pixelAgreement": 0.99919,
+          "colors": [
+            "#ffffff",
+            "#0060aa",
+            "#120c0e"
+          ],
+          "bytes": 2239,
+          "qualityWarnings": [
+            "colour layers below 0.97 IoU: {'transparent': 0.95757}"
+          ]
+        },
+        {
+          "svg": "F78.svg",
+          "code": "F78",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F78.png"
+          ],
+          "source": "sources/sign_images/F78.png",
+          "pixelAgreement": 0.99766,
+          "colors": [
+            "#ffffff",
+            "#0060aa",
+            "#100f0d"
+          ],
+          "bytes": 9462,
+          "qualityWarnings": [
+            "colour layers below 0.97 IoU: {'transparent': 0.95757}"
+          ]
+        },
+        {
+          "svg": "F79.svg",
+          "code": "F79",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F79.png"
+          ],
+          "source": "sources/sign_images/F79.png",
+          "pixelAgreement": 0.99918,
+          "colors": [
+            "#ffffff",
+            "#0060aa",
+            "#100f0d"
+          ],
+          "bytes": 9117,
+          "qualityWarnings": [
+            "colour layers below 0.97 IoU: {'transparent': 0.95757}"
+          ]
+        },
+        {
+          "svg": "F80.svg",
+          "code": "F80",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F80.png"
+          ],
+          "source": "sources/sign_images/F80.png",
+          "pixelAgreement": 0.99435,
+          "colors": [
+            "#ffed00",
+            "#1b1615"
+          ],
+          "bytes": 7520,
+          "qualityWarnings": [
+            "pixel agreement 99.44% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "F81.svg",
+          "code": "F81",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F81.png"
+          ],
+          "source": "sources/sign_images/F81.png",
+          "pixelAgreement": 0.99452,
+          "colors": [
+            "#ffed00",
+            "#1b1615"
+          ],
+          "bytes": 7286,
+          "qualityWarnings": [
+            "pixel agreement 99.45% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "F91.svg",
+          "code": "F91",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F91.png"
+          ],
+          "source": "sources/sign_images/F91.png",
+          "pixelAgreement": 0.99279,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#ed1d24",
+            "#c9deed",
+            "#3681bc",
+            "#100f0d"
+          ],
+          "bytes": 13339,
+          "qualityWarnings": [
+            "pixel agreement 99.28% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "F93.svg",
+          "code": "F93",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F93.png"
+          ],
+          "source": "sources/sign_images/F93.png",
+          "pixelAgreement": 0.99621,
+          "colors": [
+            "#fefefe",
+            "#0060aa",
+            "#2b2a29",
+            "#0b0a09"
+          ],
+          "bytes": 55245,
+          "qualityWarnings": [
+            "colour layers below 0.97 IoU: {'#2b2a29': 0.93231, '#0b0a09': 0.90406}"
+          ]
+        },
+        {
+          "svg": "F96.svg",
+          "code": "F96",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F96.png"
+          ],
+          "source": "sources/sign_images/F96.png",
+          "pixelAgreement": 0.99452,
+          "colors": [
+            "#066db0",
+            "#ffffff"
+          ],
+          "bytes": 7153,
+          "qualityWarnings": [
+            "pixel agreement 99.45% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "F99.svg",
+          "code": "F99",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/F99.png"
+          ],
+          "source": "sources/sign_images/F99.png",
+          "pixelAgreement": 0.99373,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#ccdfee"
+          ],
+          "bytes": 4899,
+          "qualityWarnings": [
+            "pixel agreement 99.37% is below 99.5 %"
+          ]
+        }
+      ],
+      "created_flagged_ambiguous_source": [
+        {
+          "svg": "F13-arrows.svg",
+          "code": "F13",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/F13.png",
+            "sources/sign_images/F13_2.png"
+          ],
+          "source": "sources/sign_images/F13.png",
+          "note": "F13.png: arrows without lane lines.",
+          "pixelAgreement": 0.99261,
+          "colors": [
+            "#0060aa",
+            "#fefefe",
+            "#4d90c3",
+            "#b1cee5"
+          ],
+          "bytes": 9674,
+          "qualityWarnings": [
+            "pixel agreement 99.26% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#fefefe': 0.96535}"
+          ]
+        },
+        {
+          "svg": "F13-lanes.svg",
+          "code": "F13",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/F13.png",
+            "sources/sign_images/F13_2.png"
+          ],
+          "source": "sources/sign_images/F13_2.png",
+          "note": "F13_2.png: arrows with dashed lane lines.",
+          "pixelAgreement": 0.99145,
+          "colors": [
+            "#0060aa",
+            "#fefefe",
+            "#4d90c3",
+            "#b1cee5"
+          ],
+          "bytes": 12466,
+          "qualityWarnings": [
+            "pixel agreement 99.15% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#fefefe': 0.96527}"
+          ]
+        },
+        {
+          "svg": "F17-lanes.svg",
+          "code": "F17",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/F17.png",
+            "sources/sign_images/F17_2.png"
+          ],
+          "source": "sources/sign_images/F17_2.png",
+          "note": "F17_2.png: with lane lines; F17.png has none.",
+          "pixelAgreement": 0.99326,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#c9deed",
+            "#3681bc",
+            "#070604"
+          ],
+          "bytes": 10374,
+          "qualityWarnings": [
+            "pixel agreement 99.33% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "F36-cyclist.svg",
+          "code": "F36",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/F36.png",
+            "sources/sign_images/F36_2.png"
+          ],
+          "source": "sources/sign_images/F36_2.png",
+          "note": "F36_2.png shows a bicycle.",
+          "pixelAgreement": 0.9906,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#3681bc",
+            "#c9deed"
+          ],
+          "bytes": 12076,
+          "qualityWarnings": [
+            "pixel agreement 99.06% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#ffffff': 0.96145}"
+          ]
+        },
+        {
+          "svg": "F36-pedestrian.svg",
+          "code": "F36",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/F36.png",
+            "sources/sign_images/F36_2.png"
+          ],
+          "source": "sources/sign_images/F36.png",
+          "note": "F36.png shows a pedestrian.",
+          "pixelAgreement": 0.99139,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#c9deed",
+            "#3681bc"
+          ],
+          "bytes": 8602,
+          "qualityWarnings": [
+            "pixel agreement 99.14% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#ffffff': 0.96446}"
+          ]
+        }
+      ],
+      "skipped_source_mismatch": [
+        {
+          "svg": "F100-de-fr.svg",
+          "code": "F100",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/F100.png"
+          ],
+          "source": "sources/sign_images/F100.png",
+          "note": "Source text is German (Belgien) only; French missing.",
+          "keptSvg": "sources/mismatch_svgs/F100-de-fr.svg"
+        },
+        {
+          "svg": "F100-fr.svg",
+          "code": "F100",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/F100.png"
+          ],
+          "source": "sources/sign_images/F100.png",
+          "note": "Source text is German (Belgien), not French.",
+          "keptSvg": "sources/mismatch_svgs/F100-fr.svg"
+        },
+        {
+          "svg": "F100-nl-fr.svg",
+          "code": "F100",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/F100.png"
+          ],
+          "source": "sources/sign_images/F100.png",
+          "note": "Source text is German (Belgien) only, not Dutch + French.",
+          "keptSvg": "sources/mismatch_svgs/F100-nl-fr.svg"
+        },
+        {
+          "svg": "F100-nl.svg",
+          "code": "F100",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/F100.png"
+          ],
+          "source": "sources/sign_images/F100.png",
+          "note": "Source text is German (Belgien), not Dutch.",
+          "keptSvg": "sources/mismatch_svgs/F100-nl.svg"
+        },
+        {
+          "svg": "F42-fr.svg",
+          "code": "F42",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/F42.png"
+          ],
+          "source": "sources/sign_images/F42.png",
+          "note": "Source text is German (Umleitung), not French.",
+          "keptSvg": "sources/mismatch_svgs/F42-fr.svg"
+        },
+        {
+          "svg": "F42-nl.svg",
+          "code": "F42",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/F42.png"
+          ],
+          "source": "sources/sign_images/F42.png",
+          "note": "Source text is German (Umleitung), not Dutch.",
+          "keptSvg": "sources/mismatch_svgs/F42-nl.svg"
+        }
+      ],
+      "cannot_find_source": [
+        {
+          "svg": "F6.svg",
+          "code": "F6",
+          "matchStatus": "cannot_find_source"
+        },
+        {
+          "svg": "F7.svg",
+          "code": "F7",
+          "matchStatus": "cannot_find_source"
+        }
+      ]
+    },
+    "M": {
+      "created": [
+        {
+          "svg": "M20.svg",
+          "code": "M20",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M20.png"
+          ],
+          "source": "sources/sign_images/M20.png",
+          "pixelAgreement": 0.99541,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#ed1d24"
+          ],
+          "bytes": 7204
+        }
+      ],
+      "created_flagged_quality": [
+        {
+          "svg": "M1.svg",
+          "code": "M1",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M1.png"
+          ],
+          "source": "sources/sign_images/M1.png",
+          "pixelAgreement": 0.98913,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 6544,
+          "qualityWarnings": [
+            "pixel agreement 98.91% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "M11.svg",
+          "code": "M11",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M11.png"
+          ],
+          "source": "sources/sign_images/M11.png",
+          "pixelAgreement": 0.98852,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 5372,
+          "qualityWarnings": [
+            "pixel agreement 98.85% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#cdcdcc': 0.86998, '#424140': 0.0}"
+          ]
+        },
+        {
+          "svg": "M13.svg",
+          "code": "M13",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M13.png"
+          ],
+          "source": "sources/sign_images/M13.png",
+          "pixelAgreement": 0.98831,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 5365,
+          "qualityWarnings": [
+            "pixel agreement 98.83% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#cdcdcc': 0.87152, '#424140': 0.0}"
+          ]
+        },
+        {
+          "svg": "M17.svg",
+          "code": "M17",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M17.png"
+          ],
+          "source": "sources/sign_images/M17.png",
+          "pixelAgreement": 0.97934,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 7384,
+          "qualityWarnings": [
+            "pixel agreement 97.93% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96233, '#cdcdcc': 0.0, '#424140': 0.24785, 'transparent': 0.79397}"
+          ]
+        },
+        {
+          "svg": "M18.svg",
+          "code": "M18",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M18.png"
+          ],
+          "source": "sources/sign_images/M18.png",
+          "pixelAgreement": 0.98036,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 6861,
+          "qualityWarnings": [
+            "pixel agreement 98.04% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96194, 'transparent': 0.79397}"
+          ]
+        },
+        {
+          "svg": "M19.svg",
+          "code": "M19",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M19.png"
+          ],
+          "source": "sources/sign_images/M19.png",
+          "pixelAgreement": 0.97932,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#ed1d24",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 7966,
+          "qualityWarnings": [
+            "pixel agreement 97.93% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.95951, '#cdcdcc': 0.0, '#424140': 0.2489, 'transparent': 0.79397}"
+          ]
+        },
+        {
+          "svg": "M21.svg",
+          "code": "M21",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M21.png"
+          ],
+          "source": "sources/sign_images/M21.png",
+          "pixelAgreement": 0.9872,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 23040,
+          "qualityWarnings": [
+            "pixel agreement 98.72% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96904}"
+          ]
+        },
+        {
+          "svg": "M23.svg",
+          "code": "M23",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M23.png"
+          ],
+          "source": "sources/sign_images/M23.png",
+          "pixelAgreement": 0.98475,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 5340,
+          "qualityWarnings": [
+            "pixel agreement 98.47% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.9588, 'transparent': 0.79397}"
+          ]
+        },
+        {
+          "svg": "M25.svg",
+          "code": "M25",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M25.png"
+          ],
+          "source": "sources/sign_images/M25.png",
+          "pixelAgreement": 0.98399,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 4817,
+          "qualityWarnings": [
+            "pixel agreement 98.40% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96829, 'transparent': 0.79397}"
+          ]
+        },
+        {
+          "svg": "M27.svg",
+          "code": "M27",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M27.png"
+          ],
+          "source": "sources/sign_images/M27.png",
+          "pixelAgreement": 0.984,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 6394,
+          "qualityWarnings": [
+            "pixel agreement 98.40% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96682, 'transparent': 0.79397}"
+          ]
+        },
+        {
+          "svg": "M29.svg",
+          "code": "M29",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M29.png"
+          ],
+          "source": "sources/sign_images/M29.png",
+          "pixelAgreement": 0.99224,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#424140",
+            "#cdcdcc"
+          ],
+          "bytes": 17175,
+          "qualityWarnings": [
+            "pixel agreement 99.22% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96962}"
+          ]
+        },
+        {
+          "svg": "M3.svg",
+          "code": "M3",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M3.png"
+          ],
+          "source": "sources/sign_images/M3.png",
+          "pixelAgreement": 0.99087,
+          "colors": [
+            "#ffffff",
+            "#12110f",
+            "#424140",
+            "#cdcdcc"
+          ],
+          "bytes": 9805,
+          "qualityWarnings": [
+            "pixel agreement 99.09% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "M31.svg",
+          "code": "M31",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M31.png"
+          ],
+          "source": "sources/sign_images/M31.png",
+          "pixelAgreement": 0.98839,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 13482,
+          "qualityWarnings": [
+            "pixel agreement 98.84% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96355}"
+          ]
+        },
+        {
+          "svg": "M33-P.2.svg",
+          "code": "M33-P.2",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M33-P.2.png"
+          ],
+          "source": "sources/sign_images/M33-P.2.png",
+          "pixelAgreement": 0.98249,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 12012,
+          "qualityWarnings": [
+            "pixel agreement 98.25% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.94739}"
+          ]
+        },
+        {
+          "svg": "M33-P.21.svg",
+          "code": "M33-P.21",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M33-P.21.png"
+          ],
+          "source": "sources/sign_images/M33-P.21.png",
+          "pixelAgreement": 0.98426,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 14268,
+          "qualityWarnings": [
+            "pixel agreement 98.43% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96234}"
+          ]
+        },
+        {
+          "svg": "M33-P.23.svg",
+          "code": "M33-P.23",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M33-P.23.png"
+          ],
+          "source": "sources/sign_images/M33-P.23.png",
+          "pixelAgreement": 0.98422,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 11918,
+          "qualityWarnings": [
+            "pixel agreement 98.42% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96585}"
+          ]
+        },
+        {
+          "svg": "M33-P.30.svg",
+          "code": "M33-P.30",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M33-P.30.png"
+          ],
+          "source": "sources/sign_images/M33-P.30.png",
+          "pixelAgreement": 0.98355,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 11153,
+          "qualityWarnings": [
+            "pixel agreement 98.36% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "M41a-P.1.svg",
+          "code": "M41a-P.1",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M41a-P.1.png"
+          ],
+          "source": "sources/sign_images/M41a-P.1.png",
+          "pixelAgreement": 0.98803,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 10846,
+          "qualityWarnings": [
+            "pixel agreement 98.80% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96399}"
+          ]
+        },
+        {
+          "svg": "M41a-P.2.svg",
+          "code": "M41a-P.2",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M41a-P.2.png"
+          ],
+          "source": "sources/sign_images/M41a-P.2.png",
+          "pixelAgreement": 0.98733,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 14783,
+          "qualityWarnings": [
+            "pixel agreement 98.73% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96306}"
+          ]
+        },
+        {
+          "svg": "M41a-P.30.svg",
+          "code": "M41a-P.30",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M41a-P.30.png"
+          ],
+          "source": "sources/sign_images/M41a-P.30.png",
+          "pixelAgreement": 0.98804,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 16519,
+          "qualityWarnings": [
+            "pixel agreement 98.80% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "M41a.svg",
+          "code": "M41a",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M41a.png"
+          ],
+          "source": "sources/sign_images/M41a.png",
+          "pixelAgreement": 0.98847,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#424140",
+            "#cdcdcc"
+          ],
+          "bytes": 16405,
+          "qualityWarnings": [
+            "pixel agreement 98.85% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96202}"
+          ]
+        },
+        {
+          "svg": "M41b-P.2.svg",
+          "code": "M41b-P.2",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M41b-P.2.png"
+          ],
+          "source": "sources/sign_images/M41b-P.2.png",
+          "pixelAgreement": 0.98748,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 15731,
+          "qualityWarnings": [
+            "pixel agreement 98.75% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96591}"
+          ]
+        },
+        {
+          "svg": "M49.svg",
+          "code": "M49",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M49.png"
+          ],
+          "source": "sources/sign_images/M49.png",
+          "pixelAgreement": 0.98434,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 6985,
+          "qualityWarnings": [
+            "pixel agreement 98.43% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96696, 'transparent': 0.79397}"
+          ]
+        },
+        {
+          "svg": "M5.svg",
+          "code": "M5",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M5.png"
+          ],
+          "source": "sources/sign_images/M5.png",
+          "pixelAgreement": 0.99013,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 10644,
+          "qualityWarnings": [
+            "pixel agreement 99.01% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "M51.svg",
+          "code": "M51",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M51.png"
+          ],
+          "source": "sources/sign_images/M51.png",
+          "pixelAgreement": 0.99106,
+          "colors": [
+            "#ffffff",
+            "#000000",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 14983,
+          "qualityWarnings": [
+            "pixel agreement 99.11% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "M55a-P.8.svg",
+          "code": "M55a-P.8",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M55a-P.8.png"
+          ],
+          "source": "sources/sign_images/M55a-P.8.png",
+          "pixelAgreement": 0.98726,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 14537,
+          "qualityWarnings": [
+            "pixel agreement 98.73% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96879}"
+          ]
+        },
+        {
+          "svg": "M55b-P.8.svg",
+          "code": "M55b-P.8",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M55b-P.8.png"
+          ],
+          "source": "sources/sign_images/M55b-P.8.png",
+          "pixelAgreement": 0.98764,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 12021,
+          "qualityWarnings": [
+            "pixel agreement 98.76% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96822}"
+          ]
+        },
+        {
+          "svg": "M57.svg",
+          "code": "M57",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M57.png"
+          ],
+          "source": "sources/sign_images/M57.png",
+          "pixelAgreement": 0.99331,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 4309,
+          "qualityWarnings": [
+            "pixel agreement 99.33% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "M59.svg",
+          "code": "M59",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M59.png"
+          ],
+          "source": "sources/sign_images/M59.png",
+          "pixelAgreement": 0.99195,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 5863,
+          "qualityWarnings": [
+            "pixel agreement 99.19% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "M61.svg",
+          "code": "M61",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M61.png"
+          ],
+          "source": "sources/sign_images/M61.png",
+          "pixelAgreement": 0.98376,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 8374,
+          "qualityWarnings": [
+            "pixel agreement 98.38% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96257}"
+          ]
+        },
+        {
+          "svg": "M63.svg",
+          "code": "M63",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M63.png"
+          ],
+          "source": "sources/sign_images/M63.png",
+          "pixelAgreement": 0.99079,
+          "colors": [
+            "#ffffff",
+            "#000000",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 19916,
+          "qualityWarnings": [
+            "pixel agreement 99.08% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "M65.svg",
+          "code": "M65",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M65.png"
+          ],
+          "source": "sources/sign_images/M65.png",
+          "pixelAgreement": 0.98442,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#424140",
+            "#cdcdcc"
+          ],
+          "bytes": 10820,
+          "qualityWarnings": [
+            "pixel agreement 98.44% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96508}"
+          ]
+        },
+        {
+          "svg": "M67.svg",
+          "code": "M67",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M67.png"
+          ],
+          "source": "sources/sign_images/M67.png",
+          "pixelAgreement": 0.98894,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#e31e24",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 11112,
+          "qualityWarnings": [
+            "pixel agreement 98.89% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96684}"
+          ]
+        },
+        {
+          "svg": "M69.svg",
+          "code": "M69",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M69.png"
+          ],
+          "source": "sources/sign_images/M69.png",
+          "pixelAgreement": 0.98837,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 4261,
+          "qualityWarnings": [
+            "pixel agreement 98.84% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "M7.svg",
+          "code": "M7",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M7.png"
+          ],
+          "source": "sources/sign_images/M7.png",
+          "pixelAgreement": 0.98812,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 4597,
+          "qualityWarnings": [
+            "pixel agreement 98.81% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96967, '#cdcdcc': 0.88113, '#424140': 0.0}"
+          ]
+        },
+        {
+          "svg": "M71.svg",
+          "code": "M71",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M71.png"
+          ],
+          "source": "sources/sign_images/M71.png",
+          "pixelAgreement": 0.98453,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 7443,
+          "qualityWarnings": [
+            "pixel agreement 98.45% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96045}"
+          ]
+        },
+        {
+          "svg": "M73.svg",
+          "code": "M73",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M73.png"
+          ],
+          "source": "sources/sign_images/M73.png",
+          "pixelAgreement": 0.98408,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 13033,
+          "qualityWarnings": [
+            "pixel agreement 98.41% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96016}"
+          ]
+        },
+        {
+          "svg": "M8.svg",
+          "code": "M8",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M8.png"
+          ],
+          "source": "sources/sign_images/M8.png",
+          "pixelAgreement": 0.98811,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 4677,
+          "qualityWarnings": [
+            "pixel agreement 98.81% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96927, '#cdcdcc': 0.87971, '#424140': 0.0}"
+          ]
+        },
+        {
+          "svg": "M9.svg",
+          "code": "M9",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/M9.png"
+          ],
+          "source": "sources/sign_images/M9.png",
+          "pixelAgreement": 0.98799,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 8086,
+          "qualityWarnings": [
+            "pixel agreement 98.80% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#cdcdcc': 0.8764, '#424140': 0.0}"
+          ]
+        }
+      ],
+      "created_flagged_ambiguous_source": [
+        {
+          "svg": "M15-left.svg",
+          "code": "M15",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/M15.png",
+            "sources/sign_images/M15_2.png",
+            "sources/sign_images/M15_3.png",
+            "sources/sign_images/M15_4.png"
+          ],
+          "source": "sources/sign_images/M15.png",
+          "note": "M15.png: arrow to the left.",
+          "pixelAgreement": 0.98797,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 4617,
+          "qualityWarnings": [
+            "pixel agreement 98.80% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96954, '#cdcdcc': 0.88238, '#424140': 0.0}"
+          ]
+        },
+        {
+          "svg": "M15-outward.svg",
+          "code": "M15",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/M15.png",
+            "sources/sign_images/M15_2.png",
+            "sources/sign_images/M15_3.png",
+            "sources/sign_images/M15_4.png"
+          ],
+          "source": "sources/sign_images/M15_3.png",
+          "note": "M15_3.png: two arrows down-left and down-right.",
+          "pixelAgreement": 0.98479,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 3927,
+          "qualityWarnings": [
+            "pixel agreement 98.48% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96196, 'transparent': 0.79397}"
+          ]
+        },
+        {
+          "svg": "M15-right.svg",
+          "code": "M15",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/M15.png",
+            "sources/sign_images/M15_2.png",
+            "sources/sign_images/M15_3.png",
+            "sources/sign_images/M15_4.png"
+          ],
+          "source": "sources/sign_images/M15_2.png",
+          "note": "M15_2.png: arrow to the right.",
+          "pixelAgreement": 0.98795,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 4640,
+          "qualityWarnings": [
+            "pixel agreement 98.80% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96918, '#cdcdcc': 0.88129, '#424140': 0.0}"
+          ]
+        },
+        {
+          "svg": "M15-three-way.svg",
+          "code": "M15",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/M15.png",
+            "sources/sign_images/M15_2.png",
+            "sources/sign_images/M15_3.png",
+            "sources/sign_images/M15_4.png"
+          ],
+          "source": "sources/sign_images/M15_4.png",
+          "note": "M15_4.png: three arrows.",
+          "pixelAgreement": 0.98456,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#cdcdcc",
+            "#424140"
+          ],
+          "bytes": 4935,
+          "qualityWarnings": [
+            "pixel agreement 98.46% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#100f0d': 0.96749, 'transparent': 0.79397}"
+          ]
+        }
+      ],
+      "skipped_source_mismatch": [
+        {
+          "svg": "M21-nl.svg",
+          "code": "M21",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/M21.png"
+          ],
+          "source": "sources/sign_images/M21.png",
+          "note": "Source text is French (Bande de stationnement comprise), not Dutch.",
+          "keptSvg": "sources/mismatch_svgs/M21-nl.svg"
+        },
+        {
+          "svg": "M53-bike-down-up.svg",
+          "code": "M53",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/M53Beispiele_.png"
+          ],
+          "source": "sources/sign_images/M53Beispiele_.png",
+          "note": "Source shows the down/up arrows only, no bicycle symbol.",
+          "keptSvg": "sources/mismatch_svgs/M53-bike-down-up.svg"
+        },
+        {
+          "svg": "M53-bike-left-right.svg",
+          "code": "M53",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/M53Beispiele_.png"
+          ],
+          "source": "sources/sign_images/M53Beispiele_.png",
+          "note": "Source shows down/up arrows, not left/right, and no bicycle symbol.",
+          "keptSvg": "sources/mismatch_svgs/M53-bike-left-right.svg"
+        },
+        {
+          "svg": "M53-bike-moped-down-up.svg",
+          "code": "M53",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/M53Beispiele_.png"
+          ],
+          "source": "sources/sign_images/M53Beispiele_.png",
+          "note": "Source shows the down/up arrows only, no bicycle or moped symbol.",
+          "keptSvg": "sources/mismatch_svgs/M53-bike-moped-down-up.svg"
+        },
+        {
+          "svg": "M53-bike-moped-left-right.svg",
+          "code": "M53",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/M53Beispiele_.png"
+          ],
+          "source": "sources/sign_images/M53Beispiele_.png",
+          "note": "Source shows down/up arrows, not left/right, and no bicycle or moped symbol.",
+          "keptSvg": "sources/mismatch_svgs/M53-bike-moped-left-right.svg"
+        },
+        {
+          "svg": "M57-left.svg",
+          "code": "M57",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/M57.png"
+          ],
+          "source": "sources/sign_images/M57.png",
+          "note": "Source arrow points down-right, not left.",
+          "keptSvg": "sources/mismatch_svgs/M57-left.svg"
+        }
+      ]
+    },
+    "P": {
+      "created": [
+        {
+          "svg": "P.1.svg",
+          "code": "P.1",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.1.png"
+          ],
+          "source": "sources/sign_images/P.1.png",
+          "pixelAgreement": 0.99859,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 7664
+        },
+        {
+          "svg": "P.10.svg",
+          "code": "P.10",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.10.png"
+          ],
+          "source": "sources/sign_images/P.10.png",
+          "pixelAgreement": 0.99932,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 9975
+        },
+        {
+          "svg": "P.11.svg",
+          "code": "P.11",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.11.png"
+          ],
+          "source": "sources/sign_images/P.11.png",
+          "pixelAgreement": 0.99898,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 3589
+        },
+        {
+          "svg": "P.12a.svg",
+          "code": "P.12a",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.12a.png"
+          ],
+          "source": "sources/sign_images/P.12a.png",
+          "pixelAgreement": 0.99765,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 8154
+        },
+        {
+          "svg": "P.12b.svg",
+          "code": "P.12b",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.12b.png"
+          ],
+          "source": "sources/sign_images/P.12b.png",
+          "pixelAgreement": 0.99915,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 5631
+        },
+        {
+          "svg": "P.13.svg",
+          "code": "P.13",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.13.png"
+          ],
+          "source": "sources/sign_images/P.13.png",
+          "pixelAgreement": 0.99855,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 10897
+        },
+        {
+          "svg": "P.14.svg",
+          "code": "P.14",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.14.png"
+          ],
+          "source": "sources/sign_images/P.14.png",
+          "pixelAgreement": 0.99854,
+          "colors": [
+            "#000000"
+          ],
+          "bytes": 6328
+        },
+        {
+          "svg": "P.15.svg",
+          "code": "P.15",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.15.png"
+          ],
+          "source": "sources/sign_images/P.15.png",
+          "pixelAgreement": 0.99887,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 2787
+        },
+        {
+          "svg": "P.16.svg",
+          "code": "P.16",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.16.png"
+          ],
+          "source": "sources/sign_images/P.16.png",
+          "pixelAgreement": 0.99886,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 9092
+        },
+        {
+          "svg": "P.17.svg",
+          "code": "P.17",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.17.png"
+          ],
+          "source": "sources/sign_images/P.17.png",
+          "pixelAgreement": 0.99834,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 4164
+        },
+        {
+          "svg": "P.18.svg",
+          "code": "P.18",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.18.png"
+          ],
+          "source": "sources/sign_images/P.18.png",
+          "pixelAgreement": 0.99705,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 5163
+        },
+        {
+          "svg": "P.2.svg",
+          "code": "P.2",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.2.png"
+          ],
+          "source": "sources/sign_images/P.2.png",
+          "pixelAgreement": 0.99828,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 13107
+        },
+        {
+          "svg": "P.20.svg",
+          "code": "P.20",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.20.png"
+          ],
+          "source": "sources/sign_images/P.20.png",
+          "pixelAgreement": 0.99844,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 7107
+        },
+        {
+          "svg": "P.23.svg",
+          "code": "P.23",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.23.png"
+          ],
+          "source": "sources/sign_images/P.23.png",
+          "pixelAgreement": 0.99624,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 6868
+        },
+        {
+          "svg": "P.24.svg",
+          "code": "P.24",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.24.png"
+          ],
+          "source": "sources/sign_images/P.24.png",
+          "pixelAgreement": 0.99594,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 6100
+        },
+        {
+          "svg": "P.25.svg",
+          "code": "P.25",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.25.png"
+          ],
+          "source": "sources/sign_images/P.25.png",
+          "pixelAgreement": 0.99895,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 6756
+        },
+        {
+          "svg": "P.26.svg",
+          "code": "P.26",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.26.png"
+          ],
+          "source": "sources/sign_images/P.26.png",
+          "pixelAgreement": 0.99898,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 9094
+        },
+        {
+          "svg": "P.27.svg",
+          "code": "P.27",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.27.png"
+          ],
+          "source": "sources/sign_images/P.27.png",
+          "pixelAgreement": 0.9989,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 7734
+        },
+        {
+          "svg": "P.28.svg",
+          "code": "P.28",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.28.png"
+          ],
+          "source": "sources/sign_images/P.28.png",
+          "pixelAgreement": 0.99931,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 9018
+        },
+        {
+          "svg": "P.29.svg",
+          "code": "P.29",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.29.png"
+          ],
+          "source": "sources/sign_images/P.29.png",
+          "pixelAgreement": 0.99863,
+          "colors": [
+            "#000000",
+            "#ffffff"
+          ],
+          "bytes": 8973
+        },
+        {
+          "svg": "P.3.svg",
+          "code": "P.3",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.3.png"
+          ],
+          "source": "sources/sign_images/P.3.png",
+          "pixelAgreement": 0.99888,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 3980
+        },
+        {
+          "svg": "P.30.svg",
+          "code": "P.30",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.30.png"
+          ],
+          "source": "sources/sign_images/P.30.png",
+          "pixelAgreement": 0.99863,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 4732
+        },
+        {
+          "svg": "P.31.svg",
+          "code": "P.31",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.31.png"
+          ],
+          "source": "sources/sign_images/P.31.png",
+          "pixelAgreement": 0.9985,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 4312
+        },
+        {
+          "svg": "P.32.svg",
+          "code": "P.32",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.32.png"
+          ],
+          "source": "sources/sign_images/P.32.png",
+          "pixelAgreement": 0.99824,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 13977
+        },
+        {
+          "svg": "P.33.svg",
+          "code": "P.33",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.33.png"
+          ],
+          "source": "sources/sign_images/P.33.png",
+          "pixelAgreement": 0.99842,
+          "colors": [
+            "#000000"
+          ],
+          "bytes": 5005
+        },
+        {
+          "svg": "P.34.svg",
+          "code": "P.34",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.34.png"
+          ],
+          "source": "sources/sign_images/P.34.png",
+          "pixelAgreement": 0.99911,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 10328
+        },
+        {
+          "svg": "P.36.svg",
+          "code": "P.36",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.36.png"
+          ],
+          "source": "sources/sign_images/P.36.png",
+          "pixelAgreement": 0.9992,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 9616
+        },
+        {
+          "svg": "P.4.svg",
+          "code": "P.4",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.4.png"
+          ],
+          "source": "sources/sign_images/P.4.png",
+          "pixelAgreement": 0.998,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 16548
+        },
+        {
+          "svg": "P.5.svg",
+          "code": "P.5",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.5.png"
+          ],
+          "source": "sources/sign_images/P.5.png",
+          "pixelAgreement": 0.9992,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 7455
+        },
+        {
+          "svg": "P.6.svg",
+          "code": "P.6",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.6.png"
+          ],
+          "source": "sources/sign_images/P.6.png",
+          "pixelAgreement": 0.99827,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 12817
+        },
+        {
+          "svg": "P.7.svg",
+          "code": "P.7",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.7.png"
+          ],
+          "source": "sources/sign_images/P.7.png",
+          "pixelAgreement": 0.99797,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 14596
+        },
+        {
+          "svg": "P.8.svg",
+          "code": "P.8",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.8.png"
+          ],
+          "source": "sources/sign_images/P.8.png",
+          "pixelAgreement": 0.99821,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 12156
+        },
+        {
+          "svg": "P.9.svg",
+          "code": "P.9",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.9.png"
+          ],
+          "source": "sources/sign_images/P.9.png",
+          "pixelAgreement": 0.99796,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 4842
+        }
+      ],
+      "created_flagged_quality": [
+        {
+          "svg": "P.21.svg",
+          "code": "P.21",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.21.png"
+          ],
+          "source": "sources/sign_images/P.21.png",
+          "pixelAgreement": 0.99486,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 7512,
+          "qualityWarnings": [
+            "pixel agreement 99.49% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "P.22.svg",
+          "code": "P.22",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.22.png"
+          ],
+          "source": "sources/sign_images/P.22.png",
+          "pixelAgreement": 0.99491,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 6659,
+          "qualityWarnings": [
+            "pixel agreement 99.49% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "P.37.svg",
+          "code": "P.37",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/P.37.png"
+          ],
+          "source": "sources/sign_images/P.37.png",
+          "pixelAgreement": 0.99721,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 2532,
+          "qualityWarnings": [
+            "colours differ from the original PNG (mean error 9.03, 4.1% of pixels away from edges off by more than 64)"
+          ]
+        }
+      ],
+      "created_flagged_ambiguous_source": [
+        {
+          "svg": "P.19.svg",
+          "code": "P.19",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/P.19a.png",
+            "sources/sign_images/P.19b.png"
+          ],
+          "source": "sources/sign_images/P.19a.png",
+          "note": "Two variants exist: P.19a (rider), P.19b (horse-drawn cart). P.19a used.",
+          "pixelAgreement": 0.99947,
+          "colors": [
+            "#100f0d"
+          ],
+          "bytes": 16857
+        }
+      ],
+      "skipped_source_mismatch": [
+        {
+          "svg": "P.35.svg",
+          "code": "P.35",
+          "matchStatus": "ambiguous_source_match",
+          "candidates": [
+            "sources/sign_images/P.35Beispiele_.png",
+            "sources/sign_images/P.35Beispiele__2.png",
+            "sources/sign_images/P.35Beispiele__3.png"
+          ],
+          "source": "sources/sign_images/P.35Beispiele_.png",
+          "note": "Sources are only examples (wheelchair symbol, car-sharing symbol, 'Carte de riverain' text); none is the P.35 sign itself. Wheelchair example used.",
+          "keptSvg": "sources/mismatch_svgs/P.35.svg"
+        }
+      ]
+    },
+    "R": {
+      "created": [
+        {
+          "svg": "R1.svg",
+          "code": "R1",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R1.png"
+          ],
+          "source": "sources/sign_images/R1.png",
+          "pixelAgreement": 0.99794,
+          "colors": [
+            "#ffffff",
+            "#ed1d24",
+            "#100f0d"
+          ],
+          "bytes": 9845
+        },
+        {
+          "svg": "R11.svg",
+          "code": "R11",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R11.png"
+          ],
+          "source": "sources/sign_images/R11.png",
+          "pixelAgreement": 0.99738,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#ed1d24"
+          ],
+          "bytes": 10534
+        },
+        {
+          "svg": "R12.svg",
+          "code": "R12",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R12.png"
+          ],
+          "source": "sources/sign_images/R12.png",
+          "pixelAgreement": 0.9967,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 4590
+        },
+        {
+          "svg": "R13.svg",
+          "code": "R13",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R13.png"
+          ],
+          "source": "sources/sign_images/R13.png",
+          "pixelAgreement": 0.99796,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#ed1d24"
+          ],
+          "bytes": 4868
+        },
+        {
+          "svg": "R14.svg",
+          "code": "R14",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R14.png"
+          ],
+          "source": "sources/sign_images/R14.png",
+          "pixelAgreement": 0.99679,
+          "colors": [
+            "#ffffff",
+            "#0261ab",
+            "#100f0d"
+          ],
+          "bytes": 4768
+        },
+        {
+          "svg": "R15.svg",
+          "code": "R15",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R15.png"
+          ],
+          "source": "sources/sign_images/R15.png",
+          "pixelAgreement": 0.99757,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#959595"
+          ],
+          "bytes": 12218
+        },
+        {
+          "svg": "R21.svg",
+          "code": "R21",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R21.png"
+          ],
+          "source": "sources/sign_images/R21.png",
+          "pixelAgreement": 0.99692,
+          "colors": [
+            "#ffffff",
+            "#100f0d"
+          ],
+          "bytes": 5445
+        },
+        {
+          "svg": "R23.svg",
+          "code": "R23",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R23.png"
+          ],
+          "source": "sources/sign_images/R23.png",
+          "pixelAgreement": 0.99721,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#949494"
+          ],
+          "bytes": 7928
+        },
+        {
+          "svg": "R25.svg",
+          "code": "R25",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R25.png"
+          ],
+          "source": "sources/sign_images/R25.png",
+          "pixelAgreement": 0.99794,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#ed1d24"
+          ],
+          "bytes": 10453
+        },
+        {
+          "svg": "R27.svg",
+          "code": "R27",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R27.png"
+          ],
+          "source": "sources/sign_images/R27.png",
+          "pixelAgreement": 0.99814,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#ed1d24"
+          ],
+          "bytes": 8322
+        },
+        {
+          "svg": "R29.svg",
+          "code": "R29",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R29.png"
+          ],
+          "source": "sources/sign_images/R29.png",
+          "pixelAgreement": 0.99735,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 1904
+        },
+        {
+          "svg": "R3.svg",
+          "code": "R3",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R3.png"
+          ],
+          "source": "sources/sign_images/R3.png",
+          "pixelAgreement": 0.99661,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#949494"
+          ],
+          "bytes": 9407
+        },
+        {
+          "svg": "R31.svg",
+          "code": "R31",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R31.png"
+          ],
+          "source": "sources/sign_images/R31.png",
+          "pixelAgreement": 0.99832,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#ed1d24"
+          ],
+          "bytes": 2504
+        },
+        {
+          "svg": "R33.svg",
+          "code": "R33",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R33.png"
+          ],
+          "source": "sources/sign_images/R33.png",
+          "pixelAgreement": 0.9971,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 2880
+        },
+        {
+          "svg": "R35.svg",
+          "code": "R35",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R35.png"
+          ],
+          "source": "sources/sign_images/R35.png",
+          "pixelAgreement": 0.99825,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#ed1d24"
+          ],
+          "bytes": 3864
+        },
+        {
+          "svg": "R37.svg",
+          "code": "R37",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R37.png"
+          ],
+          "source": "sources/sign_images/R37.png",
+          "pixelAgreement": 0.99696,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 4043
+        },
+        {
+          "svg": "R39.svg",
+          "code": "R39",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R39.png"
+          ],
+          "source": "sources/sign_images/R39.png",
+          "pixelAgreement": 0.99822,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#ed1d24"
+          ],
+          "bytes": 4050
+        },
+        {
+          "svg": "R9.svg",
+          "code": "R9",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R9.png"
+          ],
+          "source": "sources/sign_images/R9.png",
+          "pixelAgreement": 0.99623,
+          "colors": [
+            "#0060aa",
+            "#ffffff"
+          ],
+          "bytes": 11084
+        }
+      ],
+      "created_flagged_quality": [
+        {
+          "svg": "R17.svg",
+          "code": "R17",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R17.png"
+          ],
+          "source": "sources/sign_images/R17.png",
+          "pixelAgreement": 0.99052,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#ed1d24",
+            "#c9deed",
+            "#3681bc"
+          ],
+          "bytes": 19796,
+          "qualityWarnings": [
+            "pixel agreement 99.05% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#ffffff': 0.96549}"
+          ]
+        },
+        {
+          "svg": "R19.svg",
+          "code": "R19",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R19.png"
+          ],
+          "source": "sources/sign_images/R19.png",
+          "pixelAgreement": 0.99052,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#ed1d24",
+            "#c9deed",
+            "#3681bc"
+          ],
+          "bytes": 19796,
+          "qualityWarnings": [
+            "pixel agreement 99.05% is below 99.5 %",
+            "colour layers below 0.97 IoU: {'#ffffff': 0.96549}"
+          ]
+        },
+        {
+          "svg": "R5.svg",
+          "code": "R5",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R5.png"
+          ],
+          "source": "sources/sign_images/R5.png",
+          "pixelAgreement": 0.99114,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#ccdfee"
+          ],
+          "bytes": 7925,
+          "qualityWarnings": [
+            "pixel agreement 99.11% is below 99.5 %"
+          ]
+        },
+        {
+          "svg": "R7.svg",
+          "code": "R7",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/R7.png"
+          ],
+          "source": "sources/sign_images/R7.png",
+          "pixelAgreement": 0.99218,
+          "colors": [
+            "#0060aa",
+            "#ffffff",
+            "#ed1d24",
+            "#ccdfee"
+          ],
+          "bytes": 8709,
+          "qualityWarnings": [
+            "pixel agreement 99.22% is below 99.5 %"
+          ]
+        }
+      ]
+    },
+    "V": {
+      "created": [
+        {
+          "svg": "V1.svg",
+          "code": "V1",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/V1.png"
+          ],
+          "source": "sources/sign_images/V1.png",
+          "pixelAgreement": 0.99876,
+          "colors": [
+            "#f8ea29",
+            "#100f0d"
+          ],
+          "bytes": 4029
+        },
+        {
+          "svg": "V2.svg",
+          "code": "V2",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/V2.png"
+          ],
+          "source": "sources/sign_images/V2.png",
+          "pixelAgreement": 0.99793,
+          "colors": [
+            "#feed01",
+            "#000000",
+            "#d3c948",
+            "#7a765b"
+          ],
+          "bytes": 47599
+        },
+        {
+          "svg": "V4.svg",
+          "code": "V4",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/V4.png"
+          ],
+          "source": "sources/sign_images/V4.png",
+          "pixelAgreement": 0.99885,
+          "colors": [
+            "#ffed00",
+            "#000000"
+          ],
+          "bytes": 11197
+        }
+      ],
+      "created_flagged_quality": [
+        {
+          "svg": "V3.svg",
+          "code": "V3",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/V3.png"
+          ],
+          "source": "sources/sign_images/V3.png",
+          "pixelAgreement": 0.99371,
+          "colors": [
+            "#f9eb1b",
+            "#000000",
+            "#5e590a",
+            "#9b9211",
+            "#393937"
+          ],
+          "bytes": 50056,
+          "qualityWarnings": [
+            "pixel agreement 99.37% is below 99.5 %"
+          ]
+        }
+      ],
+      "cannot_find_source": [
+        {
+          "svg": "V5.svg",
+          "code": "V5",
+          "matchStatus": "cannot_find_source"
+        }
+      ]
+    },
+    "Z": {
+      "created": [
+        {
+          "svg": "Z1-C43.svg",
+          "code": "Z1-C43",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/Z1-C43.png"
+          ],
+          "source": "sources/sign_images/Z1-C43.png",
+          "pixelAgreement": 0.99631,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#ed1d24"
+          ],
+          "bytes": 5323
+        },
+        {
+          "svg": "Z1-E9.svg",
+          "code": "Z1-E9",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/Z1-E9.png"
+          ],
+          "source": "sources/sign_images/Z1-E9.png",
+          "pixelAgreement": 0.99713,
+          "colors": [
+            "#ffffff",
+            "#0261ab",
+            "#100f0d"
+          ],
+          "bytes": 3449
+        },
+        {
+          "svg": "Z1.svg",
+          "code": "Z1",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/Z1.png"
+          ],
+          "source": "sources/sign_images/Z1.png",
+          "pixelAgreement": 0.99729,
+          "colors": [
+            "#ffffff",
+            "#100f0d"
+          ],
+          "bytes": 2801
+        },
+        {
+          "svg": "Z3-C43.svg",
+          "code": "Z3-C43",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/Z3-C43.png"
+          ],
+          "source": "sources/sign_images/Z3-C43.png",
+          "pixelAgreement": 0.99661,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#949494"
+          ],
+          "bytes": 9407
+        },
+        {
+          "svg": "Z3-E9.svg",
+          "code": "Z3-E9",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/Z3-E9.png"
+          ],
+          "source": "sources/sign_images/Z3-E9.png",
+          "pixelAgreement": 0.99792,
+          "colors": [
+            "#ffffff",
+            "#100f0d",
+            "#959595"
+          ],
+          "bytes": 10350
+        },
+        {
+          "svg": "Z3.svg",
+          "code": "Z3",
+          "matchStatus": "source_match_pending_visual_review",
+          "candidates": [
+            "sources/sign_images/Z3.png"
+          ],
+          "source": "sources/sign_images/Z3.png",
+          "pixelAgreement": 0.99846,
+          "colors": [
+            "#ffffff",
+            "#100f0d"
+          ],
+          "bytes": 2922
+        }
+      ]
+    }
+  }
+}
