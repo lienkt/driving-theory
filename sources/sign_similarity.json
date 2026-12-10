@@ -1,0 +1,1899 @@
+[
+  {
+    "blackIoU" : 0,
+    "file" : "content\/signs\/code-2024\/F\/F91.svg",
+    "meanIoU" : 0.03036105032822757,
+    "redIoU" : 0.06072210065645514,
+    "source" : "sources\/sign_images\/F91.png"
+  },
+  {
+    "blackIoU" : 0,
+    "file" : "content\/signs\/code-2024\/F\/F50.svg",
+    "meanIoU" : 0.04445350734094616,
+    "redIoU" : 0.08890701468189233,
+    "source" : "sources\/sign_images\/F50.png"
+  },
+  {
+    "blackIoU" : 0.048831015093222845,
+    "file" : "content\/signs\/code-2024\/R\/R1.svg",
+    "meanIoU" : 0.05111947499320349,
+    "redIoU" : 0.05340793489318413,
+    "source" : "sources\/sign_images\/R1.png"
+  },
+  {
+    "blackIoU" : 0.02505609573672401,
+    "file" : "content\/signs\/code-2024\/Z\/Z1-C43.svg",
+    "meanIoU" : 0.07404719413327097,
+    "redIoU" : 0.12303829252981795,
+    "source" : "sources\/sign_images\/Z1-C43.png"
+  },
+  {
+    "blackIoU" : 0.11804613297150611,
+    "file" : "content\/signs\/code-2024\/F\/F37.svg",
+    "meanIoU" : 0.12497978239094026,
+    "redIoU" : 0.13191343181037443,
+    "source" : "sources\/sign_images\/F37.png"
+  },
+  {
+    "blackIoU" : 0.3495605138607167,
+    "file" : "content\/signs\/code-2024\/R\/R25.svg",
+    "meanIoU" : 0.17478025693035834,
+    "redIoU" : 0,
+    "source" : "sources\/sign_images\/R25.png"
+  },
+  {
+    "blackIoU" : 0,
+    "file" : "content\/signs\/code-2024\/F\/F33c.svg",
+    "meanIoU" : 0.19069369953439028,
+    "redIoU" : 0.38138739906878055,
+    "source" : "sources\/sign_images\/F33c.png"
+  },
+  {
+    "blackIoU" : 0.27701064614735954,
+    "file" : "content\/signs\/code-2024\/M\/M20.svg",
+    "meanIoU" : 0.19226876393389483,
+    "redIoU" : 0.10752688172043011,
+    "source" : "sources\/sign_images\/M20.png"
+  },
+  {
+    "blackIoU" : 0.1870342771982116,
+    "file" : "content\/signs\/code-2024\/M\/M19.svg",
+    "meanIoU" : 0.19814906581167818,
+    "redIoU" : 0.20926385442514475,
+    "source" : "sources\/sign_images\/M19.png"
+  },
+  {
+    "blackIoU" : 0.3029025458083347,
+    "file" : "content\/signs\/code-2024\/M\/M67.svg",
+    "meanIoU" : 0.25040571651880517,
+    "redIoU" : 0.19790888722927558,
+    "source" : "sources\/sign_images\/M67.png"
+  },
+  {
+    "blackIoU" : 0.03244306078977552,
+    "file" : "content\/signs\/code-2024\/D\/D4.svg",
+    "meanIoU" : 0.2757812059452933,
+    "redIoU" : 0.5191193511008111,
+    "source" : "sources\/sign_images\/D4.png"
+  },
+  {
+    "blackIoU" : 0.09695603156708005,
+    "file" : "content\/signs\/code-2024\/F\/F34c.1.svg",
+    "meanIoU" : 0.28151867346487774,
+    "redIoU" : 0.46608131536267544,
+    "source" : "sources\/sign_images\/F34c.1.png"
+  },
+  {
+    "blackIoU" : 0.08928571428571429,
+    "file" : "content\/signs\/code-2024\/F\/F43.svg",
+    "meanIoU" : 0.3379150283966798,
+    "redIoU" : 0.5865443425076453,
+    "source" : "sources\/sign_images\/F43.png"
+  },
+  {
+    "blackIoU" : 0.36663980660757456,
+    "file" : "content\/signs\/code-2024\/F\/F35.svg",
+    "meanIoU" : 0.3556984647236845,
+    "redIoU" : 0.3447571228397945,
+    "source" : "sources\/sign_images\/F35.png"
+  },
+  {
+    "blackIoU" : 0.0865265760197775,
+    "file" : "content\/signs\/code-2024\/C\/C33.svg",
+    "meanIoU" : 0.36098274686453224,
+    "redIoU" : 0.635438917709287,
+    "source" : "sources\/sign_images\/C33.png"
+  },
+  {
+    "blackIoU" : 0.1185929648241206,
+    "file" : "content\/signs\/code-2024\/C\/C17.svg",
+    "meanIoU" : 0.37915455593462893,
+    "redIoU" : 0.6397161470451372,
+    "source" : "sources\/sign_images\/C17.png"
+  },
+  {
+    "blackIoU" : 0.1676545300592718,
+    "file" : "content\/signs\/code-2024\/C\/C39.svg",
+    "meanIoU" : 0.38017044365129554,
+    "redIoU" : 0.5926863572433193,
+    "source" : "sources\/sign_images\/C39.png"
+  },
+  {
+    "blackIoU" : 0.23126338329764454,
+    "file" : "content\/signs\/code-2024\/B\/B19.svg",
+    "meanIoU" : 0.38977212748417334,
+    "redIoU" : 0.5482808716707022,
+    "source" : "sources\/sign_images\/B19.png"
+  },
+  {
+    "blackIoU" : 0.15484158857652833,
+    "file" : "content\/signs\/code-2024\/C\/C11.svg",
+    "meanIoU" : 0.39727886781083277,
+    "redIoU" : 0.6397161470451372,
+    "source" : "sources\/sign_images\/C11.png"
+  },
+  {
+    "blackIoU" : 0.08210526315789474,
+    "file" : "content\/signs\/code-2024\/A\/A32.svg",
+    "meanIoU" : 0.41183557238098434,
+    "redIoU" : 0.7415658816040739,
+    "source" : "sources\/sign_images\/A32.png"
+  },
+  {
+    "blackIoU" : 0.15401841254043294,
+    "file" : "content\/signs\/code-2024\/C\/C30.svg",
+    "meanIoU" : 0.42192747208400466,
+    "redIoU" : 0.6898365316275764,
+    "source" : "sources\/sign_images\/C30.png"
+  },
+  {
+    "blackIoU" : 0.13333333333333333,
+    "file" : "content\/signs\/code-2024\/F\/F34c.2.svg",
+    "meanIoU" : 0.4276118051783451,
+    "redIoU" : 0.7218902770233568,
+    "source" : "sources\/sign_images\/F34c.2.png"
+  },
+  {
+    "blackIoU" : 0.23389694041867956,
+    "file" : "content\/signs\/code-2024\/C\/C32a.svg",
+    "meanIoU" : 0.42820155247788944,
+    "redIoU" : 0.6225061645370993,
+    "source" : "sources\/sign_images\/C32a.png"
+  },
+  {
+    "blackIoU" : 0.0997485331098072,
+    "file" : "content\/signs\/code-2024\/A\/A37.svg",
+    "meanIoU" : 0.43402060801831827,
+    "redIoU" : 0.7682926829268293,
+    "source" : "sources\/sign_images\/A37.png"
+  },
+  {
+    "blackIoU" : 0.09462824617573817,
+    "file" : "content\/signs\/code-2024\/A\/A7c.svg",
+    "meanIoU" : 0.4346737180886601,
+    "redIoU" : 0.7747191900015821,
+    "source" : "sources\/sign_images\/A7c.png"
+  },
+  {
+    "blackIoU" : 0.09462824617573817,
+    "file" : "content\/signs\/code-2024\/A\/A7b.svg",
+    "meanIoU" : 0.4346737180886601,
+    "redIoU" : 0.7747191900015821,
+    "source" : "sources\/sign_images\/A7b.png"
+  },
+  {
+    "blackIoU" : 0.23663412366341235,
+    "file" : "content\/signs\/code-2024\/C\/C9.svg",
+    "meanIoU" : 0.43817513535427477,
+    "redIoU" : 0.6397161470451372,
+    "source" : "sources\/sign_images\/C9.png"
+  },
+  {
+    "blackIoU" : 0.16466019417475727,
+    "file" : "content\/signs\/code-2024\/C\/C49.svg",
+    "meanIoU" : 0.441391930776078,
+    "redIoU" : 0.7181236673773987,
+    "source" : "sources\/sign_images\/C49.png"
+  },
+  {
+    "blackIoU" : 0.15615337043908473,
+    "file" : "content\/signs\/code-2024\/A\/A27.svg",
+    "meanIoU" : 0.44810215481521254,
+    "redIoU" : 0.7400509391913404,
+    "source" : "sources\/sign_images\/A27.png"
+  },
+  {
+    "blackIoU" : 0.10496850944716585,
+    "file" : "content\/signs\/code-2024\/A\/A7a.svg",
+    "meanIoU" : 0.4498897285410169,
+    "redIoU" : 0.7948109476348679,
+    "source" : "sources\/sign_images\/A7a.png"
+  },
+  {
+    "blackIoU" : 0.130849478390462,
+    "file" : "content\/signs\/code-2024\/A\/A9.svg",
+    "meanIoU" : 0.45015575185345885,
+    "redIoU" : 0.7694620253164557,
+    "source" : "sources\/sign_images\/A9.png"
+  },
+  {
+    "blackIoU" : 0.10309278350515463,
+    "file" : "content\/signs\/code-2024\/A\/A14.svg",
+    "meanIoU" : 0.4530651387862745,
+    "redIoU" : 0.8030374940673944,
+    "source" : "sources\/sign_images\/A14.png"
+  },
+  {
+    "blackIoU" : 0.16565008025682182,
+    "file" : "content\/signs\/code-2024\/A\/A18.svg",
+    "meanIoU" : 0.46106585450728793,
+    "redIoU" : 0.756481628757754,
+    "source" : "sources\/sign_images\/A18.png"
+  },
+  {
+    "blackIoU" : 0.18653750620963735,
+    "file" : "content\/signs\/code-2024\/A\/A24.svg",
+    "meanIoU" : 0.4621629456266962,
+    "redIoU" : 0.737788385043755,
+    "source" : "sources\/sign_images\/A24.png"
+  },
+  {
+    "blackIoU" : 0.07055630936227951,
+    "file" : "content\/signs\/code-2024\/A\/A33.svg",
+    "meanIoU" : 0.46877933951526296,
+    "redIoU" : 0.8670023696682464,
+    "source" : "sources\/sign_images\/A33.png"
+  },
+  {
+    "blackIoU" : 0.3004904146232724,
+    "file" : "content\/signs\/code-2024\/C\/C13.svg",
+    "meanIoU" : 0.47010328083420483,
+    "redIoU" : 0.6397161470451372,
+    "source" : "sources\/sign_images\/C13.png"
+  },
+  {
+    "blackIoU" : 0.3084677419354839,
+    "file" : "content\/signs\/code-2024\/C\/C7.svg",
+    "meanIoU" : 0.47409194449031056,
+    "redIoU" : 0.6397161470451372,
+    "source" : "sources\/sign_images\/C7.png"
+  },
+  {
+    "blackIoU" : 0.14514514514514515,
+    "file" : "content\/signs\/code-2024\/B\/B22.svg",
+    "meanIoU" : 0.4747063091317124,
+    "redIoU" : 0.8042674731182796,
+    "source" : "sources\/sign_images\/B22.png"
+  },
+  {
+    "blackIoU" : 0.06391875746714457,
+    "file" : "content\/signs\/code-2024\/A\/A17.svg",
+    "meanIoU" : 0.4761680853185165,
+    "redIoU" : 0.8884174131698884,
+    "source" : "sources\/sign_images\/A17.png"
+  },
+  {
+    "blackIoU" : 0.31505250875145857,
+    "file" : "content\/signs\/code-2024\/C\/C19.svg",
+    "meanIoU" : 0.4773843278982979,
+    "redIoU" : 0.6397161470451372,
+    "source" : "sources\/sign_images\/C19.png"
+  },
+  {
+    "blackIoU" : 0.10092864125122189,
+    "file" : "content\/signs\/code-2024\/A\/A19.svg",
+    "meanIoU" : 0.48239326261586407,
+    "redIoU" : 0.8638578839805062,
+    "source" : "sources\/sign_images\/A19.png"
+  },
+  {
+    "blackIoU" : 0.19561607439388906,
+    "file" : "content\/signs\/code-2024\/A\/A53.svg",
+    "meanIoU" : 0.49568811946240887,
+    "redIoU" : 0.7957601645309287,
+    "source" : "sources\/sign_images\/A53.png"
+  },
+  {
+    "blackIoU" : 0.3533291457286432,
+    "file" : "content\/signs\/code-2024\/C\/C25b.svg",
+    "meanIoU" : 0.4964581369201807,
+    "redIoU" : 0.6395871281117183,
+    "source" : "sources\/sign_images\/C25b.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/D\/D13.svg",
+    "meanIoU" : 0.5,
+    "redIoU" : 0,
+    "source" : "sources\/sign_images\/D13.png"
+  },
+  {
+    "blackIoU" : 0,
+    "file" : "content\/signs\/code-2024\/F\/F87.svg",
+    "meanIoU" : 0.5,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F87.png"
+  },
+  {
+    "blackIoU" : 0,
+    "file" : "content\/signs\/code-2024\/F\/F44.svg",
+    "meanIoU" : 0.5,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F44.png"
+  },
+  {
+    "blackIoU" : 0.3625239005736138,
+    "file" : "content\/signs\/code-2024\/C\/C5.svg",
+    "meanIoU" : 0.5011200238093755,
+    "redIoU" : 0.6397161470451372,
+    "source" : "sources\/sign_images\/C5.png"
+  },
+  {
+    "blackIoU" : 0.010169491525423728,
+    "file" : "content\/signs\/code-2024\/F\/F98.svg",
+    "meanIoU" : 0.5050847457627119,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F98.png"
+  },
+  {
+    "blackIoU" : 0.2902869757174393,
+    "file" : "content\/signs\/code-2024\/C\/C25c.svg",
+    "meanIoU" : 0.5083616074765089,
+    "redIoU" : 0.7264362392355787,
+    "source" : "sources\/sign_images\/C25c.png"
+  },
+  {
+    "blackIoU" : 0.01741654571843251,
+    "file" : "content\/signs\/code-2024\/F\/F39.svg",
+    "meanIoU" : 0.5087082728592163,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F39.png"
+  },
+  {
+    "blackIoU" : 0.01841171251109139,
+    "file" : "content\/signs\/code-2024\/Z\/Z1-E9.svg",
+    "meanIoU" : 0.5092058562555457,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/Z1-E9.png"
+  },
+  {
+    "blackIoU" : 0.01841171251109139,
+    "file" : "content\/signs\/code-2024\/Z\/Z1.svg",
+    "meanIoU" : 0.5092058562555457,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/Z1.png"
+  },
+  {
+    "blackIoU" : 0.30484767196780993,
+    "file" : "content\/signs\/code-2024\/C\/C31.svg",
+    "meanIoU" : 0.5104906447969824,
+    "redIoU" : 0.7161336176261549,
+    "source" : "sources\/sign_images\/C31.png"
+  },
+  {
+    "blackIoU" : 0.03442469597754911,
+    "file" : "content\/signs\/code-2024\/P\/P.36.svg",
+    "meanIoU" : 0.5172123479887746,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.36.png"
+  },
+  {
+    "blackIoU" : 0.15235885537509666,
+    "file" : "content\/signs\/code-2024\/A\/A49.svg",
+    "meanIoU" : 0.5206238721319928,
+    "redIoU" : 0.8888888888888888,
+    "source" : "sources\/sign_images\/A49.png"
+  },
+  {
+    "blackIoU" : 0.15323435843054084,
+    "file" : "content\/signs\/code-2024\/A\/A23.svg",
+    "meanIoU" : 0.5210616236597149,
+    "redIoU" : 0.8888888888888888,
+    "source" : "sources\/sign_images\/A23.png"
+  },
+  {
+    "blackIoU" : 0.2992541951522685,
+    "file" : "content\/signs\/code-2024\/A\/A34.svg",
+    "meanIoU" : 0.5223716369873403,
+    "redIoU" : 0.7454890788224121,
+    "source" : "sources\/sign_images\/A34.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F95.svg",
+    "meanIoU" : 0.5247619047619048,
+    "redIoU" : 0.049523809523809526,
+    "source" : "sources\/sign_images\/F95.png"
+  },
+  {
+    "blackIoU" : 0.1672940192388122,
+    "file" : "content\/signs\/code-2024\/A\/A31.svg",
+    "meanIoU" : 0.5258035641620028,
+    "redIoU" : 0.8843131090851933,
+    "source" : "sources\/sign_images\/A31.png"
+  },
+  {
+    "blackIoU" : 0.17071853052404107,
+    "file" : "content\/signs\/code-2024\/A\/A35.svg",
+    "meanIoU" : 0.5290090609237621,
+    "redIoU" : 0.8872995913234831,
+    "source" : "sources\/sign_images\/A35.png"
+  },
+  {
+    "blackIoU" : 0.06427688504326329,
+    "file" : "content\/signs\/code-2024\/F\/F17.svg",
+    "meanIoU" : 0.5321384425216317,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F17.png"
+  },
+  {
+    "blackIoU" : 0.0666135881104034,
+    "file" : "content\/signs\/code-2024\/F\/F83.svg",
+    "meanIoU" : 0.5333067940552016,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F83.png"
+  },
+  {
+    "blackIoU" : 0.42786246012052465,
+    "file" : "content\/signs\/code-2024\/C\/C23.svg",
+    "meanIoU" : 0.5337893035828309,
+    "redIoU" : 0.6397161470451372,
+    "source" : "sources\/sign_images\/C23.png"
+  },
+  {
+    "blackIoU" : 0.4287625418060201,
+    "file" : "content\/signs\/code-2024\/C\/C15.svg",
+    "meanIoU" : 0.5342393444255786,
+    "redIoU" : 0.6397161470451372,
+    "source" : "sources\/sign_images\/C15.png"
+  },
+  {
+    "blackIoU" : 0.06881542128718002,
+    "file" : "content\/signs\/code-2024\/P\/P.23.svg",
+    "meanIoU" : 0.53440771064359,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.23.png"
+  },
+  {
+    "blackIoU" : 0.07125213756412692,
+    "file" : "content\/signs\/code-2024\/P\/P.5.svg",
+    "meanIoU" : 0.5356260687820634,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.5.png"
+  },
+  {
+    "blackIoU" : 0.07437229437229437,
+    "file" : "content\/signs\/code-2024\/P\/P.1.svg",
+    "meanIoU" : 0.5371861471861472,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.1.png"
+  },
+  {
+    "blackIoU" : 0.07657701711491442,
+    "file" : "content\/signs\/code-2024\/P\/P.27.svg",
+    "meanIoU" : 0.5382885085574572,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.27.png"
+  },
+  {
+    "blackIoU" : 0.07725624496373892,
+    "file" : "content\/signs\/code-2024\/P\/P.25.svg",
+    "meanIoU" : 0.5386281224818694,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.25.png"
+  },
+  {
+    "blackIoU" : 0.29027576197387517,
+    "file" : "content\/signs\/code-2024\/A\/A52.svg",
+    "meanIoU" : 0.539379298484169,
+    "redIoU" : 0.7884828349944629,
+    "source" : "sources\/sign_images\/A52.png"
+  },
+  {
+    "blackIoU" : 0.07956600361663653,
+    "file" : "content\/signs\/code-2024\/F\/F34a.svg",
+    "meanIoU" : 0.5397830018083183,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F34a.png"
+  },
+  {
+    "blackIoU" : 0.08356860530773574,
+    "file" : "content\/signs\/code-2024\/F\/F79.svg",
+    "meanIoU" : 0.5417843026538679,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F79.png"
+  },
+  {
+    "blackIoU" : 0.0847457627118644,
+    "file" : "content\/signs\/code-2024\/F\/F34b.1.svg",
+    "meanIoU" : 0.5423728813559322,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F34b.1.png"
+  },
+  {
+    "blackIoU" : 0.37475149105367794,
+    "file" : "content\/signs\/code-2024\/C\/C8.svg",
+    "meanIoU" : 0.5425285529184524,
+    "redIoU" : 0.7103056147832267,
+    "source" : "sources\/sign_images\/C8.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/A\/A47.svg",
+    "meanIoU" : 0.5455648422755459,
+    "redIoU" : 0.09112968455109194,
+    "source" : "sources\/sign_images\/A47.png"
+  },
+  {
+    "blackIoU" : 0.45160323643991607,
+    "file" : "content\/signs\/code-2024\/C\/C24.svg",
+    "meanIoU" : 0.5456596917425267,
+    "redIoU" : 0.6397161470451372,
+    "source" : "sources\/sign_images\/C24.png"
+  },
+  {
+    "blackIoU" : 0.09179073897008605,
+    "file" : "content\/signs\/code-2024\/P\/P.34.svg",
+    "meanIoU" : 0.545895369485043,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.34.png"
+  },
+  {
+    "blackIoU" : 0.09385813148788927,
+    "file" : "content\/signs\/code-2024\/P\/P.32.svg",
+    "meanIoU" : 0.5469290657439446,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.32.png"
+  },
+  {
+    "blackIoU" : 0.09540117416829745,
+    "file" : "content\/signs\/code-2024\/P\/P.6.svg",
+    "meanIoU" : 0.5477005870841487,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.6.png"
+  },
+  {
+    "blackIoU" : 0.09814212238899969,
+    "file" : "content\/signs\/code-2024\/P\/P.24.svg",
+    "meanIoU" : 0.5490710611944999,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.24.png"
+  },
+  {
+    "blackIoU" : 0.10256410256410256,
+    "file" : "content\/signs\/code-2024\/F\/F64.svg",
+    "meanIoU" : 0.5512820512820513,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F64.png"
+  },
+  {
+    "blackIoU" : 0.4762357414448669,
+    "file" : "content\/signs\/code-2024\/C\/C35.svg",
+    "meanIoU" : 0.5514161813940446,
+    "redIoU" : 0.6265966213432221,
+    "source" : "sources\/sign_images\/C35.png"
+  },
+  {
+    "blackIoU" : 0.10343908291122367,
+    "file" : "content\/signs\/code-2024\/F\/F81.svg",
+    "meanIoU" : 0.5517195414556119,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F81.png"
+  },
+  {
+    "blackIoU" : 0.10698096101541252,
+    "file" : "content\/signs\/code-2024\/P\/P.21.svg",
+    "meanIoU" : 0.5534904805077062,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.21.png"
+  },
+  {
+    "blackIoU" : 0.11308510638297872,
+    "file" : "content\/signs\/code-2024\/P\/P.22.svg",
+    "meanIoU" : 0.5565425531914894,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.22.png"
+  },
+  {
+    "blackIoU" : 0.11317792951887606,
+    "file" : "content\/signs\/code-2024\/P\/P.13.svg",
+    "meanIoU" : 0.556588964759438,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.13.png"
+  },
+  {
+    "blackIoU" : 0.11599176389842142,
+    "file" : "content\/signs\/code-2024\/P\/P.4.svg",
+    "meanIoU" : 0.5579958819492107,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.4.png"
+  },
+  {
+    "blackIoU" : 0.23127199597787834,
+    "file" : "content\/signs\/code-2024\/A\/A41.svg",
+    "meanIoU" : 0.5599931183913284,
+    "redIoU" : 0.8887142408047783,
+    "source" : "sources\/sign_images\/A41.png"
+  },
+  {
+    "blackIoU" : 0.12472914409534128,
+    "file" : "content\/signs\/code-2024\/P\/P.7.svg",
+    "meanIoU" : 0.5623645720476707,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.7.png"
+  },
+  {
+    "blackIoU" : 0.24279835390946503,
+    "file" : "content\/signs\/code-2024\/A\/A21.svg",
+    "meanIoU" : 0.5631627733080805,
+    "redIoU" : 0.883527192706696,
+    "source" : "sources\/sign_images\/A21.png"
+  },
+  {
+    "blackIoU" : 0.12691131498470948,
+    "file" : "content\/signs\/code-2024\/F\/F93.svg",
+    "meanIoU" : 0.5634556574923547,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F93.png"
+  },
+  {
+    "blackIoU" : 0.13054607508532423,
+    "file" : "content\/signs\/code-2024\/F\/F34b.2.svg",
+    "meanIoU" : 0.5652730375426621,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F34b.2.png"
+  },
+  {
+    "blackIoU" : 0.13233665559246954,
+    "file" : "content\/signs\/code-2024\/F\/F49.svg",
+    "meanIoU" : 0.5661683277962348,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F49.png"
+  },
+  {
+    "blackIoU" : 0.510036496350365,
+    "file" : "content\/signs\/code-2024\/C\/C32b.svg",
+    "meanIoU" : 0.5663485182637178,
+    "redIoU" : 0.6226605401770705,
+    "source" : "sources\/sign_images\/C32b.png"
+  },
+  {
+    "blackIoU" : 0.13868092691622103,
+    "file" : "content\/signs\/code-2024\/F\/F85.svg",
+    "meanIoU" : 0.5693404634581105,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F85.png"
+  },
+  {
+    "blackIoU" : 0.254375,
+    "file" : "content\/signs\/code-2024\/A\/A25.svg",
+    "meanIoU" : 0.5716319444444444,
+    "redIoU" : 0.8888888888888888,
+    "source" : "sources\/sign_images\/A25.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/A\/A45.svg",
+    "meanIoU" : 0.5745202409301022,
+    "redIoU" : 0.14904048186020452,
+    "source" : "sources\/sign_images\/A45.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/B\/B21.svg",
+    "meanIoU" : 0.5791868932038835,
+    "redIoU" : 0.158373786407767,
+    "source" : "sources\/sign_images\/B21.png"
+  },
+  {
+    "blackIoU" : 0.3706944703034817,
+    "file" : "content\/signs\/code-2024\/R\/R27.svg",
+    "meanIoU" : 0.5793396064168395,
+    "redIoU" : 0.7879847425301971,
+    "source" : "sources\/sign_images\/R27.png"
+  },
+  {
+    "blackIoU" : 0.4184943687018376,
+    "file" : "content\/signs\/code-2024\/C\/C25a.svg",
+    "meanIoU" : 0.5799799292195778,
+    "redIoU" : 0.7414654897373179,
+    "source" : "sources\/sign_images\/C25a.png"
+  },
+  {
+    "blackIoU" : 0.2716216216216216,
+    "file" : "content\/signs\/code-2024\/A\/A39.svg",
+    "meanIoU" : 0.5803251144888995,
+    "redIoU" : 0.8890286073561773,
+    "source" : "sources\/sign_images\/A39.png"
+  },
+  {
+    "blackIoU" : 0.16459443457667258,
+    "file" : "content\/signs\/code-2024\/P\/P.2.svg",
+    "meanIoU" : 0.5822972172883363,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.2.png"
+  },
+  {
+    "blackIoU" : 0.2792134831460674,
+    "file" : "content\/signs\/code-2024\/A\/A15.svg",
+    "meanIoU" : 0.5827063957698272,
+    "redIoU" : 0.886199308393587,
+    "source" : "sources\/sign_images\/A15.png"
+  },
+  {
+    "blackIoU" : 0.4529804727646454,
+    "file" : "content\/signs\/code-2024\/C\/C6.svg",
+    "meanIoU" : 0.5855520700710221,
+    "redIoU" : 0.7181236673773987,
+    "source" : "sources\/sign_images\/C6.png"
+  },
+  {
+    "blackIoU" : 0.17134192570128887,
+    "file" : "content\/signs\/code-2024\/P\/P.33.svg",
+    "meanIoU" : 0.5856709628506445,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.33.png"
+  },
+  {
+    "blackIoU" : 0.17135110709444193,
+    "file" : "content\/signs\/code-2024\/P\/P.8.svg",
+    "meanIoU" : 0.585675553547221,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.8.png"
+  },
+  {
+    "blackIoU" : 0.17155944201540704,
+    "file" : "content\/signs\/code-2024\/M\/M69.svg",
+    "meanIoU" : 0.5857797210077035,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M69.png"
+  },
+  {
+    "blackIoU" : 0.17541528239202658,
+    "file" : "content\/signs\/code-2024\/P\/P.26.svg",
+    "meanIoU" : 0.5877076411960133,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.26.png"
+  },
+  {
+    "blackIoU" : 0.17560617193240263,
+    "file" : "content\/signs\/code-2024\/P\/P.28.svg",
+    "meanIoU" : 0.5878030859662013,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.28.png"
+  },
+  {
+    "blackIoU" : 0.17835497835497835,
+    "file" : "content\/signs\/code-2024\/P\/P.20.svg",
+    "meanIoU" : 0.5891774891774891,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.20.png"
+  },
+  {
+    "blackIoU" : 0.17936536938912237,
+    "file" : "content\/signs\/code-2024\/P\/P.15.svg",
+    "meanIoU" : 0.5896826846945612,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.15.png"
+  },
+  {
+    "blackIoU" : 0.1842717543043276,
+    "file" : "content\/signs\/code-2024\/F\/F48.svg",
+    "meanIoU" : 0.5921358771521638,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F48.png"
+  },
+  {
+    "blackIoU" : 0.18544166196956277,
+    "file" : "content\/signs\/code-2024\/P\/P.31.svg",
+    "meanIoU" : 0.5927208309847813,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.31.png"
+  },
+  {
+    "blackIoU" : 0.19415630691266134,
+    "file" : "content\/signs\/code-2024\/P\/P.12b.svg",
+    "meanIoU" : 0.5970781534563306,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.12b.png"
+  },
+  {
+    "blackIoU" : 0.19614668501578564,
+    "file" : "content\/signs\/code-2024\/P\/P.14.svg",
+    "meanIoU" : 0.5980733425078928,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.14.png"
+  },
+  {
+    "blackIoU" : 0.1967986102494106,
+    "file" : "content\/signs\/code-2024\/M\/M49.svg",
+    "meanIoU" : 0.5983993051247053,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M49.png"
+  },
+  {
+    "blackIoU" : 0.19785458879618595,
+    "file" : "content\/signs\/code-2024\/F\/F76.svg",
+    "meanIoU" : 0.598927294398093,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F76.png"
+  },
+  {
+    "blackIoU" : 0.1993607670795046,
+    "file" : "content\/signs\/code-2024\/F\/F80.svg",
+    "meanIoU" : 0.5996803835397523,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F80.png"
+  },
+  {
+    "blackIoU" : 0.20198251971861012,
+    "file" : "content\/signs\/code-2024\/P\/P.3.svg",
+    "meanIoU" : 0.600991259859305,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.3.png"
+  },
+  {
+    "blackIoU" : 0.2106472098365086,
+    "file" : "content\/signs\/code-2024\/F\/F41.svg",
+    "meanIoU" : 0.6053236049182543,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F41.png"
+  },
+  {
+    "blackIoU" : 0.211124715760014,
+    "file" : "content\/signs\/code-2024\/P\/P.37.svg",
+    "meanIoU" : 0.605562357880007,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.37.png"
+  },
+  {
+    "blackIoU" : 0.21315396113602392,
+    "file" : "content\/signs\/code-2024\/F\/F57.svg",
+    "meanIoU" : 0.6065769805680119,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F57.png"
+  },
+  {
+    "blackIoU" : 0.21587657085977355,
+    "file" : "content\/signs\/code-2024\/M\/M33-P.2.svg",
+    "meanIoU" : 0.6079382854298868,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M33-P.2.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F45b.svg",
+    "meanIoU" : 0.6112795633717405,
+    "redIoU" : 0.22255912674348088,
+    "source" : "sources\/sign_images\/F45b.png"
+  },
+  {
+    "blackIoU" : 0.2235665439242504,
+    "file" : "content\/signs\/code-2024\/M\/M63.svg",
+    "meanIoU" : 0.6117832719621252,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M63.png"
+  },
+  {
+    "blackIoU" : 0.2251012145748988,
+    "file" : "content\/signs\/code-2024\/F\/F58.svg",
+    "meanIoU" : 0.6125506072874494,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F58.png"
+  },
+  {
+    "blackIoU" : 0.2277798577311868,
+    "file" : "content\/signs\/code-2024\/P\/P.9.svg",
+    "meanIoU" : 0.6138899288655935,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.9.png"
+  },
+  {
+    "blackIoU" : 0.2326054629412225,
+    "file" : "content\/signs\/code-2024\/P\/P.18.svg",
+    "meanIoU" : 0.6163027314706112,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.18.png"
+  },
+  {
+    "blackIoU" : 0.24141414141414141,
+    "file" : "content\/signs\/code-2024\/F\/F63.svg",
+    "meanIoU" : 0.6207070707070708,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F63.png"
+  },
+  {
+    "blackIoU" : 0.3590472804834696,
+    "file" : "content\/signs\/code-2024\/A\/A43.svg",
+    "meanIoU" : 0.6217678646641771,
+    "redIoU" : 0.8844884488448845,
+    "source" : "sources\/sign_images\/A43.png"
+  },
+  {
+    "blackIoU" : 0.24734811957569913,
+    "file" : "content\/signs\/code-2024\/M\/M18.svg",
+    "meanIoU" : 0.6236740597878496,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M18.png"
+  },
+  {
+    "blackIoU" : 0.24879069159367237,
+    "file" : "content\/signs\/code-2024\/M\/M33-P.23.svg",
+    "meanIoU" : 0.6243953457968362,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M33-P.23.png"
+  },
+  {
+    "blackIoU" : 0.24938293370944992,
+    "file" : "content\/signs\/code-2024\/V\/V3.svg",
+    "meanIoU" : 0.624691466854725,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/V3.png"
+  },
+  {
+    "blackIoU" : 0.25066430469441986,
+    "file" : "content\/signs\/code-2024\/M\/M65.svg",
+    "meanIoU" : 0.62533215234721,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M65.png"
+  },
+  {
+    "blackIoU" : 0.3706240487062405,
+    "file" : "content\/signs\/code-2024\/A\/A11.svg",
+    "meanIoU" : 0.6262204009050611,
+    "redIoU" : 0.8818167531038819,
+    "source" : "sources\/sign_images\/A11.png"
+  },
+  {
+    "blackIoU" : 0.25280898876404495,
+    "file" : "content\/signs\/code-2024\/P\/P.29.svg",
+    "meanIoU" : 0.6264044943820225,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.29.png"
+  },
+  {
+    "blackIoU" : 0.2548439181916039,
+    "file" : "content\/signs\/code-2024\/M\/M41b-P.2.svg",
+    "meanIoU" : 0.6274219590958019,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M41b-P.2.png"
+  },
+  {
+    "blackIoU" : 0.2559322033898305,
+    "file" : "content\/signs\/code-2024\/M\/M61.svg",
+    "meanIoU" : 0.6279661016949153,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M61.png"
+  },
+  {
+    "blackIoU" : 0.25611999433988963,
+    "file" : "content\/signs\/code-2024\/M\/M41a-P.2.svg",
+    "meanIoU" : 0.6280599971699448,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M41a-P.2.png"
+  },
+  {
+    "blackIoU" : 0.2591829312643957,
+    "file" : "content\/signs\/code-2024\/M\/M27.svg",
+    "meanIoU" : 0.6295914656321978,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M27.png"
+  },
+  {
+    "blackIoU" : 0.2592674805771365,
+    "file" : "content\/signs\/code-2024\/M\/M5.svg",
+    "meanIoU" : 0.6296337402885682,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M5.png"
+  },
+  {
+    "blackIoU" : 0.2600488563180102,
+    "file" : "content\/signs\/code-2024\/M\/M1.svg",
+    "meanIoU" : 0.6300244281590051,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M1.png"
+  },
+  {
+    "blackIoU" : 0.26024493641073954,
+    "file" : "content\/signs\/code-2024\/M\/M55a-P.8.svg",
+    "meanIoU" : 0.6301224682053698,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M55a-P.8.png"
+  },
+  {
+    "blackIoU" : 0.2605256442970145,
+    "file" : "content\/signs\/code-2024\/F\/F33a.svg",
+    "meanIoU" : 0.6302628221485073,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F33a.png"
+  },
+  {
+    "blackIoU" : 0.2617766697283821,
+    "file" : "content\/signs\/code-2024\/Z\/Z3.svg",
+    "meanIoU" : 0.630888334864191,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/Z3.png"
+  },
+  {
+    "blackIoU" : 0.2637089386205994,
+    "file" : "content\/signs\/code-2024\/Z\/Z3-E9.svg",
+    "meanIoU" : 0.6318544693102996,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/Z3-E9.png"
+  },
+  {
+    "blackIoU" : 0.26550218340611353,
+    "file" : "content\/signs\/code-2024\/M\/M21.svg",
+    "meanIoU" : 0.6327510917030568,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M21.png"
+  },
+  {
+    "blackIoU" : 0.2667963683527886,
+    "file" : "content\/signs\/code-2024\/Z\/Z3-C43.svg",
+    "meanIoU" : 0.6333981841763943,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/Z3-C43.png"
+  },
+  {
+    "blackIoU" : 0.27205882352941174,
+    "file" : "content\/signs\/code-2024\/M\/M55b-P.8.svg",
+    "meanIoU" : 0.6360294117647058,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M55b-P.8.png"
+  },
+  {
+    "blackIoU" : 0.2725540025412961,
+    "file" : "content\/signs\/code-2024\/M\/M41a-P.1.svg",
+    "meanIoU" : 0.636277001270648,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M41a-P.1.png"
+  },
+  {
+    "blackIoU" : 0.27387005649717516,
+    "file" : "content\/signs\/code-2024\/M\/M33-P.21.svg",
+    "meanIoU" : 0.6369350282485876,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M33-P.21.png"
+  },
+  {
+    "blackIoU" : 0.2741187884014229,
+    "file" : "content\/signs\/code-2024\/P\/P.11.svg",
+    "meanIoU" : 0.6370593942007114,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.11.png"
+  },
+  {
+    "blackIoU" : 0.2747858905501524,
+    "file" : "content\/signs\/code-2024\/M\/M71.svg",
+    "meanIoU" : 0.6373929452750762,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M71.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/R\/R19.svg",
+    "meanIoU" : 0.6432120674356699,
+    "redIoU" : 0.28642413487133983,
+    "source" : "sources\/sign_images\/R19.png"
+  },
+  {
+    "blackIoU" : 0.29019417475728154,
+    "file" : "content\/signs\/code-2024\/M\/M17.svg",
+    "meanIoU" : 0.6450970873786408,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M17.png"
+  },
+  {
+    "blackIoU" : 0.29096194503171247,
+    "file" : "content\/signs\/code-2024\/F\/F8.svg",
+    "meanIoU" : 0.6454809725158562,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F8.png"
+  },
+  {
+    "blackIoU" : 0.29169315532951895,
+    "file" : "content\/signs\/code-2024\/M\/M41a-P.30.svg",
+    "meanIoU" : 0.6458465776647595,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M41a-P.30.png"
+  },
+  {
+    "blackIoU" : 0.2930722209644555,
+    "file" : "content\/signs\/code-2024\/M\/M3.svg",
+    "meanIoU" : 0.6465361104822278,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M3.png"
+  },
+  {
+    "blackIoU" : 0.29596412556053814,
+    "file" : "content\/signs\/code-2024\/B\/B9.svg",
+    "meanIoU" : 0.647982062780269,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/B9.png"
+  },
+  {
+    "blackIoU" : 0.299620548744892,
+    "file" : "content\/signs\/code-2024\/M\/M73.svg",
+    "meanIoU" : 0.649810274372446,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M73.png"
+  },
+  {
+    "blackIoU" : 0.3023538961038961,
+    "file" : "content\/signs\/code-2024\/M\/M13.svg",
+    "meanIoU" : 0.651176948051948,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M13.png"
+  },
+  {
+    "blackIoU" : 0.30487394957983194,
+    "file" : "content\/signs\/code-2024\/M\/M59.svg",
+    "meanIoU" : 0.6524369747899159,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M59.png"
+  },
+  {
+    "blackIoU" : 0.3059320151077538,
+    "file" : "content\/signs\/code-2024\/F\/F66.svg",
+    "meanIoU" : 0.6529660075538769,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F66.png"
+  },
+  {
+    "blackIoU" : 0.43243243243243246,
+    "file" : "content\/signs\/code-2024\/B\/B15.svg",
+    "meanIoU" : 0.65332313445521,
+    "redIoU" : 0.8742138364779874,
+    "source" : "sources\/sign_images\/B15.png"
+  },
+  {
+    "blackIoU" : 0.3076646792615473,
+    "file" : "content\/signs\/code-2024\/P\/P.30.svg",
+    "meanIoU" : 0.6538323396307737,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.30.png"
+  },
+  {
+    "blackIoU" : 0.3091323045788009,
+    "file" : "content\/signs\/code-2024\/F\/F65b.svg",
+    "meanIoU" : 0.6545661522894004,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F65b.png"
+  },
+  {
+    "blackIoU" : 0.3096535959205205,
+    "file" : "content\/signs\/code-2024\/M\/M29.svg",
+    "meanIoU" : 0.6548267979602602,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M29.png"
+  },
+  {
+    "blackIoU" : 0.31024531024531027,
+    "file" : "content\/signs\/code-2024\/P\/P.12a.svg",
+    "meanIoU" : 0.6551226551226551,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.12a.png"
+  },
+  {
+    "blackIoU" : 0.3117958913187541,
+    "file" : "content\/signs\/code-2024\/M\/M41a.svg",
+    "meanIoU" : 0.6558979456593771,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M41a.png"
+  },
+  {
+    "blackIoU" : 0.31346233874323765,
+    "file" : "content\/signs\/code-2024\/M\/M9.svg",
+    "meanIoU" : 0.6567311693716188,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M9.png"
+  },
+  {
+    "blackIoU" : 0.31413706494438465,
+    "file" : "content\/signs\/code-2024\/M\/M31.svg",
+    "meanIoU" : 0.6570685324721923,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M31.png"
+  },
+  {
+    "blackIoU" : 0.3143794423182067,
+    "file" : "content\/signs\/code-2024\/F\/F23d.svg",
+    "meanIoU" : 0.6571897211591033,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F23d.png"
+  },
+  {
+    "blackIoU" : 0.31924198250728864,
+    "file" : "content\/signs\/code-2024\/C\/C46.svg",
+    "meanIoU" : 0.6596209912536444,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/C46.png"
+  },
+  {
+    "blackIoU" : 0.32068276738696205,
+    "file" : "content\/signs\/code-2024\/C\/C41.svg",
+    "meanIoU" : 0.660341383693481,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/C41.png"
+  },
+  {
+    "blackIoU" : 0.32072414764722457,
+    "file" : "content\/signs\/code-2024\/P\/P.16.svg",
+    "meanIoU" : 0.6603620738236122,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.16.png"
+  },
+  {
+    "blackIoU" : 0.3208643544579626,
+    "file" : "content\/signs\/code-2024\/C\/C37.svg",
+    "meanIoU" : 0.6604321772289813,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/C37.png"
+  },
+  {
+    "blackIoU" : 0.32371516310330845,
+    "file" : "content\/signs\/code-2024\/P\/P.10.svg",
+    "meanIoU" : 0.6618575815516542,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.10.png"
+  },
+  {
+    "blackIoU" : 0.34248013195381616,
+    "file" : "content\/signs\/code-2024\/M\/M23.svg",
+    "meanIoU" : 0.6712400659769081,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M23.png"
+  },
+  {
+    "blackIoU" : 0.34293141371725655,
+    "file" : "content\/signs\/code-2024\/M\/M11.svg",
+    "meanIoU" : 0.6714657068586283,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M11.png"
+  },
+  {
+    "blackIoU" : 0.3478462251042149,
+    "file" : "content\/signs\/code-2024\/F\/F59.svg",
+    "meanIoU" : 0.6739231125521075,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F59.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/R\/R17.svg",
+    "meanIoU" : 0.6743362831858407,
+    "redIoU" : 0.3486725663716814,
+    "source" : "sources\/sign_images\/R17.png"
+  },
+  {
+    "blackIoU" : 0.349875415282392,
+    "file" : "content\/signs\/code-2024\/V\/V4.svg",
+    "meanIoU" : 0.674937707641196,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/V4.png"
+  },
+  {
+    "blackIoU" : 0.3531303602058319,
+    "file" : "content\/signs\/code-2024\/M\/M8.svg",
+    "meanIoU" : 0.676565180102916,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M8.png"
+  },
+  {
+    "blackIoU" : 0.35792174470814625,
+    "file" : "content\/signs\/code-2024\/P\/P.17.svg",
+    "meanIoU" : 0.6789608723540731,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/P.17.png"
+  },
+  {
+    "blackIoU" : 0.3581415358141536,
+    "file" : "content\/signs\/code-2024\/M\/M7.svg",
+    "meanIoU" : 0.6790707679070768,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M7.png"
+  },
+  {
+    "blackIoU" : 0.3653472740851382,
+    "file" : "content\/signs\/code-2024\/M\/M57.svg",
+    "meanIoU" : 0.6826736370425691,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M57.png"
+  },
+  {
+    "blackIoU" : 0.4772151898734177,
+    "file" : "content\/signs\/code-2024\/A\/A51.svg",
+    "meanIoU" : 0.6830520393811532,
+    "redIoU" : 0.8888888888888888,
+    "source" : "sources\/sign_images\/A51.png"
+  },
+  {
+    "blackIoU" : 0.37452380952380954,
+    "file" : "content\/signs\/code-2024\/B\/B11.svg",
+    "meanIoU" : 0.6872619047619047,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/B11.png"
+  },
+  {
+    "blackIoU" : 0.3768595041322314,
+    "file" : "content\/signs\/code-2024\/F\/F67.svg",
+    "meanIoU" : 0.6884297520661157,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F67.png"
+  },
+  {
+    "blackIoU" : 0.37714762301918264,
+    "file" : "content\/signs\/code-2024\/V\/V2.svg",
+    "meanIoU" : 0.6885738115095913,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/V2.png"
+  },
+  {
+    "blackIoU" : 0.38516690173953927,
+    "file" : "content\/signs\/code-2024\/R\/R21.svg",
+    "meanIoU" : 0.6925834508697697,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/R21.png"
+  },
+  {
+    "blackIoU" : 0.3855532551184725,
+    "file" : "content\/signs\/code-2024\/F\/F73.svg",
+    "meanIoU" : 0.6927766275592362,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F73.png"
+  },
+  {
+    "blackIoU" : 0.3889374090247453,
+    "file" : "content\/signs\/code-2024\/F\/F78.svg",
+    "meanIoU" : 0.6944687045123726,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F78.png"
+  },
+  {
+    "blackIoU" : 0.39020354128744,
+    "file" : "content\/signs\/code-2024\/M\/M33-P.30.svg",
+    "meanIoU" : 0.69510177064372,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M33-P.30.png"
+  },
+  {
+    "blackIoU" : 0.39299802761341224,
+    "file" : "content\/signs\/code-2024\/V\/V1.svg",
+    "meanIoU" : 0.6964990138067061,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/V1.png"
+  },
+  {
+    "blackIoU" : 0.40204313280363224,
+    "file" : "content\/signs\/code-2024\/M\/M51.svg",
+    "meanIoU" : 0.7010215664018161,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M51.png"
+  },
+  {
+    "blackIoU" : 0.5159485170677113,
+    "file" : "content\/signs\/code-2024\/A\/A13.svg",
+    "meanIoU" : 0.7024885622119443,
+    "redIoU" : 0.8890286073561773,
+    "source" : "sources\/sign_images\/A13.png"
+  },
+  {
+    "blackIoU" : 0.418336584500798,
+    "file" : "content\/signs\/code-2024\/F\/F75.svg",
+    "meanIoU" : 0.709168292250399,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F75.png"
+  },
+  {
+    "blackIoU" : 0.5528735632183908,
+    "file" : "content\/signs\/code-2024\/B\/B17.svg",
+    "meanIoU" : 0.7094556495337236,
+    "redIoU" : 0.8660377358490566,
+    "source" : "sources\/sign_images\/B17.png"
+  },
+  {
+    "blackIoU" : 0.5630550621669627,
+    "file" : "content\/signs\/code-2024\/A\/A16.svg",
+    "meanIoU" : 0.72604183476157,
+    "redIoU" : 0.8890286073561773,
+    "source" : "sources\/sign_images\/A16.png"
+  },
+  {
+    "blackIoU" : 0.4549455640491082,
+    "file" : "content\/signs\/code-2024\/F\/F69.svg",
+    "meanIoU" : 0.7274727820245541,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F69.png"
+  },
+  {
+    "blackIoU" : 0.4789356984478936,
+    "file" : "content\/signs\/code-2024\/F\/F74.svg",
+    "meanIoU" : 0.7394678492239468,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F74.png"
+  },
+  {
+    "blackIoU" : 0.5030591434398368,
+    "file" : "content\/signs\/code-2024\/F\/F77.svg",
+    "meanIoU" : 0.7515295717199184,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F77.png"
+  },
+  {
+    "blackIoU" : 0.5265138556277796,
+    "file" : "content\/signs\/code-2024\/M\/M25.svg",
+    "meanIoU" : 0.7632569278138899,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/M25.png"
+  },
+  {
+    "blackIoU" : 0.5509185756407349,
+    "file" : "content\/signs\/code-2024\/F\/F65a.svg",
+    "meanIoU" : 0.7754592878203674,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F65a.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F55.svg",
+    "meanIoU" : 0.7841269841269841,
+    "redIoU" : 0.5682539682539682,
+    "source" : "sources\/sign_images\/F55.png"
+  },
+  {
+    "blackIoU" : 0.5859771573604061,
+    "file" : "content\/signs\/code-2024\/R\/R23.svg",
+    "meanIoU" : 0.7929885786802031,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/R23.png"
+  },
+  {
+    "blackIoU" : 0.6134650376917078,
+    "file" : "content\/signs\/code-2024\/R\/R14.svg",
+    "meanIoU" : 0.8067325188458538,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/R14.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F56.svg",
+    "meanIoU" : 0.8094125500667557,
+    "redIoU" : 0.6188251001335113,
+    "source" : "sources\/sign_images\/F56.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F45a.svg",
+    "meanIoU" : 0.8131386861313868,
+    "redIoU" : 0.6262773722627737,
+    "source" : "sources\/sign_images\/F45a.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/D\/D18.svg",
+    "meanIoU" : 0.8165024630541872,
+    "redIoU" : 0.6330049261083743,
+    "source" : "sources\/sign_images\/D18.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/D\/D10.svg",
+    "meanIoU" : 0.8165024630541872,
+    "redIoU" : 0.6330049261083743,
+    "source" : "sources\/sign_images\/D10.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/D\/D16.svg",
+    "meanIoU" : 0.8165024630541872,
+    "redIoU" : 0.6330049261083743,
+    "source" : "sources\/sign_images\/D16.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/D\/D12.svg",
+    "meanIoU" : 0.8165024630541872,
+    "redIoU" : 0.6330049261083743,
+    "source" : "sources\/sign_images\/D12.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/D\/D8.svg",
+    "meanIoU" : 0.8165024630541872,
+    "redIoU" : 0.6330049261083743,
+    "source" : "sources\/sign_images\/D8.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/C\/C3.svg",
+    "meanIoU" : 0.8198580735225687,
+    "redIoU" : 0.6397161470451372,
+    "source" : "sources\/sign_images\/C3.png"
+  },
+  {
+    "blackIoU" : 0.6405733186328556,
+    "file" : "content\/signs\/code-2024\/F\/F71.svg",
+    "meanIoU" : 0.8202866593164277,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F71.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/E\/E1.svg",
+    "meanIoU" : 0.828176209755157,
+    "redIoU" : 0.6563524195103142,
+    "source" : "sources\/sign_images\/E1.png"
+  },
+  {
+    "blackIoU" : 0.6778785764131193,
+    "file" : "content\/signs\/code-2024\/R\/R3.svg",
+    "meanIoU" : 0.8389392882065596,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/R3.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/E\/E3.svg",
+    "meanIoU" : 0.8390151515151515,
+    "redIoU" : 0.678030303030303,
+    "source" : "sources\/sign_images\/E3.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/B\/B5.svg",
+    "meanIoU" : 0.8414907132917901,
+    "redIoU" : 0.6829814265835804,
+    "source" : "sources\/sign_images\/B5.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/R\/R11.svg",
+    "meanIoU" : 0.8747357293868923,
+    "redIoU" : 0.7494714587737844,
+    "source" : "sources\/sign_images\/R11.png"
+  },
+  {
+    "blackIoU" : 0.7703944577972571,
+    "file" : "content\/signs\/code-2024\/R\/R15.svg",
+    "meanIoU" : 0.8851972288986285,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/R15.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/C\/C1.svg",
+    "meanIoU" : 0.893942289317791,
+    "redIoU" : 0.7878845786355819,
+    "source" : "sources\/sign_images\/C1.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/R\/R13.svg",
+    "meanIoU" : 0.9204545454545454,
+    "redIoU" : 0.8409090909090909,
+    "source" : "sources\/sign_images\/R13.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/R\/R31.svg",
+    "meanIoU" : 0.9213709677419355,
+    "redIoU" : 0.842741935483871,
+    "source" : "sources\/sign_images\/R31.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/R\/R35.svg",
+    "meanIoU" : 0.9215542521994136,
+    "redIoU" : 0.843108504398827,
+    "source" : "sources\/sign_images\/R35.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/R\/R39.svg",
+    "meanIoU" : 0.9215542521994136,
+    "redIoU" : 0.843108504398827,
+    "source" : "sources\/sign_images\/R39.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/R\/R7.svg",
+    "meanIoU" : 0.931157978511739,
+    "redIoU" : 0.862315957023478,
+    "source" : "sources\/sign_images\/R7.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/B\/B1.svg",
+    "meanIoU" : 0.944811320754717,
+    "redIoU" : 0.8896226415094339,
+    "source" : "sources\/sign_images\/B1.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/D\/D1f.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/D1f.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/D\/D1c.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/D1c.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/D\/D7.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/D7.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/D\/D1g.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/D1g.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/D\/D1d.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/D1d.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/D\/D5.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/D5.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/D\/D1a.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/D1a.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/D\/D9.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/D9.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/D\/D17.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/D17.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/D\/D11.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/D11.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/D\/D1b.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/D1b.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/D\/D15.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/D15.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/D\/D1e.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/D1e.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/E\/E9.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/E9.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/R\/R29.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/R29.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/R\/R33.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/R33.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/R\/R12.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/R12.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/R\/R9.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/R9.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/R\/R37.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/R37.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/R\/R5.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/R5.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F14.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F14.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F23b.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F23b.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F21.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F21.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F52a.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F52a.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F61.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F61.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F53.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F53.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F97.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F97.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F31.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F31.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F29.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F29.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F23a.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F23a.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F25.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F25.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F96.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F96.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F27.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F27.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F99.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F99.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F52b.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F52b.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F33b.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F33b.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F62.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F62.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F19.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F19.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F15.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F15.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F51.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F51.png"
+  },
+  {
+    "blackIoU" : 1,
+    "file" : "content\/signs\/code-2024\/F\/F23c.svg",
+    "meanIoU" : 1,
+    "redIoU" : 1,
+    "source" : "sources\/sign_images\/F23c.png"
+  }
+]

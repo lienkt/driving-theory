@@ -1,0 +1,2282 @@
+{
+  "A": {
+    "A1a.svg": {
+      "code": "A1a",
+      "sourceImages": [
+        "sources/sign_images/A1a.png"
+      ],
+      "status": "fixed"
+    },
+    "A1b.svg": {
+      "code": "A1b",
+      "sourceImages": [
+        "sources/sign_images/A1b.png"
+      ],
+      "status": "fixed"
+    },
+    "A1c.svg": {
+      "code": "A1c",
+      "sourceImages": [
+        "sources/sign_images/A1c.png"
+      ],
+      "status": "fixed"
+    },
+    "A1d.svg": {
+      "code": "A1d",
+      "sourceImages": [
+        "sources/sign_images/A1d.png"
+      ],
+      "status": "fixed"
+    },
+    "A3-10.svg": {
+      "code": "A3",
+      "sourceImages": [
+        "sources/sign_images/A3.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "A5-10.svg": {
+      "code": "A5",
+      "sourceImages": [
+        "sources/sign_images/A5.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "A7a.svg": {
+      "code": "A7a",
+      "sourceImages": [
+        "sources/sign_images/A7a.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A7b.svg": {
+      "code": "A7b",
+      "sourceImages": [
+        "sources/sign_images/A7b.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A7c.svg": {
+      "code": "A7c",
+      "sourceImages": [
+        "sources/sign_images/A7c.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A9.svg": {
+      "code": "A9",
+      "sourceImages": [
+        "sources/sign_images/A9.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A11.svg": {
+      "code": "A11",
+      "sourceImages": [
+        "sources/sign_images/A11.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A13.svg": {
+      "code": "A13",
+      "sourceImages": [
+        "sources/sign_images/A13.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A14.svg": {
+      "code": "A14",
+      "sourceImages": [
+        "sources/sign_images/A14.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A15.svg": {
+      "code": "A15",
+      "sourceImages": [
+        "sources/sign_images/A15.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A16.svg": {
+      "code": "A16",
+      "sourceImages": [
+        "sources/sign_images/A16.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A17.svg": {
+      "code": "A17",
+      "sourceImages": [
+        "sources/sign_images/A17.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A18.svg": {
+      "code": "A18",
+      "sourceImages": [
+        "sources/sign_images/A18.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A19.svg": {
+      "code": "A19",
+      "sourceImages": [
+        "sources/sign_images/A19.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A21.svg": {
+      "code": "A21",
+      "sourceImages": [
+        "sources/sign_images/A21.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A23.svg": {
+      "code": "A23",
+      "sourceImages": [
+        "sources/sign_images/A23.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A24.svg": {
+      "code": "A24",
+      "sourceImages": [
+        "sources/sign_images/A24.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A25.svg": {
+      "code": "A25",
+      "sourceImages": [
+        "sources/sign_images/A25.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A27.svg": {
+      "code": "A27",
+      "sourceImages": [
+        "sources/sign_images/A27.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A31.svg": {
+      "code": "A31",
+      "sourceImages": [
+        "sources/sign_images/A31.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A32.svg": {
+      "code": "A32",
+      "sourceImages": [
+        "sources/sign_images/A32.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A33.svg": {
+      "code": "A33",
+      "sourceImages": [
+        "sources/sign_images/A33.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A34.svg": {
+      "code": "A34",
+      "sourceImages": [
+        "sources/sign_images/A34.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A35.svg": {
+      "code": "A35",
+      "sourceImages": [
+        "sources/sign_images/A35.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A37.svg": {
+      "code": "A37",
+      "sourceImages": [
+        "sources/sign_images/A37.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A39.svg": {
+      "code": "A39",
+      "sourceImages": [
+        "sources/sign_images/A39.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A41.svg": {
+      "code": "A41",
+      "sourceImages": [
+        "sources/sign_images/A41.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A43.svg": {
+      "code": "A43",
+      "sourceImages": [
+        "sources/sign_images/A43.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A45.svg": {
+      "code": "A45",
+      "sourceImages": [
+        "sources/sign_images/A45.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A47.svg": {
+      "code": "A47",
+      "sourceImages": [
+        "sources/sign_images/A47.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A49.svg": {
+      "code": "A49",
+      "sourceImages": [
+        "sources/sign_images/A49.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A51.svg": {
+      "code": "A51",
+      "sourceImages": [
+        "sources/sign_images/A51.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A52.svg": {
+      "code": "A52",
+      "sourceImages": [
+        "sources/sign_images/A52.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "A53.svg": {
+      "code": "A53",
+      "sourceImages": [
+        "sources/sign_images/A53.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    }
+  },
+  "B": {
+    "B1.svg": {
+      "code": "B1",
+      "sourceImages": [
+        "sources/sign_images/B1.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "B5.svg": {
+      "code": "B5",
+      "sourceImages": [
+        "sources/sign_images/B5.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "B9.svg": {
+      "code": "B9",
+      "sourceImages": [
+        "sources/sign_images/B9.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "B11.svg": {
+      "code": "B11",
+      "sourceImages": [
+        "sources/sign_images/B11.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "B15.svg": {
+      "code": "B15",
+      "sourceImages": [
+        "sources/sign_images/B15.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "B17.svg": {
+      "code": "B17",
+      "sourceImages": [
+        "sources/sign_images/B17.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "B19.svg": {
+      "code": "B19",
+      "sourceImages": [
+        "sources/sign_images/B19.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "B21.svg": {
+      "code": "B21",
+      "sourceImages": [
+        "sources/sign_images/B21.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "B22.svg": {
+      "code": "B22",
+      "sourceImages": [
+        "sources/sign_images/B22.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    }
+  },
+  "C": {
+    "C1.svg": {
+      "code": "C1",
+      "sourceImages": [
+        "sources/sign_images/C1.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C3.svg": {
+      "code": "C3",
+      "sourceImages": [
+        "sources/sign_images/C3.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C5.svg": {
+      "code": "C5",
+      "sourceImages": [
+        "sources/sign_images/C5.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C6.svg": {
+      "code": "C6",
+      "sourceImages": [
+        "sources/sign_images/C6.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C7.svg": {
+      "code": "C7",
+      "sourceImages": [
+        "sources/sign_images/C7.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C8.svg": {
+      "code": "C8",
+      "sourceImages": [
+        "sources/sign_images/C8.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C9.svg": {
+      "code": "C9",
+      "sourceImages": [
+        "sources/sign_images/C9.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C11.svg": {
+      "code": "C11",
+      "sourceImages": [
+        "sources/sign_images/C11.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C13.svg": {
+      "code": "C13",
+      "sourceImages": [
+        "sources/sign_images/C13.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C15.svg": {
+      "code": "C15",
+      "sourceImages": [
+        "sources/sign_images/C15.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C17.svg": {
+      "code": "C17",
+      "sourceImages": [
+        "sources/sign_images/C17.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C19.svg": {
+      "code": "C19",
+      "sourceImages": [
+        "sources/sign_images/C19.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C21-5t.svg": {
+      "code": "C21",
+      "sourceImages": [
+        "sources/sign_images/C21.png",
+        "sources/sign_images/C21_2.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "C21-5-5t.svg": {
+      "code": "C21",
+      "sourceImages": [
+        "sources/sign_images/C21.png",
+        "sources/sign_images/C21_2.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "C22-2t.svg": {
+      "code": "C22",
+      "sourceImages": [
+        "sources/sign_images/C22.png",
+        "sources/sign_images/C22_2.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "C22-2-5t.svg": {
+      "code": "C22",
+      "sourceImages": [
+        "sources/sign_images/C22.png",
+        "sources/sign_images/C22_2.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "C23.svg": {
+      "code": "C23",
+      "sourceImages": [
+        "sources/sign_images/C23.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C24.svg": {
+      "code": "C24",
+      "sourceImages": [
+        "sources/sign_images/C24.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C24-10t.svg": {
+      "code": "C24",
+      "sourceImages": [
+        "sources/sign_images/C24.png",
+        "sources/sign_images/C24_2.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "C25a.svg": {
+      "code": "C25a",
+      "sourceImages": [
+        "sources/sign_images/C25a.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C25b.svg": {
+      "code": "C25b",
+      "sourceImages": [
+        "sources/sign_images/C25b.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C25c.svg": {
+      "code": "C25c",
+      "sourceImages": [
+        "sources/sign_images/C25c.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C26-10m.svg": {
+      "code": "C26",
+      "sourceImages": [
+        "sources/sign_images/C26.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "C27-2m.svg": {
+      "code": "C27",
+      "sourceImages": [
+        "sources/sign_images/C27.png",
+        "sources/sign_images/C27_2.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "C27-2-5m.svg": {
+      "code": "C27",
+      "sourceImages": [
+        "sources/sign_images/C27.png",
+        "sources/sign_images/C27_2.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "C29-2m.svg": {
+      "code": "C29",
+      "sourceImages": [
+        "sources/sign_images/C29.png",
+        "sources/sign_images/C29_2.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "C29-2-5m.svg": {
+      "code": "C29",
+      "sourceImages": [
+        "sources/sign_images/C29.png",
+        "sources/sign_images/C29_2.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "C30.svg": {
+      "code": "C30",
+      "sourceImages": [
+        "sources/sign_images/C30.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C31.svg": {
+      "code": "C31",
+      "sourceImages": [
+        "sources/sign_images/C31.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C32a.svg": {
+      "code": "C32a",
+      "sourceImages": [
+        "sources/sign_images/C32a.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C32b.svg": {
+      "code": "C32b",
+      "sourceImages": [
+        "sources/sign_images/C32b.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C33.svg": {
+      "code": "C33",
+      "sourceImages": [
+        "sources/sign_images/C33.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C35.svg": {
+      "code": "C35",
+      "sourceImages": [
+        "sources/sign_images/C35.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C37.svg": {
+      "code": "C37",
+      "sourceImages": [
+        "sources/sign_images/C37.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C39.svg": {
+      "code": "C39",
+      "sourceImages": [
+        "sources/sign_images/C39.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C41.svg": {
+      "code": "C41",
+      "sourceImages": [
+        "sources/sign_images/C41.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C43-50.svg": {
+      "code": "C43",
+      "sourceImages": [
+        "sources/sign_images/C43.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "C45-50.svg": {
+      "code": "C45",
+      "sourceImages": [
+        "sources/sign_images/C45.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "C46.svg": {
+      "code": "C46",
+      "sourceImages": [
+        "sources/sign_images/C46.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "C47-TOL.svg": {
+      "code": "C47",
+      "sourceImages": [
+        "sources/sign_images/C47.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "C47-PEAGE.svg": {
+      "code": "C47",
+      "sourceImages": [
+        "sources/sign_images/C47.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "C47-ZOLL.svg": {
+      "code": "C47",
+      "sourceImages": [
+        "sources/sign_images/C47.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "C49.svg": {
+      "code": "C49",
+      "sourceImages": [
+        "sources/sign_images/C49.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    }
+  },
+  "D": {
+    "D1a.svg": {
+      "code": "D1a",
+      "sourceImages": [
+        "sources/sign_images/D1a.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "D1b.svg": {
+      "code": "D1b",
+      "sourceImages": [
+        "sources/sign_images/D1b.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "D1c.svg": {
+      "code": "D1c",
+      "sourceImages": [
+        "sources/sign_images/D1c.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "D1d.svg": {
+      "code": "D1d",
+      "sourceImages": [
+        "sources/sign_images/D1d.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "D1e.svg": {
+      "code": "D1e",
+      "sourceImages": [
+        "sources/sign_images/D1e.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "D1f.svg": {
+      "code": "D1f",
+      "sourceImages": [
+        "sources/sign_images/D1f.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "D1g.svg": {
+      "code": "D1g",
+      "sourceImages": [
+        "sources/sign_images/D1g.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "D3.svg": {
+      "code": "D3",
+      "sourceImages": [
+        "sources/sign_images/D3a.png",
+        "sources/sign_images/D3b.png",
+        "sources/sign_images/D3c.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "D4.svg": {
+      "code": "D4",
+      "sourceImages": [
+        "sources/sign_images/D4.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "D5.svg": {
+      "code": "D5",
+      "sourceImages": [
+        "sources/sign_images/D5.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "D7.svg": {
+      "code": "D7",
+      "sourceImages": [
+        "sources/sign_images/D7.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "D8.svg": {
+      "code": "D8",
+      "sourceImages": [
+        "sources/sign_images/D8.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "D9.svg": {
+      "code": "D9",
+      "sourceImages": [
+        "sources/sign_images/D9.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "D10.svg": {
+      "code": "D10",
+      "sourceImages": [
+        "sources/sign_images/D10.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "D11.svg": {
+      "code": "D11",
+      "sourceImages": [
+        "sources/sign_images/D11.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "D12.svg": {
+      "code": "D12",
+      "sourceImages": [
+        "sources/sign_images/D12.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "D13.svg": {
+      "code": "D13",
+      "sourceImages": [
+        "sources/sign_images/D13.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "D15.svg": {
+      "code": "D15",
+      "sourceImages": [
+        "sources/sign_images/D15.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "D16.svg": {
+      "code": "D16",
+      "sourceImages": [
+        "sources/sign_images/D16.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "D17.svg": {
+      "code": "D17",
+      "sourceImages": [
+        "sources/sign_images/D17.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "D18.svg": {
+      "code": "D18",
+      "sourceImages": [
+        "sources/sign_images/D18.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    }
+  },
+  "E": {
+    "E1.svg": {
+      "code": "E1",
+      "sourceImages": [
+        "sources/sign_images/E1.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "E3.svg": {
+      "code": "E3",
+      "sourceImages": [
+        "sources/sign_images/E3.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "E9.svg": {
+      "code": "E9",
+      "sourceImages": [
+        "sources/sign_images/E9.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    }
+  },
+  "F": {
+    "F6.svg": {
+      "code": "F6",
+      "sourceImages": [],
+      "status": "cannot_find_source"
+    },
+    "F7.svg": {
+      "code": "F7",
+      "sourceImages": [],
+      "status": "cannot_find_source"
+    },
+    "F8.svg": {
+      "code": "F8",
+      "sourceImages": [
+        "sources/sign_images/F8.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F13-arrows.svg": {
+      "code": "F13",
+      "sourceImages": [
+        "sources/sign_images/F13.png",
+        "sources/sign_images/F13_2.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "F13-lanes.svg": {
+      "code": "F13",
+      "sourceImages": [
+        "sources/sign_images/F13.png",
+        "sources/sign_images/F13_2.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "F14.svg": {
+      "code": "F14",
+      "sourceImages": [
+        "sources/sign_images/F14.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F15.svg": {
+      "code": "F15",
+      "sourceImages": [
+        "sources/sign_images/F15.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F17.svg": {
+      "code": "F17",
+      "sourceImages": [
+        "sources/sign_images/F17.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F17-lanes.svg": {
+      "code": "F17",
+      "sourceImages": [
+        "sources/sign_images/F17.png",
+        "sources/sign_images/F17_2.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "F19.svg": {
+      "code": "F19",
+      "sourceImages": [
+        "sources/sign_images/F19.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F21.svg": {
+      "code": "F21",
+      "sourceImages": [
+        "sources/sign_images/F21.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F23a.svg": {
+      "code": "F23a",
+      "sourceImages": [
+        "sources/sign_images/F23a.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F23b.svg": {
+      "code": "F23b",
+      "sourceImages": [
+        "sources/sign_images/F23b.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F23c.svg": {
+      "code": "F23c",
+      "sourceImages": [
+        "sources/sign_images/F23c.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F23d.svg": {
+      "code": "F23d",
+      "sourceImages": [
+        "sources/sign_images/F23d.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F25.svg": {
+      "code": "F25",
+      "sourceImages": [
+        "sources/sign_images/F25.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F27.svg": {
+      "code": "F27",
+      "sourceImages": [
+        "sources/sign_images/F27.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F29.svg": {
+      "code": "F29",
+      "sourceImages": [
+        "sources/sign_images/F29.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F31.svg": {
+      "code": "F31",
+      "sourceImages": [
+        "sources/sign_images/F31.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F33a.svg": {
+      "code": "F33a",
+      "sourceImages": [
+        "sources/sign_images/F33a.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F33b.svg": {
+      "code": "F33b",
+      "sourceImages": [
+        "sources/sign_images/F33b.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F33c.svg": {
+      "code": "F33c",
+      "sourceImages": [
+        "sources/sign_images/F33c.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F34a.svg": {
+      "code": "F34a",
+      "sourceImages": [
+        "sources/sign_images/F34a.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F34b.1.svg": {
+      "code": "F34b.1",
+      "sourceImages": [
+        "sources/sign_images/F34b.1.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F34b.2.svg": {
+      "code": "F34b.2",
+      "sourceImages": [
+        "sources/sign_images/F34b.2.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F34c.1.svg": {
+      "code": "F34c.1",
+      "sourceImages": [
+        "sources/sign_images/F34c.1.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F34c.2.svg": {
+      "code": "F34c.2",
+      "sourceImages": [
+        "sources/sign_images/F34c.2.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F35.svg": {
+      "code": "F35",
+      "sourceImages": [
+        "sources/sign_images/F35.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F36-pedestrian.svg": {
+      "code": "F36",
+      "sourceImages": [
+        "sources/sign_images/F36.png",
+        "sources/sign_images/F36_2.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "F36-cyclist.svg": {
+      "code": "F36",
+      "sourceImages": [
+        "sources/sign_images/F36.png",
+        "sources/sign_images/F36_2.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "F37.svg": {
+      "code": "F37",
+      "sourceImages": [
+        "sources/sign_images/F37.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F39.svg": {
+      "code": "F39",
+      "sourceImages": [
+        "sources/sign_images/F39.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F41.svg": {
+      "code": "F41",
+      "sourceImages": [
+        "sources/sign_images/F41.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F42-nl.svg": {
+      "code": "F42",
+      "sourceImages": [
+        "sources/sign_images/F42.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "F42-fr.svg": {
+      "code": "F42",
+      "sourceImages": [
+        "sources/sign_images/F42.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "F43.svg": {
+      "code": "F43",
+      "sourceImages": [
+        "sources/sign_images/F43.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F44.svg": {
+      "code": "F44",
+      "sourceImages": [
+        "sources/sign_images/F44.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F45a.svg": {
+      "code": "F45a",
+      "sourceImages": [
+        "sources/sign_images/F45a.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F45b.svg": {
+      "code": "F45b",
+      "sourceImages": [
+        "sources/sign_images/F45b.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F48.svg": {
+      "code": "F48",
+      "sourceImages": [
+        "sources/sign_images/F48.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F49.svg": {
+      "code": "F49",
+      "sourceImages": [
+        "sources/sign_images/F49.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F50.svg": {
+      "code": "F50",
+      "sourceImages": [
+        "sources/sign_images/F50.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F51.svg": {
+      "code": "F51",
+      "sourceImages": [
+        "sources/sign_images/F51.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F52a.svg": {
+      "code": "F52a",
+      "sourceImages": [
+        "sources/sign_images/F52a.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F52b.svg": {
+      "code": "F52b",
+      "sourceImages": [
+        "sources/sign_images/F52b.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F53.svg": {
+      "code": "F53",
+      "sourceImages": [
+        "sources/sign_images/F53.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F55.svg": {
+      "code": "F55",
+      "sourceImages": [
+        "sources/sign_images/F55.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F56.svg": {
+      "code": "F56",
+      "sourceImages": [
+        "sources/sign_images/F56.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F57.svg": {
+      "code": "F57",
+      "sourceImages": [
+        "sources/sign_images/F57.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F58.svg": {
+      "code": "F58",
+      "sourceImages": [
+        "sources/sign_images/F58.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F59.svg": {
+      "code": "F59",
+      "sourceImages": [
+        "sources/sign_images/F59.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F61.svg": {
+      "code": "F61",
+      "sourceImages": [
+        "sources/sign_images/F61.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F62.svg": {
+      "code": "F62",
+      "sourceImages": [
+        "sources/sign_images/F62.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F63.svg": {
+      "code": "F63",
+      "sourceImages": [
+        "sources/sign_images/F63.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F64.svg": {
+      "code": "F64",
+      "sourceImages": [
+        "sources/sign_images/F64.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F65a.svg": {
+      "code": "F65a",
+      "sourceImages": [
+        "sources/sign_images/F65a.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F65b.svg": {
+      "code": "F65b",
+      "sourceImages": [
+        "sources/sign_images/F65b.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F66.svg": {
+      "code": "F66",
+      "sourceImages": [
+        "sources/sign_images/F66.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F67.svg": {
+      "code": "F67",
+      "sourceImages": [
+        "sources/sign_images/F67.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F69.svg": {
+      "code": "F69",
+      "sourceImages": [
+        "sources/sign_images/F69.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F71.svg": {
+      "code": "F71",
+      "sourceImages": [
+        "sources/sign_images/F71.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F73.svg": {
+      "code": "F73",
+      "sourceImages": [
+        "sources/sign_images/F73.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F74.svg": {
+      "code": "F74",
+      "sourceImages": [
+        "sources/sign_images/F74.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F75.svg": {
+      "code": "F75",
+      "sourceImages": [
+        "sources/sign_images/F75.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F76.svg": {
+      "code": "F76",
+      "sourceImages": [
+        "sources/sign_images/F76.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F77.svg": {
+      "code": "F77",
+      "sourceImages": [
+        "sources/sign_images/F77.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F78.svg": {
+      "code": "F78",
+      "sourceImages": [
+        "sources/sign_images/F78.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F79.svg": {
+      "code": "F79",
+      "sourceImages": [
+        "sources/sign_images/F79.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F80.svg": {
+      "code": "F80",
+      "sourceImages": [
+        "sources/sign_images/F80.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F81.svg": {
+      "code": "F81",
+      "sourceImages": [
+        "sources/sign_images/F81.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F83.svg": {
+      "code": "F83",
+      "sourceImages": [
+        "sources/sign_images/F83.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F85.svg": {
+      "code": "F85",
+      "sourceImages": [
+        "sources/sign_images/F85.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F87.svg": {
+      "code": "F87",
+      "sourceImages": [
+        "sources/sign_images/F87.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F91.svg": {
+      "code": "F91",
+      "sourceImages": [
+        "sources/sign_images/F91.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F93.svg": {
+      "code": "F93",
+      "sourceImages": [
+        "sources/sign_images/F93.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F95.svg": {
+      "code": "F95",
+      "sourceImages": [
+        "sources/sign_images/F95.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F96.svg": {
+      "code": "F96",
+      "sourceImages": [
+        "sources/sign_images/F96.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F97.svg": {
+      "code": "F97",
+      "sourceImages": [
+        "sources/sign_images/F97.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F98.svg": {
+      "code": "F98",
+      "sourceImages": [
+        "sources/sign_images/F98.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F99.svg": {
+      "code": "F99",
+      "sourceImages": [
+        "sources/sign_images/F99.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "F100-nl.svg": {
+      "code": "F100",
+      "sourceImages": [
+        "sources/sign_images/F100.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "F100-nl-fr.svg": {
+      "code": "F100",
+      "sourceImages": [
+        "sources/sign_images/F100.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "F100-de-fr.svg": {
+      "code": "F100",
+      "sourceImages": [
+        "sources/sign_images/F100.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "F100-fr.svg": {
+      "code": "F100",
+      "sourceImages": [
+        "sources/sign_images/F100.png"
+      ],
+      "status": "ambiguous_source_match"
+    }
+  },
+  "M": {
+    "M1.svg": {
+      "code": "M1",
+      "sourceImages": [
+        "sources/sign_images/M1.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M3.svg": {
+      "code": "M3",
+      "sourceImages": [
+        "sources/sign_images/M3.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M5.svg": {
+      "code": "M5",
+      "sourceImages": [
+        "sources/sign_images/M5.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M7.svg": {
+      "code": "M7",
+      "sourceImages": [
+        "sources/sign_images/M7.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M8.svg": {
+      "code": "M8",
+      "sourceImages": [
+        "sources/sign_images/M8.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M9.svg": {
+      "code": "M9",
+      "sourceImages": [
+        "sources/sign_images/M9.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M11.svg": {
+      "code": "M11",
+      "sourceImages": [
+        "sources/sign_images/M11.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M13.svg": {
+      "code": "M13",
+      "sourceImages": [
+        "sources/sign_images/M13.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M15-right.svg": {
+      "code": "M15",
+      "sourceImages": [
+        "sources/sign_images/M15.png",
+        "sources/sign_images/M15_2.png",
+        "sources/sign_images/M15_3.png",
+        "sources/sign_images/M15_4.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "M15-left.svg": {
+      "code": "M15",
+      "sourceImages": [
+        "sources/sign_images/M15.png",
+        "sources/sign_images/M15_2.png",
+        "sources/sign_images/M15_3.png",
+        "sources/sign_images/M15_4.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "M15-outward.svg": {
+      "code": "M15",
+      "sourceImages": [
+        "sources/sign_images/M15.png",
+        "sources/sign_images/M15_2.png",
+        "sources/sign_images/M15_3.png",
+        "sources/sign_images/M15_4.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "M15-three-way.svg": {
+      "code": "M15",
+      "sourceImages": [
+        "sources/sign_images/M15.png",
+        "sources/sign_images/M15_2.png",
+        "sources/sign_images/M15_3.png",
+        "sources/sign_images/M15_4.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "M17.svg": {
+      "code": "M17",
+      "sourceImages": [
+        "sources/sign_images/M17.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M18.svg": {
+      "code": "M18",
+      "sourceImages": [
+        "sources/sign_images/M18.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M19.svg": {
+      "code": "M19",
+      "sourceImages": [
+        "sources/sign_images/M19.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M20.svg": {
+      "code": "M20",
+      "sourceImages": [
+        "sources/sign_images/M20.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M21.svg": {
+      "code": "M21",
+      "sourceImages": [
+        "sources/sign_images/M21.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M21-nl.svg": {
+      "code": "M21",
+      "sourceImages": [
+        "sources/sign_images/M21.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "M23.svg": {
+      "code": "M23",
+      "sourceImages": [
+        "sources/sign_images/M23.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M25.svg": {
+      "code": "M25",
+      "sourceImages": [
+        "sources/sign_images/M25.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M27.svg": {
+      "code": "M27",
+      "sourceImages": [
+        "sources/sign_images/M27.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M29.svg": {
+      "code": "M29",
+      "sourceImages": [
+        "sources/sign_images/M29.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M31.svg": {
+      "code": "M31",
+      "sourceImages": [
+        "sources/sign_images/M31.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M33-P.2.svg": {
+      "code": "M33-P.2",
+      "sourceImages": [
+        "sources/sign_images/M33-P.2.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M33-P.21.svg": {
+      "code": "M33-P.21",
+      "sourceImages": [
+        "sources/sign_images/M33-P.21.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M33-P.23.svg": {
+      "code": "M33-P.23",
+      "sourceImages": [
+        "sources/sign_images/M33-P.23.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M33-P.30.svg": {
+      "code": "M33-P.30",
+      "sourceImages": [
+        "sources/sign_images/M33-P.30.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M41a-P.1.svg": {
+      "code": "M41a-P.1",
+      "sourceImages": [
+        "sources/sign_images/M41a-P.1.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M41a-P.2.svg": {
+      "code": "M41a-P.2",
+      "sourceImages": [
+        "sources/sign_images/M41a-P.2.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M41b-P.2.svg": {
+      "code": "M41b-P.2",
+      "sourceImages": [
+        "sources/sign_images/M41b-P.2.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M41a-P.30.svg": {
+      "code": "M41a-P.30",
+      "sourceImages": [
+        "sources/sign_images/M41a-P.30.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M41a.svg": {
+      "code": "M41a",
+      "sourceImages": [
+        "sources/sign_images/M41a.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M49.svg": {
+      "code": "M49",
+      "sourceImages": [
+        "sources/sign_images/M49.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M51.svg": {
+      "code": "M51",
+      "sourceImages": [
+        "sources/sign_images/M51.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M53-bike-down-up.svg": {
+      "code": "M53",
+      "sourceImages": [
+        "sources/sign_images/M53Beispiele_.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "M53-bike-moped-down-up.svg": {
+      "code": "M53",
+      "sourceImages": [
+        "sources/sign_images/M53Beispiele_.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "M53-bike-left-right.svg": {
+      "code": "M53",
+      "sourceImages": [
+        "sources/sign_images/M53Beispiele_.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "M53-bike-moped-left-right.svg": {
+      "code": "M53",
+      "sourceImages": [
+        "sources/sign_images/M53Beispiele_.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "M55a-P.8.svg": {
+      "code": "M55a-P.8",
+      "sourceImages": [
+        "sources/sign_images/M55a-P.8.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M55b-P.8.svg": {
+      "code": "M55b-P.8",
+      "sourceImages": [
+        "sources/sign_images/M55b-P.8.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M57.svg": {
+      "code": "M57",
+      "sourceImages": [
+        "sources/sign_images/M57.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M57-left.svg": {
+      "code": "M57",
+      "sourceImages": [
+        "sources/sign_images/M57.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "M59.svg": {
+      "code": "M59",
+      "sourceImages": [
+        "sources/sign_images/M59.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M61.svg": {
+      "code": "M61",
+      "sourceImages": [
+        "sources/sign_images/M61.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M63.svg": {
+      "code": "M63",
+      "sourceImages": [
+        "sources/sign_images/M63.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M65.svg": {
+      "code": "M65",
+      "sourceImages": [
+        "sources/sign_images/M65.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M67.svg": {
+      "code": "M67",
+      "sourceImages": [
+        "sources/sign_images/M67.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M69.svg": {
+      "code": "M69",
+      "sourceImages": [
+        "sources/sign_images/M69.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M71.svg": {
+      "code": "M71",
+      "sourceImages": [
+        "sources/sign_images/M71.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "M73.svg": {
+      "code": "M73",
+      "sourceImages": [
+        "sources/sign_images/M73.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    }
+  },
+  "P": {
+    "P.1.svg": {
+      "code": "P.1",
+      "sourceImages": [
+        "sources/sign_images/P.1.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.2.svg": {
+      "code": "P.2",
+      "sourceImages": [
+        "sources/sign_images/P.2.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.3.svg": {
+      "code": "P.3",
+      "sourceImages": [
+        "sources/sign_images/P.3.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.4.svg": {
+      "code": "P.4",
+      "sourceImages": [
+        "sources/sign_images/P.4.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.5.svg": {
+      "code": "P.5",
+      "sourceImages": [
+        "sources/sign_images/P.5.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.6.svg": {
+      "code": "P.6",
+      "sourceImages": [
+        "sources/sign_images/P.6.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.7.svg": {
+      "code": "P.7",
+      "sourceImages": [
+        "sources/sign_images/P.7.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.8.svg": {
+      "code": "P.8",
+      "sourceImages": [
+        "sources/sign_images/P.8.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.9.svg": {
+      "code": "P.9",
+      "sourceImages": [
+        "sources/sign_images/P.9.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.10.svg": {
+      "code": "P.10",
+      "sourceImages": [
+        "sources/sign_images/P.10.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.11.svg": {
+      "code": "P.11",
+      "sourceImages": [
+        "sources/sign_images/P.11.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.12a.svg": {
+      "code": "P.12a",
+      "sourceImages": [
+        "sources/sign_images/P.12a.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.12b.svg": {
+      "code": "P.12b",
+      "sourceImages": [
+        "sources/sign_images/P.12b.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.13.svg": {
+      "code": "P.13",
+      "sourceImages": [
+        "sources/sign_images/P.13.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.14.svg": {
+      "code": "P.14",
+      "sourceImages": [
+        "sources/sign_images/P.14.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.15.svg": {
+      "code": "P.15",
+      "sourceImages": [
+        "sources/sign_images/P.15.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.16.svg": {
+      "code": "P.16",
+      "sourceImages": [
+        "sources/sign_images/P.16.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.17.svg": {
+      "code": "P.17",
+      "sourceImages": [
+        "sources/sign_images/P.17.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.18.svg": {
+      "code": "P.18",
+      "sourceImages": [
+        "sources/sign_images/P.18.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.19.svg": {
+      "code": "P.19",
+      "sourceImages": [
+        "sources/sign_images/P.19a.png",
+        "sources/sign_images/P.19b.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "P.20.svg": {
+      "code": "P.20",
+      "sourceImages": [
+        "sources/sign_images/P.20.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.21.svg": {
+      "code": "P.21",
+      "sourceImages": [
+        "sources/sign_images/P.21.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.22.svg": {
+      "code": "P.22",
+      "sourceImages": [
+        "sources/sign_images/P.22.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.23.svg": {
+      "code": "P.23",
+      "sourceImages": [
+        "sources/sign_images/P.23.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.24.svg": {
+      "code": "P.24",
+      "sourceImages": [
+        "sources/sign_images/P.24.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.25.svg": {
+      "code": "P.25",
+      "sourceImages": [
+        "sources/sign_images/P.25.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.26.svg": {
+      "code": "P.26",
+      "sourceImages": [
+        "sources/sign_images/P.26.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.27.svg": {
+      "code": "P.27",
+      "sourceImages": [
+        "sources/sign_images/P.27.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.28.svg": {
+      "code": "P.28",
+      "sourceImages": [
+        "sources/sign_images/P.28.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.29.svg": {
+      "code": "P.29",
+      "sourceImages": [
+        "sources/sign_images/P.29.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.30.svg": {
+      "code": "P.30",
+      "sourceImages": [
+        "sources/sign_images/P.30.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.31.svg": {
+      "code": "P.31",
+      "sourceImages": [
+        "sources/sign_images/P.31.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.32.svg": {
+      "code": "P.32",
+      "sourceImages": [
+        "sources/sign_images/P.32.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.33.svg": {
+      "code": "P.33",
+      "sourceImages": [
+        "sources/sign_images/P.33.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.34.svg": {
+      "code": "P.34",
+      "sourceImages": [
+        "sources/sign_images/P.34.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.35.svg": {
+      "code": "P.35",
+      "sourceImages": [
+        "sources/sign_images/P.35Beispiele_.png",
+        "sources/sign_images/P.35Beispiele__2.png",
+        "sources/sign_images/P.35Beispiele__3.png"
+      ],
+      "status": "ambiguous_source_match"
+    },
+    "P.36.svg": {
+      "code": "P.36",
+      "sourceImages": [
+        "sources/sign_images/P.36.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "P.37.svg": {
+      "code": "P.37",
+      "sourceImages": [
+        "sources/sign_images/P.37.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    }
+  },
+  "R": {
+    "R1.svg": {
+      "code": "R1",
+      "sourceImages": [
+        "sources/sign_images/R1.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "R3.svg": {
+      "code": "R3",
+      "sourceImages": [
+        "sources/sign_images/R3.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "R5.svg": {
+      "code": "R5",
+      "sourceImages": [
+        "sources/sign_images/R5.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "R7.svg": {
+      "code": "R7",
+      "sourceImages": [
+        "sources/sign_images/R7.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "R9.svg": {
+      "code": "R9",
+      "sourceImages": [
+        "sources/sign_images/R9.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "R11.svg": {
+      "code": "R11",
+      "sourceImages": [
+        "sources/sign_images/R11.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "R12.svg": {
+      "code": "R12",
+      "sourceImages": [
+        "sources/sign_images/R12.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "R13.svg": {
+      "code": "R13",
+      "sourceImages": [
+        "sources/sign_images/R13.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "R14.svg": {
+      "code": "R14",
+      "sourceImages": [
+        "sources/sign_images/R14.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "R15.svg": {
+      "code": "R15",
+      "sourceImages": [
+        "sources/sign_images/R15.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "R17.svg": {
+      "code": "R17",
+      "sourceImages": [
+        "sources/sign_images/R17.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "R19.svg": {
+      "code": "R19",
+      "sourceImages": [
+        "sources/sign_images/R19.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "R21.svg": {
+      "code": "R21",
+      "sourceImages": [
+        "sources/sign_images/R21.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "R23.svg": {
+      "code": "R23",
+      "sourceImages": [
+        "sources/sign_images/R23.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "R25.svg": {
+      "code": "R25",
+      "sourceImages": [
+        "sources/sign_images/R25.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "R27.svg": {
+      "code": "R27",
+      "sourceImages": [
+        "sources/sign_images/R27.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "R29.svg": {
+      "code": "R29",
+      "sourceImages": [
+        "sources/sign_images/R29.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "R31.svg": {
+      "code": "R31",
+      "sourceImages": [
+        "sources/sign_images/R31.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "R33.svg": {
+      "code": "R33",
+      "sourceImages": [
+        "sources/sign_images/R33.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "R35.svg": {
+      "code": "R35",
+      "sourceImages": [
+        "sources/sign_images/R35.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "R37.svg": {
+      "code": "R37",
+      "sourceImages": [
+        "sources/sign_images/R37.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "R39.svg": {
+      "code": "R39",
+      "sourceImages": [
+        "sources/sign_images/R39.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    }
+  },
+  "V": {
+    "V1.svg": {
+      "code": "V1",
+      "sourceImages": [
+        "sources/sign_images/V1.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "V2.svg": {
+      "code": "V2",
+      "sourceImages": [
+        "sources/sign_images/V2.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "V3.svg": {
+      "code": "V3",
+      "sourceImages": [
+        "sources/sign_images/V3.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "V4.svg": {
+      "code": "V4",
+      "sourceImages": [
+        "sources/sign_images/V4.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "V5.svg": {
+      "code": "V5",
+      "sourceImages": [],
+      "status": "cannot_find_source"
+    }
+  },
+  "Z": {
+    "Z1.svg": {
+      "code": "Z1",
+      "sourceImages": [
+        "sources/sign_images/Z1.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "Z3.svg": {
+      "code": "Z3",
+      "sourceImages": [
+        "sources/sign_images/Z3.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "Z1-E9.svg": {
+      "code": "Z1-E9",
+      "sourceImages": [
+        "sources/sign_images/Z1-E9.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "Z3-E9.svg": {
+      "code": "Z3-E9",
+      "sourceImages": [
+        "sources/sign_images/Z3-E9.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "Z1-C43.svg": {
+      "code": "Z1-C43",
+      "sourceImages": [
+        "sources/sign_images/Z1-C43.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    },
+    "Z3-C43.svg": {
+      "code": "Z3-C43",
+      "sourceImages": [
+        "sources/sign_images/Z3-C43.png"
+      ],
+      "status": "source_match_pending_visual_review"
+    }
+  }
+}

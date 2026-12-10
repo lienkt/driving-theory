@@ -39,6 +39,7 @@ from app.models.sign import (
     SignRelation,
     SignTranslation,
 )
+from app.models.tutor import TutorDocument
 
 __all__ = [
     "AssetSource",
@@ -79,4 +80,5 @@ __all__ = [
     "SignValueKind",
     "Term",
     "TermTranslation",
+    "TutorDocument",
 ]

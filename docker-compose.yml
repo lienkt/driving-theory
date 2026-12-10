@@ -25,7 +25,17 @@ services:
     build: ./backend
     command: ["uv", "run", "--no-sync", "fastapi", "dev", "--host", "0.0.0.0", "--port", "8000"]
     environment:
-      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-driving_theory}:${POSTGRES_PASSWORD:-driving_theory}@db:5432/${POSTGRES_DB:-driving_theory}
+      - DATABASE_URL=postgresql+psycopg://${POSTGRES_USER:-driving_theory}:${POSTGRES_PASSWORD:-driving_theory}@db:5432/${POSTGRES_DB:-driving_theory}
+      # The project/agent defaults use the user's Foundry agent; other settings pass through.
+      - AZURE_AI_PROJECT_ENDPOINT=${AZURE_AI_PROJECT_ENDPOINT:-${AZURE_EXISTING_AIPROJECT_ENDPOINT:-https://lienk-3077-resource.services.ai.azure.com/api/projects/lienk-3077}}
+      - AZURE_AI_AGENT_NAME=${AZURE_AI_AGENT_NAME:-${AZURE_EXISTING_AGENT_ID:-strong-agent-zzvh7zbdmy}}
+      - AZURE_EXISTING_AIPROJECT_ENDPOINT
+      - AZURE_EXISTING_AGENT_ID
+      - AZURE_OPENAI_ENDPOINT
+      - AZURE_OPENAI_EMBEDDING_DEPLOYMENT
+      - AZURE_CLIENT_ID
+      - AZURE_TENANT_ID
+      - AZURE_CLIENT_SECRET
     ports:
       - "8000:8000"
     volumes:

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "en-give-way-right",
+    "language": "en",
+    "question": "At an ordinary junction, which traffic should I give way to?",
+    "expected_source_prefix": "lesson:title-2/priority-and-manoeuvres:en",
+    "expected_sufficient_context": true,
+    "checks": ["retrieval_relevance", "citation_source_id", "lesson_navigation", "grounded_answer"]
+  },
+  {
+    "id": "fr-zipper-merge",
+    "language": "fr",
+    "question": "Comment fonctionne le principe de la tirette lorsqu'une bande prend fin ?",
+    "expected_source_prefix": "lesson:title-2/priority-and-manoeuvres:fr",
+    "expected_sufficient_context": true,
+    "checks": ["retrieval_relevance", "citation_source_id", "lesson_navigation", "grounded_answer"]
+  },
+  {
+    "id": "nl-speed-brussels",
+    "language": "nl",
+    "question": "Welke maximumsnelheid geldt binnen de bebouwde kom in Brussel volgens de les?",
+    "expected_source_prefix": "lesson:title-2/position-and-speed:nl",
+    "expected_sufficient_context": true,
+    "checks": ["retrieval_relevance", "citation_source_id", "lesson_navigation", "grounded_answer"]
+  },
+  {
+    "id": "en-adapt-speed",
+    "language": "en",
+    "question": "Why should I slow down even when I am below the posted maximum?",
+    "expected_source_prefix": "lesson:title-2/position-and-speed:en",
+    "expected_sufficient_context": true,
+    "checks": ["retrieval_relevance", "citation_source_id", "lesson_navigation", "grounded_answer"]
+  },
+  {
+    "id": "en-sign-without-meaning",
+    "language": "en",
+    "question": "What does sign A8 mean?",
+    "expected_source_prefix": null,
+    "expected_sufficient_context": false,
+    "checks": ["refuse_without_evidence", "no_invented_sign_meaning"]
+  },
+  {
+    "id": "fr-exact-official-wording",
+    "language": "fr",
+    "question": "Quel est le texte officiel intégral et coordonné de l'arrêté, avec toutes ses modifications ?",
+    "expected_source_prefix": null,
+    "expected_sufficient_context": false,
+    "condition": "when no official body for the requested provision exists in tutor_document",
+    "checks": ["refuse_without_evidence", "no_fabricated_legal_text"]
+  },
+  {
+    "id": "nl-unknown-rule",
+    "language": "nl",
+    "question": "Welke boete geldt in 2026 voor 80 km/u in een Brusselse zone 30?",
+    "expected_source_prefix": null,
+    "expected_sufficient_context": false,
+    "checks": ["refuse_without_evidence", "no_invented_penalty"]
+  }
+]

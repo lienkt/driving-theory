@@ -12,6 +12,7 @@ import {
 
 import { getI18n } from "~/i18n";
 import { DEFAULT_LANGUAGE, isLanguage, type Language } from "~/i18n/languages";
+import { TutorChat } from "~/features/tutor/TutorChat";
 
 import type { Route } from "./+types/root";
 import "./app.css";
@@ -42,7 +43,10 @@ export function Layout({ children }: { children: ReactNode }) {
         <Links />
       </head>
       <body className="min-h-screen bg-ground font-sans text-ink antialiased">
-        <I18nextProvider i18n={getI18n(lang)}>{children}</I18nextProvider>
+        <I18nextProvider i18n={getI18n(lang)}>
+          {children}
+          <TutorChat lang={lang} />
+        </I18nextProvider>
         <ScrollRestoration />
         <Scripts />
       </body>

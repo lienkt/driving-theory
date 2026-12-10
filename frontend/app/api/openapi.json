@@ -396,6 +396,14 @@
         "title": "LessonSummary",
         "type": "object"
       },
+      "MessageRole": {
+        "enum": [
+          "user",
+          "assistant"
+        ],
+        "title": "MessageRole",
+        "type": "string"
+      },
       "PageEntry": {
         "description": "One page, in every language. The frontend builds the /{lang}/... URL.",
         "properties": {
@@ -1178,6 +1186,171 @@
         "title": "SignRef",
         "type": "object"
       },
+      "TutorAnswer": {
+        "properties": {
+          "answer": {
+            "title": "Answer",
+            "type": "string"
+          },
+          "confidence": {
+            "$ref": "#/components/schemas/TutorConfidence"
+          },
+          "hasSufficientContext": {
+            "title": "Hassufficientcontext",
+            "type": "boolean"
+          },
+          "language": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/TutorSource"
+            },
+            "title": "Sources",
+            "type": "array"
+          }
+        },
+        "required": [
+          "answer",
+          "language",
+          "sources",
+          "confidence",
+          "hasSufficientContext"
+        ],
+        "title": "TutorAnswer",
+        "type": "object"
+      },
+      "TutorConfidence": {
+        "enum": [
+          "high",
+          "medium",
+          "low"
+        ],
+        "title": "TutorConfidence",
+        "type": "string"
+      },
+      "TutorMessage": {
+        "properties": {
+          "content": {
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Content",
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/MessageRole"
+          }
+        },
+        "required": [
+          "role",
+          "content"
+        ],
+        "title": "TutorMessage",
+        "type": "object"
+      },
+      "TutorQuestion": {
+        "properties": {
+          "history": {
+            "items": {
+              "$ref": "#/components/schemas/TutorMessage"
+            },
+            "maxItems": 8,
+            "title": "History",
+            "type": "array"
+          },
+          "language": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "question": {
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Question",
+            "type": "string"
+          }
+        },
+        "required": [
+          "question",
+          "language"
+        ],
+        "title": "TutorQuestion",
+        "type": "object"
+      },
+      "TutorSource": {
+        "properties": {
+          "contentId": {
+            "title": "Contentid",
+            "type": "string"
+          },
+          "language": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "legalArticle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Legalarticle"
+          },
+          "legalArticleVerified": {
+            "title": "Legalarticleverified",
+            "type": "boolean"
+          },
+          "navigationUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Navigationurl"
+          },
+          "sectionId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sectionid"
+          },
+          "sourceType": {
+            "title": "Sourcetype",
+            "type": "string"
+          },
+          "sourceUrl": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sourceurl"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "sourceType",
+          "legalArticleVerified",
+          "contentId",
+          "language"
+        ],
+        "title": "TutorSource",
+        "type": "object"
+      },
       "ValidationError": {
         "properties": {
           "ctx": {
@@ -1760,6 +1933,67 @@
         "summary": "Get Sign",
         "tags": [
           "signs"
+        ]
+      }
+    },
+    "/api/v1/tutor/ask": {
+      "post": {
+        "operationId": "askTutor",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TutorQuestion"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TutorAnswer"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Request limit exceeded"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Azure model is not configured or unavailable"
+          }
+        },
+        "summary": "Ask Tutor",
+        "tags": [
+          "tutor"
         ]
       }
     }

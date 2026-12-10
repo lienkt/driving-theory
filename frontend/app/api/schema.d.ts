@@ -221,6 +221,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/tutor/ask": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ask Tutor */
+        post: operations["askTutor"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -368,6 +385,11 @@ export interface components {
             /** Title */
             title: string;
         };
+        /**
+         * MessageRole
+         * @enum {string}
+         */
+        MessageRole: "user" | "assistant";
         /**
          * PageEntry
          * @description One page, in every language. The frontend builds the /{lang}/... URL.
@@ -616,6 +638,56 @@ export interface components {
             name: string | null;
             /** Slug */
             slug: string;
+        };
+        /** TutorAnswer */
+        TutorAnswer: {
+            /** Answer */
+            answer: string;
+            confidence: components["schemas"]["TutorConfidence"];
+            /** Hassufficientcontext */
+            hasSufficientContext: boolean;
+            language: components["schemas"]["Language"];
+            /** Sources */
+            sources: components["schemas"]["TutorSource"][];
+        };
+        /**
+         * TutorConfidence
+         * @enum {string}
+         */
+        TutorConfidence: "high" | "medium" | "low";
+        /** TutorMessage */
+        TutorMessage: {
+            /** Content */
+            content: string;
+            role: components["schemas"]["MessageRole"];
+        };
+        /** TutorQuestion */
+        TutorQuestion: {
+            /** History */
+            history?: components["schemas"]["TutorMessage"][];
+            language: components["schemas"]["Language"];
+            /** Question */
+            question: string;
+        };
+        /** TutorSource */
+        TutorSource: {
+            /** Contentid */
+            contentId: string;
+            language: components["schemas"]["Language"];
+            /** Legalarticle */
+            legalArticle?: string | null;
+            /** Legalarticleverified */
+            legalArticleVerified: boolean;
+            /** Navigationurl */
+            navigationUrl?: string | null;
+            /** Sectionid */
+            sectionId?: string | null;
+            /** Sourcetype */
+            sourceType: string;
+            /** Sourceurl */
+            sourceUrl?: string | null;
+            /** Title */
+            title: string;
         };
         /** ValidationError */
         ValidationError: {
@@ -1012,6 +1084,57 @@ export interface operations {
             };
             /** @description Missing or unknown lang */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    askTutor: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TutorQuestion"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TutorAnswer"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Request limit exceeded */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Azure model is not configured or unavailable */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

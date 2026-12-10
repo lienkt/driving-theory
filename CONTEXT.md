@@ -93,6 +93,7 @@ Installed and pinned on 2026-11-25. Lockfiles: `backend/uv.lock`, `frontend/pnpm
 | | ruff / mypy / types-PyYAML | 0.17.6 / 2.4.1 / 6.0.12.20261122 |
 | | uv (CI and Docker; local 0.13.7 also works) | 0.13.10 |
 | | FastAPI agent skill (`uvx library-skills@0.0.21`) | linked to the installed FastAPI, in `backend/.claude/skills/` and `backend/.agents/skills/` |
+| | Azure AI Projects / Azure Identity / OpenAI | 2.11.0 / 1.27.0 / 3.60.0 (Foundry agent and embeddings SDKs, Phase 9) |
 | Database | PostgreSQL (docker-compose and CI image `postgres:19.0`) | 19.0 |
 | Frontend | Node.js (`.node-version`, Docker, CI) | 26.13.1 LTS |
 | | pnpm (`packageManager`) | 12.23.0 |
@@ -116,7 +117,8 @@ Installed and pinned on 2026-11-25. Lockfiles: `backend/uv.lock`, `frontend/pnpm
 
 - **Content (`content/`).** These files are where content is written and edited. `make import-content` validates them with Pydantic, then upserts them into Postgres (inserts or updates rows by slug or key) in one transaction. Re-running changes nothing, and ids stay stable. Content that disappeared from the files is refused, never deleted (ADR-002). `make validate-content` checks the files without a database.
 - **Database (PostgreSQL).** The single source of truth for the site. It changes only through Alembic migrations.
-- **Backend (FastAPI).** A read-only JSON API under `/api/v1`. It owns the business rules: English fallback, and which law URL and note to show for each language. Its OpenAPI schema generates the frontend's types and client (openapi-typescript + openapi-fetch).
+- **Backend (FastAPI).** A read-only content API under `/api/v1`, plus `POST /api/v1/tutor/ask`, which reads the tutor index and calls the configured Microsoft Foundry agent without persisting conversations. It owns the business rules: English fallback, source retrieval and validation, and law links. Its OpenAPI schema generates the frontend's types and client (openapi-typescript + openapi-fetch).
+- **Tutor index.** `tutor_document` stores hashed chunks from lessons, quiz explanations, stored official provision text, and authored sign explanations. Embeddings use JSONB with exact cosine ranking plus PostgreSQL full-text retrieval; see [docs/tutor-rag.md](docs/tutor-rag.md) for configuration and scaling limits.
 - **Frontend (React Router, framework mode).**
   - Built with `ssr: false` and pre-rendering, so production is static files only, with no Node server.
   - Route loaders call the API at build time. The results are saved as HTML plus `.data` files.
@@ -171,15 +173,20 @@ The URL scheme is permanent once published.
 ### Data flow
 
 ```
-content/ ──make import-content──► PostgreSQL ──► FastAPI /api/v1 (read-only)
-                                                     │ build time only
-                                                     ▼
-                      React Router build: loaders call the generated client
-                                                     ▼
-                      build/client/: HTML + .data + JS/CSS + sitemap.xml
-                                                     ▼
-                      static file host (production: no API, no DB)
+content/ ──make import-content──► PostgreSQL ──► FastAPI content API (build time)
+                                           │           │
+                                           │           └──► React Router pre-render ──► static site
+                                           │
+                                           └──index-tutor──► tutor_document
+                                                               ▲
+static site chat ──POST /api/v1/tutor/ask──► FastAPI tutor ───┤
+                                                 │             └── Foundry agent + model embeddings
+                                                 └── validates source links against PostgreSQL
 ```
+
+The lesson and quiz pages remain pre-rendered. The tutor requires the live FastAPI service at
+runtime; a static host by itself cannot answer chat requests. Configure `VITE_API_URL` and
+backend CORS for the chosen hosting origins.
 
 - **Build order** (`make build` and CI):
   1. Start Postgres.
@@ -196,7 +203,7 @@ content/ ──make import-content──► PostgreSQL ──► FastAPI /api/v1
   The whole site is rebuilt each time.
 - **Quiz.** Answers are checked in the browser, because the correct options and explanations ship with the page data. Quiz state lives in memory only.
 
-### API (current contract, read-only `GET`)
+### API (current contract)
 
 Implemented in Phase 3. The exact shapes are in the OpenAPI schema (`/api/v1/docs`, `frontend/app/api/openapi.json`).
 
@@ -213,6 +220,7 @@ Implemented in Phase 3. The exact shapes are in the OpenAPI schema (`/api/v1/doc
 | `/api/v1/sign-images/{path}` | `getSignImage` | One image file, such as `code-2024/C/C43-50.svg` (raw SVG or PNG) |
 | `/api/v1/pages` | `listPages` | Every page (`kind`: home, chapter, lesson, quiz, signs, sign_category, sign; slugs; `availableLangs`; `updatedAt`), for the pre-render list and the sitemap |
 | `/api/v1/health` | `getHealth` | ok |
+| `POST /api/v1/tutor/ask` | `askTutor` | grounded answer, database-resolved citations/navigation, confidence, and context sufficiency |
 
 **Rules:**
 - `lang` is required: a missing or unknown value is a 422.
@@ -308,6 +316,7 @@ Every table has `created_at` and `updated_at`.
 **Phase 8a added these tables, purely additively.** Since then:
 - Phase 8c imports the outline of the 2024 code and the sign catalogue into them, from `content/law/` and `content/signs/`;
 - Phase 8b made lessons and questions cite `legal_provision`, with migration `f67ace53f043`.
+- Migration `2c86bd96a481` adds `tutor_document`; rebuild it incrementally with `backend/scripts/index_tutor.py` after content imports.
 
 | Table | Key columns | Constraints |
 |---|---|---|
@@ -328,6 +337,7 @@ Every table has `created_at` and `updated_at`.
 | `lesson_sign`, `lesson_term` | `lesson_id`, `sign_id`, `role` (defaults to `teaches`), `position`; `lesson_id`, `term_id` | a sign or term in use can't be deleted |
 | `question_sign` | `question_id`, `sign_id`, `asset_id`, `position` | the image must be one of that sign's images: (`sign_id`, `asset_id`) → `sign_asset`; a sign in use can't be deleted |
 | `question.provision_id`, `option.sign_asset_id` | new columns | nothing they point to can be deleted; `question.provision_id` has been required since Phase 8b |
+| `tutor_document` | source key/chunk, title/content, language/country, legal article plus verification state, navigation metadata, content hash, embedding, generated full-text vector | unique (`source_key`, `chunk_index`); language restricted to `en/fr/nl`; country is `BE`; GIN index for full-text search |
 
 **Delete rules follow the ones above.** Translations, texts, assets and relations are deleted with their parent (`CASCADE`). Anything a lesson, question, option or term still uses is `RESTRICT`. The importer rules for these tables arrive with Phase 8c (ADR-004).
 

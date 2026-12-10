@@ -106,6 +106,37 @@
   font-weight: 800;
 }
 
+/* Periodic nudge for the floating tutor launcher; respect reduced-motion settings. */
+@keyframes tutor-chat-nudge {
+  0%,
+  38%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  40% {
+    transform: translateY(-3px) rotate(-7deg);
+  }
+  42% {
+    transform: translateY(-1px) rotate(7deg);
+  }
+  44% {
+    transform: translateY(-2px) rotate(-4deg);
+  }
+  46% {
+    transform: translateY(0) rotate(0);
+  }
+}
+
+.tutor-chat-launcher-attention {
+  animation: tutor-chat-nudge 4.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tutor-chat-launcher-attention {
+    animation: none;
+  }
+}
+
 @layer base {
   /* A faint blue glow at the top of every page, over the off-white ground. */
   body {
