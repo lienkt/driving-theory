@@ -17,19 +17,19 @@ const speed = (lang: Language, availableLangs: Language[]) => ({
 describe("canonical and hreflang (T5.3)", () => {
   it("points a translated page at itself", () => {
     expect(isFallback(speed("fr", ["en", "fr"]))).toBe(false);
-    expect(canonicalUrl(SITE, speed("fr", ["en", "fr"]))).toBe("https://example.test/fr/speed");
+    expect(canonicalUrl(SITE, speed("fr", ["en", "fr"]))).toBe("https://example.test/fr/speed/");
   });
 
   it("points an English-fallback page at the English page (D4)", () => {
     expect(isFallback(speed("nl", ["en", "fr"]))).toBe(true);
-    expect(canonicalUrl(SITE, speed("nl", ["en", "fr"]))).toBe("https://example.test/en/speed");
+    expect(canonicalUrl(SITE, speed("nl", ["en", "fr"]))).toBe("https://example.test/en/speed/");
   });
 
   it("lists only real translations plus x-default, the same on every version", () => {
     const expected = [
-      ["en", "https://example.test/en/speed"],
-      ["fr", "https://example.test/fr/speed"],
-      ["x-default", "https://example.test/en/speed"],
+      ["en", "https://example.test/en/speed/"],
+      ["fr", "https://example.test/fr/speed/"],
+      ["x-default", "https://example.test/en/speed/"],
     ];
     for (const lang of ["en", "fr", "nl"] as const) {
       expect(alternateUrls(SITE, speed(lang, ["fr", "en"]))).toEqual(expected);
@@ -38,13 +38,13 @@ describe("canonical and hreflang (T5.3)", () => {
 
   it("turns them into <link> meta descriptors", () => {
     expect(seoLinks(SITE, speed("en", ["en"]))).toEqual([
-      { tagName: "link", rel: "canonical", href: "https://example.test/en/speed" },
-      { tagName: "link", rel: "alternate", hrefLang: "en", href: "https://example.test/en/speed" },
+      { tagName: "link", rel: "canonical", href: "https://example.test/en/speed/" },
+      { tagName: "link", rel: "alternate", hrefLang: "en", href: "https://example.test/en/speed/" },
       {
         tagName: "link",
         rel: "alternate",
         hrefLang: "x-default",
-        href: "https://example.test/en/speed",
+        href: "https://example.test/en/speed/",
       },
     ]);
   });
@@ -53,14 +53,14 @@ describe("canonical and hreflang (T5.3)", () => {
 describe("sitemap.xml (T7.1)", () => {
   it("lists every page in its real translations only", () => {
     expect(sitemapUrls(SITE, pages)).toEqual([
-      "https://example.test/en",
-      "https://example.test/fr",
-      "https://example.test/nl",
-      "https://example.test/en/speed",
-      "https://example.test/fr/speed",
-      "https://example.test/nl/speed",
-      "https://example.test/en/speed/limits", // English only: no /fr or /nl (D4)
-      "https://example.test/en/speed/quiz",
+      "https://example.test/en/",
+      "https://example.test/fr/",
+      "https://example.test/nl/",
+      "https://example.test/en/speed/",
+      "https://example.test/fr/speed/",
+      "https://example.test/nl/speed/",
+      "https://example.test/en/speed/limits/", // English only: no /fr or /nl (D4)
+      "https://example.test/en/speed/quiz/",
     ]);
   });
 
@@ -73,7 +73,7 @@ describe("sitemap.xml (T7.1)", () => {
     expect(urls).toHaveLength(8);
     const limits = urls.find(
       (url) =>
-        url.getElementsByTagName("loc")[0]?.textContent === "https://example.test/en/speed/limits",
+        url.getElementsByTagName("loc")[0]?.textContent === "https://example.test/en/speed/limits/",
     );
     expect(limits?.getElementsByTagName("lastmod")[0]?.textContent).toBe("2026-11-25T10:00:00Z");
     const links = [...(limits?.getElementsByTagName("xhtml:link") ?? [])].map((link) => [
@@ -81,8 +81,8 @@ describe("sitemap.xml (T7.1)", () => {
       link.getAttribute("href"),
     ]);
     expect(links).toEqual([
-      ["en", "https://example.test/en/speed/limits"],
-      ["x-default", "https://example.test/en/speed/limits"],
+      ["en", "https://example.test/en/speed/limits/"],
+      ["x-default", "https://example.test/en/speed/limits/"],
     ]);
     expect(xml).not.toContain("https://example.test/</loc>"); // "/" only redirects
   });

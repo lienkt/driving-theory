@@ -27,6 +27,13 @@ export const links: Route.LinksFunction = () =>
     crossOrigin: "anonymous",
   }));
 
+/**
+ * The tutor needs the FastAPI service at runtime. A static host alone cannot answer it, so a
+ * production build shows the tutor only when VITE_API_URL names a hosted API
+ * (docs/publishing.md). In development the Vite proxy reaches the local API.
+ */
+const TUTOR_ENABLED = import.meta.env.DEV || Boolean(import.meta.env.VITE_API_URL);
+
 function useLanguage(): Language {
   const { lang } = useParams();
   return isLanguage(lang) ? lang : DEFAULT_LANGUAGE;
@@ -45,7 +52,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <body className="min-h-screen bg-ground font-sans text-ink antialiased">
         <I18nextProvider i18n={getI18n(lang)}>
           {children}
-          <TutorChat lang={lang} />
+          {TUTOR_ENABLED && <TutorChat lang={lang} />}
         </I18nextProvider>
         <ScrollRestoration />
         <Scripts />

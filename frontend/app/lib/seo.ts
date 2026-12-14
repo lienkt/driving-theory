@@ -7,7 +7,7 @@ import { DEFAULT_LANGUAGE, LANGUAGES, type Language } from "../i18n/languages";
  * - canonical: the page itself; an English-fallback page points to the English page (D4);
  * - hreflang: one alternate per language with a real translation, plus x-default → en
  *   (open question 5). Every language version of a page lists the same set.
- * All URLs are absolute, built from SITE_URL.
+ * All URLs are absolute, built from SITE_URL, and end in "/".
  */
 export interface SeoPage {
   lang: Language;
@@ -17,7 +17,14 @@ export interface SeoPage {
   pathFor: (lang: Language) => string;
 }
 
-export const absoluteUrl = (siteUrl: string, path: string) => `${siteUrl}${path}`;
+/**
+ * The public URL of a page. Every page is pre-rendered as {path}/index.html, and static
+ * hosts such as Cloudflare Pages serve it at {path}/ and redirect {path} there. Canonical,
+ * hreflang and sitemap URLs therefore end in "/", so search engines never meet a redirect.
+ * Links inside the site keep the form without the slash (paths.ts).
+ */
+export const absoluteUrl = (siteUrl: string, path: string) =>
+  `${siteUrl}${path.endsWith("/") ? path : `${path}/`}`;
 
 export function isFallback(page: Pick<SeoPage, "lang" | "availableLangs">): boolean {
   return !page.availableLangs.includes(page.lang);

@@ -160,7 +160,7 @@ The URL scheme is permanent once published.
 ### SEO rules
 
 - Every page has `<html lang>`, a `<title>`, a meta description, a canonical URL and hreflang alternates (`en`, `fr`, `nl`, `x-default` → `en`).
-- All URLs are absolute and built from `SITE_URL`.
+- All URLs are absolute, built from `SITE_URL`, and end in `/`: pages are pre-rendered as `{path}/index.html`, which static hosts serve at `{path}/`. Links inside the site keep the form without the slash.
 - **English-fallback page** (for example `/fr/...` showing English text):
   - it shows a notice;
   - its canonical URL points to the English page;
@@ -187,7 +187,8 @@ static site chat ──POST /api/v1/tutor/ask──► FastAPI tutor ───�
 
 The lesson and quiz pages remain pre-rendered. The tutor requires the live FastAPI service at
 runtime; a static host by itself cannot answer chat requests. Configure `VITE_API_URL` and
-backend CORS for the chosen hosting origins.
+backend CORS for the chosen hosting origins. A production build without `VITE_API_URL` leaves
+the tutor out (`app/root.tsx`); `make dev` always shows it.
 
 - **Build order** (`make build` and CI):
   1. Start Postgres.
