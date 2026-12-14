@@ -9,7 +9,7 @@ _ORDER = list(Language)
 
 
 def available_langs(languages: Iterable[Language]) -> list[Language]:
-    """Languages in site order (en, fr, nl), without duplicates."""
+    """Languages in site order (en, fr, nl, vi), without duplicates."""
     present = set(languages)
     return [language for language in _ORDER if language in present]
 

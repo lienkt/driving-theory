@@ -230,7 +230,7 @@ def test_pages_lists_every_page(api: TestClient) -> None:
     assert [
         (p["kind"], p.get("chapterSlug"), p.get("lessonSlug"), p["availableLangs"]) for p in pages
     ] == [
-        ("home", None, None, ["en", "fr", "nl"]),
+        ("home", None, None, ["en", "fr", "nl", "vi"]),  # UI text only: every language
         ("chapter", "alpha", None, ["en", "fr", "nl"]),
         ("lesson", "alpha", "first", ["en", "fr"]),
         ("lesson", "alpha", "second", ["en"]),

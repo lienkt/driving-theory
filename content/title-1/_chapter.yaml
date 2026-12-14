@@ -5,12 +5,14 @@ title:
   en: Title I — Preliminary provisions
   fr: Titre I — Dispositions préliminaires
   nl: Titel I — Voorafgaande bepalingen
+  vi: "Phần I — Quy định chung"
 description:
   en: 'Articles 1 to 6: scope, definitions, and the order of precedence between officers, signs and rules.'
   fr: 'Articles 1 à 6 : champ d''application, définitions et ordre de priorité entre agents, signaux et
     règles.'
   nl: 'Artikelen 1 tot 6: toepassingsgebied, definities en de voorrangsorde tussen agenten, verkeerstekens
     en regels.'
+  vi: "Điều 1 đến 6: phạm vi áp dụng, định nghĩa và thứ tự ưu tiên giữa người điều khiển giao thông, tín hiệu và quy tắc."
 lessons:
 - slug: preliminary-provisions
   provisions:

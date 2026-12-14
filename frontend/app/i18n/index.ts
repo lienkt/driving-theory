@@ -5,11 +5,13 @@ import { DEFAULT_LANGUAGE, LANGUAGES, type Language } from "./languages";
 import en from "./locales/en.json";
 import fr from "./locales/fr.json";
 import nl from "./locales/nl.json";
+import vi from "./locales/vi.json";
 
 export const resources = {
   en: { translation: en },
   fr: { translation: fr },
   nl: { translation: nl },
+  vi: { translation: vi },
 } as const;
 
 const instances = new Map<Language, i18n>();

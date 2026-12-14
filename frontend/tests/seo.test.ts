@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import type { Language } from "~/i18n/languages";
 import { chapterPath } from "~/lib/paths";
 import { alternateUrls, canonicalUrl, isFallback, seoLinks } from "~/lib/seo";
 import { buildRobots, buildSitemap, sitemapUrls } from "~/lib/sitemap";
@@ -7,10 +8,10 @@ import { buildRobots, buildSitemap, sitemapUrls } from "~/lib/sitemap";
 import { pages } from "./fixtures";
 
 const SITE = "https://example.test";
-const speed = (lang: "en" | "fr" | "nl", availableLangs: ("en" | "fr" | "nl")[]) => ({
+const speed = (lang: Language, availableLangs: Language[]) => ({
   lang,
   availableLangs,
-  pathFor: (l: "en" | "fr" | "nl") => chapterPath(l, "speed"),
+  pathFor: (l: Language) => chapterPath(l, "speed"),
 });
 
 describe("canonical and hreflang (T5.3)", () => {

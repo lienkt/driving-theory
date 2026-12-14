@@ -12,6 +12,7 @@ import { LANGUAGES, type Language } from "~/i18n/languages";
 import en from "~/i18n/locales/en.json";
 import fr from "~/i18n/locales/fr.json";
 import nl from "~/i18n/locales/nl.json";
+import vi from "~/i18n/locales/vi.json";
 import { createApiClient } from "~/lib/api";
 import type { ChapterSummary, PageEntry, SignCategoryDetail } from "~/lib/api-types";
 import { numberedLessonTitle } from "~/lib/lesson-number";
@@ -24,7 +25,7 @@ import { sitemapUrls } from "~/lib/sitemap";
 const BUILD = join(process.cwd(), "build/client");
 const API_URL = process.env.API_URL ?? "http://localhost:8000";
 const SITE = (process.env.SITE_URL ?? DEFAULT_SITE_URL).replace(/\/+$/, "");
-const UI = { en, fr, nl };
+const UI = { en, fr, nl, vi };
 
 const api = createApiClient(API_URL);
 const pagesResult = await api.GET("/api/v1/pages");

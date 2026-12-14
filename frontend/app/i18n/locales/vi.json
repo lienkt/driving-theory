@@ -1,0 +1,188 @@
+{
+  "app": {
+    "name": "Vroomie"
+  },
+  "nav": {
+    "skipToContent": "Chuyển đến nội dung",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu",
+    "chapters": "Các chương",
+    "overview": "Tổng quan",
+    "questions": "Câu hỏi",
+    "language": "Ngôn ngữ",
+    "signs": "Biển báo giao thông",
+    "contents": "Mục lục",
+    "readingProgress": "Tiến độ đọc",
+    "expandAll": "Mở rộng tất cả",
+    "collapseAll": "Thu gọn tất cả",
+    "sections": "Các phần của bài học này"
+  },
+  "languageNames": {
+    "en": "English",
+    "fr": "Français",
+    "nl": "Nederlands",
+    "vi": "Tiếng Việt"
+  },
+  "home": {
+    "metaTitle": "Vroomie – Thi lý thuyết hạng B",
+    "metaDescription": "Bài học và câu hỏi luyện tập miễn phí cho kỳ thi lý thuyết lái xe hạng B tại Bỉ, có liên kết đến văn bản luật chính thức.",
+    "intro": "Bài học và câu hỏi luyện tập miễn phí cho kỳ thi lý thuyết hạng B tại Bỉ. Chọn một chương để bắt đầu.",
+    "chapterLessons_one": "{{count}} bài học",
+    "chapterLessons_other": "{{count}} bài học",
+    "chapterQuestions_one": "{{count}} câu hỏi",
+    "chapterQuestions_other": "{{count}} câu hỏi",
+    "eyebrow": "Hạng B · thi lý thuyết",
+    "heading": "Cẩm nang lái xe của bạn. Mọi quy tắc, trong vài giây.",
+    "chapterCount_one": "{{count}} chương",
+    "chapterCount_other": "{{count}} chương",
+    "lawLinked": "Liên kết với văn bản luật chính thức",
+    "howTitle": "Cách học",
+    "step1Title": "Đọc một bài học ngắn",
+    "step1Text": "Mỗi lần một quy tắc, bằng ngôn ngữ của bạn.",
+    "step2Title": "Kiểm tra văn bản chính thức",
+    "step2Text": "Mỗi bài học đều liên kết đến điều luật gốc.",
+    "step3Title": "Luyện các câu hỏi của chương",
+    "step3Text": "Biết ngay vì sao một câu trả lời là đúng.",
+    "chaptersHint": "Học theo thứ tự, hoặc đi thẳng đến chương bạn cần.",
+    "greeting": "Xin chào, mình là Vroomie! Cùng chuẩn bị lên đường nhé.",
+    "start": "Bắt đầu bài học đầu tiên",
+    "routeTitle": "Lộ trình đến bằng lái của bạn",
+    "finish": "Sẵn sàng cho kỳ thi lý thuyết!",
+    "signsText": "Mọi biển báo của Bộ luật Giao thông mới, theo nhóm, kèm điều luật định nghĩa biển báo đó."
+  },
+  "chapter": {
+    "number": "Chương {{number}}",
+    "lessons": "Bài học",
+    "noLessons": "Chưa có bài học.",
+    "quizLink": "Luyện tập với các câu hỏi của chương ({{count}})",
+    "quizHint": "Từng câu hỏi một, kèm lời giải thích và điều luật gốc."
+  },
+  "lesson": {
+    "contents": "Trong trang này",
+    "fullLawTitle": "Toàn văn chính thức của Bộ luật Giao thông năm 1975",
+    "fullLawDescription": "Đọc toàn bộ văn bản hợp nhất trên Justel, gồm mục lục, các điều luật, các sửa đổi và các quy định theo vùng. Văn bản chính thức chỉ có bằng tiếng Pháp và tiếng Hà Lan; bài học tiếng Việt là tài liệu học tập, không phải bản dịch chính thức. Bộ luật vùng Brussels có hiệu lực từ ngày 1 tháng 6 năm 2027.",
+    "fullLawLanguageLabel": "Ngôn ngữ của văn bản chính thức",
+    "fullLawFrameTitle": "Toàn văn pháp lý chính thức bằng {{language}}"
+  },
+  "lawUpdate": {
+    "badge": "Luật đã cập nhật · Justel {{date}}",
+    "title": "Văn bản chính thức của Bộ luật Giao thông năm 1975: bản hợp nhất của Justel ngày {{date}}, kiểm tra ngày {{checked}}."
+  },
+  "footer": {
+    "source": "Các bài học dựa trên Nghị định Hoàng gia ngày 1 tháng 12 năm 1975 (Bộ luật Giao thông), có hiệu lực đến hết ngày 31 tháng 5 năm 2027.",
+    "independent": "Trang web độc lập, không liên kết với cơ quan chức năng của Bỉ."
+  },
+  "fallback": {
+    "notice": "Trang này chưa được dịch nên được hiển thị bằng tiếng Anh."
+  },
+  "redirect": {
+    "choose": "Chọn ngôn ngữ của bạn"
+  },
+  "common": {
+    "loading": "Đang tải…"
+  },
+  "errors": {
+    "notFound": "Không tìm thấy trang",
+    "unexpected": "Đã xảy ra lỗi"
+  },
+  "tutor": {
+    "title": "Gia sư lái xe",
+    "subtitle": "Câu trả lời dựa trên nội dung học tập của ứng dụng này",
+    "open": "Hỏi gia sư",
+    "close": "Đóng gia sư",
+    "empty": "Hãy hỏi về một quy tắc giao thông hoặc một biển báo ở Bỉ. Mình sẽ dẫn nguồn nội dung học tập đã dùng.",
+    "examplesHeading": "Thử một trong các câu hỏi sau",
+    "examplePriority": "Khi nào tôi phải nhường đường cho xe đến từ bên phải?",
+    "exampleZipper": "Khi nào áp dụng quy tắc nhập làn kiểu khóa kéo?",
+    "exampleTrafficLight": "Tôi phải làm gì khi gặp đèn đỏ?",
+    "exampleSignB17": "Biển B17 cho tôi biết điều gì tại giao lộ?",
+    "exampleSignB5": "Tôi phải làm gì khi thấy biển B5?",
+    "lessonSource": "Mở bài học: {{lesson}}",
+    "priorityLesson": "Quyền ưu tiên và các thao tác",
+    "signalsLesson": "Tín hiệu giao thông",
+    "signSource": "Mở biển báo {{sign}}",
+    "sources": "Nguồn",
+    "officialText": "Văn bản luật chính thức",
+    "article": "(Điều {{article}})",
+    "articleUnverified": "tham chiếu chưa được kiểm tra",
+    "insufficient": "Các nguồn hiện có chưa đủ để trả lời đầy đủ.",
+    "thinking": "Đang tìm trong các bài học và chuẩn bị câu trả lời…",
+    "inputLabel": "Câu hỏi của bạn",
+    "placeholder": "Hỏi về một quy tắc giao thông…",
+    "send": "Gửi",
+    "error": "Gia sư hiện không khả dụng. Vui lòng thử lại."
+  },
+  "signs": {
+    "metaDescription": "Mọi biển báo giao thông của Bộ luật Giao thông Bỉ, theo nhóm, có liên kết đến điều luật định nghĩa biển báo đó.",
+    "intro": "Các biển báo theo danh mục của Nghị định Hoàng gia ngày 3 tháng 6 năm 2024 (Bộ luật Giao thông mới, có hiệu lực từ ngày 1 tháng 6 năm 2027). Tên, phần giải thích và hình ảnh vẫn đang được bổ sung.",
+    "signCount_one": "{{count}} biển báo",
+    "signCount_other": "{{count}} biển báo",
+    "category": "Nhóm {{code}}",
+    "categoryMetaDescription": "{{name}}: mọi biển báo thuộc nhóm này trong Bộ luật Giao thông Bỉ, kèm điều luật định nghĩa chúng.",
+    "signsHeading": "Biển báo",
+    "categoryPanels": "Biển phụ được phép đặt dưới mọi biển báo của nhóm này",
+    "signTitle": "Biển báo {{code}}",
+    "signMetaDescription": "{{code}} ({{category}}) trong Bộ luật Giao thông Bỉ: điều luật định nghĩa biển báo và các biển báo liên quan.",
+    "noName": "Tên và phần giải thích của biển báo này chưa được viết. Trong lúc chờ, hãy xem văn bản chính thức bên dưới.",
+    "illustrationMissing": "Chưa có hình minh họa",
+    "ownCode": "Mã do chúng tôi đặt: luật không đặt mã cho tín hiệu này.",
+    "unnamed": "Chưa có tên",
+    "law": "Trong luật",
+    "role": {
+      "defines": "Được định nghĩa tại",
+      "cited": "Cũng được nhắc đến tại",
+      "transitional": "Quy định chuyển tiếp"
+    },
+    "related": "Biển báo liên quan",
+    "ends": "Kết thúc",
+    "endedBy": "Được kết thúc bởi",
+    "composedOf": "Gồm",
+    "partOf": "Là một phần của",
+    "similarTo": "Dễ nhầm với",
+    "panels": "Biển phụ được phép đặt dưới biển báo này",
+    "panelFor": "Có thể đặt dưới",
+    "wholeCategory": "mọi biển báo thuộc nhóm {{code}}",
+    "effect": {
+      "distance": "khoảng cách",
+      "time_period": "khoảng thời gian",
+      "vehicle_category": "loại phương tiện",
+      "exception": "ngoại lệ",
+      "scope": "phạm vi",
+      "priority_route": "hướng của đường ưu tiên",
+      "label": "chữ ghi",
+      "repetition": "nhắc lại"
+    },
+    "credit": {
+      "external": "Hình ảnh: {{author}}, giấy phép {{license}}",
+      "source": "nguồn",
+      "unknownAuthor": "không rõ tác giả"
+    },
+    "variant": "{{sign}}, hiển thị {{value}}",
+    "pager": {
+      "categories": "Các nhóm khác",
+      "previousCategory": "Nhóm trước",
+      "nextCategory": "Nhóm sau",
+      "signs": "Các biển báo khác trong nhóm này",
+      "previousSign": "Biển báo trước",
+      "nextSign": "Biển báo sau",
+      "position": "{{index}} / {{total}}",
+      "close": "Đóng"
+    }
+  },
+  "quiz": {
+    "title": "Câu hỏi: {{chapter}}",
+    "eyebrow": "Câu hỏi luyện tập",
+    "metaDescription": "Câu hỏi luyện tập về {{chapter}} cho kỳ thi lý thuyết hạng B tại Bỉ, kèm lời giải thích và văn bản chính thức.",
+    "progress": "Câu {{current}} / {{total}}",
+    "correct": "Chính xác!",
+    "wrong": "Chưa đúng.",
+    "next": "Câu tiếp theo",
+    "finish": "Xem điểm của tôi",
+    "score": "Bạn đã trả lời đúng {{correct}} trên {{total}} câu.",
+    "scoreTitle": "Điểm của bạn",
+    "restart": "Làm lại",
+    "lesson": "Đọc bài học: {{title}}",
+    "seriousFault": "Lỗi nghiêm trọng",
+    "lawText": "Trong luật"
+  }
+}

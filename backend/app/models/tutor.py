@@ -23,7 +23,7 @@ class TutorDocument(TimestampMixin, Base):
     __tablename__ = "tutor_document"
     __table_args__ = (
         UniqueConstraint("source_key", "chunk_index"),
-        CheckConstraint("language IN ('en', 'fr', 'nl')", name="language_supported"),
+        CheckConstraint("language IN ('en', 'fr', 'nl', 'vi')", name="language_supported"),
         CheckConstraint("country = 'BE'", name="country_belgium"),
         Index("ix_tutor_document_source_key", "source_key"),
         Index("ix_tutor_document_language_country", "language", "country"),

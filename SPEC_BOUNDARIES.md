@@ -44,7 +44,7 @@ What coding tools and contributors may change, and how. Background: [CONTEXT.md]
 - New React components, internal parts of existing routes, and shadcn components added through the CLI (the CLI run itself still asks)
 - New or updated tests
 - New content files in `content/`, provided they follow the content rule. New law references get `verified: false` and article "TODO: verify". New road signs record source and license.
-- New i18n keys, with all three languages filled in or marked `TODO: translate`
+- New i18n keys, with all four languages (en, fr, nl, vi) filled in or marked `TODO: translate`
 - Bug fixes and refactors inside one module that don't change its public interface
 - Typo and clarity fixes in docs, except AGENTS.md and CLAUDE.md
 

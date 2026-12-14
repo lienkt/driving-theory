@@ -1,5 +1,5 @@
 /** Supported languages. The URL prefix /{lang}/ uses exactly these codes (ADR-001). */
-export const LANGUAGES = ["en", "fr", "nl"] as const;
+export const LANGUAGES = ["en", "fr", "nl", "vi"] as const;
 
 export type Language = (typeof LANGUAGES)[number];
 

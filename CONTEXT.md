@@ -31,10 +31,10 @@ Free study material for the Belgian category B theory exam is mostly in French o
   - Links to the related lesson and to the law text.
   - A score at the end.
   - Serious-fault questions show a badge (badge only for now).
-- **Languages.** The site is in en, fr and nl, with the language in the URL.
+- **Languages.** The site is in en, fr, nl and vi (Vietnamese, added 2026-12-11, D10), with the language in the URL.
   - The switcher in the top-right corner changes language through client-side navigation and keeps the same page.
   - A missing translation falls back to English with a notice.
-- **SEO.** Every lesson and quiz page is pre-rendered at build time in all three languages, with:
+- **SEO.** Every lesson and quiz page is pre-rendered at build time in every site language, with:
   - `<html lang>`, a title, a meta description and a canonical URL;
   - hreflang alternates (en / fr / nl / x-default);
   - `sitemap.xml`.
@@ -76,6 +76,7 @@ The future exam mode, accounts and admin must not be blocked by today's design.
 | D7 | Road signs are our own SVGs or Wikimedia Commons files, with license and source recorded, and are never copied from other driving sites. Traffic-situation images are out of scope for v1. No analytics for now. | 2026-11-25 |
 | D8 | **Legal basis (changed 2026-11-27).** The lessons follow the Royal Decree of 1 December 1975, which is in force until 31 May 2027, and the site is organised by its Titles: chapters `title-1`, `title-2`, `title-3`, `titles-4-5`, with lessons in article order. The new federal code (Royal Decree of 3 June 2024, in force from 1 June 2027) comes later. The earlier topic chapters and the 2024 Speed chapter are kept in `drafts/code-2024/` for that update. The road-sign catalogue still uses the 2024 codes (ADR-004). | 2026-11-27 (first set 2026-11-25) |
 | D9 | **Law sources.** The outline (chapters, articles, headings, sign codes) is taken from trafficrules.be, wegcode.be and codedelaroute.be (Vias institute). The wording comes from the Moniteur belge, which also completes and corrects the outline. A provision is `verified` only after that check. Text, explanations, images and links are never copied from the Vias site. See ADR-004. | 2026-11-25 |
+| D10 | **Vietnamese (vi).** A fourth site language at `/vi/`, shown as VI after EN FR NL. Like English it is a study translation, made from the official French text, never an official one; Vietnamese pages link to the French official text. Untranslated content falls back to English with the notice (D4). The tutor answers in Vietnamese and searches English documents until Vietnamese ones are indexed. Migration `563759ea3fe2` adds `vi` to the `language` enum. | 2026-12-11 |
 
 ### Stack
 
@@ -123,7 +124,7 @@ Installed and pinned on 2026-11-25. Lockfiles: `backend/uv.lock`, `frontend/pnpm
   - Built with `ssr: false` and pre-rendering, so production is static files only, with no Node server.
   - Route loaders call the API at build time. The results are saved as HTML plus `.data` files.
   - After load, the page hydrates (React attaches to the HTML that is already there). Later navigation, including language switching, fetches the `.data` files without a full reload.
-  - UI strings come from react-i18next, with all three languages bundled. Lesson Markdown is rendered by react-markdown, and links between lessons become client-side links.
+  - UI strings come from react-i18next, with every site language bundled. Lesson Markdown is rendered by react-markdown, and links between lessons become client-side links.
 
 ### Pages and URLs
 
@@ -164,7 +165,7 @@ The URL scheme is permanent once published.
   - it shows a notice;
   - its canonical URL points to the English page;
   - it is left out of the sitemap.
-- **Static host:** `/` cannot redirect on the server. It redirects in the browser, with plain links to the three languages as a fallback when JavaScript is off.
+- **Static host:** `/` cannot redirect on the server. It redirects in the browser, with plain links to every site language as a fallback when JavaScript is off.
 - **hreflang** lists only the languages a page is really translated into, plus `x-default` → `en`. Every language version of a page carries the same set. This is open question 5, implemented as proposed.
 - **`/`** has `robots: noindex, follow`: it only redirects, and it isn't in the sitemap.
 - **`sitemap.xml`** lists every page in each of its real translations, with `lastmod` (`updatedAt` from the API) and hreflang alternates. **`robots.txt`** allows everything and points to the sitemap.
@@ -338,7 +339,7 @@ Every table has `created_at` and `updated_at`.
 | `sign_category_lesson` | `category_id`, `lesson_id`, `provision_id` | PK `category_id` (one lesson section per category); (`lesson_id`, `provision_id`) → `lesson_provision`, so the lesson must cite that article; both keys `CASCADE`. From `content/signs/lesson-links.yaml`: the lesson section that explains the category, e.g. A → 1975 Art. 66 in `title-3/road-signs-and-markings` (added in Phase 8f, migration `548fabbaf7fb`) |
 | `question_sign` | `question_id`, `sign_id`, `asset_id`, `position` | the image must be one of that sign's images: (`sign_id`, `asset_id`) → `sign_asset`; a sign in use can't be deleted |
 | `question.provision_id`, `option.sign_asset_id` | new columns | nothing they point to can be deleted; `question.provision_id` has been required since Phase 8b |
-| `tutor_document` | source key/chunk, title/content, language/country, legal article plus verification state, navigation metadata, content hash, embedding, generated full-text vector | unique (`source_key`, `chunk_index`); language restricted to `en/fr/nl`; country is `BE`; GIN index for full-text search |
+| `tutor_document` | source key/chunk, title/content, language/country, legal article plus verification state, navigation metadata, content hash, embedding, generated full-text vector | unique (`source_key`, `chunk_index`); language restricted to `en/fr/nl/vi` (vi added in migration `563759ea3fe2`); country is `BE`; GIN index for full-text search |
 
 **Delete rules follow the ones above.** Translations, texts, assets and relations are deleted with their parent (`CASCADE`). Anything a lesson, question, option or term still uses is `RESTRICT`. The importer rules for these tables arrive with Phase 8c (ADR-004).
 

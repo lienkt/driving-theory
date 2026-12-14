@@ -94,6 +94,29 @@ _STOP_WORDS = {
         "wie",
         "zijn",
     },
+    # Vietnamese is written in syllables: these are the most common function words.
+    "vi": {
+        "bao",
+        "các",
+        "có",
+        "cho",
+        "của",
+        "gì",
+        "hay",
+        "hoặc",
+        "khi",
+        "không",
+        "là",
+        "làm",
+        "nào",
+        "những",
+        "sao",
+        "thế",
+        "tôi",
+        "trong",
+        "và",
+        "với",
+    },
 }
 
 
@@ -212,6 +235,7 @@ def validate_answer(answer: str, sources: Sequence[RetrievedChunk], language: st
         "en": "the cited provision",
         "fr": "la disposition citée",
         "nl": "de vermelde bepaling",
+        "vi": "điều khoản được dẫn chiếu",
     }[language]
 
     def article_reference(match: re.Match[str]) -> str:

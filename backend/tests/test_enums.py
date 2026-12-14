@@ -11,7 +11,7 @@ LANGUAGES_TS = Path(__file__).resolve().parents[2] / "frontend/app/i18n/language
 
 
 def test_language_values() -> None:
-    assert [language.value for language in Language] == ["en", "fr", "nl"]
+    assert [language.value for language in Language] == ["en", "fr", "nl", "vi"]
 
 
 def test_region_values() -> None:

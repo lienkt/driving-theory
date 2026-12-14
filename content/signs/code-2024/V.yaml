@@ -3,22 +3,22 @@
 # Names, meanings and images come later; verified stays false (D9).
 
 - code: V1
-  name: {en: "School transport vehicle", fr: "Véhicule de transport scolaire", nl: "Schoolvervoer"}
+  name: {en: "School transport vehicle", fr: "Véhicule de transport scolaire", nl: "Schoolvervoer", vi: "Xe đưa đón học sinh"}
   images: [{file: "V1.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-78
 - code: V2
-  name: {en: "Accessible passenger transport vehicle", fr: "Véhicule de transport de personnes handicapées", nl: "Vervoer van personen met een handicap"}
+  name: {en: "Accessible passenger transport vehicle", fr: "Véhicule de transport de personnes handicapées", nl: "Vervoer van personen met een handicap", vi: "Xe chở người khuyết tật"}
   images: [{file: "V2.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-78
 - code: V3
-  name: {en: "Sustainable mobility vehicle", fr: "Véhicule de mobilité durable", nl: "Duurzame mobiliteit"}
+  name: {en: "Sustainable mobility vehicle", fr: "Véhicule de mobilité durable", nl: "Duurzame mobiliteit", vi: "Xe di chuyển bền vững"}
   images: [{file: "V3.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-78
 - code: V4
-  name: {en: "Commuter transport vehicle", fr: "Véhicule de navette domicile-travail", nl: "Woon-werkverkeer"}
+  name: {en: "Commuter transport vehicle", fr: "Véhicule de navette domicile-travail", nl: "Woon-werkverkeer", vi: "Xe đưa đón nhà – nơi làm việc"}
   images: [{file: "V4.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-78
 - code: V5
-  name: {en: "Cycling group escort sign", fr: "Panneau d’escorte de groupe cycliste", nl: "Begeleiding van een groep fietsers"}
+  name: {en: "Cycling group escort sign", fr: "Panneau d’escorte de groupe cycliste", nl: "Begeleiding van een groep fietsers", vi: "Biển hộ tống đoàn xe đạp"}
   images: [{file: "V5.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-79

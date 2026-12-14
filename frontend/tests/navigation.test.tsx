@@ -180,6 +180,7 @@ describe("language switcher (T4.5)", () => {
       ["en", "/en/speed/limits"],
       ["fr", "/fr/speed/limits"],
       ["nl", "/nl/speed/limits"],
+      ["vi", "/vi/speed/limits"],
     ]);
     expect(within(switcher).getByRole("link", { name: "Français" })).toHaveAttribute(
       "aria-current",

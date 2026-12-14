@@ -122,7 +122,7 @@ class FoundryTutorModelClient:
     ) -> str:
         if self.agent_client is None:
             raise ValueError("Azure AI Foundry project endpoint and agent name are required")
-        language_names = {"en": "English", "fr": "French", "nl": "Dutch"}
+        language_names = {"en": "English", "fr": "French", "nl": "Dutch", "vi": "Vietnamese"}
         language_name = language_names.get(language, "the user's language")
         context = "\n\n".join(
             f"[Source {index}] {source.document.title}\n"

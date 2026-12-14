@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## What this app is
-Free, responsive website for the Belgian category B driving theory exam in en/fr/nl: lessons and per-chapter quizzes, each linked to the official law text. Pages are pre-rendered static HTML (React Router), built from a read-only FastAPI + PostgreSQL API that runs at build time only. The database is the single source of truth; content is authored in `content/` and imported.
+Free, responsive website for the Belgian category B driving theory exam in en/fr/nl/vi: lessons and per-chapter quizzes, each linked to the official law text. Pages are pre-rendered static HTML (React Router), built from a read-only FastAPI + PostgreSQL API that runs at build time only. The database is the single source of truth; content is authored in `content/` and imported.
 
 ## Commands
 Run from the repo root. Needs Node 26 LTS, pnpm 12, uv (Python 3.14), Docker.
@@ -19,7 +19,7 @@ Run from the repo root. Needs Node 26 LTS, pnpm 12, uv (Python 3.14), Docker.
 - Python snake_case, TypeScript camelCase; mypy strict and TypeScript strict.
 - Backend layers: api → services → repositories → models; only repositories use SQLAlchemy.
 - Frontend API types come from `make gen-api`, never written by hand.
-- No hardcoded UI text: i18n keys in en, fr and nl.
+- No hardcoded UI text: i18n keys in en, fr, nl and vi.
 - Schema changes only through new Alembic migrations.
 - Content is written from the official law text only; never copy or paraphrase other driving-theory sites or apps. Road signs: own SVGs or Wikimedia Commons with source and license recorded.
 - Law article numbers stay "TODO: verify" (`verified: false`) until the owner confirms them.

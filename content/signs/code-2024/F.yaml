@@ -9,6 +9,7 @@
     en: "Exit"
     fr: "Sortie"
     nl: "Afrit"
+    vi: "Lối ra"
   images:
     - {file: "F6.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69
@@ -17,6 +18,7 @@
     en: "Interchange"
     fr: "Échangeur"
     nl: "Verkeerswisselaar"
+    vi: "Nút giao khác mức"
   images:
     - {file: "F7.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69
@@ -25,6 +27,7 @@
     en: "Tunnel"
     fr: "Tunnel"
     nl: "Tunnel"
+    vi: "Hầm đường bộ"
   images:
     - {file: "F8.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69
@@ -33,6 +36,7 @@
     en: "Lane selection arrows"
     fr: "Flèches de sélection sur la chaussée"
     nl: "Voorsorteringspijlen op de rijbaan"
+    vi: "Mũi tên chọn làn trên lòng đường"
   images:
     - {variant: "arrows-only", value: "Arrows", file: "F13-arrows.svg", source: "own", license: "CC0-1.0"}
     - {variant: "lane-markings", value: "Lane markings", file: "F13-lanes.svg", source: "own", license: "CC0-1.0"}
@@ -42,6 +46,7 @@
     en: "Advanced waiting area for cyclists and class A mopeds"
     fr: "Zone avancée réservée aux cyclistes et aux cyclomoteurs à deux roues de classe A"
     nl: "Opstelvak voorbehouden voor fietsers en bestuurders van tweewielige bromfietsen klasse A"
+    vi: "Khu vực chờ phía trước dành cho người đi xe đạp và xe gắn máy hai bánh loại A"
   images:
     - {file: "F14.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69
@@ -50,6 +55,7 @@
     en: "Direction choice sign"
     fr: "Signal prescrivant le choix d'une direction"
     nl: "Verkeersbord dat de keuze van een richting voorschrijft"
+    vi: "Biển chỉ dẫn chọn hướng"
   images:
     - {file: "F15.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69
@@ -58,6 +64,7 @@
     en: "Bus lane"
     fr: "Bande bus"
     nl: "Busbaan"
+    vi: "Làn xe buýt"
   images:
     - {file: "F17.svg", source: "own", license: "CC0-1.0"}
     - {variant: "lane-markings", value: "Lane markings", file: "F17-lanes.svg", source: "own", license: "CC0-1.0"}
@@ -67,6 +74,7 @@
     en: "One-way street"
     fr: "Voie publique à sens unique"
     nl: "Openbare weg met eenrichtingsverkeer"
+    vi: "Đường công cộng một chiều"
   images:
     - {file: "F19.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69
@@ -75,131 +83,132 @@
     en: "Passing on either side permitted"
     fr: "Passage autorisé à droite ou à gauche"
     nl: "Rechts of links voorbijrijden toegelaten"
+    vi: "Được phép đi qua bên phải hoặc bên trái"
   images:
     - {file: "F21.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69
 - code: F23a
-  name: {en: "Ordinary road number", fr: "Numéro d'une route ordinaire", nl: "Nummer van een gewone weg"}
+  name: {en: "Ordinary road number", fr: "Numéro d'une route ordinaire", nl: "Nummer van een gewone weg", vi: "Số hiệu đường thông thường"}
   images: [{file: "F23a.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F23b
-  name: {en: "Motorway number", fr: "Numéro d'une autoroute", nl: "Nummer van een autosnelweg"}
+  name: {en: "Motorway number", fr: "Numéro d'une autoroute", nl: "Nummer van een autosnelweg", vi: "Số hiệu đường cao tốc"}
   images: [{file: "F23b.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F23c
-  name: {en: "International road number", fr: "Numéro d'une route internationale", nl: "Nummer van een internationale weg"}
+  name: {en: "International road number", fr: "Numéro d'une route internationale", nl: "Nummer van een internationale weg", vi: "Số hiệu đường quốc tế"}
   images: [{file: "F23c.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F23d
-  name: {en: "Ring road number", fr: "Numéro d'un ring", nl: "Nummer van een ring"}
+  name: {en: "Ring road number", fr: "Numéro d'un ring", nl: "Nummer van een ring", vi: "Số hiệu đường vành đai"}
   images: [{file: "F23d.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F25
-  name: {en: "Advance direction sign", fr: "Signal de préavis", nl: "Voorwegwijzer"}
+  name: {en: "Advance direction sign", fr: "Signal de préavis", nl: "Voorwegwijzer", vi: "Biển báo trước"}
   images: [{file: "F25.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F27
-  name: {en: "Advance direction sign", fr: "Signal de préavis", nl: "Voorwegwijzer"}
+  name: {en: "Advance direction sign", fr: "Signal de préavis", nl: "Voorwegwijzer", vi: "Biển báo trước"}
   images: [{file: "F27.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F29
-  name: {en: "Direction sign", fr: "Signal de direction", nl: "Wegwijzer"}
+  name: {en: "Direction sign", fr: "Signal de direction", nl: "Wegwijzer", vi: "Biển chỉ hướng"}
   images: [{file: "F29.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F31
-  name: {en: "Motorway route direction sign", fr: "Signal de direction sur itinéraire par autoroute", nl: "Wegwijzer langs autosnelweg"}
+  name: {en: "Motorway route direction sign", fr: "Signal de direction sur itinéraire par autoroute", nl: "Wegwijzer langs autosnelweg", vi: "Biển chỉ hướng trên lộ trình đường cao tốc"}
   images: [{file: "F31.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F33a
-  name: {en: "Tourist direction sign: ring road", fr: "Signal de direction à destination touristique : ring", nl: "Wegwijzer naar toeristische bestemming: ring"}
+  name: {en: "Tourist direction sign: ring road", fr: "Signal de direction à destination touristique : ring", nl: "Wegwijzer naar toeristische bestemming: ring", vi: "Biển chỉ hướng đến điểm du lịch: đường vành đai"}
   images: [{file: "F33a.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F33b
-  name: {en: "Tourist direction sign: valley or watercourse", fr: "Signal de direction à destination touristique : vallée ou cours d'eau", nl: "Wegwijzer naar toeristische bestemming: vallei of waterloop"}
+  name: {en: "Tourist direction sign: valley or watercourse", fr: "Signal de direction à destination touristique : vallée ou cours d'eau", nl: "Wegwijzer naar toeristische bestemming: vallei of waterloop", vi: "Biển chỉ hướng đến điểm du lịch: thung lũng hoặc sông suối"}
   images: [{file: "F33b.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F33c
-  name: {en: "Tourist direction sign: landmark", fr: "Signal de direction à destination touristique : site remarquable", nl: "Wegwijzer naar toeristische bestemming: merkwaardig landschap"}
+  name: {en: "Tourist direction sign: landmark", fr: "Signal de direction à destination touristique : site remarquable", nl: "Wegwijzer naar toeristische bestemming: merkwaardig landschap", vi: "Biển chỉ hướng đến điểm du lịch: thắng cảnh"}
   images: [{file: "F33c.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F34a
-  name: {en: "Direction sign near public facilities", fr: "Signal de direction à proximité d'équipements et d'établissements publics", nl: "Wegwijzer in de nabijheid van openbare inrichtingen"}
+  name: {en: "Direction sign near public facilities", fr: "Signal de direction à proximité d'équipements et d'établissements publics", nl: "Wegwijzer in de nabijheid van openbare inrichtingen", vi: "Biển chỉ hướng gần các công trình và cơ sở công cộng"}
   images: [{file: "F34a.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F34b.1
-  name: {en: "Recommended route for selected road users", fr: "Itinéraire conseillé à des catégories déterminées d'usagers", nl: "Aanbevolen reisweg voor bepaalde categorieën weggebruikers"}
+  name: {en: "Recommended route for selected road users", fr: "Itinéraire conseillé à des catégories déterminées d'usagers", nl: "Aanbevolen reisweg voor bepaalde categorieën weggebruikers", vi: "Lộ trình khuyến nghị cho một số loại người tham gia giao thông"}
   images: [{variant: "horizontal", file: "F34b.1.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F34b.2
-  name: {en: "Recommended route for selected road users", fr: "Itinéraire conseillé à des catégories déterminées d'usagers", nl: "Aanbevolen reisweg voor bepaalde categorieën weggebruikers"}
+  name: {en: "Recommended route for selected road users", fr: "Itinéraire conseillé à des catégories déterminées d'usagers", nl: "Aanbevolen reisweg voor bepaalde categorieën weggebruikers", vi: "Lộ trình khuyến nghị cho một số loại người tham gia giao thông"}
   images: [{variant: "vertical", file: "F34b.2.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F34c.1
-  name: {en: "Recommended route to a tourist destination", fr: "Itinéraire conseillé vers une destination touristique", nl: "Aanbevolen reisweg naar een toeristische bestemming"}
+  name: {en: "Recommended route to a tourist destination", fr: "Itinéraire conseillé vers une destination touristique", nl: "Aanbevolen reisweg naar een toeristische bestemming", vi: "Lộ trình khuyến nghị đến một điểm du lịch"}
   images: [{variant: "horizontal", file: "F34c.1.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F34c.2
-  name: {en: "Recommended route to a tourist destination", fr: "Itinéraire conseillé vers une destination touristique", nl: "Aanbevolen reisweg naar een toeristische bestemming"}
+  name: {en: "Recommended route to a tourist destination", fr: "Itinéraire conseillé vers une destination touristique", nl: "Aanbevolen reisweg naar een toeristische bestemming", vi: "Lộ trình khuyến nghị đến một điểm du lịch"}
   images: [{variant: "vertical", file: "F34c.2.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F35
-  name: {en: "Tourist direction sign to a landmark", fr: "Signal de direction à destination touristique", nl: "Wegwijzer naar een toeristische bestemming"}
+  name: {en: "Tourist direction sign to a landmark", fr: "Signal de direction à destination touristique", nl: "Wegwijzer naar een toeristische bestemming", vi: "Biển chỉ hướng đến điểm du lịch"}
   images: [{file: "F35.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F36
-  name: {en: "Direction to a route for pedestrians or cyclists", fr: "Direction pour piétons ou cyclistes", nl: "Wegwijzer voor voetgangers of fietsers"}
+  name: {en: "Direction to a route for pedestrians or cyclists", fr: "Direction pour piétons ou cyclistes", nl: "Wegwijzer voor voetgangers of fietsers", vi: "Hướng đi cho người đi bộ hoặc người đi xe đạp"}
   images:
     - {variant: "pedestrian-left", value: "Pedestrian route, left", file: "F36-pedestrian.svg", source: "own", license: "CC0-1.0"}
     - {variant: "cyclist-up", value: "Cyclist route, straight", file: "F36-cyclist.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69
 - code: F37
-  name: {en: "Direction sign for accommodation and amenities", fr: "Signal de direction vers hôtel, restaurant ou terrain de camping", nl: "Wegwijzer naar hotel, restaurant of kampeerterrein"}
+  name: {en: "Direction sign for accommodation and amenities", fr: "Signal de direction vers hôtel, restaurant ou terrain de camping", nl: "Wegwijzer naar hotel, restaurant of kampeerterrein", vi: "Biển chỉ hướng đến khách sạn, nhà hàng hoặc khu cắm trại"}
   images: [{file: "F37.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F39
-  name: {en: "Advance direction sign for a diversion", fr: "Signal de préavis annonçant une déviation", nl: "Voorwegwijzer die een omleiding aankondigt"}
+  name: {en: "Advance direction sign for a diversion", fr: "Signal de préavis annonçant une déviation", nl: "Voorwegwijzer die een omleiding aankondigt", vi: "Biển báo trước đường vòng"}
   images: [{file: "F39.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F41
-  name: {en: "Diversion direction sign", fr: "Signal de direction pour une déviation", nl: "Wegwijzer voor een omleiding"}
+  name: {en: "Diversion direction sign", fr: "Signal de direction pour une déviation", nl: "Wegwijzer voor een omleiding", vi: "Biển chỉ hướng đường vòng"}
   images:
     - {file: "F41.svg", source: "own", license: "CC0-1.0"}
     - {variant: "5", file: "F41_5.svg", source: "own", license: "CC0-1.0"}
     - {variant: "6", file: "F41_6.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69
 - code: F42
-  name: {en: "End of diversion", fr: "Fin de déviation", nl: "Einde van omleiding"}
+  name: {en: "End of diversion", fr: "Fin de déviation", nl: "Einde van omleiding", vi: "Hết đường vòng"}
   defined_in: art-69
 - code: F43
-  name: {en: "Locality sign", fr: "Signal de localité", nl: "Plaatsnaambord"}
+  name: {en: "Locality sign", fr: "Signal de localité", nl: "Plaatsnaambord", vi: "Biển tên địa phương"}
   images: [{file: "F43.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F44
-  name: {en: "Watercourse sign", fr: "Cours d’eau", nl: "Waterloop"}
+  name: {en: "Watercourse sign", fr: "Cours d’eau", nl: "Waterloop", vi: "Sông suối"}
   images: [{file: "F44.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F45a
-  name: {en: "Dead end", fr: "Voie sans issue", nl: "Doodlopende weg"}
+  name: {en: "Dead end", fr: "Voie sans issue", nl: "Doodlopende weg", vi: "Đường cụt"}
   images: [{file: "F45a.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F45b
-  name: {en: "Dead end except for cyclists and pedestrians", fr: "Voie sans issue, à l’exception des cyclistes et des piétons", nl: "Doodlopende weg, uitgezonderd voor fietsers en voetgangers"}
+  name: {en: "Dead end except for cyclists and pedestrians", fr: "Voie sans issue, à l’exception des cyclistes et des piétons", nl: "Doodlopende weg, uitgezonderd voor fietsers en voetgangers", vi: "Đường cụt, trừ người đi xe đạp và người đi bộ"}
   images: [{file: "F45b.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F48
-  name: {en: "Pedestrian crossing", fr: "Passage pour piétons", nl: "Oversteekplaats voor voetgangers"}
+  name: {en: "Pedestrian crossing", fr: "Passage pour piétons", nl: "Oversteekplaats voor voetgangers", vi: "Lối qua đường cho người đi bộ"}
   images: [{file: "F48.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F49
-  name: {en: "Cycle crossing", fr: "Passage pour cyclistes et conducteurs de cyclomoteurs à deux roues", nl: "Oversteekplaats voor fietsers en bestuurders van tweewielige bromfietsen"}
+  name: {en: "Cycle crossing", fr: "Passage pour cyclistes et conducteurs de cyclomoteurs à deux roues", nl: "Oversteekplaats voor fietsers en bestuurders van tweewielige bromfietsen", vi: "Lối qua đường cho người đi xe đạp và người lái xe gắn máy hai bánh"}
   images: [{file: "F49.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F50
-  name: {en: "Hazard warning for drivers changing direction", fr: "Signal indiquant un danger aux conducteurs qui changent de direction", nl: "Verkeersbord dat bestuurders die van richting veranderen op een gevaar wijst"}
+  name: {en: "Hazard warning for drivers changing direction", fr: "Signal indiquant un danger aux conducteurs qui changent de direction", nl: "Verkeersbord dat bestuurders die van richting veranderen op een gevaar wijst", vi: "Biển báo nguy hiểm cho người lái xe chuyển hướng"}
   images: [{file: "F50.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F51
-  name: {en: "Pedestrian access by stairs", fr: "Accès pour piétons, souterrain ou en hauteur", nl: "Ondergrondse of bovengrondse toegang voor voetgangers"}
+  name: {en: "Pedestrian access by stairs", fr: "Accès pour piétons, souterrain ou en hauteur", nl: "Ondergrondse of bovengrondse toegang voor voetgangers", vi: "Lối đi bộ ngầm hoặc trên cao"}
   images:
     - {file: "F51.svg", source: "own", license: "CC0-1.0"}
     - {variant: "2", file: "F51_2.svg", source: "own", license: "CC0-1.0"}
@@ -207,161 +216,161 @@
     - {variant: "4", file: "F51_4.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69
 - code: F52a
-  name: {en: "Emergency exit", fr: "Indication d’une issue de secours", nl: "Aankondiging van een nooduitgang"}
+  name: {en: "Emergency exit", fr: "Indication d’une issue de secours", nl: "Aankondiging van een nooduitgang", vi: "Chỉ dẫn lối thoát hiểm"}
   images: [{file: "F52a.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F52b
-  name: {en: "Emergency exit route direction", fr: "Voie d’évacuation : annonce de l’issue de secours la plus proche dans la direction indiquée", nl: "Vluchtweg: aankondiging van de dichtstbijzijnde nooduitgang in de aangeduide richting"}
+  name: {en: "Emergency exit route direction", fr: "Voie d’évacuation : annonce de l’issue de secours la plus proche dans la direction indiquée", nl: "Vluchtweg: aankondiging van de dichtstbijzijnde nooduitgang in de aangeduide richting", vi: "Đường thoát hiểm: báo lối thoát hiểm gần nhất theo hướng chỉ dẫn"}
   images: [{file: "F52b.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F53
-  name: {en: "Hospital", fr: "Hôpital", nl: "Ziekenhuis"}
+  name: {en: "Hospital", fr: "Hôpital", nl: "Ziekenhuis", vi: "Bệnh viện"}
   images: [{file: "F53.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F55
-  name: {en: "First aid post", fr: "Poste de secours", nl: "Hulppost"}
+  name: {en: "First aid post", fr: "Poste de secours", nl: "Hulppost", vi: "Trạm cấp cứu"}
   images: [{file: "F55.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F56
-  name: {en: "Fire extinguisher", fr: "Extincteur", nl: "Brandblusapparaat"}
+  name: {en: "Fire extinguisher", fr: "Extincteur", nl: "Brandblusapparaat", vi: "Bình chữa cháy"}
   images: [{file: "F56.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F57
-  name: {en: "Parking direction sign", fr: "Annonce d’un parking", nl: "Aankondiging van een parking"}
+  name: {en: "Parking direction sign", fr: "Annonce d’un parking", nl: "Aankondiging van een parking", vi: "Báo trước bãi đỗ xe"}
   images: [{file: "F57.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F58
-  name: {en: "Covered parking direction sign", fr: "Annonce d’un parking couvert", nl: "Aankondiging van een overdekte parking"}
+  name: {en: "Covered parking direction sign", fr: "Annonce d’un parking couvert", nl: "Aankondiging van een overdekte parking", vi: "Báo trước bãi đỗ xe có mái che"}
   images: [{file: "F58.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F59
-  name: {en: "Covered parking", fr: "Parking couvert", nl: "Overdekte parking"}
+  name: {en: "Covered parking", fr: "Parking couvert", nl: "Overdekte parking", vi: "Bãi đỗ xe có mái che"}
   images: [{file: "F59.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F61
-  name: {en: "Secure parking direction sign", fr: "Annonce d’un parking sécurisé", nl: "Aankondiging van een beveiligde parking"}
+  name: {en: "Secure parking direction sign", fr: "Annonce d’un parking sécurisé", nl: "Aankondiging van een beveiligde parking", vi: "Báo trước bãi đỗ xe an ninh"}
   images: [{file: "F61.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F62
-  name: {en: "Secure parking", fr: "Parking sécurisé", nl: "Beveiligde parking"}
+  name: {en: "Secure parking", fr: "Parking sécurisé", nl: "Beveiligde parking", vi: "Bãi đỗ xe an ninh"}
   images: [{file: "F62.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F63
-  name: {en: "Telephone", fr: "Téléphone", nl: "Telefoon"}
+  name: {en: "Telephone", fr: "Téléphone", nl: "Telefoon", vi: "Điện thoại"}
   images: [{file: "F63.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F64
-  name: {en: "Emergency telephone", fr: "Téléphone d’appel d’urgence", nl: "Noodtelefoon"}
+  name: {en: "Emergency telephone", fr: "Téléphone d’appel d’urgence", nl: "Noodtelefoon", vi: "Điện thoại gọi khẩn cấp"}
   images: [{file: "F64.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F65a
-  name: {en: "Fuel station", fr: "Distribution de carburant", nl: "Tankstation"}
+  name: {en: "Fuel station", fr: "Distribution de carburant", nl: "Tankstation", vi: "Trạm cấp nhiên liệu"}
   images: [{file: "F65a.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F65b
-  name: {en: "Electric vehicle charging point", fr: "Borne de recharge électrique", nl: "Elektrische laadpaal"}
+  name: {en: "Electric vehicle charging point", fr: "Borne de recharge électrique", nl: "Elektrische laadpaal", vi: "Trạm sạc điện"}
   images: [{file: "F65b.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F66
-  name: {en: "Hotel or motel", fr: "Hôtel ou motel", nl: "Hotel of motel"}
+  name: {en: "Hotel or motel", fr: "Hôtel ou motel", nl: "Hotel of motel", vi: "Khách sạn hoặc nhà nghỉ ven đường (motel)"}
   images: [{file: "F66.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F67
-  name: {en: "Restaurant", fr: "Restaurant", nl: "Restaurant"}
+  name: {en: "Restaurant", fr: "Restaurant", nl: "Restaurant", vi: "Nhà hàng"}
   images: [{file: "F67.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F69
-  name: {en: "Café", fr: "Cafétéria", nl: "Drankgelegenheid"}
+  name: {en: "Café", fr: "Cafétéria", nl: "Drankgelegenheid", vi: "Quán ăn tự phục vụ"}
   images: [{file: "F69.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F71
-  name: {en: "Camping site", fr: "Terrain de camping", nl: "Kampeerterrein"}
+  name: {en: "Camping site", fr: "Terrain de camping", nl: "Kampeerterrein", vi: "Khu cắm trại"}
   images: [{file: "F71.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F73
-  name: {en: "Caravan site", fr: "Terrain de caravaning", nl: "Kampeerautoterrein"}
+  name: {en: "Caravan site", fr: "Terrain de caravaning", nl: "Kampeerautoterrein", vi: "Khu cắm trại cho xe moóc nhà ở"}
   images: [{file: "F73.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F74
-  name: {en: "Motorhome site", fr: "Terrain pour autocaravane", nl: "Kampeerwagenterrein"}
+  name: {en: "Motorhome site", fr: "Terrain pour autocaravane", nl: "Kampeerwagenterrein", vi: "Khu dành cho xe nhà di động"}
   images: [{file: "F74.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F75
-  name: {en: "Youth hostel", fr: "Auberge de jeunesse", nl: "Jeugdherberg"}
+  name: {en: "Youth hostel", fr: "Auberge de jeunesse", nl: "Jeugdherberg", vi: "Nhà nghỉ thanh niên"}
   images: [{file: "F75.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F76
-  name: {en: "Picnic area", fr: "Emplacement pour pique-nique", nl: "Picknickplaats"}
+  name: {en: "Picnic area", fr: "Emplacement pour pique-nique", nl: "Picknickplaats", vi: "Chỗ dã ngoại"}
   images: [{file: "F76.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F77
-  name: {en: "Tourist information point", fr: "Point d’information touristique", nl: "Trefpunt voor toeristische informatie"}
+  name: {en: "Tourist information point", fr: "Point d’information touristique", nl: "Trefpunt voor toeristische informatie", vi: "Điểm thông tin du lịch"}
   images: [{file: "F77.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F78
-  name: {en: "Toilets", fr: "Toilettes", nl: "Toiletten"}
+  name: {en: "Toilets", fr: "Toilettes", nl: "Toiletten", vi: "Nhà vệ sinh"}
   images: [{file: "F78.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F79
-  name: {en: "Viewpoint", fr: "Point de vue", nl: "Uitzichtpunt"}
+  name: {en: "Viewpoint", fr: "Point de vue", nl: "Uitzichtpunt", vi: "Điểm ngắm cảnh"}
   images: [{file: "F79.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F80
-  name: {en: "Temporary works: lane reduction advance sign", fr: "Signal temporaire de préavis annonçant la réduction du nombre de bandes", nl: "Tijdelijke aanwijzingen bij werken: vermindering van het aantal rijstroken"}
+  name: {en: "Temporary works: lane reduction advance sign", fr: "Signal temporaire de préavis annonçant la réduction du nombre de bandes", nl: "Tijdelijke aanwijzingen bij werken: vermindering van het aantal rijstroken", vi: "Biển tạm báo trước giảm số làn xe"}
   images:
     - {file: "F80.svg", source: "own", license: "CC0-1.0"}
     - {variant: "2", file: "F80_2.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69
 - code: F81
-  name: {en: "Temporary works: diversion advance sign", fr: "Signal temporaire de préavis annonçant un évitement", nl: "Tijdelijke aanwijzingen bij werken: aankondiging van een uitwijking"}
+  name: {en: "Temporary works: diversion advance sign", fr: "Signal temporaire de préavis annonçant un évitement", nl: "Tijdelijke aanwijzingen bij werken: aankondiging van een uitwijking", vi: "Biển tạm báo trước đoạn chuyển làn tránh"}
   images:
     - {file: "F81.svg", source: "own", license: "CC0-1.0"}
     - {variant: "2", file: "F81_2.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69
 - code: F83
-  name: {en: "Temporary works: central reservation crossing", fr: "Signal temporaire de préavis annonçant une traversée du terre-plein central", nl: "Tijdelijke aanwijzingen bij werken: aankondiging van een doorgang door de middenberm"}
+  name: {en: "Temporary works: central reservation crossing", fr: "Signal temporaire de préavis annonçant une traversée du terre-plein central", nl: "Tijdelijke aanwijzingen bij werken: aankondiging van een doorgang door de middenberm", vi: "Biển tạm báo trước đoạn băng qua dải phân cách giữa"}
   images:
     - {file: "F83.svg", source: "own", license: "CC0-1.0"}
     - {variant: "2", file: "F83_2.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69
 - code: F85
-  name: {en: "Temporary works: two-way traffic on one-way carriageway", fr: "Signal temporaire indiquant une circulation dans les deux sens sur une partie de chaussée à sens unique", nl: "Tijdelijke aanwijzingen bij werken: verkeer in beide richtingen op een deel van een eenrichtingsrijbaan"}
+  name: {en: "Temporary works: two-way traffic on one-way carriageway", fr: "Signal temporaire indiquant une circulation dans les deux sens sur une partie de chaussée à sens unique", nl: "Tijdelijke aanwijzingen bij werken: verkeer in beide richtingen op een deel van een eenrichtingsrijbaan", vi: "Biển tạm báo giao thông hai chiều trên một phần lòng đường một chiều"}
   images: [{file: "F85.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F87
-  name: {en: "Raised road surface", fr: "Dispositif surélevé", nl: "Verhoogde inrichting"}
+  name: {en: "Raised road surface", fr: "Dispositif surélevé", nl: "Verhoogde inrichting", vi: "Gờ nâng mặt đường"}
   images: [{file: "F87.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F91
-  name: {en: "Lane-specific danger, prohibition or obligation", fr: "Signal indiquant un danger, une interdiction ou une obligation applicable à une ou plusieurs bandes", nl: "Verkeersbord voor gevaar, verbod of gebod dat op een of meer rijstroken geldt"}
+  name: {en: "Lane-specific danger, prohibition or obligation", fr: "Signal indiquant un danger, une interdiction ou une obligation applicable à une ou plusieurs bandes", nl: "Verkeersbord voor gevaar, verbod of gebod dat op een of meer rijstroken geldt", vi: "Biển báo nguy hiểm, lệnh cấm hoặc hiệu lệnh áp dụng cho một hoặc nhiều làn xe"}
   images: [{file: "F91.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F93
-  name: {en: "Radio station providing traffic information", fr: "Station de radiodiffusion donnant des informations routières", nl: "Radio-omroep die verkeersinformatie geeft"}
+  name: {en: "Radio station providing traffic information", fr: "Station de radiodiffusion donnant des informations routières", nl: "Radio-omroep die verkeersinformatie geeft", vi: "Đài phát thanh cung cấp thông tin giao thông"}
   images: [{file: "F93.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F95
-  name: {en: "Emergency stopping lane", fr: "Piste de détresse", nl: "Noodstopstrook"}
+  name: {en: "Emergency stopping lane", fr: "Piste de détresse", nl: "Noodstopstrook", vi: "Làn thoát hiểm khẩn cấp"}
   images: [{file: "F95.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F96
-  name: {en: "Advance warning of lane diversion at roadworks", fr: "Signal de préavis annonçant un évitement", nl: "Voorwegwijzer die een uitwijking aankondigt"}
+  name: {en: "Advance warning of lane diversion at roadworks", fr: "Signal de préavis annonçant un évitement", nl: "Voorwegwijzer die een uitwijking aankondigt", vi: "Biển báo trước đoạn chuyển làn tránh"}
   images:
     - {file: "F96.svg", source: "own", license: "CC0-1.0"}
     - {variant: "2", file: "F96_2.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-69
 - code: F97
-  name: {en: "Reduction of a traffic lane", fr: "Signal indiquant la réduction d’une bande de circulation", nl: "Verkeersbord dat de vermindering van een rijstrook aanduidt"}
+  name: {en: "Reduction of a traffic lane", fr: "Signal indiquant la réduction d’une bande de circulation", nl: "Verkeersbord dat de vermindering van een rijstrook aanduidt", vi: "Biển báo giảm một làn xe"}
   images: [{file: "F97.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F98
-  name: {en: "Road refuge", fr: "Refuge", nl: "Vluchtstrook"}
+  name: {en: "Road refuge", fr: "Refuge", nl: "Vluchtstrook", vi: "Chỗ tránh xe"}
   images: [{file: "F98.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F99
-  name: {en: "Road refuge for agricultural vehicles", fr: "Refuge pour véhicules agricoles", nl: "Vluchtstrook voor landbouwvoertuigen"}
+  name: {en: "Road refuge for agricultural vehicles", fr: "Refuge pour véhicules agricoles", nl: "Vluchtstrook voor landbouwvoertuigen", vi: "Chỗ tránh dành cho xe nông nghiệp"}
   images: [{file: "F99.svg", source: "own", license: "CC0-1.0"}]
   defined_in: art-69
 - code: F100
-  name: {en: "Belgian border sign", fr: "Signal de frontière", nl: "Grenssignaal"}
+  name: {en: "Belgian border sign", fr: "Signal de frontière", nl: "Grenssignaal", vi: "Biển biên giới"}
   defined_in: art-69

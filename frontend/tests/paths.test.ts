@@ -69,8 +69,9 @@ describe("URL scheme", () => {
   it("pre-renders /, the sitemap, robots.txt and every page in every language", () => {
     const paths = prerenderPaths(pages);
     expect(paths.slice(0, 3)).toEqual(["/", "/sitemap.xml", "/robots.txt"]);
-    expect(paths).toHaveLength(3 + 3 * pages.length);
+    expect(paths).toHaveLength(3 + 4 * pages.length); // en, fr, nl and vi
     expect(paths).toContain("/nl/speed/limits"); // English-only lesson: still rendered (D4)
+    expect(paths).toContain("/vi/speed/limits");
     expect(new Set(paths).size).toBe(paths.length);
   });
 });

@@ -323,7 +323,7 @@ export interface components {
          * @description Site languages. Must match ``frontend/app/i18n/languages.ts`` (ADR-001).
          * @enum {string}
          */
-        Language: "en" | "fr" | "nl";
+        Language: "en" | "fr" | "nl" | "vi";
         /**
          * LawLink
          * @description A link to a provision of the official text, which exists only in French and Dutch.

@@ -215,7 +215,8 @@
         "enum": [
           "en",
           "fr",
-          "nl"
+          "nl",
+          "vi"
         ],
         "title": "Language",
         "type": "string"

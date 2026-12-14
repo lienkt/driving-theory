@@ -5,10 +5,12 @@ title:
   en: Title III — Road signs
   fr: Titre III — Signalisation routière
   nl: Titel III — Verkeerssignalisatie
+  vi: "Phần III — Báo hiệu đường bộ"
 description:
   en: 'Articles 60 to 80: traffic lights, road signs and road markings.'
   fr: 'Articles 60 à 80 : signaux lumineux, signaux routiers et marques routières.'
   nl: 'Artikelen 60 tot 80: verkeerslichten, verkeersborden en wegmarkeringen.'
+  vi: "Điều 60 đến 80: đèn tín hiệu, biển báo và vạch kẻ đường."
 lessons:
 - slug: traffic-signals
   provisions:

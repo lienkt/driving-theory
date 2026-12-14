@@ -10,6 +10,7 @@
     en: "No parking"
     fr: "Stationnement interdit"
     nl: "Parkeerverbod"
+    vi: "Cấm đỗ xe"
   images:
     - {file: "E1.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-68
@@ -18,6 +19,7 @@
     en: "No stopping or parking"
     fr: "Arrêt et stationnement interdits"
     nl: "Stilstaan en parkeren verboden"
+    vi: "Cấm dừng và đỗ xe"
   images:
     - {file: "E3.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-68
@@ -26,6 +28,7 @@
     en: "Parking allowed"
     fr: "Stationnement autorisé"
     nl: "Parkeren toegelaten"
+    vi: "Được phép đỗ xe"
   images:
     - {file: "E9.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-68

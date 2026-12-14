@@ -12,6 +12,7 @@ class Language(StrEnum):
     EN = "en"
     FR = "fr"
     NL = "nl"
+    VI = "vi"  # a study translation, like English: the law exists only in FR and NL
 
 
 class Region(StrEnum):

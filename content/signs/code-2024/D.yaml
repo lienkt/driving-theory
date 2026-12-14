@@ -12,6 +12,7 @@
     en: "Compulsory direction at the junction"
     fr: "Direction obligatoire au carrefour"
     nl: "Verplichte richting op het kruispunt"
+    vi: "Hướng bắt buộc tại giao lộ"
   images:
     - {file: "D1a.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
@@ -20,6 +21,7 @@
     en: "Compulsory direction at the junction"
     fr: "Direction obligatoire au carrefour"
     nl: "Verplichte richting op het kruispunt"
+    vi: "Hướng bắt buộc tại giao lộ"
   images:
     - {file: "D1b.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
@@ -28,6 +30,7 @@
     en: "Compulsory direction at the junction"
     fr: "Direction obligatoire au carrefour"
     nl: "Verplichte richting op het kruispunt"
+    vi: "Hướng bắt buộc tại giao lộ"
   images:
     - {file: "D1c.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
@@ -36,6 +39,7 @@
     en: "Pass the obstacle on the side shown"
     fr: "Contournement obligatoire de l'obstacle du côté indiqué"
     nl: "Hindernis verplicht voorbijrijden langs de aangeduide kant"
+    vi: "Bắt buộc đi vòng chướng ngại vật theo phía chỉ dẫn"
   images:
     - {file: "D1d.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
@@ -44,6 +48,7 @@
     en: "Pass the obstacle on the side shown"
     fr: "Contournement obligatoire de l'obstacle du côté indiqué"
     nl: "Hindernis verplicht voorbijrijden langs de aangeduide kant"
+    vi: "Bắt buộc đi vòng chướng ngại vật theo phía chỉ dẫn"
   images:
     - {file: "D1e.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
@@ -52,6 +57,7 @@
     en: "Compulsory direction"
     fr: "Direction obligatoire"
     nl: "Verplichte richting"
+    vi: "Hướng bắt buộc"
   images:
     - {file: "D1f.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
@@ -60,6 +66,7 @@
     en: "Compulsory direction"
     fr: "Direction obligatoire"
     nl: "Verplichte richting"
+    vi: "Hướng bắt buộc"
   images:
     - {file: "D1g.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
@@ -69,6 +76,7 @@
     en: "Compulsory directions (choose one)"
     fr: "Une des directions obligatoires"
     nl: "Een van de verplichte richtingen"
+    vi: "Một trong các hướng bắt buộc"
   images:
     - {file: "D3.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
@@ -77,6 +85,7 @@
     en: "Compulsory direction for dangerous goods"
     fr: "Direction obligatoire pour les marchandises dangereuses"
     nl: "Verplichte richting voor gevaarlijke goederen"
+    vi: "Hướng bắt buộc cho xe chở hàng nguy hiểm"
   images:
     - {file: "D4.svg", source: "own", license: "CC0-1.0"}
     - {variant: "2", file: "D4_2.svg", source: "own", license: "CC0-1.0"}
@@ -87,6 +96,7 @@
     en: "Roundabout"
     fr: "Rond-point"
     nl: "Rotonde"
+    vi: "Vòng xuyến"
   images:
     - {file: "D5.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
@@ -95,6 +105,7 @@
     en: "Cycle path"
     fr: "Piste cyclable"
     nl: "Fietspad"
+    vi: "Đường dành cho xe đạp"
   images:
     - {file: "D7.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
@@ -103,6 +114,7 @@
     en: "End of cycle path"
     fr: "Fin de piste cyclable"
     nl: "Einde fietspad"
+    vi: "Hết đường dành cho xe đạp"
   images:
     - {file: "D8.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
@@ -111,6 +123,7 @@
     en: "Path for pedestrians, cyclists and class A mopeds"
     fr: "Partie de la voie publique obligatoire pour les piétons, les cyclistes et les conducteurs de cyclomoteurs classe A"
     nl: "Deel van de openbare weg verplicht voor voetgangers, fietsers en bestuurders van tweewielige bromfietsen klasse A"
+    vi: "Phần đường bắt buộc dành cho người đi bộ, người đi xe đạp và người lái xe gắn máy loại A"
   images:
     - {file: "D9.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
@@ -119,6 +132,7 @@
     en: "End of path for pedestrians, cyclists and class A mopeds"
     fr: "Fin de la partie de la voie publique obligatoire pour les piétons, les cyclistes et les conducteurs de cyclomoteurs classe A"
     nl: "Einde van het deel van de openbare weg verplicht voor voetgangers, fietsers en bestuurders van tweewielige bromfietsen klasse A"
+    vi: "Hết phần đường bắt buộc dành cho người đi bộ, người đi xe đạp và người lái xe gắn máy loại A"
   images:
     - {file: "D10.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
@@ -127,6 +141,7 @@
     en: "Path for pedestrians and cyclists"
     fr: "Partie de la voie publique obligatoire pour les piétons et les cyclistes"
     nl: "Deel van de openbare weg verplicht voor voetgangers en fietsers"
+    vi: "Phần đường bắt buộc dành cho người đi bộ và người đi xe đạp"
   images:
     - {file: "D11.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
@@ -135,6 +150,7 @@
     en: "End of path for pedestrians and cyclists"
     fr: "Fin de la partie de la voie publique obligatoire pour les piétons et les cyclistes"
     nl: "Einde van het deel van de openbare weg verplicht voor voetgangers en fietsers"
+    vi: "Hết phần đường bắt buộc dành cho người đi bộ và người đi xe đạp"
   images:
     - {file: "D12.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
@@ -143,6 +159,7 @@
     en: "End of compulsory pedestrian path"
     fr: "Fin de la partie de la voie publique obligatoire pour les piétons"
     nl: "Einde van het deel van de openbare weg verplicht voor voetgangers"
+    vi: "Hết phần đường bắt buộc dành cho người đi bộ"
   images:
     - {file: "D13.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
@@ -157,6 +174,7 @@
     en: "Bridleway"
     fr: "Partie de la voie publique obligatoire pour les cavaliers"
     nl: "Deel van de openbare weg verplicht voor ruiters"
+    vi: "Phần đường bắt buộc dành cho người cưỡi ngựa"
   images:
     - {file: "D15.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
@@ -165,6 +183,7 @@
     en: "End of bridleway"
     fr: "Fin de la partie de la voie publique obligatoire pour les cavaliers"
     nl: "Einde van het deel van de openbare weg verplicht voor ruiters"
+    vi: "Hết phần đường bắt buộc dành cho người cưỡi ngựa"
   images:
     - {file: "D16.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
@@ -173,6 +192,7 @@
     en: "Dipped headlights compulsory"
     fr: "Usage obligatoire des feux de croisement"
     nl: "Verplicht gebruik van de dimlichten"
+    vi: "Bắt buộc bật đèn cốt"
   images:
     - {file: "D17.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67
@@ -181,6 +201,7 @@
     en: "End of compulsory dipped headlights"
     fr: "Fin de l'usage obligatoire des feux de croisement"
     nl: "Einde van het verplicht gebruik van de dimlichten"
+    vi: "Hết bắt buộc bật đèn cốt"
   images:
     - {file: "D18.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-67

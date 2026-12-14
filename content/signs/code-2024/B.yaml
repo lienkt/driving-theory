@@ -10,6 +10,7 @@
     en: "Give way"
     fr: "Céder la priorité"
     nl: "Voorrang verlenen"
+    vi: "Nhường quyền ưu tiên"
   images:
     - {file: "B1.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-65
@@ -18,6 +19,7 @@
     en: "Stop and give way"
     fr: "Marquer l'arrêt et céder la priorité"
     nl: "Stoppen en voorrang verlenen"
+    vi: "Dừng lại và nhường quyền ưu tiên"
   images:
     - {file: "B5.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-65
@@ -26,6 +28,7 @@
     en: "Priority road"
     fr: "Voie prioritaire"
     nl: "Voorrangsweg"
+    vi: "Đường ưu tiên"
   images:
     - {file: "B9.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-65
@@ -34,6 +37,7 @@
     en: "End of priority road"
     fr: "Fin de voie prioritaire"
     nl: "Einde van voorrangsweg"
+    vi: "Hết đường ưu tiên"
   images:
     - {file: "B11.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-65
@@ -42,6 +46,7 @@
     en: "Priority at the next junction"
     fr: "Priorité au prochain carrefour"
     nl: "Voorrang op het volgende kruispunt"
+    vi: "Quyền ưu tiên tại giao lộ kế tiếp"
   images:
     - {file: "B15.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-65
@@ -50,6 +55,7 @@
     en: "Junction with priority to the right"
     fr: "Carrefour où la priorité de droite est applicable"
     nl: "Kruispunt waar de voorrang van rechts geldt"
+    vi: "Giao lộ áp dụng quyền ưu tiên bên phải"
   images:
     - {file: "B17.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-65
@@ -58,6 +64,7 @@
     en: "Narrow passage: give way to oncoming traffic"
     fr: "Passage étroit : céder le passage aux conducteurs venant en sens opposé"
     nl: "Smalle doorgang: voorrang verlenen aan de bestuurders die uit de tegenovergestelde richting komen"
+    vi: "Đoạn đường hẹp: nhường đường cho người lái xe đi ngược chiều"
   images:
     - {file: "B19.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-65
@@ -66,6 +73,7 @@
     en: "Narrow passage: priority over oncoming traffic"
     fr: "Passage étroit : priorité par rapport aux conducteurs venant en sens opposé"
     nl: "Smalle doorgang: voorrang ten opzichte van de bestuurders die uit de tegenovergestelde richting komen"
+    vi: "Đoạn đường hẹp: được ưu tiên so với người lái xe đi ngược chiều"
   images:
     - {file: "B21.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-65
@@ -74,6 +82,7 @@
     en: "Cyclists and speed pedelecs may pass the traffic light"
     fr: "Autorisation pour les cyclistes et les speedpedelecs de franchir le signal lumineux"
     nl: "Toelating voor fietsers en speedpedelecs om door het verkeerslicht te rijden"
+    vi: "Cho phép người đi xe đạp và speed pedelec vượt qua đèn tín hiệu"
   images:
     - {file: "B22.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-65

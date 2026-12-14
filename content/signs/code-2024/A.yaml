@@ -12,6 +12,7 @@
     en: "Dangerous bend to the left"
     fr: "Virage dangereux à gauche"
     nl: "Gevaarlijke bocht naar links"
+    vi: "Chỗ ngoặt nguy hiểm vòng bên trái"
   images:
     - {file: "A1a.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -20,6 +21,7 @@
     en: "Dangerous bend to the right"
     fr: "Virage dangereux à droite"
     nl: "Gevaarlijke bocht naar rechts"
+    vi: "Chỗ ngoặt nguy hiểm vòng bên phải"
   images:
     - {file: "A1b.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -28,6 +30,7 @@
     en: "Double bend or series of bends, the first to the left"
     fr: "Double virage ou succession de plus de deux virages, le premier à gauche"
     nl: "Dubbele bocht of opeenvolging van meer dan twee bochten, de eerste naar links"
+    vi: "Hai hoặc nhiều chỗ ngoặt nguy hiểm liên tiếp, chỗ đầu tiên vòng bên trái"
   images:
     - {file: "A1c.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -36,6 +39,7 @@
     en: "Double bend or series of bends, the first to the right"
     fr: "Double virage ou succession de plus de deux virages, le premier à droite"
     nl: "Dubbele bocht of opeenvolging van meer dan twee bochten, de eerste naar rechts"
+    vi: "Hai hoặc nhiều chỗ ngoặt nguy hiểm liên tiếp, chỗ đầu tiên vòng bên phải"
   images:
     - {file: "A1d.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -44,6 +48,7 @@
     en: "Dangerous descent"
     fr: "Descente dangereuse"
     nl: "Gevaarlijke daling"
+    vi: "Dốc xuống nguy hiểm"
   images:
     - {variant: "10", value: "10 %", file: "A3-10.svg", source: "own", license: "CC0-1.0"}
   value_kind: gradient
@@ -53,6 +58,7 @@
     en: "Steep climb"
     fr: "Montée dangereuse"
     nl: "Steile helling"
+    vi: "Dốc lên nguy hiểm"
   images:
     - {variant: "10", value: "10 %", file: "A5-10.svg", source: "own", license: "CC0-1.0"}
   value_kind: gradient
@@ -62,6 +68,7 @@
     en: "Road narrows"
     fr: "Rétrécissement de la chaussée"
     nl: "Rijbaanversmalling"
+    vi: "Lòng đường bị thu hẹp"
   images:
     - {file: "A7a.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -70,6 +77,7 @@
     en: "Road narrows"
     fr: "Rétrécissement de la chaussée"
     nl: "Rijbaanversmalling"
+    vi: "Lòng đường bị thu hẹp"
   images:
     - {file: "A7b.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -78,6 +86,7 @@
     en: "Road narrows"
     fr: "Rétrécissement de la chaussée"
     nl: "Rijbaanversmalling"
+    vi: "Lòng đường bị thu hẹp"
   images:
     - {file: "A7c.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -91,6 +100,7 @@
     en: "Soft verge"
     fr: "Accotement non stabilisé"
     nl: "Zachte berm"
+    vi: "Lề đường không ổn định"
   images:
     - {file: "A9.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -99,6 +109,7 @@
     en: "Road leads onto a quay or riverbank"
     fr: "Débouché sur un quai ou une berge"
     nl: "Uitweg op kaai of oever"
+    vi: "Lối ra bến cảng hoặc bờ sông"
   images:
     - {file: "A11.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -107,6 +118,7 @@
     en: "Uneven road or road in poor condition"
     fr: "Revêtement irrégulier ou en mauvais état"
     nl: "Oneffen wegdek of wegdek in slechte staat"
+    vi: "Mặt đường không bằng phẳng hoặc hư hỏng"
   images:
     - {file: "A13.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -115,6 +127,7 @@
     en: "Raised road feature"
     fr: "Dispositif surélevé"
     nl: "Verhoogde inrichting"
+    vi: "Gờ nâng mặt đường"
   images:
     - {file: "A14.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -123,6 +136,7 @@
     en: "Slippery road"
     fr: "Chaussée glissante"
     nl: "Glibberige rijbaan"
+    vi: "Lòng đường trơn"
   images:
     - {file: "A15.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -131,6 +145,7 @@
     en: "Ice or snow"
     fr: "Verglas ou neige"
     nl: "IJzel of sneeuw"
+    vi: "Băng giá hoặc tuyết"
   images:
     - {file: "A16.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -139,6 +154,7 @@
     en: "Loose chippings"
     fr: "Projection de gravillons"
     nl: "Kiezelprojectie"
+    vi: "Đá dăm văng lên"
   images:
     - {file: "A17.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -147,6 +163,7 @@
     en: "Fog"
     fr: "Brouillard"
     nl: "Mist"
+    vi: "Sương mù"
   images:
     - {file: "A18.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -155,6 +172,7 @@
     en: "Falling rocks or rocks on the road"
     fr: "Chutes de pierres ou présence de pierres"
     nl: "Vallende stenen of aanwezigheid van stenen"
+    vi: "Đá lở hoặc có đá trên đường"
   images:
     - {file: "A19.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -163,6 +181,7 @@
     en: "Pedestrian crossing"
     fr: "Passage pour piétons"
     nl: "Oversteekplaats voor voetgangers"
+    vi: "Lối qua đường cho người đi bộ"
   images:
     - {file: "A21.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -171,6 +190,7 @@
     en: "Place often used by children"
     fr: "Endroit spécialement fréquenté par des enfants"
     nl: "Plaats waar speciaal veel kinderen komen"
+    vi: "Nơi có nhiều trẻ em qua lại"
   images:
     - {file: "A23.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -179,6 +199,7 @@
     en: "Place often used by horse riders"
     fr: "Endroit spécialement fréquenté par des cavaliers"
     nl: "Plaats waar speciaal veel ruiters komen"
+    vi: "Nơi có nhiều người cưỡi ngựa qua lại"
   images:
     - {file: "A24.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -187,6 +208,7 @@
     en: "Cyclists and moped riders crossing"
     fr: "Traversée pour cyclistes et conducteurs de cyclomoteurs à deux roues"
     nl: "Oversteekplaats voor fietsers en bestuurders van tweewielige bromfietsen"
+    vi: "Lối qua đường cho người đi xe đạp và người lái xe gắn máy hai bánh"
   images:
     - {file: "A25.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -195,6 +217,7 @@
     en: "Animals crossing"
     fr: "Traversée d'animaux"
     nl: "Doortocht van dieren"
+    vi: "Động vật băng qua đường"
   images:
     - {file: "A27.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -203,6 +226,7 @@
     en: "Roadworks"
     fr: "Travaux"
     nl: "Werken"
+    vi: "Công trường"
   images:
     - {file: "A31.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -211,6 +235,7 @@
     en: "Traffic queue"
     fr: "File"
     nl: "File"
+    vi: "Hàng xe ùn tắc"
   images:
     - {file: "A32.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -219,6 +244,7 @@
     en: "Traffic lights"
     fr: "Signaux lumineux de circulation"
     nl: "Verkeerslichten"
+    vi: "Đèn tín hiệu giao thông"
   images:
     - {file: "A33.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -227,6 +253,7 @@
     en: "Accident"
     fr: "Accident"
     nl: "Ongeval"
+    vi: "Tai nạn"
   images:
     - {file: "A34.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -235,6 +262,7 @@
     en: "Low-flying aircraft"
     fr: "Survol d'avions à basse altitude"
     nl: "Overtocht van vliegtuigen op geringe hoogte"
+    vi: "Máy bay bay thấp"
   images:
     - {file: "A35.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -243,6 +271,7 @@
     en: "Side wind"
     fr: "Vent latéral"
     nl: "Zijwind"
+    vi: "Gió ngang"
   images:
     - {file: "A37.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -251,6 +280,7 @@
     en: "Two-way traffic after a one-way section"
     fr: "Circulation admise dans les deux sens après une section de chaussée à sens unique"
     nl: "Verkeer toegelaten in beide richtingen na een gedeelte van de rijbaan met éénrichtingsverkeer"
+    vi: "Giao thông hai chiều sau một đoạn lòng đường một chiều"
   images:
     - {file: "A39.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -259,6 +289,7 @@
     en: "Level crossing with barriers"
     fr: "Passage à niveau avec barrières"
     nl: "Overweg met slagbomen"
+    vi: "Giao nhau với đường sắt có rào chắn"
   images:
     - {file: "A41.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -267,6 +298,7 @@
     en: "Level crossing without barriers"
     fr: "Passage à niveau sans barrières"
     nl: "Overweg zonder slagbomen"
+    vi: "Giao nhau với đường sắt không có rào chắn"
   images:
     - {file: "A43.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -275,6 +307,7 @@
     en: "Single-track level crossing"
     fr: "Passage à niveau à voie unique"
     nl: "Overweg voor enkel spoor"
+    vi: "Giao nhau với đường sắt một tuyến"
   images:
     - {file: "A45.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -283,6 +316,7 @@
     en: "Level crossing with two or more tracks"
     fr: "Passage à niveau à deux ou plusieurs voies"
     nl: "Overweg voor twee of meer sporen"
+    vi: "Giao nhau với đường sắt hai tuyến trở lên"
   images:
     - {file: "A47.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -291,6 +325,7 @@
     en: "Rails laid in the road"
     fr: "Croisement de la voie publique par une ou plusieurs voies ferrées établies sur la chaussée"
     nl: "Kruising van een openbare weg door een of meer in de rijbaan aangelegde sporen"
+    vi: "Đường công cộng cắt ngang một hoặc nhiều đường ray đặt trên lòng đường"
   images:
     - {file: "A49.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -299,6 +334,7 @@
     en: "Other danger"
     fr: "Danger non défini par un symbole spécial"
     nl: "Gevaar dat niet door een speciaal symbool wordt bepaald"
+    vi: "Nguy hiểm khác không có ký hiệu riêng"
   images:
     - {file: "A51.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -307,6 +343,7 @@
     en: "Ruts"
     fr: "Ornières"
     nl: "Spoorvorming"
+    vi: "Vệt lún bánh xe"
   images:
     - {file: "A52.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64
@@ -315,6 +352,7 @@
     en: "Retractable bollards"
     fr: "Bornes rétractables"
     nl: "Verzinkbare paaltjes"
+    vi: "Cột chắn thu vào được"
   images:
     - {file: "A53.svg", source: "own", license: "CC0-1.0"}
   defined_in: art-64

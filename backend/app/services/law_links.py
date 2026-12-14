@@ -1,6 +1,6 @@
 """Which official text to link (CONTEXT.md §1, ADR-004): the law exists only in FR and NL.
 
-French and English pages link to the French text; Dutch pages to the Dutch text.
+French, English and Vietnamese pages link to the French text; Dutch pages to the Dutch text.
 The frontend shows a note when ``urlLang`` differs from the page language.
 """
 
@@ -8,13 +8,33 @@ from app.models import LegalProvision
 from app.models.enums import Language
 from app.schemas.content import LawLink
 
-_TEXT_LANG = {Language.EN: Language.FR, Language.FR: Language.FR, Language.NL: Language.NL}
+_TEXT_LANG = {
+    Language.EN: Language.FR,
+    Language.FR: Language.FR,
+    Language.NL: Language.NL,
+    Language.VI: Language.FR,
+}
 
 # How to cite each level of a provision key ("art-10.p-1.pt-3" -> "Art. 10 § 1, 3°").
 _WORDS = {
-    "ch": {Language.EN: "Chapter", Language.FR: "Chapitre", Language.NL: "Hoofdstuk"},
-    "s": {Language.EN: "Section", Language.FR: "Section", Language.NL: "Afdeling"},
-    "annex": {Language.EN: "Annex", Language.FR: "Annexe", Language.NL: "Bijlage"},
+    "ch": {
+        Language.EN: "Chapter",
+        Language.FR: "Chapitre",
+        Language.NL: "Hoofdstuk",
+        Language.VI: "Chương",
+    },
+    "s": {
+        Language.EN: "Section",
+        Language.FR: "Section",
+        Language.NL: "Afdeling",
+        Language.VI: "Mục",
+    },
+    "annex": {
+        Language.EN: "Annex",
+        Language.FR: "Annexe",
+        Language.NL: "Bijlage",
+        Language.VI: "Phụ lục",
+    },
 }
 
 

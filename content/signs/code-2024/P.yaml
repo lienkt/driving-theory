@@ -7,6 +7,7 @@
     en: Pedestrians
     fr: Piétons
     nl: Voetgangers
+    vi: "Người đi bộ"
   images:
   - file: P.1.svg
     source: own
@@ -17,6 +18,7 @@
     en: Bicycles
     fr: Bicyclettes
     nl: Fietsen
+    vi: "Xe đạp"
   images:
   - file: P.2.svg
     source: own
@@ -27,6 +29,7 @@
     en: Cargo bicycles
     fr: Vélos cargo
     nl: Bakfietsen
+    vi: "Xe đạp chở hàng"
   images:
   - file: P.3.svg
     source: own
@@ -37,6 +40,7 @@
     en: Shared bicycles
     fr: Bicyclettes en libre-partage
     nl: Deelfietsen
+    vi: "Xe đạp dùng chung"
   images:
   - file: P.4.svg
     source: own
@@ -47,6 +51,7 @@
     en: Personal mobility devices
     fr: Engins de déplacement
     nl: Voortbewegingstoestellen
+    vi: "Thiết bị di chuyển cá nhân"
   images:
   - file: P.5.svg
     source: own
@@ -57,6 +62,7 @@
     en: Shared mobility devices
     fr: Engins de déplacement en libre-partage
     nl: Deel-voortbewegingstoestellen
+    vi: "Thiết bị di chuyển cá nhân dùng chung"
   images:
   - file: P.6.svg
     source: own
@@ -67,6 +73,7 @@
     en: Shared two-wheeled mopeds
     fr: Cyclomoteurs à deux roues en libre-partage
     nl: Twee-wielige deel-bromfietsen
+    vi: "Xe gắn máy hai bánh dùng chung"
   images:
   - file: P.7.svg
     source: own
@@ -77,6 +84,7 @@
     en: Mopeds
     fr: Cyclomoteurs
     nl: Bromfietsen
+    vi: "Xe gắn máy"
   images:
   - file: P.8.svg
     source: own
@@ -99,6 +107,7 @@
     en: Cars, motorhomes and minibuses
     fr: Voitures, voitures mixtes et minibus
     nl: Personenauto’s, auto’s voor dubbel gebruik en minibussen
+    vi: "Ô tô con, ô tô đa dụng và xe buýt nhỏ"
   images:
   - file: P.9.svg
     source: own
@@ -109,6 +118,7 @@
     en: Vans and trucks
     fr: Camionnettes et camions
     nl: Bestelwagens en vrachtwagens
+    vi: "Xe tải nhẹ và xe tải"
   images:
   - file: P.10.svg
     source: own
@@ -119,6 +129,7 @@
     en: Trailers and semi-trailers
     fr: Remorques et semi-remorques
     nl: Aanhangwagens en opleggers
+    vi: "Rơ-moóc và sơ-mi rơ-moóc"
   images:
   - file: P.11.svg
     source: own
@@ -129,6 +140,7 @@
     en: Coaches
     fr: Autocars
     nl: Autocars
+    vi: "Xe khách"
   images:
   - file: P.12a.svg
     source: own
@@ -139,6 +151,7 @@
     en: Buses
     fr: Autobus
     nl: Autobussen
+    vi: "Xe buýt"
   images:
   - file: P.12b.svg
     source: own
@@ -149,6 +162,7 @@
     en: Motorcycles
     fr: Motocyclettes
     nl: Motorfietsen
+    vi: "Mô tô"
   images:
   - file: P.13.svg
     source: own
@@ -159,6 +173,7 @@
     en: Four-wheeled motor vehicles for rough terrain
     fr: Véhicules à moteur à quatre roues tout-terrain
     nl: Motorvoertuigen met vier wielen voor onverhard terrein
+    vi: "Xe cơ giới bốn bánh chạy địa hình"
   images:
   - file: P.14.svg
     source: own
@@ -169,6 +184,7 @@
     en: Motorhomes
     fr: Autocaravanes
     nl: Kampeerwagens
+    vi: "Xe nhà di động"
   images:
   - file: P.15.svg
     source: own
@@ -179,6 +195,7 @@
     en: Agricultural or forestry tractors
     fr: Tracteurs agricoles ou forestiers
     nl: Landbouw- of bosbouwtrekkers
+    vi: "Máy kéo nông nghiệp hoặc lâm nghiệp"
   images:
   - file: P.16.svg
     source: own
@@ -189,6 +206,7 @@
     en: Caravans
     fr: Remorques de camping
     nl: Kampeeraanhangwagens
+    vi: "Rơ-moóc cắm trại"
   images:
   - file: P.17.svg
     source: own
@@ -199,6 +217,7 @@
     en: Cars with caravans
     fr: Voitures avec remorque de camping
     nl: Auto’s met kampeeraanhangwagen
+    vi: "Ô tô kéo rơ-moóc cắm trại"
   images:
   - file: P.18.svg
     source: own
@@ -209,6 +228,7 @@
     en: Animal-drawn vehicles
     fr: Véhicules attelés
     nl: Gespannen
+    vi: "Xe súc vật kéo"
   images:
   - file: P.19.svg
     source: own
@@ -219,6 +239,7 @@
     en: Taxis
     fr: Taxis
     nl: Taxi’s
+    vi: "Taxi"
   images:
   - file: P.20.svg
     source: own
@@ -229,6 +250,7 @@
     en: Maximum mass limit
     fr: Masse maximale
     nl: Maximummassa
+    vi: "Khối lượng tối đa"
   images:
   - file: P.21.svg
     source: own
@@ -239,6 +261,7 @@
     en: Maximum laden mass at or below the indicated mass
     fr: Masse en charge inférieure ou égale à la masse indiquée
     nl: Maximale massa in beladen toestand tot en met de aangeduide massa
+    vi: "Khối lượng toàn bộ nhỏ hơn hoặc bằng khối lượng ghi trên biển"
   images:
   - file: P.22.svg
     source: own
@@ -249,6 +272,7 @@
     en: Minimum mass limit
     fr: Masse minimale
     nl: Minimummassa
+    vi: "Khối lượng tối thiểu"
   images:
   - file: P.23.svg
     source: own
@@ -259,6 +283,7 @@
     en: Maximum laden mass above the indicated mass
     fr: Masse en charge supérieure à la masse indiquée
     nl: Maximale massa in beladen toestand hoger dan de aangeduide massa
+    vi: "Khối lượng toàn bộ lớn hơn khối lượng ghi trên biển"
   images:
   - file: P.24.svg
     source: own
@@ -269,6 +294,7 @@
     en: Mass per axle
     fr: Masse par essieu
     nl: Massa per as
+    vi: "Khối lượng trên mỗi trục"
   images:
   - file: P.25.svg
     source: own
@@ -279,6 +305,7 @@
     en: Length limit
     fr: Longueur maximale
     nl: Maximale lengte
+    vi: "Chiều dài tối đa"
   images:
   - file: P.26.svg
     source: own
@@ -289,6 +316,7 @@
     en: Width limit
     fr: Largeur maximale
     nl: Maximale breedte
+    vi: "Chiều rộng tối đa"
   images:
   - file: P.27.svg
     source: own
@@ -299,6 +327,7 @@
     en: Height limit
     fr: Hauteur maximale
     nl: Maximale hoogte
+    vi: "Chiều cao tối đa"
   images:
   - file: P.28.svg
     source: own
@@ -309,6 +338,7 @@
     en: Minimum vehicle occupancy
     fr: Nombre minimal d’occupants
     nl: Minimaal aantal inzittenden
+    vi: "Số người tối thiểu trên xe"
   images:
   - file: P.29.svg
     source: own
@@ -319,6 +349,7 @@
     en: Loading and unloading
     fr: Chargement et déchargement
     nl: Laden en lossen
+    vi: "Bốc dỡ hàng"
   images:
   - file: P.30.svg
     source: own
@@ -329,6 +360,7 @@
     en: Passenger pick-up and drop-off
     fr: Embarquement et débarquement de personnes
     nl: In- en uitstappen van personen
+    vi: "Đón và trả khách"
   images:
   - file: P.31.svg
     source: own
@@ -339,6 +371,7 @@
     en: Time periods for bicycle and motorcycle use
     fr: Périodes réservées aux bicyclettes et aux motocyclettes
     nl: Tijdsvensters voor fietsers en motorfietsen
+    vi: "Khoảng thời gian dành cho xe đạp và mô tô"
   images:
   - file: P.32.svg
     source: own
@@ -349,6 +382,7 @@
     en: Park and ride
     fr: Parc relais
     nl: Parkeer en rijd
+    vi: "Bãi đỗ xe trung chuyển"
   images:
   - file: P.33.svg
     source: own
@@ -359,6 +393,7 @@
     en: Residents and local access
     fr: Riverains et accès aux propriétés riveraines
     nl: Bewoners en aanpalende percelen
+    vi: "Cư dân và lối vào khu đất ven đường"
   images:
   - file: P.34.svg
     source: own
@@ -371,6 +406,7 @@
       véhicules partagés et riverains
     nl: Houders van een parkeerkaart, zoals personen met een handicap, deelvoertuigen
       en bewoners
+    vi: "Người có thẻ đỗ xe, nhất là người khuyết tật, xe dùng chung và cư dân"
   defined_in: annex-1
 - code: P.36
   name:
@@ -378,6 +414,7 @@
     fr: Véhicules électriques ou hybrides connectés à une infrastructure publique
       de recharge
     nl: Elektrische of hybride voertuigen verbonden met publieke laadinfrastructuur
+    vi: "Xe điện hoặc xe hybrid đang kết nối với hạ tầng sạc công cộng"
   images:
   - file: P.36.svg
     source: own
@@ -389,6 +426,7 @@
     fr: Hydrogène, gaz comprimé, gaz liquéfié, gaz de pétrole liquéfié, électricité
     nl: Waterstof, gecomprimeerd aardgas, vloeibaar aardgas, vloeibaar petroleumgas,
       elektriciteit
+    vi: "Hydro, khí nén, khí hóa lỏng, khí dầu mỏ hóa lỏng, điện"
   images:
   - file: P.37.svg
     source: own
