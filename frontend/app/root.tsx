@@ -17,15 +17,20 @@ import { TutorChat } from "~/features/tutor/TutorChat";
 import type { Route } from "./+types/root";
 import "./app.css";
 
-/** Both self-hosted fonts are on every page, so fetch them before the CSS asks. */
-export const links: Route.LinksFunction = () =>
-  ["/fonts/overpass-latin-wght.woff2", "/fonts/inter-latin-wght.woff2"].map((href) => ({
+/**
+ * The favicon is Vroomie, the mascot (public/favicon.svg, a copy of <Logo />). Both
+ * self-hosted fonts are on every page, so fetch them before the CSS asks.
+ */
+export const links: Route.LinksFunction = () => [
+  { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+  ...["/fonts/overpass-latin-wght.woff2", "/fonts/inter-latin-wght.woff2"].map((href) => ({
     rel: "preload",
     href,
     as: "font",
     type: "font/woff2",
-    crossOrigin: "anonymous",
-  }));
+    crossOrigin: "anonymous" as const,
+  })),
+];
 
 /**
  * The tutor needs the FastAPI service at runtime. A static host alone cannot answer it, so a

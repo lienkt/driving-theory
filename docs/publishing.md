@@ -25,8 +25,10 @@ Already handled in the code:
 
 ## Step 1: Choose the address
 
-The free address is `https://<project-name>.pages.dev`; this guide uses the project name
-`driving-theory`, so `https://driving-theory.pages.dev`. You can add your own domain later
+The free address is `https://<project-name>.pages.dev`. The project is called `vroomie`, so
+the address is `https://vroomie.pages.dev`. If a name is already taken, Cloudflare adds a few
+letters (for example `vroomie-abc.pages.dev`), and the address no longer matches the build:
+check the address Wrangler prints and use exactly that as `SITE_URL`. You can add your own domain later
 (Step 7); a domain such as `drivingtheory.be` costs about €10 a year at a registrar.
 
 Choose before the first public build: search engines index the address, so changing it later
@@ -47,7 +49,7 @@ loses ranking.
 ## Step 3: Create the Pages project (once)
 
 ```sh
-pnpm dlx wrangler pages project create driving-theory --production-branch main
+pnpm dlx wrangler pages project create vroomie --production-branch main
 ```
 
 `--production-branch main` is only a label: every upload below passes `--branch main`, so it
@@ -58,7 +60,7 @@ always goes to the live site, whatever your git branch is called.
 Start Docker Desktop, then:
 
 ```sh
-SITE_URL=https://driving-theory.pages.dev make build
+SITE_URL=https://vroomie.pages.dev make build
 ```
 
 `SITE_URL` goes into every canonical link, every hreflang link and `sitemap.xml`. Check that
@@ -70,10 +72,13 @@ grep -o '<loc>[^<]*</loc>' frontend/build/client/sitemap.xml | head -3
 
 The addresses must start with your address, not `http://localhost:5173`.
 
+If the build stops with "The operation was aborted due to timeout", run it again: one page
+took too long to render. Never upload the output of a build that did not finish.
+
 ## Step 5: Upload
 
 ```sh
-pnpm dlx wrangler pages deploy frontend/build/client --project-name driving-theory --branch main
+pnpm dlx wrangler pages deploy frontend/build/client --project-name vroomie --branch main
 ```
 
 Wrangler uploads only the files that changed and prints the address when it is done.
@@ -101,7 +106,7 @@ Ask Claude to propose the job.
 
 ## Step 7 (optional): Your own domain
 
-1. Dashboard → Workers & Pages → `driving-theory` → Custom domains → Set up a domain.
+1. Dashboard → Workers & Pages → `vroomie` → Custom domains → Set up a domain.
 2. Follow the DNS steps shown. If the domain is not on Cloudflare, you add a CNAME record at
    your registrar.
 3. Build again with `SITE_URL=https://<your-domain> make build` and upload again (Step 5).
