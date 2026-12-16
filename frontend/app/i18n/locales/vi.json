@@ -166,7 +166,8 @@
       "previousSign": "Biển báo trước",
       "nextSign": "Biển báo sau",
       "position": "{{index}} / {{total}}",
-      "close": "Đóng"
+      "close": "Đóng",
+      "swipeHint": "Vuốt sang trái hoặc phải để xem các biển báo khác"
     }
   },
   "quiz": {

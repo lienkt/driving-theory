@@ -1,8 +1,9 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { I18nextProvider } from "react-i18next";
 import { createRoutesStub } from "react-router";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { resetSwipeHintForTests } from "~/features/signs/swipe";
 import { getI18n } from "~/i18n";
 import fr from "~/i18n/locales/fr.json";
 import type { SignCatalogue, SignCategoryDetail, SignDetail } from "~/lib/api-types";
@@ -413,6 +414,86 @@ describe("sign popup over its category page", () => {
     expect(
       within(dialog).getByRole("link", { name: fr.signs.pager.previousSign }),
     ).not.toHaveAttribute("href");
+  });
+
+  /** A finger moving (dx, dy) pixels across the popup's content, in two steps. */
+  function swipe(dialog: HTMLElement, dx: number, dy: number, pointerType = "touch") {
+    const content = dialog.firstElementChild as HTMLElement;
+    const at = (x: number, y: number) => ({
+      pointerId: 1,
+      pointerType,
+      isPrimary: true,
+      clientX: 200 + x,
+      clientY: 300 + y,
+    });
+    fireEvent.pointerDown(content, at(0, 0));
+    fireEvent.pointerMove(content, at(dx / 2, dy / 2));
+    fireEvent.pointerMove(content, at(dx, dy));
+    fireEvent.pointerUp(content, at(dx, dy));
+  }
+
+  /** Pretend to be a phone (or not): only "(pointer: coarse)" is answered. */
+  function touchScreen(isTouch: boolean) {
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: isTouch && query === "(pointer: coarse)",
+    }));
+  }
+
+  describe("swiping", () => {
+    beforeEach(() => {
+      localStorage.clear();
+      resetSwipeHintForTests();
+    });
+    afterEach(() => {
+      vi.unstubAllGlobals();
+    });
+
+    it("swipes left to the next sign and right to the previous one", async () => {
+      renderPopup("/fr/signs/c/c45");
+
+      swipe(await screen.findByRole("dialog", { name: "Signal C45" }), -120, 10);
+      expect(await screen.findByRole("dialog", { name: "Fin (test)" })).toBeInTheDocument();
+
+      swipe(screen.getByRole("dialog"), 120, -10);
+      expect(await screen.findByRole("dialog", { name: "Signal C45" })).toBeInTheDocument();
+    });
+
+    it("ignores scrolling up and down, short swipes and mouse drags", async () => {
+      renderPopup("/fr/signs/c/c45");
+      const dialog = await screen.findByRole("dialog", { name: "Signal C45" });
+
+      swipe(dialog, -60, 200); // mostly up and down: a scroll
+      swipe(dialog, -30, 0); // too short
+      swipe(dialog, -120, 0, "mouse"); // a mouse drag selects text
+      expect(screen.getByRole("dialog", { name: "Signal C45" })).toBeInTheDocument();
+    });
+
+    it("stays on the first sign when swiping back", async () => {
+      renderPopup("/fr/signs/c/c43");
+
+      swipe(await screen.findByRole("dialog", { name: "Limite (test)" }), 120, 0);
+      expect(screen.getByRole("dialog", { name: "Limite (test)" })).toBeInTheDocument();
+    });
+
+    it("shows the hint on touch screens until the first swipe", async () => {
+      touchScreen(true);
+      renderPopup("/fr/signs/c/c45");
+
+      const dialog = await screen.findByRole("dialog", { name: "Signal C45" });
+      expect(within(dialog).getByText(fr.signs.pager.swipeHint)).toBeInTheDocument();
+
+      swipe(dialog, -120, 0);
+      expect(await screen.findByRole("dialog", { name: "Fin (test)" })).toBeInTheDocument();
+      expect(screen.queryByText(fr.signs.pager.swipeHint)).not.toBeInTheDocument();
+    });
+
+    it("never shows the hint with a mouse", async () => {
+      touchScreen(false);
+      renderPopup("/fr/signs/c/c45");
+
+      await screen.findByRole("dialog", { name: "Signal C45" });
+      expect(screen.queryByText(fr.signs.pager.swipeHint)).not.toBeInTheDocument();
+    });
   });
 
   it("goes back to the category page when the popup is closed (Esc)", async () => {

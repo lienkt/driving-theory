@@ -166,7 +166,8 @@
       "previousSign": "Signal précédent",
       "nextSign": "Signal suivant",
       "position": "{{index}} sur {{total}}",
-      "close": "Fermer"
+      "close": "Fermer",
+      "swipeHint": "Balayez vers la gauche ou la droite pour voir les autres signaux"
     }
   },
   "quiz": {

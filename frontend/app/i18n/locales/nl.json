@@ -166,7 +166,8 @@
       "previousSign": "Vorig verkeersteken",
       "nextSign": "Volgend verkeersteken",
       "position": "{{index}} van {{total}}",
-      "close": "Sluiten"
+      "close": "Sluiten",
+      "swipeHint": "Veeg naar links of rechts voor de andere verkeerstekens"
     }
   },
   "quiz": {

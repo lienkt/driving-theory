@@ -99,6 +99,7 @@ export default function SignPage({ loaderData }: Route.ComponentProps) {
       previousTo={pathOf(previous)}
       nextTo={pathOf(next)}
       resetKey={sign.slug}
+      swipeHint={t("signs.pager.swipeHint")}
     >
       <article className="flex flex-col gap-6 px-5 py-7 sm:px-10 sm:py-10">
         <FallbackNotice lang={lang} contentLang={sign.contentLang} />
