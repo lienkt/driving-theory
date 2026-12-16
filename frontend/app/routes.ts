@@ -10,6 +10,8 @@ export default [
     index("routes/lang-home.tsx"),
     // Road signs (Phase 8d). "signs" is never a chapter slug (content/signs/ is the catalogue).
     route("signs", "routes/signs.tsx"),
+    // The sign quiz: picture → name, built from the catalogue. Ranks above :category.
+    route("signs/quiz", "routes/sign-quiz.tsx"),
     // A sign opens as a popup over its category page: same URL, nested route.
     route("signs/:category", "routes/sign-category.tsx", [route(":sign", "routes/sign.tsx")]),
     route(":chapter", "routes/chapter.tsx"),

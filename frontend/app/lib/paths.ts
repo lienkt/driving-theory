@@ -23,6 +23,10 @@ export const signCategoryPath = (lang: Language, category: string) =>
 export const signPath = (lang: Language, category: string, sign: string) =>
   `/${lang}/${SIGNS_SEGMENT}/${category}/${sign}`;
 
+/** The sign quiz. "quiz" can't be a sign category: categories are named after their codes. */
+export const SIGN_QUIZ_SEGMENT = "quiz";
+export const signQuizPath = (lang: Language) => `/${lang}/${SIGNS_SEGMENT}/${SIGN_QUIZ_SEGMENT}`;
+
 /** Sign images, copied from the API at build time (Phase 8e); proxied to the API in dev. */
 export const SIGN_IMAGES_DIR = "sign-images";
 export const signImageUrl = (path: string) => `/${SIGN_IMAGES_DIR}/${path}`;
@@ -59,6 +63,34 @@ function requireSlug(
   return slug;
 }
 
+/** A page of the site: from GET /api/v1/pages, or derived from one of them. */
+export interface SitePage {
+  pathFor: (lang: Language) => string;
+  availableLangs: readonly Language[];
+  updatedAt: string;
+}
+
+/**
+ * Every page of the site. The API lists the content pages; the sign quiz is built from the
+ * sign catalogue, so it follows the signs page (same languages, same date).
+ */
+export function sitePages(pages: readonly PageEntry[]): SitePage[] {
+  const all: SitePage[] = pages.map((page) => ({
+    pathFor: (lang) => pagePath(lang, page),
+    availableLangs: page.availableLangs,
+    updatedAt: page.updatedAt,
+  }));
+  const signs = pages.find((page) => page.kind === "signs");
+  if (signs) {
+    all.push({
+      pathFor: signQuizPath,
+      availableLangs: signs.availableLangs,
+      updatedAt: signs.updatedAt,
+    });
+  }
+  return all;
+}
+
 export const SITEMAP_PATH = "/sitemap.xml";
 export const ROBOTS_PATH = "/robots.txt";
 
@@ -71,7 +103,7 @@ export function prerenderPaths(pages: readonly PageEntry[]): string[] {
     "/",
     SITEMAP_PATH,
     ROBOTS_PATH,
-    ...LANGUAGES.flatMap((lang) => pages.map((page) => pagePath(lang, page))),
+    ...LANGUAGES.flatMap((lang) => sitePages(pages).map((page) => page.pathFor(lang))),
   ];
 }
 

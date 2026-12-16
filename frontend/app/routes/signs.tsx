@@ -7,7 +7,7 @@ import { KIND_STYLE, SignCategoryEmblem } from "~/components/SignCategoryEmblem"
 import { getI18n } from "~/i18n";
 import { createApiClient } from "~/lib/api";
 import { pageTitle, requireLanguage, revalidateOnLanguageChange, unwrap } from "~/lib/loaders";
-import { signCategoryPath, signsPath } from "~/lib/paths";
+import { signCategoryPath, signQuizPath, signsPath } from "~/lib/paths";
 import { seoLinks } from "~/lib/seo";
 import { SITE_URL } from "~/lib/site-url";
 
@@ -37,6 +37,29 @@ export function meta({ loaderData }: Route.MetaArgs) {
       pathFor: (l) => signsPath(l),
     }),
   ];
+}
+
+/** A white road sign with an orange "?": the quiz button's icon, swaying now and then. */
+function QuizSignIcon() {
+  return (
+    <svg
+      width="28"
+      height="28"
+      viewBox="0 0 28 28"
+      aria-hidden="true"
+      className="animate-sign-sway flex-none"
+    >
+      <rect x="4" y="4" width="20" height="20" rx="3" transform="rotate(45 14 14)" fill="#fff" />
+      <path
+        d="M11.2 11.4a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1-1.4 2.1"
+        fill="none"
+        stroke="var(--color-accent)"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      <circle cx="14" cy="19.4" r="1.5" fill="var(--color-accent)" />
+    </svg>
+  );
 }
 
 /**
@@ -69,6 +92,16 @@ export default function SignsPage({ loaderData }: Route.ComponentProps) {
             </span>
           </div>
           <p className="text-[0.9375rem] leading-relaxed text-white/85">{t("signs.intro")}</p>
+          <Link
+            to={signQuizPath(lang)}
+            className="btn-accent animate-attention group mt-3 w-full gap-3 px-6 py-3 text-lg ring-2 ring-white/70 transition-transform hover:-translate-y-0.5 sm:w-fit"
+          >
+            <QuizSignIcon />
+            <span>{t("signs.quiz.button")}</span>
+            <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
+              →
+            </span>
+          </Link>
         </div>
       </header>
 

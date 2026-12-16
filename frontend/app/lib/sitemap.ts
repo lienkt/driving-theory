@@ -1,6 +1,6 @@
 import { DEFAULT_LANGUAGE, LANGUAGES } from "../i18n/languages";
 import type { PageEntry } from "./api-types";
-import { pagePath } from "./paths";
+import { sitePages } from "./paths";
 import { absoluteUrl, alternateUrls } from "./seo";
 
 const escapeXml = (value: string) =>
@@ -8,9 +8,9 @@ const escapeXml = (value: string) =>
 
 /** Absolute URLs that belong in the sitemap: every page in every real translation (D4). */
 export function sitemapUrls(siteUrl: string, pages: readonly PageEntry[]): string[] {
-  return pages.flatMap((page) =>
+  return sitePages(pages).flatMap((page) =>
     LANGUAGES.filter((lang) => page.availableLangs.includes(lang)).map((lang) =>
-      absoluteUrl(siteUrl, pagePath(lang, page)),
+      absoluteUrl(siteUrl, page.pathFor(lang)),
     ),
   );
 }
@@ -20,11 +20,11 @@ export function sitemapUrls(siteUrl: string, pages: readonly PageEntry[]): strin
  * out (D4), and so is "/", which only redirects.
  */
 export function buildSitemap(siteUrl: string, pages: readonly PageEntry[]): string {
-  const entries = pages.flatMap((page) => {
+  const entries = sitePages(pages).flatMap((page) => {
     const alternates = alternateUrls(siteUrl, {
       lang: DEFAULT_LANGUAGE,
       availableLangs: page.availableLangs,
-      pathFor: (lang) => pagePath(lang, page),
+      pathFor: page.pathFor,
     });
     const links = alternates
       .map(
@@ -35,7 +35,7 @@ export function buildSitemap(siteUrl: string, pages: readonly PageEntry[]): stri
     return LANGUAGES.filter((lang) => page.availableLangs.includes(lang)).map((lang) =>
       [
         "  <url>",
-        `    <loc>${escapeXml(absoluteUrl(siteUrl, pagePath(lang, page)))}</loc>`,
+        `    <loc>${escapeXml(absoluteUrl(siteUrl, page.pathFor(lang)))}</loc>`,
         `    <lastmod>${escapeXml(page.updatedAt)}</lastmod>`,
         links,
         "  </url>",

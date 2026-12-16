@@ -7,6 +7,8 @@ import {
   lessonPath,
   pagePath,
   prerenderPaths,
+  signQuizPath,
+  sitePages,
   quizPath,
   signCategoryPath,
   signPath,
@@ -73,6 +75,30 @@ describe("URL scheme", () => {
     expect(paths).toContain("/nl/speed/limits"); // English-only lesson: still rendered (D4)
     expect(paths).toContain("/vi/speed/limits");
     expect(new Set(paths).size).toBe(paths.length);
+  });
+});
+
+describe("sign quiz page", () => {
+  const signs = {
+    kind: "signs" as const,
+    availableLangs: ["en" as const, "fr" as const],
+    updatedAt: "2026-12-16T10:00:00Z",
+  };
+
+  it("lives under /{lang}/signs/quiz", () => {
+    expect(signQuizPath("vi")).toBe("/vi/signs/quiz");
+  });
+
+  it("follows the signs page: same languages and date, pre-rendered in every language", () => {
+    const quiz = sitePages([...pages, signs]).at(-1);
+    expect(quiz?.pathFor("nl")).toBe("/nl/signs/quiz");
+    expect(quiz?.availableLangs).toEqual(["en", "fr"]);
+    expect(quiz?.updatedAt).toBe(signs.updatedAt);
+    expect(prerenderPaths([...pages, signs])).toContain("/vi/signs/quiz");
+  });
+
+  it("is left out when there is no signs page", () => {
+    expect(prerenderPaths(pages).some((path) => path.endsWith("/signs/quiz"))).toBe(false);
   });
 });
 
