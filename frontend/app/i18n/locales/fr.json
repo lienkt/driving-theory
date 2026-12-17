@@ -201,6 +201,11 @@
       "timeLeft": "Temps restant : {{seconds}} secondes",
       "timeUp": "Temps écoulé ! La bonne réponse :",
       "timedOut": "Temps écoulé"
+    },
+    "mention": {
+      "newCode": "Présenté comme dans le nouveau Code de la voie publique (2024). La leçon suit le code de 1975, où ce signal a la même signification.",
+      "openPage": "Ouvrir dans la rubrique Signaux routiers",
+      "unavailable": "Ce signal n'est pas encore disponible dans le système."
     }
   },
   "quiz": {

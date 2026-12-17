@@ -89,6 +89,9 @@ export function markdownBlocks(markdown: string): MarkdownBlock[] {
   });
 }
 
+/** The parts a paragraph's text is rendered in: **bold** apart from the rest. */
+export const inlineParts = (text: string) => text.split(/(\*\*[^*]+\*\*)/g);
+
 export function markdownHeadings(markdown: string): MarkdownHeading[] {
   return markdownBlocks(markdown).flatMap((block) =>
     block.kind === "heading" ? [block.heading] : [],

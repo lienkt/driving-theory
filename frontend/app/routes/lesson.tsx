@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
@@ -7,8 +7,10 @@ import { FullLawText } from "~/components/FullLawText";
 import { LawLinkList } from "~/components/LawLinkList";
 import { LawUpdateBadge } from "~/components/LawUpdateBadge";
 import { LessonOutline } from "~/components/LessonOutline";
-import { MarkdownBody } from "~/components/MarkdownBody";
+import { MarkdownBody, type RenderSign } from "~/components/MarkdownBody";
 import { useAnchorInAddress } from "~/features/navigation/useAnchorInAddress";
+import { loadLessonSigns } from "~/features/signs/lesson-signs";
+import { SignMentionButton, SignMentionDialog } from "~/features/signs/SignMentionDialog";
 import { getI18n } from "~/i18n";
 import { createApiClient } from "~/lib/api";
 import { numberedLessonTitle } from "~/lib/lesson-number";
@@ -22,13 +24,16 @@ import type { Route } from "./+types/lesson";
 
 export async function loader({ params }: Route.LoaderArgs) {
   const lang = requireLanguage(params.lang);
+  const api = createApiClient();
   const lesson = unwrap(
-    await createApiClient().GET("/api/v1/chapters/{chapter}/lessons/{lesson}", {
+    await api.GET("/api/v1/chapters/{chapter}/lessons/{lesson}", {
       params: { path: { chapter: params.chapter, lesson: params.lesson }, query: { lang } },
     }),
     `GET /api/v1/chapters/${params.chapter}/lessons/${params.lesson}`,
   );
-  return { lang, lesson };
+  // The signs its text mentions, for the popup a sign code opens.
+  const signs = await loadLessonSigns(api, lang, lesson.bodyMd);
+  return { lang, lesson, signs };
 }
 
 /** Switching language reloads the content (lib/loaders.ts). */
@@ -49,11 +54,29 @@ export function meta({ loaderData }: Route.MetaArgs) {
 
 export default function LessonPage({ loaderData }: Route.ComponentProps) {
   const { t } = useTranslation();
-  const { lang, lesson } = loaderData;
+  const { lang, lesson, signs } = loaderData;
   const headings = markdownHeadings(lesson.bodyMd);
   // "#2.12" in the address follows the reader; the language switcher carries it along.
   const anchors = useMemo(() => markdownAnchors(lesson.bodyMd), [lesson.bodyMd]);
   useAnchorInAddress(anchors);
+  // A sign code in the text opens the sign in a popup over the lesson.
+  const [openSign, setOpenSign] = useState<string | null>(null);
+  const renderSign = useCallback<RenderSign>(
+    (mention, key) => (
+      <SignMentionButton
+        key={key}
+        mention={mention}
+        available={mention.code in signs}
+        onOpen={setOpenSign}
+      />
+    ),
+    [signs],
+  );
+  // Long lessons: opening and closing the popup must not redraw the whole text.
+  const body = useMemo(
+    () => <MarkdownBody markdown={lesson.bodyMd} renderSign={renderSign} />,
+    [lesson.bodyMd, renderSign],
+  );
   // "Titre II · Articles 9–11 — Place et vitesse": the articles above, the topic as heading.
   const numbered = numberedLessonTitle(lesson.title);
 
@@ -78,7 +101,15 @@ export default function LessonPage({ loaderData }: Route.ComponentProps) {
         </h1>
       </header>
       <LessonOutline headings={headings} label={t("lesson.contents")} />
-      <MarkdownBody markdown={lesson.bodyMd} />
+      {body}
+      <SignMentionDialog
+        lang={lang}
+        code={openSign}
+        sign={openSign ? signs[openSign] : undefined}
+        onClose={() => {
+          setOpenSign(null);
+        }}
+      />
       {lesson.lawReferences.some((reference) => reference.key.startsWith("code-1975:")) && (
         <FullLawText appLanguage={lang} />
       )}

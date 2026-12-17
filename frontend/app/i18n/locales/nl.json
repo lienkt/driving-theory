@@ -201,6 +201,11 @@
       "timeLeft": "Resterende tijd: {{seconds}} seconden",
       "timeUp": "Tijd voorbij! Het juiste antwoord:",
       "timedOut": "Tijd voorbij"
+    },
+    "mention": {
+      "newCode": "Weergegeven zoals in de nieuwe Code van de openbare weg (2024). De les volgt de wegcode van 1975, waarin dit verkeersbord dezelfde betekenis heeft.",
+      "openPage": "Openen bij Verkeerstekens",
+      "unavailable": "Dit verkeersbord is nog niet beschikbaar in het systeem."
     }
   },
   "quiz": {

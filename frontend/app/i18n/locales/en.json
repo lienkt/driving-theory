@@ -201,6 +201,11 @@
       "timeLeft": "Time left: {{seconds}} seconds",
       "timeUp": "Time's up! The right answer:",
       "timedOut": "Time ran out"
+    },
+    "mention": {
+      "newCode": "Shown as in the new Highway Code (2024). The lesson follows the 1975 code, where this sign has the same meaning.",
+      "openPage": "Open in the road signs section",
+      "unavailable": "This sign isn't available in the system yet."
     }
   },
   "quiz": {

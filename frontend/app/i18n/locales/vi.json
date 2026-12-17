@@ -201,6 +201,11 @@
       "timeLeft": "Còn lại: {{seconds}} giây",
       "timeUp": "Hết giờ! Đáp án đúng:",
       "timedOut": "Hết giờ"
+    },
+    "mention": {
+      "newCode": "Hiển thị theo Bộ luật Giao thông mới (2024). Bài học dựa trên bộ luật năm 1975, trong đó biển này có cùng ý nghĩa.",
+      "openPage": "Mở trong mục Biển báo giao thông",
+      "unavailable": "Biển báo này hiện chưa có trong hệ thống."
     }
   },
   "quiz": {
