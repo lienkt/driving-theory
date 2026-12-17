@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
@@ -7,11 +8,12 @@ import { LawLinkList } from "~/components/LawLinkList";
 import { LawUpdateBadge } from "~/components/LawUpdateBadge";
 import { LessonOutline } from "~/components/LessonOutline";
 import { MarkdownBody } from "~/components/MarkdownBody";
+import { useAnchorInAddress } from "~/features/navigation/useAnchorInAddress";
 import { getI18n } from "~/i18n";
 import { createApiClient } from "~/lib/api";
 import { numberedLessonTitle } from "~/lib/lesson-number";
 import { pageTitle, requireLanguage, revalidateOnLanguageChange, unwrap } from "~/lib/loaders";
-import { markdownHeadings } from "~/lib/markdown";
+import { markdownAnchors, markdownHeadings } from "~/lib/markdown";
 import { chapterPath, lessonPath } from "~/lib/paths";
 import { seoLinks } from "~/lib/seo";
 import { SITE_URL } from "~/lib/site-url";
@@ -49,6 +51,9 @@ export default function LessonPage({ loaderData }: Route.ComponentProps) {
   const { t } = useTranslation();
   const { lang, lesson } = loaderData;
   const headings = markdownHeadings(lesson.bodyMd);
+  // "#2.12" in the address follows the reader; the language switcher carries it along.
+  const anchors = useMemo(() => markdownAnchors(lesson.bodyMd), [lesson.bodyMd]);
+  useAnchorInAddress(anchors);
   // "Titre II · Articles 9–11 — Place et vitesse": the articles above, the topic as heading.
   const numbered = numberedLessonTitle(lesson.title);
 

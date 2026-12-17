@@ -4,10 +4,14 @@ import { Link, useLocation } from "react-router";
 import { LANGUAGES, type Language } from "~/i18n/languages";
 import { switchLanguagePath } from "~/lib/paths";
 
-/** Top-right switcher: the same page in another language, via client-side navigation. */
+import { useAddressHash } from "./useAnchorInAddress";
+
+/** Top-right switcher: the same page in another language, via client-side navigation.
+ * It keeps the "#…" in the address, so a lesson opens at the paragraph being read. */
 export function LanguageSwitcher({ lang }: { lang: Language }) {
   const { t } = useTranslation();
   const { pathname } = useLocation();
+  const hash = useAddressHash();
 
   return (
     <nav aria-label={t("nav.language")} className="flex-none">
@@ -17,7 +21,7 @@ export function LanguageSwitcher({ lang }: { lang: Language }) {
           return (
             <li key={code}>
               <Link
-                to={switchLanguagePath(pathname, code)}
+                to={`${switchLanguagePath(pathname, code)}${hash}`}
                 hrefLang={code}
                 lang={code}
                 aria-label={t(`languageNames.${code}`)}

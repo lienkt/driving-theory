@@ -14,7 +14,7 @@ import type { Language } from "~/i18n/languages";
 import type { SignDetail, SignRef } from "~/lib/api-types";
 import { createApiClient } from "~/lib/api";
 import { pageTitle, requireLanguage, revalidateOnLanguageChange, unwrap } from "~/lib/loaders";
-import { headingSlug } from "~/lib/markdown";
+import { sectionAnchor } from "~/lib/markdown";
 import { lessonPath, signCategoryPath, signImageUrl, signPath, signsPath } from "~/lib/paths";
 import { seoLinks } from "~/lib/seo";
 import { SITE_URL } from "~/lib/site-url";
@@ -279,7 +279,7 @@ function lessonSectionPath(lang: Language, sign: SignDetail): string | undefined
   const lesson = sign.lesson;
   if (!lesson) return undefined;
   const page = lessonPath(lang, lesson.chapterSlug, lesson.lessonSlug);
-  return lesson.section ? `${page}#${headingSlug(lesson.section)}` : page;
+  return lesson.section ? `${page}#${sectionAnchor(lesson.section)}` : page;
 }
 
 /**

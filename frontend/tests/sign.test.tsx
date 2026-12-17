@@ -123,7 +123,7 @@ describe("sign page (Phase 8d)", () => {
 
     // On our site, same tab, at the section's anchor (the lesson page's heading id).
     const defined = await screen.findByRole("link", { name: "Art. 66 – Interdictions" });
-    expect(defined).toHaveAttribute("href", "/fr/title-test/signaux#art-68-signaux-d-interdiction");
+    expect(defined).toHaveAttribute("href", "/fr/title-test/signaux#art-68");
     expect(defined).not.toHaveAttribute("target");
     // Other provisions still link to the official text.
     expect(screen.getByRole("link", { name: "Art. 70 – Interdictions" })).toHaveAttribute(

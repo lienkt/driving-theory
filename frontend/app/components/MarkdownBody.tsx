@@ -1,25 +1,25 @@
 import type { ReactNode } from "react";
 
-import { markdownBlocks } from "~/lib/markdown";
+import { ARTICLE_HEADING, markdownBlocks } from "~/lib/markdown";
 
-// "Art. 9 — Place …", "Article 11 — Speed limits", "Articles 24–25 — …": the article
-// reference becomes a blue tag in front of the heading.
-const ARTICLE_HEADING =
-  /^((?:Art\.|Articles?|Artikelen?)\s+[^\s—]+(?:\s*[–-]\s*[^\s—]+)?)\s+—\s+(.+)$/;
 // A paragraph's own number in the law text: "9.1.1.", "10.1. 1°", "2°", "a)".
 const PARAGRAPH_NUMBER = /^(\(?\d+(?:\.\d+)*\.(?:\s?\d+°)?|\(?\d+°\.?|[a-z]\))\s/;
 
 /**
  * The small Markdown subset lessons and sign meanings use: paragraphs, "##" to "####"
- * headings, "> " notes and **bold**. Text only, never raw HTML. Headings get ids
- * (lib/markdown.ts), so the sidebar and the outline can link to them.
+ * headings, "> " notes and **bold**. Text only, never raw HTML. Headings and numbered
+ * paragraphs get ids (lib/markdown.ts), so the sidebar, the outline and the address bar
+ * can point at them.
  */
 export function MarkdownBody({ markdown }: { markdown: string }) {
   return (
     <div className="flex flex-col gap-4 text-base leading-7 text-ink-soft">
       {markdownBlocks(markdown).map((block, index) => {
-        if (block.kind === "paragraph") return <Paragraph key={index} text={block.text} />;
+        if (block.kind === "paragraph") {
+          return <Paragraph key={index} text={block.text} id={block.id} />;
+        }
         const { id, text, level } = block.heading;
+        // The article reference ("Art. 9") becomes a blue tag in front of the heading.
         const article = ARTICLE_HEADING.exec(text);
         if (level === 2) {
           return (
@@ -73,7 +73,7 @@ function HeadingText({ text, article }: { text: string; article: RegExpExecArray
   );
 }
 
-function Paragraph({ text }: { text: string }) {
+function Paragraph({ text, id }: { text: string; id?: string | undefined }) {
   if (text.startsWith(">")) {
     // A note ("> **All three regions:** …"): an orange-edged box.
     const note = text.replace(/^>\s?/, "").replaceAll(/\s>\s?/g, " ");
@@ -84,9 +84,11 @@ function Paragraph({ text }: { text: string }) {
     );
   }
   const number = PARAGRAPH_NUMBER.exec(text);
-  if (!number?.[1]) return <p>{renderInline(text)}</p>;
+  // Numbered paragraphs leave room for the sticky header when the address points at them.
+  const anchor = id ? { id, className: "scroll-mt-28" } : {};
+  if (!number?.[1]) return <p {...anchor}>{renderInline(text)}</p>;
   return (
-    <p>
+    <p {...anchor}>
       <span className="font-display font-extrabold text-sign-blue">{number[1]}</span>
       {renderInline(text.slice(number[1].length))}
     </p>
