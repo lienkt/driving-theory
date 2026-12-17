@@ -61,6 +61,11 @@ describe("sitemap.xml (T7.1)", () => {
       "https://example.test/nl/speed/",
       "https://example.test/en/speed/limits/", // English only: no /fr or /nl (D4)
       "https://example.test/en/speed/quiz/",
+      // The official text page: every language.
+      "https://example.test/en/official-text/",
+      "https://example.test/fr/official-text/",
+      "https://example.test/nl/official-text/",
+      "https://example.test/vi/official-text/",
     ]);
   });
 
@@ -70,7 +75,7 @@ describe("sitemap.xml (T7.1)", () => {
 
     expect(doc.querySelector("parsererror")).toBeNull();
     const urls = [...doc.getElementsByTagName("url")];
-    expect(urls).toHaveLength(8);
+    expect(urls).toHaveLength(12);
     const limits = urls.find(
       (url) =>
         url.getElementsByTagName("loc")[0]?.textContent === "https://example.test/en/speed/limits/",

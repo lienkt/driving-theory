@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 
 import { FallbackNotice } from "~/components/FallbackNotice";
-import { FullLawText } from "~/components/FullLawText";
 import { LawLinkList } from "~/components/LawLinkList";
 import { LawUpdateBadge } from "~/components/LawUpdateBadge";
 import { LessonOutline } from "~/components/LessonOutline";
@@ -17,7 +16,7 @@ import { createApiClient } from "~/lib/api";
 import { numberedLessonTitle } from "~/lib/lesson-number";
 import { pageTitle, requireLanguage, revalidateOnLanguageChange, unwrap } from "~/lib/loaders";
 import { markdownAnchors, markdownHeadings } from "~/lib/markdown";
-import { chapterPath, lessonPath } from "~/lib/paths";
+import { chapterPath, lessonPath, officialTextPath } from "~/lib/paths";
 import { seoLinks } from "~/lib/seo";
 import { SITE_URL } from "~/lib/site-url";
 
@@ -112,15 +111,20 @@ export default function LessonPage({ loaderData }: Route.ComponentProps) {
         }}
       />
       <LessonPager lang={lang} chapterSlug={lesson.chapter.slug} lessonSlug={lesson.slug} />
-      {lesson.lawReferences.some((reference) => reference.key.startsWith("code-1975:")) && (
-        <FullLawText appLanguage={lang} />
-      )}
       {lesson.lawReferences.length > 0 && (
         <section aria-labelledby="law-references" className="border-t border-line pt-5">
           <h2 id="law-references" className="mb-3 font-display text-xl font-extrabold">
             {getI18n(lang).t("home.step2Title")}
           </h2>
           <LawLinkList links={lesson.lawReferences} />
+          {lesson.lawReferences.some((reference) => reference.key.startsWith("code-1975:")) && (
+            <Link
+              to={officialTextPath(lang)}
+              className="mt-4 inline-block font-medium text-sign-blue underline underline-offset-4"
+            >
+              {t("lesson.readFullText")} <span aria-hidden="true">→</span>
+            </Link>
+          )}
         </section>
       )}
     </article>

@@ -2,6 +2,7 @@
 // exists inside Vite.
 import { LANGUAGES, type Language } from "../i18n/languages";
 import type { PageEntry } from "./api-types";
+import { LAW_SOURCE } from "./law-source";
 
 /**
  * The URL scheme (ADR-001). It is permanent once published, so every link and the
@@ -26,6 +27,10 @@ export const signPath = (lang: Language, category: string, sign: string) =>
 /** The sign quiz. "quiz" can't be a sign category: categories are named after their codes. */
 export const SIGN_QUIZ_SEGMENT = "quiz";
 export const signQuizPath = (lang: Language) => `/${lang}/${SIGNS_SEGMENT}/${SIGN_QUIZ_SEGMENT}`;
+
+/** The full official text of the 1975 code. Never a chapter slug: chapters are "title-…". */
+export const OFFICIAL_TEXT_SEGMENT = "official-text";
+export const officialTextPath = (lang: Language) => `/${lang}/${OFFICIAL_TEXT_SEGMENT}`;
 
 /** Sign images, copied from the API at build time (Phase 8e); proxied to the API in dev. */
 export const SIGN_IMAGES_DIR = "sign-images";
@@ -72,7 +77,8 @@ export interface SitePage {
 
 /**
  * Every page of the site. The API lists the content pages; the sign quiz is built from the
- * sign catalogue, so it follows the signs page (same languages, same date).
+ * sign catalogue, so it follows the signs page (same languages, same date). The official
+ * text page exists in every language and changes when the law copy is checked again.
  */
 export function sitePages(pages: readonly PageEntry[]): SitePage[] {
   const all: SitePage[] = pages.map((page) => ({
@@ -88,6 +94,11 @@ export function sitePages(pages: readonly PageEntry[]): SitePage[] {
       updatedAt: signs.updatedAt,
     });
   }
+  all.push({
+    pathFor: officialTextPath,
+    availableLangs: LANGUAGES,
+    updatedAt: LAW_SOURCE.checkedOn,
+  });
   return all;
 }
 

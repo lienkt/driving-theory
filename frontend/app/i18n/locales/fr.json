@@ -15,7 +15,8 @@
     "readingProgress": "Progression de la lecture",
     "expandAll": "Tout ouvrir",
     "collapseAll": "Tout fermer",
-    "sections": "Sections de cette leçon"
+    "sections": "Sections de cette leçon",
+    "officialText": "Texte officiel de la loi (1975)"
   },
   "languageNames": {
     "en": "English",
@@ -68,7 +69,8 @@
     "previous": "Précédente",
     "chapterQuiz": "Testez-vous : questions sur ce chapitre",
     "allRead": "Vous avez lu toutes les leçons",
-    "practiseSigns": "Entraînez-vous sur les signaux routiers"
+    "practiseSigns": "Entraînez-vous sur les signaux routiers",
+    "readFullText": "Lire le texte officiel complet"
   },
   "lawUpdate": {
     "badge": "Loi à jour · Justel {{date}}",
@@ -230,5 +232,8 @@
     "lesson": "Lire la leçon : {{title}}",
     "seriousFault": "Faute grave",
     "lawText": "Dans la loi"
+  },
+  "officialText": {
+    "metaDescription": "Le texte officiel complet du Code de la route belge de 1975 (arrêté royal du 1er décembre 1975), tel que coordonné sur Justel, en français et en néerlandais."
   }
 }

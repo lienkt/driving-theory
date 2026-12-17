@@ -14,6 +14,8 @@ export default [
     route("signs/quiz", "routes/sign-quiz.tsx"),
     // A sign opens as a popup over its category page: same URL, nested route.
     route("signs/:category", "routes/sign-category.tsx", [route(":sign", "routes/sign.tsx")]),
+    // The full official text of the 1975 code. Ranks above :chapter.
+    route("official-text", "routes/official-text.tsx"),
     route(":chapter", "routes/chapter.tsx"),
     // The quiz page (routes/quiz.tsx) comes back with the first questions: with ssr:false,
     // a route with a loader needs at least one pre-rendered page.

@@ -7,7 +7,14 @@ import type { ChapterSummary } from "~/lib/api-types";
 import { numberedLessonTitle } from "~/lib/lesson-number";
 import { markdownHeadings } from "~/lib/markdown";
 import { SignsButton } from "~/components/SignsCallToAction";
-import { chapterPath, lessonPath, normalizePath, quizPath, signsPath } from "~/lib/paths";
+import {
+  chapterPath,
+  lessonPath,
+  normalizePath,
+  officialTextPath,
+  quizPath,
+  signsPath,
+} from "~/lib/paths";
 import type { loader as lessonLoader } from "~/routes/lesson";
 
 import { useKeepCurrentInView } from "./useKeepCurrentInView";
@@ -228,6 +235,15 @@ export function Sidebar({ lang, chapters, onNavigate }: SidebarProps) {
           </li>
         ))}
       </ol>
+      {/* After every lesson: the whole law, apart from the lessons that explain it. */}
+      <div className="border-t border-line pt-2">
+        <SidebarLink to={officialTextPath(lang)} current={current} onNavigate={onNavigate}>
+          <span className="flex items-center gap-2.5">
+            <ScrollIcon />
+            {t("nav.officialText")}
+          </span>
+        </SidebarLink>
+      </div>
       <div className="border-t border-line px-1 pt-3 pb-1">
         <SignsButton
           lang={lang}
@@ -237,6 +253,27 @@ export function Sidebar({ lang, chapters, onNavigate }: SidebarProps) {
         />
       </div>
     </nav>
+  );
+}
+
+/** A rolled document: the law text. */
+function ScrollIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className="size-5 flex-none"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M7 3h11a2 2 0 0 1 2 2v2h-4" />
+      <path d="M16 7v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1h10" />
+      <path d="M7 3a2 2 0 0 0-2 2v13" />
+      <path d="M9 8h4M9 12h4" />
+    </svg>
   );
 }
 

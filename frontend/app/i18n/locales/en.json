@@ -15,7 +15,8 @@
     "readingProgress": "Reading progress",
     "expandAll": "Expand all",
     "collapseAll": "Collapse all",
-    "sections": "Sections of this lesson"
+    "sections": "Sections of this lesson",
+    "officialText": "Official law text (1975)"
   },
   "languageNames": {
     "en": "English",
@@ -68,7 +69,8 @@
     "previous": "Previous",
     "chapterQuiz": "Test yourself: questions on this chapter",
     "allRead": "You've read every lesson",
-    "practiseSigns": "Practise the road signs"
+    "practiseSigns": "Practise the road signs",
+    "readFullText": "Read the full official text"
   },
   "lawUpdate": {
     "badge": "Law up to date · Justel {{date}}",
@@ -230,5 +232,8 @@
     "lesson": "Read the lesson: {{title}}",
     "seriousFault": "Serious fault",
     "lawText": "In the law"
+  },
+  "officialText": {
+    "metaDescription": "The complete official text of the Belgian Highway Code of 1975 (Royal Decree of 1 December 1975), as consolidated on Justel, in French and Dutch."
   }
 }

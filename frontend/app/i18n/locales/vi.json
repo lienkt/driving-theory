@@ -15,7 +15,8 @@
     "readingProgress": "Tiến độ đọc",
     "expandAll": "Mở rộng tất cả",
     "collapseAll": "Thu gọn tất cả",
-    "sections": "Các phần của bài học này"
+    "sections": "Các phần của bài học này",
+    "officialText": "Văn bản luật chính thức (1975)"
   },
   "languageNames": {
     "en": "English",
@@ -68,7 +69,8 @@
     "previous": "Bài trước",
     "chapterQuiz": "Tự kiểm tra: câu hỏi của chương này",
     "allRead": "Bạn đã đọc hết các bài học",
-    "practiseSigns": "Luyện tập biển báo giao thông"
+    "practiseSigns": "Luyện tập biển báo giao thông",
+    "readFullText": "Đọc toàn văn luật chính thức"
   },
   "lawUpdate": {
     "badge": "Luật đã cập nhật · Justel {{date}}",
@@ -230,5 +232,8 @@
     "lesson": "Đọc bài học: {{title}}",
     "seriousFault": "Lỗi nghiêm trọng",
     "lawText": "Trong luật"
+  },
+  "officialText": {
+    "metaDescription": "Toàn văn chính thức của Bộ luật Giao thông Bỉ năm 1975 (Nghị định Hoàng gia ngày 1 tháng 12 năm 1975), theo bản hợp nhất trên Justel, bằng tiếng Pháp và tiếng Hà Lan."
   }
 }

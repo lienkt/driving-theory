@@ -5,6 +5,7 @@ import type { Language } from "~/i18n/languages";
 
 type LegalLanguage = "fr" | "nl";
 
+/** The full official 1975 text in a frame, in French or Dutch (the official-text page). */
 export function FullLawText({ appLanguage }: { appLanguage: Language }) {
   const { t } = useTranslation();
   // The official text exists in French and Dutch only: Dutch pages show the Dutch text,
@@ -19,14 +20,8 @@ export function FullLawText({ appLanguage }: { appLanguage: Language }) {
   }
 
   return (
-    <section aria-labelledby="full-law-text-title" className="border-t border-line pt-5">
-      <h2 id="full-law-text-title" className="font-display text-xl font-extrabold">
-        {t("lesson.fullLawTitle")}
-      </h2>
-      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">
-        {t("lesson.fullLawDescription")}
-      </p>
-      <div className="mt-4 flex flex-wrap gap-2" aria-label={t("lesson.fullLawLanguageLabel")}>
+    <div className="flex flex-col">
+      <div className="flex flex-wrap gap-2" aria-label={t("lesson.fullLawLanguageLabel")}>
         {(["fr", "nl"] as const).map((language) => (
           <button
             key={language}
@@ -55,6 +50,6 @@ export function FullLawText({ appLanguage }: { appLanguage: Language }) {
         sandbox="allow-same-origin"
         className="mt-4 h-[75vh] min-h-[32rem] w-full rounded-xl border border-line bg-white"
       />
-    </section>
+    </div>
   );
 }

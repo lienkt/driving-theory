@@ -15,7 +15,8 @@
     "readingProgress": "Leesvoortgang",
     "expandAll": "Alles openen",
     "collapseAll": "Alles sluiten",
-    "sections": "Onderdelen van deze les"
+    "sections": "Onderdelen van deze les",
+    "officialText": "Officiële wettekst (1975)"
   },
   "languageNames": {
     "en": "English",
@@ -68,7 +69,8 @@
     "previous": "Vorige",
     "chapterQuiz": "Test jezelf: vragen over dit hoofdstuk",
     "allRead": "Je hebt alle lessen gelezen",
-    "practiseSigns": "Oefen de verkeerstekens"
+    "practiseSigns": "Oefen de verkeerstekens",
+    "readFullText": "De volledige officiële tekst lezen"
   },
   "lawUpdate": {
     "badge": "Wet up-to-date · Justel {{date}}",
@@ -230,5 +232,8 @@
     "lesson": "Lees de les: {{title}}",
     "seriousFault": "Zware fout",
     "lawText": "In de wet"
+  },
+  "officialText": {
+    "metaDescription": "De volledige officiële tekst van de Belgische wegcode van 1975 (koninklijk besluit van 1 december 1975), zoals gecoördineerd op Justel, in het Frans en het Nederlands."
   }
 }
