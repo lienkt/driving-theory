@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   buildRound,
+  inCategories,
   OPTION_COUNT,
   quizSigns,
   type QuizSign,
@@ -60,7 +61,7 @@ describe("sign quiz", () => {
 
   it("takes wrong answers from the same category first", () => {
     for (const { sign: asked, options } of buildRound(signs, {
-      categorySlug: "a",
+      categorySlugs: ["a"],
       random: seeded(3),
     })) {
       expect(options.every((o) => o.categorySlug === asked.categorySlug)).toBe(true);
@@ -68,7 +69,7 @@ describe("sign quiz", () => {
   });
 
   it("fills up from other categories when a category is small", () => {
-    const [question] = buildRound(signs, { categorySlug: "e", random: seeded(5) });
+    const [question] = buildRound(signs, { categorySlugs: ["e"], random: seeded(5) });
     expect(question?.sign.code).toBe("E1");
     expect(question?.options).toHaveLength(OPTION_COUNT);
   });
@@ -80,7 +81,17 @@ describe("sign quiz", () => {
   });
 
   it("asks about one category only, and no more questions than it has signs", () => {
-    const round = buildRound(signs, { categorySlug: "c", random: seeded(2) });
+    const round = buildRound(signs, { categorySlugs: ["c"], random: seeded(2) });
     expect(round.map((q) => q.sign.categorySlug)).toEqual(["c", "c", "c"]);
+  });
+
+  it("mixes the signs of several chosen categories, and only those", () => {
+    const round = buildRound(signs, { categorySlugs: ["c", "e"], random: seeded(4) });
+    expect(round.map((q) => q.sign.code).sort()).toEqual(["C1", "C2", "C3", "E1"]);
+  });
+
+  it("uses every category when none is chosen", () => {
+    expect(inCategories(signs, [])).toHaveLength(signs.length);
+    expect(inCategories(signs, ["a", "e"])).toHaveLength(7);
   });
 });

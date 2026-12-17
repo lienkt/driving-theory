@@ -21,6 +21,8 @@ const signs = [
   ...dangers.map((code) => sign(code, "a", `Danger ${code} (test)`)),
   ...["C1", "C2"].map((code) => sign(code, "c", `Interdiction ${code} (test)`)),
 ];
+// A third category, for choosing several.
+const parking = ["E1", "E2"].map((code) => sign(code, "e", `Stationnement ${code} (test)`));
 const data = {
   lang: "fr",
   signs,
@@ -32,9 +34,9 @@ const data = {
   availableLangs: ["en", "fr", "nl", "vi"],
 };
 
-function renderQuiz() {
+function renderQuiz(loaderData: typeof data = data) {
   const Stub = createRoutesStub([
-    { path: "/:lang/signs/quiz", Component: SignQuizPage as never, loader: () => data },
+    { path: "/:lang/signs/quiz", Component: SignQuizPage as never, loader: () => loaderData },
   ]);
   render(
     <I18nextProvider i18n={getI18n("fr")}>
@@ -46,7 +48,7 @@ function renderQuiz() {
 /** The sign the current question shows, read from its picture. */
 function askedSign(): QuizSign {
   const src = screen.getByRole("img", { name: fr.signs.quiz.pictureAlt }).getAttribute("src");
-  const found = signs.find((s) => src?.endsWith(`/${s.imagePath}`));
+  const found = [...signs, ...parking].find((s) => src?.endsWith(`/${s.imagePath}`));
   if (!found) throw new Error(`no sign for picture ${String(src)}`);
   return found;
 }
@@ -82,7 +84,7 @@ describe("sign quiz page", () => {
     renderQuiz();
 
     expect(await screen.findByRole("heading", { name: fr.signs.quiz.title })).toBeInTheDocument();
-    expect(radio(/Tous les signaux/)).toBeChecked();
+    expect(screen.getByRole("checkbox", { name: /Tous les signaux/ })).toBeChecked();
     expect(radio(/^10$/)).toBeChecked();
     expect(radio(/^20$/)).not.toBeChecked();
     expect(radio(/Toutes \(27\)/)).not.toBeChecked();
@@ -92,10 +94,58 @@ describe("sign quiz page", () => {
 
   it("offers only the lengths a category can fill", async () => {
     renderQuiz();
-    fireEvent.click(await screen.findByRole("radio", { name: /Signaux d'interdiction \(test\)/ }));
+    fireEvent.click(
+      await screen.findByRole("checkbox", { name: /Signaux d'interdiction \(test\)/ }),
+    );
 
     expect(screen.queryByRole("radio", { name: /^10$/ })).not.toBeInTheDocument();
     expect(radio(/Toutes \(2\)/)).toBeChecked();
+  });
+
+  it("lets several categories be chosen, and asks only about their signs", async () => {
+    renderQuiz({
+      ...data,
+      signs: [...signs, ...parking],
+      categories: [
+        ...data.categories,
+        { slug: "e", code: "E", name: "Signaux de stationnement (test)", count: 2 },
+      ],
+    });
+    const checkbox = (name: RegExp) => screen.getByRole("checkbox", { name });
+    const all = await screen.findByRole("checkbox", { name: /Tous les signaux/ });
+
+    fireEvent.click(checkbox(/Signaux d'interdiction/));
+    fireEvent.click(checkbox(/Signaux de stationnement/));
+    expect(checkbox(/Signaux d'interdiction/)).toBeChecked();
+    expect(checkbox(/Signaux de stationnement/)).toBeChecked();
+    expect(all).not.toBeChecked();
+    expect(radio(/Toutes \(4\)/)).toBeChecked(); // 2 + 2 signs: fewer than 10
+
+    // "All" clears the choice; choosing every category is "all" too.
+    fireEvent.click(all);
+    expect(all).toBeChecked();
+    expect(checkbox(/Signaux d'interdiction/)).not.toBeChecked();
+    for (const name of [
+      /Signaux de danger/,
+      /Signaux d'interdiction/,
+      /Signaux de stationnement/,
+    ]) {
+      fireEvent.click(checkbox(name));
+    }
+    expect(all).toBeChecked();
+
+    fireEvent.click(checkbox(/Signaux d'interdiction/));
+    fireEvent.click(checkbox(/Signaux de stationnement/));
+    fireEvent.click(startButton());
+    const asked = new Set<string>();
+    for (let i = 1; i <= 4; i += 1) {
+      asked.add(askedSign().code);
+      answerRight();
+      fireEvent.click(
+        screen.getByRole("button", { name: i === 4 ? fr.signs.quiz.finish : fr.signs.quiz.next }),
+      );
+    }
+    expect([...asked].sort()).toEqual(["C1", "C2", "E1", "E2"]);
   });
 
   it("asks as many questions as chosen, all different, in random order", async () => {
@@ -118,7 +168,7 @@ describe("sign quiz page", () => {
 
   it("plays a round: right and wrong answers, then the score and the signs to review", async () => {
     renderQuiz();
-    fireEvent.click(await screen.findByRole("radio", { name: /Signaux de danger \(test\)/ }));
+    fireEvent.click(await screen.findByRole("checkbox", { name: /Signaux de danger \(test\)/ }));
     fireEvent.click(startButton());
 
     expect(screen.getByText("Question 1 sur 10")).toBeInTheDocument();
@@ -213,7 +263,7 @@ describe("sign quiz page", () => {
     it("marks timed-out signs in the review list", async () => {
       renderQuiz();
       fireEvent.click(
-        await screen.findByRole("radio", { name: /Signaux d'interdiction \(test\)/ }),
+        await screen.findByRole("checkbox", { name: /Signaux d'interdiction \(test\)/ }),
       );
       vi.useFakeTimers();
       fireEvent.click(startButton());

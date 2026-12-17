@@ -88,20 +88,29 @@ function wrongAnswers(sign: QuizSign, all: readonly QuizSign[], random: Random):
   return picked;
 }
 
+/** The signs of the chosen categories; none chosen means every category. */
+export function inCategories<T extends { categorySlug: string }>(
+  all: readonly T[],
+  categorySlugs: readonly string[],
+): readonly T[] {
+  return categorySlugs.length > 0
+    ? all.filter((sign) => categorySlugs.includes(sign.categorySlug))
+    : all;
+}
+
 /**
- * A round of up to `length` questions about different signs, from one category (or all).
- * Wrong answers may come from any category.
+ * A round of up to `length` questions about different signs, from the chosen categories
+ * (none chosen: all), mixed in random order. Wrong answers may come from any category.
  */
 export function buildRound(
   all: readonly QuizSign[],
   {
-    categorySlug,
+    categorySlugs = [],
     length = ROUND_LENGTH,
     random = Math.random,
-  }: { categorySlug?: string | null; length?: number; random?: Random } = {},
+  }: { categorySlugs?: readonly string[]; length?: number; random?: Random } = {},
 ): QuizQuestion[] {
-  const pool = categorySlug ? all.filter((sign) => sign.categorySlug === categorySlug) : all;
-  return shuffle(pool, random)
+  return shuffle(inCategories(all, categorySlugs), random)
     .slice(0, length)
     .map((sign) => ({
       sign,

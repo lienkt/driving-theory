@@ -175,6 +175,7 @@
       "metaDescription": "Tự kiểm tra kiến thức về biển báo giao thông Bỉ: một hình ảnh, bốn tên gọi, hãy chọn tên đúng.",
       "intro": "Nhìn biển báo và chọn tên của nó. Thứ tự câu hỏi thay đổi ngẫu nhiên mỗi lượt.",
       "chooseCategory": "Biển báo nào?",
+      "chooseCategoryHint": "Chọn một hoặc nhiều nhóm.",
       "allCategories": "Tất cả biển báo",
       "start": "Bắt đầu",
       "progress": "Câu {{index}} / {{total}}",

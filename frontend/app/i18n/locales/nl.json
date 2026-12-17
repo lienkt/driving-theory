@@ -175,6 +175,7 @@
       "metaDescription": "Test jezelf op de Belgische verkeerstekens: één afbeelding, vier namen, kies de juiste.",
       "intro": "Bekijk het verkeersteken en kies de naam. De vragen komen elke ronde in een andere volgorde.",
       "chooseCategory": "Welke verkeerstekens?",
+      "chooseCategoryHint": "Kies een of meer groepen.",
       "allCategories": "Alle verkeerstekens",
       "start": "Start de quiz",
       "progress": "Vraag {{index}} van {{total}}",

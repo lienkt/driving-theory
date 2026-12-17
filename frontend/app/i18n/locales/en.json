@@ -175,6 +175,7 @@
       "metaDescription": "Test yourself on Belgian road signs: one picture, four names, pick the right one.",
       "intro": "Look at the sign and pick its name. The questions come in a random order every round.",
       "chooseCategory": "Which signs?",
+      "chooseCategoryHint": "Pick one group or more.",
       "allCategories": "All signs",
       "start": "Start the quiz",
       "progress": "Question {{index}} of {{total}}",

@@ -7,6 +7,7 @@ import { signImageUrl, signPath, signsPath } from "~/lib/paths";
 
 import {
   buildRound,
+  inCategories,
   QUESTION_SECONDS,
   type QuizQuestion,
   type QuizSign,
@@ -70,7 +71,8 @@ export function SignQuiz({
   categories: QuizCategory[];
 }) {
   const { t } = useTranslation();
-  const [categorySlug, setCategorySlug] = useState<string | null>(null);
+  // The chosen categories; none means all of them.
+  const [picked, setPicked] = useState<readonly string[]>([]);
   const [size, setSize] = useState<RoundSize>(ROUND_SIZES[0]);
   const timerOn = useSyncExternalStore(subscribeQuizTimer, quizTimerOn, quizTimerServerSnapshot);
   const [round, setRound] = useState<Round | null>(null);
@@ -117,11 +119,24 @@ export function SignQuiz({
     setRevealed(false);
   };
 
-  const pool = categorySlug ? signs.filter((sign) => sign.categorySlug === categorySlug) : signs;
+  const pool = inCategories(signs, picked);
+
+  // Every category picked one by one is the same as "all": show it that way.
+  const toggleCategory = (slug: string) => {
+    setPicked((current) => {
+      const next = current.includes(slug)
+        ? current.filter((other) => other !== slug)
+        : [...current, slug];
+      return next.length === categories.length ? [] : next;
+    });
+  };
 
   const start = () => {
     setRound({
-      questions: buildRound(signs, { categorySlug, length: roundLength(size, pool.length) }),
+      questions: buildRound(signs, {
+        categorySlugs: picked,
+        length: roundLength(size, pool.length),
+      }),
       answers: [],
       timed: timerOn,
     });
@@ -134,10 +149,13 @@ export function SignQuiz({
         categories={categories}
         total={signs.length}
         available={pool.length}
-        category={categorySlug}
+        picked={picked}
         size={size}
         timerOn={timerOn}
-        onCategory={setCategorySlug}
+        onToggleCategory={toggleCategory}
+        onAllCategories={() => {
+          setPicked([]);
+        }}
         onSize={setSize}
         onTimer={setQuizTimer}
         onStart={start}
@@ -379,46 +397,115 @@ function ChoiceGroup<T>({
   );
 }
 
+/** A pill-shaped checkbox: several can be on at once, and a ✓ says so. */
+function TogglePill({
+  label,
+  count,
+  checked,
+  onChange,
+}: {
+  label: string;
+  count: number;
+  checked: boolean;
+  onChange: () => void;
+}) {
+  return (
+    <label
+      className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-2 px-4 py-2 text-sm font-semibold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-sign-blue ${
+        checked
+          ? "border-sign-blue bg-sign-blue text-white"
+          : "border-line bg-white text-ink hover:border-sign-blue"
+      }`}
+    >
+      <input type="checkbox" className="sr-only" checked={checked} onChange={onChange} />
+      <span
+        aria-hidden="true"
+        className={`flex size-5 flex-none items-center justify-center rounded-full border-2 ${
+          checked ? "border-white bg-white text-sign-blue" : "border-line-strong"
+        }`}
+      >
+        {checked && (
+          <svg viewBox="0 0 12 12" className="size-3" fill="none">
+            <path
+              d="M2.5 6.5l2.5 2.5 4.5-5"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        )}
+      </span>
+      {label}
+      <span
+        className={`rounded-full px-2 py-0.5 text-xs font-bold ${checked ? "bg-white/20" : "bg-chip text-ink-soft"}`}
+      >
+        {count}
+      </span>
+    </label>
+  );
+}
+
 function StartScreen({
   categories,
   total,
   available,
-  category,
+  picked,
   size,
   timerOn,
-  onCategory,
+  onToggleCategory,
+  onAllCategories,
   onSize,
   onTimer,
   onStart,
 }: {
   categories: QuizCategory[];
   total: number;
-  /** Signs in the chosen category (or all). */
+  /** Signs in the chosen categories (or all). */
   available: number;
-  category: string | null;
+  /** The chosen categories; none means all. */
+  picked: readonly string[];
   size: RoundSize;
   timerOn: boolean;
-  onCategory: (slug: string | null) => void;
+  onToggleCategory: (slug: string) => void;
+  onAllCategories: () => void;
   onSize: (size: RoundSize) => void;
   onTimer: (on: boolean) => void;
   onStart: () => void;
 }) {
   const { t } = useTranslation();
-  // Only lengths below what the category holds; "all" covers the rest.
+  // Only lengths below what the chosen categories hold; "all" covers the rest.
   const sizes = ROUND_SIZES.filter((n) => n < available);
   const shownSize: RoundSize = size !== "all" && size < available ? size : "all";
   return (
     <section className="surface flex flex-col gap-6 rounded-2xl px-5 py-6 sm:px-8">
-      <ChoiceGroup<string | null>
-        legend={t("signs.quiz.chooseCategory")}
-        name="quiz-category"
-        choices={[
-          { value: null, label: t("signs.quiz.allCategories"), count: total },
-          ...categories.map((c) => ({ value: c.slug, label: c.name, count: c.count })),
-        ]}
-        selected={category}
-        onSelect={onCategory}
-      />
+      <fieldset className="flex flex-col" aria-describedby="quiz-category-hint">
+        <legend className="font-display text-lg font-extrabold">
+          {t("signs.quiz.chooseCategory")}
+        </legend>
+        <p id="quiz-category-hint" className="mt-0.5 mb-3 text-sm text-muted">
+          {t("signs.quiz.chooseCategoryHint")}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <TogglePill
+            label={t("signs.quiz.allCategories")}
+            count={total}
+            checked={picked.length === 0}
+            onChange={onAllCategories}
+          />
+          {categories.map((category) => (
+            <TogglePill
+              key={category.slug}
+              label={category.name}
+              count={category.count}
+              checked={picked.includes(category.slug)}
+              onChange={() => {
+                onToggleCategory(category.slug);
+              }}
+            />
+          ))}
+        </div>
+      </fieldset>
       <ChoiceGroup<RoundSize>
         legend={t("signs.quiz.questionCount")}
         name="quiz-size"

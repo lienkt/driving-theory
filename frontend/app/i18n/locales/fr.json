@@ -175,6 +175,7 @@
       "metaDescription": "Testez-vous sur les signaux routiers belges : une image, quatre noms, à vous de trouver le bon.",
       "intro": "Regardez le signal et choisissez son nom. Les questions arrivent dans un ordre différent à chaque partie.",
       "chooseCategory": "Quels signaux ?",
+      "chooseCategoryHint": "Choisissez un ou plusieurs groupes.",
       "allCategories": "Tous les signaux",
       "start": "Commencer le quiz",
       "progress": "Question {{index}} sur {{total}}",
