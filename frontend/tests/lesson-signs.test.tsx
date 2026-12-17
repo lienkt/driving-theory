@@ -30,6 +30,27 @@ describe("finding the signs a lesson mentions", () => {
     expect(codes("by sign D9 (or D10), a shoulder")).toEqual(["D9", "D10"]);
   });
 
+  it("finds codes that can only be signs without a sign word", () => {
+    expect(
+      codes(
+        'các biển C5 kèm biển phụ " Trừ 2+ " hoặc " 3+ ", F17 và F18, 72.5 và 72.6, 25.1, 2° và 6°',
+      ),
+    ).toEqual(["C5", "F17", "F18"]);
+    expect(codes("may be included in a sign of type E9.")).toEqual(["E9"]);
+    expect(codes("F45b: dead end, except for pedestrians")).toEqual(["F45b"]);
+  });
+
+  it("finds the first code of a sign-list entry, even one that is also a category", () => {
+    expect(codes("M 1 to M 10")).toEqual(["M1", "M10"]);
+    expect(codes("C 1")).toEqual(["C1"]);
+  });
+
+  it("leaves road numbers alone", () => {
+    expect(codes("Take the motorway E40 to Ghent.")).toEqual([]);
+    expect(codes("sur l'autoroute E411")).toEqual([]);
+    expect(codes("trên đường cao tốc E40")).toEqual([]);
+  });
+
   it("leaves licence and vehicle categories alone", () => {
     expect(codes("drivers of vehicles of categories C1, C1+E, D1 and D1+E")).toEqual([]);
     expect(codes("vehicle categories M1, N2 and O3. Sign C3 applies.")).toEqual(["C3"]);

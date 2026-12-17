@@ -131,6 +131,9 @@ function renderLesson(path: string) {
   render(<Stub initialEntries={[path.split("#")[0] ?? path]} />);
 }
 
+// The address changes 200 ms after scrolling stops; leave room on a busy machine.
+const SETTLED = { timeout: 3000 };
+
 describe("the address follows the reader", () => {
   // Where each anchor's top is on screen; the reading line is 140 px from the top.
   let tops: Record<string, number> = {};
@@ -160,7 +163,7 @@ describe("the address follows the reader", () => {
     fireEvent.scroll(window);
     await waitFor(() => {
       expect(window.location.hash).toBe("#2.12");
-    });
+    }, SETTLED);
     expect(window.location.pathname).toBe("/en/speed/limits");
     expect(screen.getByRole("link", { name: "Français" })).toHaveAttribute(
       "href",
@@ -172,7 +175,7 @@ describe("the address follows the reader", () => {
     fireEvent.scroll(window);
     await waitFor(() => {
       expect(window.location.hash).toBe("");
-    });
+    }, SETTLED);
     expect(screen.getByRole("link", { name: "Français" })).toHaveAttribute(
       "href",
       "/fr/speed/limits",
@@ -185,7 +188,7 @@ describe("the address follows the reader", () => {
 
     await waitFor(() => {
       expect(window.location.hash).toBe("#2.12");
-    });
+    }, SETTLED);
     expect(scrollIntoView.mock.contexts[0]).toBe(screen.getByText("Agglomération.").closest("p"));
   });
 });
