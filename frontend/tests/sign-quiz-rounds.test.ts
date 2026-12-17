@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildRound,
   inCategories,
+  inLanguage,
   OPTION_COUNT,
   quizSigns,
   type QuizSign,
@@ -88,6 +89,21 @@ describe("sign quiz", () => {
   it("mixes the signs of several chosen categories, and only those", () => {
     const round = buildRound(signs, { categorySlugs: ["c", "e"], random: seeded(4) });
     expect(round.map((q) => q.sign.code).sort()).toEqual(["C1", "C2", "C3", "E1"]);
+  });
+
+  it("puts a round in another language, keeping signs it has no name for", () => {
+    const [question] = buildRound(signs, { categorySlugs: ["c"], random: seeded(6) });
+    if (!question) throw new Error("no question");
+    const english = signs
+      .filter((s) => s.code !== "C3")
+      .map((s) => ({ ...s, name: `${s.name} EN` }));
+    const [translated] = inLanguage([question], english);
+    for (const option of translated?.options ?? []) {
+      // C3 has no name in the new language: it keeps the old one.
+      const old = signs.find((s) => s.slug === option.slug)?.name ?? "";
+      expect(option.name).toBe(option.code === "C3" ? old : `${old} EN`);
+    }
+    expect(translated?.sign.slug).toBe(question.sign.slug);
   });
 
   it("uses every category when none is chosen", () => {

@@ -8,6 +8,7 @@ import { signImageUrl, signPath, signsPath } from "~/lib/paths";
 import {
   buildRound,
   inCategories,
+  inLanguage,
   QUESTION_SECONDS,
   type QuizQuestion,
   type QuizSign,
@@ -163,7 +164,9 @@ export function SignQuiz({
     );
   }
 
-  const { questions, answers } = round;
+  // In the page's language, also when it changed during the round.
+  const questions = inLanguage(round.questions, signs);
+  const { answers } = round;
   const score = answers.filter((slug, i) => slug === questions[i]?.sign.slug).length;
 
   if (!revealed && !questions[index]) {

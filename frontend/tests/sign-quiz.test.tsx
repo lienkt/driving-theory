@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { I18nextProvider } from "react-i18next";
-import { createRoutesStub } from "react-router";
+import { createRoutesStub, Link, Outlet } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { QuizSign } from "~/features/signs/quiz";
@@ -146,6 +146,52 @@ describe("sign quiz page", () => {
       );
     }
     expect([...asked].sort()).toEqual(["C1", "C2", "E1", "E2"]);
+  });
+
+  it("follows a language switch in the middle of a round", async () => {
+    // The same signs, named in "English" on /en/.
+    const inLang = (lang: string) => ({
+      ...data,
+      lang,
+      signs: signs.map((s) => ({ ...s, name: lang === "en" ? `${s.name} EN` : s.name })),
+    });
+    const Stub = createRoutesStub([
+      {
+        path: "/:lang",
+        Component: () => (
+          <>
+            <Link to="/en/signs/quiz">EN</Link>
+            <Outlet />
+          </>
+        ),
+        children: [
+          {
+            path: "signs/quiz",
+            Component: SignQuizPage as never,
+            loader: ({ params }) => inLang(params.lang ?? "fr"),
+          },
+        ],
+      },
+    ]);
+    render(
+      <I18nextProvider i18n={getI18n("fr")}>
+        <Stub initialEntries={["/fr/signs/quiz"]} />
+      </I18nextProvider>,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: fr.signs.quiz.start }));
+    answerRight();
+    fireEvent.click(screen.getByRole("button", { name: fr.signs.quiz.next }));
+    expect(screen.getByText("Question 2 sur 10")).toBeInTheDocument();
+    expect(screen.getByText("Score : 1")).toBeInTheDocument();
+    expect(options().every((b) => !b.textContent.endsWith(" EN"))).toBe(true);
+
+    fireEvent.click(screen.getByRole("link", { name: "EN" }));
+
+    // Same question, same score; the answers now in the new language.
+    await screen.findAllByText(/ EN$/);
+    expect(screen.getByText("Question 2 sur 10")).toBeInTheDocument();
+    expect(screen.getByText("Score : 1")).toBeInTheDocument();
+    expect(options().every((b) => b.textContent.endsWith(" EN"))).toBe(true);
   });
 
   it("asks as many questions as chosen, all different, in random order", async () => {

@@ -118,6 +118,23 @@ export function buildRound(
     }));
 }
 
+/**
+ * The round's questions with the signs as `signs` has them: switching language mid-round
+ * reloads the signs, and the questions, answers and review list follow. Answers are slugs,
+ * so the score stays. A sign the new language has no name for keeps its old one.
+ */
+export function inLanguage(
+  questions: readonly QuizQuestion[],
+  signs: readonly QuizSign[],
+): QuizQuestion[] {
+  const bySlug = new Map(signs.map((sign) => [sign.slug, sign]));
+  const current = (sign: QuizSign) => bySlug.get(sign.slug) ?? sign;
+  return questions.map(({ sign, options }) => ({
+    sign: current(sign),
+    options: options.map(current),
+  }));
+}
+
 /*
  * Whether the countdown is on: on by default, and the switch on the start screen is
  * remembered in localStorage. A tiny external store for React's useSyncExternalStore; the
