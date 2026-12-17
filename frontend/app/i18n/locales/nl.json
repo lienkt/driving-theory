@@ -62,7 +62,13 @@
     "fullLawTitle": "Volledige officiële tekst van de wegcode van 1975",
     "fullLawDescription": "Lees de volledige gecoördineerde Justel-tekst, met inhoudstafel, artikelen, wijzigingen en regionale bepalingen. De officiële tekst is beschikbaar in het Frans en Nederlands. De Brusselse gewestelijke code treedt op 1 juni 2027 in werking.",
     "fullLawLanguageLabel": "Taal van de officiële tekst",
-    "fullLawFrameTitle": "Volledige officiële wettekst in het {{language}}"
+    "fullLawFrameTitle": "Volledige officiële wettekst in het {{language}}",
+    "pager": "Navigatie tussen de lessen",
+    "next": "Volgende les",
+    "previous": "Vorige",
+    "chapterQuiz": "Test jezelf: vragen over dit hoofdstuk",
+    "allRead": "Je hebt alle lessen gelezen",
+    "practiseSigns": "Oefen de verkeerstekens"
   },
   "lawUpdate": {
     "badge": "Wet up-to-date · Justel {{date}}",

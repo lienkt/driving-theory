@@ -62,7 +62,13 @@
     "fullLawTitle": "Toàn văn chính thức của Bộ luật Giao thông năm 1975",
     "fullLawDescription": "Đọc toàn bộ văn bản hợp nhất trên Justel, gồm mục lục, các điều luật, các sửa đổi và các quy định theo vùng. Văn bản chính thức chỉ có bằng tiếng Pháp và tiếng Hà Lan; bài học tiếng Việt là tài liệu học tập, không phải bản dịch chính thức. Bộ luật vùng Brussels có hiệu lực từ ngày 1 tháng 6 năm 2027.",
     "fullLawLanguageLabel": "Ngôn ngữ của văn bản chính thức",
-    "fullLawFrameTitle": "Toàn văn pháp lý chính thức bằng {{language}}"
+    "fullLawFrameTitle": "Toàn văn pháp lý chính thức bằng {{language}}",
+    "pager": "Điều hướng bài học",
+    "next": "Bài tiếp theo",
+    "previous": "Bài trước",
+    "chapterQuiz": "Tự kiểm tra: câu hỏi của chương này",
+    "allRead": "Bạn đã đọc hết các bài học",
+    "practiseSigns": "Luyện tập biển báo giao thông"
   },
   "lawUpdate": {
     "badge": "Luật đã cập nhật · Justel {{date}}",

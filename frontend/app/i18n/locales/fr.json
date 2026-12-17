@@ -62,7 +62,13 @@
     "fullLawTitle": "Texte officiel intégral du code de la route de 1975",
     "fullLawDescription": "Consultez le texte coordonné complet de Justel, avec la table des matières, les articles, les modifications et les dispositions régionales. Le texte officiel est disponible en français et en néerlandais. Le code régional bruxellois entrera en vigueur le 1er juin 2027.",
     "fullLawLanguageLabel": "Langue du texte officiel",
-    "fullLawFrameTitle": "Texte juridique officiel intégral en {{language}}"
+    "fullLawFrameTitle": "Texte juridique officiel intégral en {{language}}",
+    "pager": "Navigation entre les leçons",
+    "next": "Leçon suivante",
+    "previous": "Précédente",
+    "chapterQuiz": "Testez-vous : questions sur ce chapitre",
+    "allRead": "Vous avez lu toutes les leçons",
+    "practiseSigns": "Entraînez-vous sur les signaux routiers"
   },
   "lawUpdate": {
     "badge": "Loi à jour · Justel {{date}}",

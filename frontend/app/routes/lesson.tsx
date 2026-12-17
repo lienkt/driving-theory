@@ -8,6 +8,7 @@ import { LawLinkList } from "~/components/LawLinkList";
 import { LawUpdateBadge } from "~/components/LawUpdateBadge";
 import { LessonOutline } from "~/components/LessonOutline";
 import { MarkdownBody, type RenderSign } from "~/components/MarkdownBody";
+import { LessonPager } from "~/features/navigation/LessonPager";
 import { useAnchorInAddress } from "~/features/navigation/useAnchorInAddress";
 import { loadLessonSigns } from "~/features/signs/lesson-signs";
 import { SignMentionButton, SignMentionDialog } from "~/features/signs/SignMentionDialog";
@@ -110,6 +111,7 @@ export default function LessonPage({ loaderData }: Route.ComponentProps) {
           setOpenSign(null);
         }}
       />
+      <LessonPager lang={lang} chapterSlug={lesson.chapter.slug} lessonSlug={lesson.slug} />
       {lesson.lawReferences.some((reference) => reference.key.startsWith("code-1975:")) && (
         <FullLawText appLanguage={lang} />
       )}
