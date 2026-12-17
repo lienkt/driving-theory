@@ -6,7 +6,7 @@ import type { Language } from "~/i18n/languages";
 import type { ChapterSummary } from "~/lib/api-types";
 import { numberedLessonTitle } from "~/lib/lesson-number";
 import { markdownHeadings } from "~/lib/markdown";
-import { SignsButton } from "~/components/SignsCallToAction";
+import { SignsButton, SignsCard } from "~/components/SignsCallToAction";
 import {
   chapterPath,
   lessonPath,
@@ -27,6 +27,8 @@ interface SidebarProps {
   chapters: readonly ChapterSummary[];
   /** Called when a link is followed, e.g. to close the mobile drawer. */
   onNavigate?: () => void;
+  /** The phone menu: the signs as a large card at the top instead of a button at the end. */
+  signsFirst?: boolean;
 }
 
 interface SidebarLinkProps {
@@ -68,7 +70,7 @@ function SidebarLink({ to, current, onNavigate, children }: SidebarLinkProps) {
  * - its scroll box follows the reader: the current section (or page) stays in the middle.
  * The chapter numbers come from a CSS counter (app.css), so each <summary> is the title alone.
  */
-export function Sidebar({ lang, chapters, onNavigate }: SidebarProps) {
+export function Sidebar({ lang, chapters, onNavigate, signsFirst = false }: SidebarProps) {
   const { t } = useTranslation();
   const { chapter: currentChapter, lesson: currentLesson } = useParams();
   const current = normalizePath(useLocation().pathname);
@@ -106,6 +108,13 @@ export function Sidebar({ lang, chapters, onNavigate }: SidebarProps) {
 
   return (
     <nav ref={nav} aria-label={t("nav.chapters")} className="flex flex-col gap-3">
+      {signsFirst && (
+        <SignsCard
+          lang={lang}
+          current={current.startsWith(signsPath(lang))}
+          onNavigate={onNavigate}
+        />
+      )}
       <div className="flex flex-col gap-2.5 rounded-xl bg-ground px-3 py-3">
         <p className="font-display text-sm font-extrabold tracking-[0.12em] text-ink uppercase">
           {t("nav.contents")}
@@ -244,14 +253,16 @@ export function Sidebar({ lang, chapters, onNavigate }: SidebarProps) {
           </span>
         </SidebarLink>
       </div>
-      <div className="border-t border-line px-1 pt-3 pb-1">
-        <SignsButton
-          lang={lang}
-          current={current.startsWith(signsPath(lang))}
-          onNavigate={onNavigate}
-          className="w-full"
-        />
-      </div>
+      {!signsFirst && (
+        <div className="border-t border-line px-1 pt-3 pb-1">
+          <SignsButton
+            lang={lang}
+            current={current.startsWith(signsPath(lang))}
+            onNavigate={onNavigate}
+            className="w-full"
+          />
+        </div>
+      )}
     </nav>
   );
 }

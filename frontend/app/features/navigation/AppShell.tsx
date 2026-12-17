@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router";
 
 import { BrandLogo } from "~/components/Logo";
-import { SignsButton } from "~/components/SignsCallToAction";
+import { FloatingSignsButton, SignsButton } from "~/components/SignsCallToAction";
 import type { Language } from "~/i18n/languages";
 import type { ChapterSummary } from "~/lib/api-types";
 import { homePath, normalizePath } from "~/lib/paths";
@@ -84,15 +84,16 @@ export function AppShell({ lang, chapters, children }: AppShellProps) {
       </div>
 
       <footer className="border-t border-line bg-white">
-        <div className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-x-6 gap-y-2 px-4 py-6 text-sm text-muted sm:px-8">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-x-6 gap-y-2 px-4 pt-6 pb-24 text-sm md:pb-6 text-muted sm:px-8">
           <p>{t("footer.source")}</p>
           <p>{t("footer.independent")}</p>
         </div>
       </footer>
 
       <NavigationDrawer open={menuOpen} onClose={closeMenu}>
-        <Sidebar lang={lang} chapters={chapters} onNavigate={closeMenu} />
+        <Sidebar lang={lang} chapters={chapters} onNavigate={closeMenu} signsFirst />
       </NavigationDrawer>
+      <FloatingSignsButton lang={lang} />
     </div>
   );
 }
