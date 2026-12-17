@@ -1,4 +1,4 @@
-import { type ReactNode, useMemo, useState } from "react";
+import { type ReactNode, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useParams, useRouteLoaderData } from "react-router";
 
@@ -10,6 +10,7 @@ import { SignsButton } from "~/components/SignsCallToAction";
 import { chapterPath, lessonPath, normalizePath, quizPath, signsPath } from "~/lib/paths";
 import type { loader as lessonLoader } from "~/routes/lesson";
 
+import { useKeepCurrentInView } from "./useKeepCurrentInView";
 import { useReadingPosition } from "./useReadingPosition";
 
 const LESSON_ROUTE_ID = "routes/lesson";
@@ -56,7 +57,8 @@ function SidebarLink({ to, current, onNavigate, children }: SidebarLinkProps) {
  *   hydration); the current chapter starts open, and all can be opened or closed at once;
  * - on a lesson page, the lesson's sections under it: a link scrolls to the section, and
  *   the section being read is highlighted while scrolling;
- * - a reading progress bar for the page.
+ * - a reading progress bar for the page;
+ * - its scroll box follows the reader: the current section (or page) stays in the middle.
  * The chapter numbers come from a CSS counter (app.css), so each <summary> is the title alone.
  */
 export function Sidebar({ lang, chapters, onNavigate }: SidebarProps) {
@@ -72,6 +74,8 @@ export function Sidebar({ lang, chapters, onNavigate }: SidebarProps) {
     [lessonData],
   );
   const { progress, activeId } = useReadingPosition(headings.map((heading) => heading.id));
+  const nav = useRef<HTMLElement>(null);
+  useKeepCurrentInView(nav, `${current}#${activeId ?? ""}`);
 
   const [open, setOpen] = useState<ReadonlySet<string>>(
     () => new Set(currentChapter ? [currentChapter] : []),
@@ -94,7 +98,7 @@ export function Sidebar({ lang, chapters, onNavigate }: SidebarProps) {
   };
 
   return (
-    <nav aria-label={t("nav.chapters")} className="flex flex-col gap-3">
+    <nav ref={nav} aria-label={t("nav.chapters")} className="flex flex-col gap-3">
       <div className="flex flex-col gap-2.5 rounded-xl bg-ground px-3 py-3">
         <p className="font-display text-sm font-extrabold tracking-[0.12em] text-ink uppercase">
           {t("nav.contents")}
